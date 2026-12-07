@@ -1,0 +1,1272 @@
+{
+  "duration": 83.0,
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 5.981,
+      "text": "Nel capitolo diciannove portiamo i modelli direttamente sui grafi con le Deep Graph Networks e",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 0.06,
+          "end": 0.18
+        },
+        {
+          "text": "capitolo",
+          "start": 0.24,
+          "end": 0.66
+        },
+        {
+          "text": "diciannove",
+          "start": 0.72,
+          "end": 1.32
+        },
+        {
+          "text": "portiamo",
+          "start": 1.44,
+          "end": 1.82
+        },
+        {
+          "text": "i",
+          "start": 1.88,
+          "end": 1.92
+        },
+        {
+          "text": "modelli",
+          "start": 1.94,
+          "end": 2.32
+        },
+        {
+          "text": "direttamente",
+          "start": 2.38,
+          "end": 3.0
+        },
+        {
+          "text": "sui",
+          "start": 3.08,
+          "end": 3.22
+        },
+        {
+          "text": "grafi",
+          "start": 3.26,
+          "end": 3.6
+        },
+        {
+          "text": "con",
+          "start": 3.7,
+          "end": 3.88
+        },
+        {
+          "text": "le",
+          "start": 3.94,
+          "end": 4.04
+        },
+        {
+          "text": "Deep",
+          "start": 4.161,
+          "end": 4.401
+        },
+        {
+          "text": "Graph",
+          "start": 4.501,
+          "end": 4.781
+        },
+        {
+          "text": "Networks",
+          "start": 4.901,
+          "end": 5.561
+        },
+        {
+          "text": "e",
+          "start": 5.941,
+          "end": 5.981
+        }
+      ]
+    },
+    {
+      "start": 6.081,
+      "end": 7.121,
+      "text": "il message passing.",
+      "words": [
+        {
+          "text": "il",
+          "start": 6.081,
+          "end": 6.161
+        },
+        {
+          "text": "message",
+          "start": 6.221,
+          "end": 6.621
+        },
+        {
+          "text": "passing.",
+          "start": 6.661,
+          "end": 7.121
+        }
+      ]
+    },
+    {
+      "start": 7.821,
+      "end": 10.781,
+      "text": "Lo stato h con v allo strato l aggrega,",
+      "words": [
+        {
+          "text": "Lo",
+          "start": 7.821,
+          "end": 7.901
+        },
+        {
+          "text": "stato",
+          "start": 7.941,
+          "end": 8.261
+        },
+        {
+          "text": "h",
+          "start": 8.641,
+          "end": 8.681
+        },
+        {
+          "text": "con",
+          "start": 8.781,
+          "end": 8.921
+        },
+        {
+          "text": "v",
+          "start": 8.981,
+          "end": 9.021
+        },
+        {
+          "text": "allo",
+          "start": 9.161,
+          "end": 9.301
+        },
+        {
+          "text": "strato",
+          "start": 9.361,
+          "end": 9.641
+        },
+        {
+          "text": "l",
+          "start": 9.961,
+          "end": 10.001
+        },
+        {
+          "text": "aggrega,",
+          "start": 10.301,
+          "end": 10.781
+        }
+      ]
+    },
+    {
+      "start": 11.061,
+      "end": 14.502,
+      "text": "con pesi W allo strato l, l'etichetta x con v,",
+      "words": [
+        {
+          "text": "con",
+          "start": 11.061,
+          "end": 11.181
+        },
+        {
+          "text": "pesi",
+          "start": 11.221,
+          "end": 11.461
+        },
+        {
+          "text": "W",
+          "start": 11.821,
+          "end": 11.861
+        },
+        {
+          "text": "allo",
+          "start": 11.961,
+          "end": 12.101
+        },
+        {
+          "text": "strato",
+          "start": 12.141,
+          "end": 12.402
+        },
+        {
+          "text": "l,",
+          "start": 12.662,
+          "end": 12.702
+        },
+        {
+          "text": "l'etichetta",
+          "start": 13.102,
+          "end": 13.602
+        },
+        {
+          "text": "x",
+          "start": 13.962,
+          "end": 14.002
+        },
+        {
+          "text": "con",
+          "start": 14.242,
+          "end": 14.382
+        },
+        {
+          "text": "v,",
+          "start": 14.462,
+          "end": 14.502
+        }
+      ]
+    },
+    {
+      "start": 14.942,
+      "end": 18.502,
+      "text": "il proprio stato precedente h con v allo strato l meno uno,",
+      "words": [
+        {
+          "text": "il",
+          "start": 14.942,
+          "end": 15.042
+        },
+        {
+          "text": "proprio",
+          "start": 15.082,
+          "end": 15.362
+        },
+        {
+          "text": "stato",
+          "start": 15.382,
+          "end": 15.642
+        },
+        {
+          "text": "precedente",
+          "start": 15.682,
+          "end": 16.262
+        },
+        {
+          "text": "h",
+          "start": 16.702,
+          "end": 16.742
+        },
+        {
+          "text": "con",
+          "start": 16.862,
+          "end": 17.002
+        },
+        {
+          "text": "v",
+          "start": 17.082,
+          "end": 17.122
+        },
+        {
+          "text": "allo",
+          "start": 17.282,
+          "end": 17.442
+        },
+        {
+          "text": "strato",
+          "start": 17.502,
+          "end": 17.782
+        },
+        {
+          "text": "l",
+          "start": 17.962,
+          "end": 18.002
+        },
+        {
+          "text": "meno",
+          "start": 18.062,
+          "end": 18.222
+        },
+        {
+          "text": "uno,",
+          "start": 18.342,
+          "end": 18.502
+        }
+      ]
+    },
+    {
+      "start": 18.962,
+      "end": 21.363,
+      "text": "e gli stati dei vicini u in N di v.",
+      "words": [
+        {
+          "text": "e",
+          "start": 18.962,
+          "end": 19.002
+        },
+        {
+          "text": "gli",
+          "start": 19.022,
+          "end": 19.162
+        },
+        {
+          "text": "stati",
+          "start": 19.202,
+          "end": 19.502
+        },
+        {
+          "text": "dei",
+          "start": 19.602,
+          "end": 19.742
+        },
+        {
+          "text": "vicini",
+          "start": 19.782,
+          "end": 20.282
+        },
+        {
+          "text": "u",
+          "start": 20.502,
+          "end": 20.542
+        },
+        {
+          "text": "in",
+          "start": 20.783,
+          "end": 20.883
+        },
+        {
+          "text": "N",
+          "start": 21.063,
+          "end": 21.103
+        },
+        {
+          "text": "di",
+          "start": 21.183,
+          "end": 21.243
+        },
+        {
+          "text": "v.",
+          "start": 21.323,
+          "end": 21.363
+        }
+      ]
+    },
+    {
+      "start": 22.063,
+      "end": 26.923,
+      "text": "Chiarissimo ogni simbolo: v è il nodo bersaglio, u scorre i vicini diretti in N",
+      "words": [
+        {
+          "text": "Chiarissimo",
+          "start": 22.063,
+          "end": 22.563
+        },
+        {
+          "text": "ogni",
+          "start": 22.603,
+          "end": 22.763
+        },
+        {
+          "text": "simbolo:",
+          "start": 22.863,
+          "end": 23.303
+        },
+        {
+          "text": "v",
+          "start": 23.463,
+          "end": 23.503
+        },
+        {
+          "text": "è",
+          "start": 23.743,
+          "end": 23.783
+        },
+        {
+          "text": "il",
+          "start": 23.823,
+          "end": 23.883
+        },
+        {
+          "text": "nodo",
+          "start": 23.923,
+          "end": 24.103
+        },
+        {
+          "text": "bersaglio,",
+          "start": 24.143,
+          "end": 24.703
+        },
+        {
+          "text": "u",
+          "start": 25.163,
+          "end": 25.203
+        },
+        {
+          "text": "scorre",
+          "start": 25.483,
+          "end": 25.803
+        },
+        {
+          "text": "i",
+          "start": 25.843,
+          "end": 25.883
+        },
+        {
+          "text": "vicini",
+          "start": 25.903,
+          "end": 26.223
+        },
+        {
+          "text": "diretti",
+          "start": 26.283,
+          "end": 26.643
+        },
+        {
+          "text": "in",
+          "start": 26.683,
+          "end": 26.763
+        },
+        {
+          "text": "N",
+          "start": 26.883,
+          "end": 26.923
+        }
+      ]
+    },
+    {
+      "start": 27.063,
+      "end": 30.384,
+      "text": "di v, e l'apice l conta gli hop di contesto fusi.",
+      "words": [
+        {
+          "text": "di",
+          "start": 27.063,
+          "end": 27.143
+        },
+        {
+          "text": "v,",
+          "start": 27.243,
+          "end": 27.283
+        },
+        {
+          "text": "e",
+          "start": 27.723,
+          "end": 27.763
+        },
+        {
+          "text": "l'apice",
+          "start": 27.863,
+          "end": 28.323
+        },
+        {
+          "text": "l",
+          "start": 28.583,
+          "end": 28.623
+        },
+        {
+          "text": "conta",
+          "start": 28.783,
+          "end": 29.084
+        },
+        {
+          "text": "gli",
+          "start": 29.124,
+          "end": 29.264
+        },
+        {
+          "text": "hop",
+          "start": 29.304,
+          "end": 29.444
+        },
+        {
+          "text": "di",
+          "start": 29.524,
+          "end": 29.584
+        },
+        {
+          "text": "contesto",
+          "start": 29.624,
+          "end": 30.024
+        },
+        {
+          "text": "fusi.",
+          "start": 30.084,
+          "end": 30.384
+        }
+      ]
+    },
+    {
+      "start": 31.084,
+      "end": 35.904,
+      "text": "In forma matriciale la GCN fa ReLU di A cappuccio per H allo strato l",
+      "words": [
+        {
+          "text": "In",
+          "start": 31.084,
+          "end": 31.144
+        },
+        {
+          "text": "forma",
+          "start": 31.164,
+          "end": 31.404
+        },
+        {
+          "text": "matriciale",
+          "start": 31.444,
+          "end": 32.064
+        },
+        {
+          "text": "la",
+          "start": 32.224,
+          "end": 32.304
+        },
+        {
+          "text": "GCN",
+          "start": 32.404,
+          "end": 32.984
+        },
+        {
+          "text": "fa",
+          "start": 33.104,
+          "end": 33.184
+        },
+        {
+          "text": "ReLU",
+          "start": 33.404,
+          "end": 33.704
+        },
+        {
+          "text": "di",
+          "start": 33.924,
+          "end": 34.004
+        },
+        {
+          "text": "A",
+          "start": 34.184,
+          "end": 34.224
+        },
+        {
+          "text": "cappuccio",
+          "start": 34.284,
+          "end": 34.764
+        },
+        {
+          "text": "per",
+          "start": 34.824,
+          "end": 34.944
+        },
+        {
+          "text": "H",
+          "start": 35.184,
+          "end": 35.224
+        },
+        {
+          "text": "allo",
+          "start": 35.304,
+          "end": 35.444
+        },
+        {
+          "text": "strato",
+          "start": 35.484,
+          "end": 35.744
+        },
+        {
+          "text": "l",
+          "start": 35.864,
+          "end": 35.904
+        }
+      ]
+    },
+    {
+      "start": 35.964,
+      "end": 38.065,
+      "text": "meno uno per W allo strato l;",
+      "words": [
+        {
+          "text": "meno",
+          "start": 35.964,
+          "end": 36.104
+        },
+        {
+          "text": "uno",
+          "start": 36.184,
+          "end": 36.324
+        },
+        {
+          "text": "per",
+          "start": 36.644,
+          "end": 36.784
+        },
+        {
+          "text": "W",
+          "start": 37.184,
+          "end": 37.224
+        },
+        {
+          "text": "allo",
+          "start": 37.304,
+          "end": 37.445
+        },
+        {
+          "text": "strato",
+          "start": 37.465,
+          "end": 37.765
+        },
+        {
+          "text": "l;",
+          "start": 38.025,
+          "end": 38.065
+        }
+      ]
+    },
+    {
+      "start": 38.625,
+      "end": 43.885,
+      "text": "GraphConv separa lo stato proprio con W uno dai vicini A per H per W",
+      "words": [
+        {
+          "text": "GraphConv",
+          "start": 38.625,
+          "end": 39.205
+        },
+        {
+          "text": "separa",
+          "start": 39.385,
+          "end": 39.685
+        },
+        {
+          "text": "lo",
+          "start": 39.765,
+          "end": 39.805
+        },
+        {
+          "text": "stato",
+          "start": 39.845,
+          "end": 40.085
+        },
+        {
+          "text": "proprio",
+          "start": 40.145,
+          "end": 40.525
+        },
+        {
+          "text": "con",
+          "start": 40.585,
+          "end": 40.725
+        },
+        {
+          "text": "W",
+          "start": 41.105,
+          "end": 41.145
+        },
+        {
+          "text": "uno",
+          "start": 41.165,
+          "end": 41.465
+        },
+        {
+          "text": "dai",
+          "start": 41.605,
+          "end": 41.785
+        },
+        {
+          "text": "vicini",
+          "start": 41.845,
+          "end": 42.325
+        },
+        {
+          "text": "A",
+          "start": 42.525,
+          "end": 42.565
+        },
+        {
+          "text": "per",
+          "start": 42.665,
+          "end": 42.825
+        },
+        {
+          "text": "H",
+          "start": 43.105,
+          "end": 43.145
+        },
+        {
+          "text": "per",
+          "start": 43.325,
+          "end": 43.505
+        },
+        {
+          "text": "W",
+          "start": 43.845,
+          "end": 43.885
+        }
+      ]
+    },
+    {
+      "start": 44.045,
+      "end": 44.265,
+      "text": "due.",
+      "words": [
+        {
+          "text": "due.",
+          "start": 44.045,
+          "end": 44.265
+        }
+      ]
+    },
+    {
+      "start": 45.105,
+      "end": 51.266,
+      "text": "Due alternative chiave: NN4G cresce strato per strato sommando x con v e tutti gli",
+      "words": [
+        {
+          "text": "Due",
+          "start": 45.105,
+          "end": 45.325
+        },
+        {
+          "text": "alternative",
+          "start": 45.445,
+          "end": 45.966
+        },
+        {
+          "text": "chiave:",
+          "start": 46.026,
+          "end": 46.326
+        },
+        {
+          "text": "NN4G",
+          "start": 46.886,
+          "end": 47.666
+        },
+        {
+          "text": "cresce",
+          "start": 47.886,
+          "end": 48.226
+        },
+        {
+          "text": "strato",
+          "start": 48.326,
+          "end": 48.646
+        },
+        {
+          "text": "per",
+          "start": 48.686,
+          "end": 48.786
+        },
+        {
+          "text": "strato",
+          "start": 48.846,
+          "end": 49.206
+        },
+        {
+          "text": "sommando",
+          "start": 49.266,
+          "end": 49.666
+        },
+        {
+          "text": "x",
+          "start": 49.826,
+          "end": 49.866
+        },
+        {
+          "text": "con",
+          "start": 49.986,
+          "end": 50.126
+        },
+        {
+          "text": "v",
+          "start": 50.206,
+          "end": 50.246
+        },
+        {
+          "text": "e",
+          "start": 50.666,
+          "end": 50.706
+        },
+        {
+          "text": "tutti",
+          "start": 50.846,
+          "end": 51.106
+        },
+        {
+          "text": "gli",
+          "start": 51.146,
+          "end": 51.266
+        }
+      ]
+    },
+    {
+      "start": 51.306,
+      "end": 53.826,
+      "text": "strati precedenti i da uno a l meno uno;",
+      "words": [
+        {
+          "text": "strati",
+          "start": 51.306,
+          "end": 51.606
+        },
+        {
+          "text": "precedenti",
+          "start": 51.646,
+          "end": 52.266
+        },
+        {
+          "text": "i",
+          "start": 52.486,
+          "end": 52.526
+        },
+        {
+          "text": "da",
+          "start": 52.766,
+          "end": 52.826
+        },
+        {
+          "text": "uno",
+          "start": 52.946,
+          "end": 53.086
+        },
+        {
+          "text": "a",
+          "start": 53.166,
+          "end": 53.206
+        },
+        {
+          "text": "l",
+          "start": 53.266,
+          "end": 53.306
+        },
+        {
+          "text": "meno",
+          "start": 53.366,
+          "end": 53.546
+        },
+        {
+          "text": "uno;",
+          "start": 53.666,
+          "end": 53.826
+        }
+      ]
+    },
+    {
+      "start": 54.467,
+      "end": 60.847,
+      "text": "GraphESN usa un reservoir fisso, tangente iperbolica di W in per x con v più",
+      "words": [
+        {
+          "text": "GraphESN",
+          "start": 54.467,
+          "end": 55.387
+        },
+        {
+          "text": "usa",
+          "start": 55.687,
+          "end": 55.847
+        },
+        {
+          "text": "un",
+          "start": 55.907,
+          "end": 55.967
+        },
+        {
+          "text": "reservoir",
+          "start": 56.007,
+          "end": 56.447
+        },
+        {
+          "text": "fisso,",
+          "start": 56.507,
+          "end": 56.867
+        },
+        {
+          "text": "tangente",
+          "start": 57.227,
+          "end": 57.647
+        },
+        {
+          "text": "iperbolica",
+          "start": 57.687,
+          "end": 58.327
+        },
+        {
+          "text": "di",
+          "start": 58.407,
+          "end": 58.487
+        },
+        {
+          "text": "W",
+          "start": 59.007,
+          "end": 59.047
+        },
+        {
+          "text": "in",
+          "start": 59.227,
+          "end": 59.407
+        },
+        {
+          "text": "per",
+          "start": 59.567,
+          "end": 59.727
+        },
+        {
+          "text": "x",
+          "start": 59.947,
+          "end": 59.987
+        },
+        {
+          "text": "con",
+          "start": 60.107,
+          "end": 60.267
+        },
+        {
+          "text": "v",
+          "start": 60.327,
+          "end": 60.367
+        },
+        {
+          "text": "più",
+          "start": 60.727,
+          "end": 60.847
+        }
+      ]
+    },
+    {
+      "start": 60.927,
+      "end": 64.28800000000001,
+      "text": "la somma sui vicini di W cappuccio per h con u.",
+      "words": [
+        {
+          "text": "la",
+          "start": 60.927,
+          "end": 60.987
+        },
+        {
+          "text": "somma",
+          "start": 61.087,
+          "end": 61.347
+        },
+        {
+          "text": "sui",
+          "start": 61.407,
+          "end": 61.527
+        },
+        {
+          "text": "vicini",
+          "start": 61.587,
+          "end": 62.027
+        },
+        {
+          "text": "di",
+          "start": 62.087,
+          "end": 62.147
+        },
+        {
+          "text": "W",
+          "start": 62.568,
+          "end": 62.608
+        },
+        {
+          "text": "cappuccio",
+          "start": 62.728,
+          "end": 63.228
+        },
+        {
+          "text": "per",
+          "start": 63.548,
+          "end": 63.708
+        },
+        {
+          "text": "h",
+          "start": 63.908,
+          "end": 63.948
+        },
+        {
+          "text": "con",
+          "start": 64.068,
+          "end": 64.208
+        },
+        {
+          "text": "u.",
+          "start": 64.248,
+          "end": 64.28800000000001
+        }
+      ]
+    },
+    {
+      "start": 64.988,
+      "end": 69.988,
+      "text": "Infine il readout globale o di g uguale W out per chi di h di",
+      "words": [
+        {
+          "text": "Infine",
+          "start": 64.988,
+          "end": 65.388
+        },
+        {
+          "text": "il",
+          "start": 65.528,
+          "end": 65.608
+        },
+        {
+          "text": "readout",
+          "start": 65.648,
+          "end": 66.048
+        },
+        {
+          "text": "globale",
+          "start": 66.128,
+          "end": 66.608
+        },
+        {
+          "text": "o",
+          "start": 66.928,
+          "end": 66.968
+        },
+        {
+          "text": "di",
+          "start": 67.008,
+          "end": 67.088
+        },
+        {
+          "text": "g",
+          "start": 67.168,
+          "end": 67.20800000000001
+        },
+        {
+          "text": "uguale",
+          "start": 67.528,
+          "end": 67.848
+        },
+        {
+          "text": "W",
+          "start": 68.288,
+          "end": 68.328
+        },
+        {
+          "text": "out",
+          "start": 68.508,
+          "end": 68.768
+        },
+        {
+          "text": "per",
+          "start": 68.928,
+          "end": 69.048
+        },
+        {
+          "text": "chi",
+          "start": 69.168,
+          "end": 69.288
+        },
+        {
+          "text": "di",
+          "start": 69.488,
+          "end": 69.568
+        },
+        {
+          "text": "h",
+          "start": 69.808,
+          "end": 69.84800000000001
+        },
+        {
+          "text": "di",
+          "start": 69.908,
+          "end": 69.988
+        }
+      ]
+    },
+    {
+      "start": 70.048,
+      "end": 71.749,
+      "text": "g combina tutti i nodi.",
+      "words": [
+        {
+          "text": "g",
+          "start": 70.048,
+          "end": 70.08800000000001
+        },
+        {
+          "text": "combina",
+          "start": 70.549,
+          "end": 70.989
+        },
+        {
+          "text": "tutti",
+          "start": 71.089,
+          "end": 71.369
+        },
+        {
+          "text": "i",
+          "start": 71.409,
+          "end": 71.44900000000001
+        },
+        {
+          "text": "nodi.",
+          "start": 71.469,
+          "end": 71.749
+        }
+      ]
+    },
+    {
+      "start": 72.449,
+      "end": 75.369,
+      "text": "Nel grafo molecolare a sinistra, per predire la tossicità,",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 72.449,
+          "end": 72.589
+        },
+        {
+          "text": "grafo",
+          "start": 72.629,
+          "end": 72.869
+        },
+        {
+          "text": "molecolare",
+          "start": 72.909,
+          "end": 73.349
+        },
+        {
+          "text": "a",
+          "start": 73.389,
+          "end": 73.429
+        },
+        {
+          "text": "sinistra,",
+          "start": 73.509,
+          "end": 74.049
+        },
+        {
+          "text": "per",
+          "start": 74.129,
+          "end": 74.249
+        },
+        {
+          "text": "predire",
+          "start": 74.289,
+          "end": 74.649
+        },
+        {
+          "text": "la",
+          "start": 74.749,
+          "end": 74.809
+        },
+        {
+          "text": "tossicità,",
+          "start": 74.849,
+          "end": 75.369
+        }
+      ]
+    },
+    {
+      "start": 75.789,
+      "end": 79.79,
+      "text": "il carbonio v fonde i messaggi dei suoi tre atomi legati in N di v,",
+      "words": [
+        {
+          "text": "il",
+          "start": 75.789,
+          "end": 75.869
+        },
+        {
+          "text": "carbonio",
+          "start": 75.929,
+          "end": 76.429
+        },
+        {
+          "text": "v",
+          "start": 76.549,
+          "end": 76.58900000000001
+        },
+        {
+          "text": "fonde",
+          "start": 76.889,
+          "end": 77.169
+        },
+        {
+          "text": "i",
+          "start": 77.229,
+          "end": 77.269
+        },
+        {
+          "text": "messaggi",
+          "start": 77.289,
+          "end": 77.809
+        },
+        {
+          "text": "dei",
+          "start": 77.869,
+          "end": 77.989
+        },
+        {
+          "text": "suoi",
+          "start": 78.029,
+          "end": 78.209
+        },
+        {
+          "text": "tre",
+          "start": 78.289,
+          "end": 78.429
+        },
+        {
+          "text": "atomi",
+          "start": 78.569,
+          "end": 78.829
+        },
+        {
+          "text": "legati",
+          "start": 78.889,
+          "end": 79.23
+        },
+        {
+          "text": "in",
+          "start": 79.29,
+          "end": 79.35
+        },
+        {
+          "text": "N",
+          "start": 79.49,
+          "end": 79.53
+        },
+        {
+          "text": "di",
+          "start": 79.61,
+          "end": 79.67
+        },
+        {
+          "text": "v,",
+          "start": 79.75,
+          "end": 79.79
+        }
+      ]
+    },
+    {
+      "start": 80.29,
+      "end": 82.75,
+      "text": "poi il readout chi classifica la molecola.",
+      "words": [
+        {
+          "text": "poi",
+          "start": 80.29,
+          "end": 80.49
+        },
+        {
+          "text": "il",
+          "start": 80.63,
+          "end": 80.71
+        },
+        {
+          "text": "readout",
+          "start": 80.75,
+          "end": 81.13
+        },
+        {
+          "text": "chi",
+          "start": 81.29,
+          "end": 81.41
+        },
+        {
+          "text": "classifica",
+          "start": 81.69,
+          "end": 82.21
+        },
+        {
+          "text": "la",
+          "start": 82.25,
+          "end": 82.31
+        },
+        {
+          "text": "molecola.",
+          "start": 82.33,
+          "end": 82.75
+        }
+      ]
+    }
+  ]
+}

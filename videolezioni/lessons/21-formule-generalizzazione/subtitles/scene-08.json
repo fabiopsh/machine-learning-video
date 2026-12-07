@@ -1,0 +1,1389 @@
+{
+  "duration": 90.25,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.841,
+      "text": "Chiudiamo l'atlante con le metriche per valutare classificazione binaria e regressione continua.",
+      "words": [
+        {
+          "text": "Chiudiamo",
+          "start": 0.0,
+          "end": 0.36
+        },
+        {
+          "text": "l'atlante",
+          "start": 0.4,
+          "end": 0.9
+        },
+        {
+          "text": "con",
+          "start": 0.96,
+          "end": 1.08
+        },
+        {
+          "text": "le",
+          "start": 1.1,
+          "end": 1.16
+        },
+        {
+          "text": "metriche",
+          "start": 1.2,
+          "end": 1.6
+        },
+        {
+          "text": "per",
+          "start": 1.66,
+          "end": 1.76
+        },
+        {
+          "text": "valutare",
+          "start": 1.82,
+          "end": 2.24
+        },
+        {
+          "text": "classificazione",
+          "start": 2.281,
+          "end": 3.121
+        },
+        {
+          "text": "binaria",
+          "start": 3.161,
+          "end": 3.581
+        },
+        {
+          "text": "e",
+          "start": 3.721,
+          "end": 3.761
+        },
+        {
+          "text": "regressione",
+          "start": 3.841,
+          "end": 4.341
+        },
+        {
+          "text": "continua.",
+          "start": 4.381,
+          "end": 4.841
+        }
+      ]
+    },
+    {
+      "start": 5.501,
+      "end": 9.482,
+      "text": "Nella matrice di confusione a sinistra contiamo T P veri positivi,",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 5.501,
+          "end": 5.681
+        },
+        {
+          "text": "matrice",
+          "start": 5.721,
+          "end": 6.061
+        },
+        {
+          "text": "di",
+          "start": 6.101,
+          "end": 6.161
+        },
+        {
+          "text": "confusione",
+          "start": 6.201,
+          "end": 6.641
+        },
+        {
+          "text": "a",
+          "start": 6.661,
+          "end": 6.701
+        },
+        {
+          "text": "sinistra",
+          "start": 6.741,
+          "end": 7.102
+        },
+        {
+          "text": "contiamo",
+          "start": 7.142,
+          "end": 7.622
+        },
+        {
+          "text": "T",
+          "start": 8.082,
+          "end": 8.122
+        },
+        {
+          "text": "P",
+          "start": 8.302,
+          "end": 8.342
+        },
+        {
+          "text": "veri",
+          "start": 8.682,
+          "end": 8.882
+        },
+        {
+          "text": "positivi,",
+          "start": 8.942,
+          "end": 9.482
+        }
+      ]
+    },
+    {
+      "start": 9.742,
+      "end": 11.202,
+      "text": "T N veri negativi,",
+      "words": [
+        {
+          "text": "T",
+          "start": 9.742,
+          "end": 9.782
+        },
+        {
+          "text": "N",
+          "start": 10.142,
+          "end": 10.182
+        },
+        {
+          "text": "veri",
+          "start": 10.422,
+          "end": 10.622
+        },
+        {
+          "text": "negativi,",
+          "start": 10.682,
+          "end": 11.202
+        }
+      ]
+    },
+    {
+      "start": 11.803,
+      "end": 16.044,
+      "text": "F P falsi positivi o falsi allarmi e F N falsi negativi,",
+      "words": [
+        {
+          "text": "F",
+          "start": 11.803,
+          "end": 11.843
+        },
+        {
+          "text": "P",
+          "start": 11.983,
+          "end": 12.023
+        },
+        {
+          "text": "falsi",
+          "start": 12.323,
+          "end": 12.643
+        },
+        {
+          "text": "positivi",
+          "start": 12.703,
+          "end": 13.183
+        },
+        {
+          "text": "o",
+          "start": 13.243,
+          "end": 13.283
+        },
+        {
+          "text": "falsi",
+          "start": 13.323,
+          "end": 13.543
+        },
+        {
+          "text": "allarmi",
+          "start": 13.583,
+          "end": 14.023
+        },
+        {
+          "text": "e",
+          "start": 14.283,
+          "end": 14.323
+        },
+        {
+          "text": "F",
+          "start": 14.523,
+          "end": 14.563
+        },
+        {
+          "text": "N",
+          "start": 14.843,
+          "end": 14.883
+        },
+        {
+          "text": "falsi",
+          "start": 15.183,
+          "end": 15.503
+        },
+        {
+          "text": "negativi,",
+          "start": 15.563,
+          "end": 16.044
+        }
+      ]
+    },
+    {
+      "start": 16.264,
+      "end": 17.284,
+      "text": "i positivi mancati.",
+      "words": [
+        {
+          "text": "i",
+          "start": 16.264,
+          "end": 16.304
+        },
+        {
+          "text": "positivi",
+          "start": 16.384,
+          "end": 16.784
+        },
+        {
+          "text": "mancati.",
+          "start": 16.844,
+          "end": 17.284
+        }
+      ]
+    },
+    {
+      "start": 17.984,
+      "end": 20.865,
+      "text": "L'accuratezza è T P più T N sul totale;",
+      "words": [
+        {
+          "text": "L'accuratezza",
+          "start": 17.984,
+          "end": 18.724
+        },
+        {
+          "text": "è",
+          "start": 18.884,
+          "end": 18.924
+        },
+        {
+          "text": "T",
+          "start": 19.024,
+          "end": 19.064
+        },
+        {
+          "text": "P",
+          "start": 19.264,
+          "end": 19.304
+        },
+        {
+          "text": "più",
+          "start": 19.564,
+          "end": 19.684
+        },
+        {
+          "text": "T",
+          "start": 19.764,
+          "end": 19.804
+        },
+        {
+          "text": "N",
+          "start": 20.084,
+          "end": 20.124
+        },
+        {
+          "text": "sul",
+          "start": 20.244,
+          "end": 20.385
+        },
+        {
+          "text": "totale;",
+          "start": 20.445,
+          "end": 20.865
+        }
+      ]
+    },
+    {
+      "start": 21.325,
+      "end": 26.266,
+      "text": "la sensibilità, detta anche True Positive Rate, è T P diviso T P più F",
+      "words": [
+        {
+          "text": "la",
+          "start": 21.325,
+          "end": 21.405
+        },
+        {
+          "text": "sensibilità,",
+          "start": 21.465,
+          "end": 22.065
+        },
+        {
+          "text": "detta",
+          "start": 22.285,
+          "end": 22.545
+        },
+        {
+          "text": "anche",
+          "start": 22.605,
+          "end": 22.785
+        },
+        {
+          "text": "True",
+          "start": 22.885,
+          "end": 23.105
+        },
+        {
+          "text": "Positive",
+          "start": 23.125,
+          "end": 23.565
+        },
+        {
+          "text": "Rate,",
+          "start": 23.605,
+          "end": 23.945
+        },
+        {
+          "text": "è",
+          "start": 24.125,
+          "end": 24.165
+        },
+        {
+          "text": "T",
+          "start": 24.385,
+          "end": 24.425
+        },
+        {
+          "text": "P",
+          "start": 24.645,
+          "end": 24.685
+        },
+        {
+          "text": "diviso",
+          "start": 24.946,
+          "end": 25.286
+        },
+        {
+          "text": "T",
+          "start": 25.386,
+          "end": 25.426
+        },
+        {
+          "text": "P",
+          "start": 25.626,
+          "end": 25.666
+        },
+        {
+          "text": "più",
+          "start": 25.906,
+          "end": 26.026
+        },
+        {
+          "text": "F",
+          "start": 26.226,
+          "end": 26.266
+        }
+      ]
+    },
+    {
+      "start": 26.586,
+      "end": 30.707,
+      "text": "N; la specificità è T N diviso F P più T N,",
+      "words": [
+        {
+          "text": "N;",
+          "start": 26.586,
+          "end": 26.626
+        },
+        {
+          "text": "la",
+          "start": 27.186,
+          "end": 27.246
+        },
+        {
+          "text": "specificità",
+          "start": 27.306,
+          "end": 27.966
+        },
+        {
+          "text": "è",
+          "start": 28.186,
+          "end": 28.226
+        },
+        {
+          "text": "T",
+          "start": 28.386,
+          "end": 28.426
+        },
+        {
+          "text": "N",
+          "start": 28.826,
+          "end": 28.866
+        },
+        {
+          "text": "diviso",
+          "start": 29.086,
+          "end": 29.447
+        },
+        {
+          "text": "F",
+          "start": 29.647,
+          "end": 29.687
+        },
+        {
+          "text": "P",
+          "start": 29.847,
+          "end": 29.887
+        },
+        {
+          "text": "più",
+          "start": 30.107,
+          "end": 30.227
+        },
+        {
+          "text": "T",
+          "start": 30.307,
+          "end": 30.347
+        },
+        {
+          "text": "N,",
+          "start": 30.667,
+          "end": 30.707
+        }
+      ]
+    },
+    {
+      "start": 31.007,
+      "end": 33.547,
+      "text": "pari a uno meno il False Positive Rate;",
+      "words": [
+        {
+          "text": "pari",
+          "start": 31.007,
+          "end": 31.287
+        },
+        {
+          "text": "a",
+          "start": 31.487,
+          "end": 31.527
+        },
+        {
+          "text": "uno",
+          "start": 31.667,
+          "end": 31.867
+        },
+        {
+          "text": "meno",
+          "start": 31.967,
+          "end": 32.167
+        },
+        {
+          "text": "il",
+          "start": 32.227,
+          "end": 32.307
+        },
+        {
+          "text": "False",
+          "start": 32.387,
+          "end": 32.667
+        },
+        {
+          "text": "Positive",
+          "start": 32.727,
+          "end": 33.187
+        },
+        {
+          "text": "Rate;",
+          "start": 33.247,
+          "end": 33.547
+        }
+      ]
+    },
+    {
+      "start": 34.108,
+      "end": 37.668,
+      "text": "infine la precisione è T P diviso T P più F P.",
+      "words": [
+        {
+          "text": "infine",
+          "start": 34.108,
+          "end": 34.408
+        },
+        {
+          "text": "la",
+          "start": 34.468,
+          "end": 34.528
+        },
+        {
+          "text": "precisione",
+          "start": 34.568,
+          "end": 35.108
+        },
+        {
+          "text": "è",
+          "start": 35.228,
+          "end": 35.268
+        },
+        {
+          "text": "T",
+          "start": 35.428,
+          "end": 35.468
+        },
+        {
+          "text": "P",
+          "start": 35.688,
+          "end": 35.728
+        },
+        {
+          "text": "diviso",
+          "start": 36.128,
+          "end": 36.448
+        },
+        {
+          "text": "T",
+          "start": 36.548,
+          "end": 36.588
+        },
+        {
+          "text": "P",
+          "start": 36.748,
+          "end": 36.788
+        },
+        {
+          "text": "più",
+          "start": 37.108,
+          "end": 37.208
+        },
+        {
+          "text": "F",
+          "start": 37.428,
+          "end": 37.468
+        },
+        {
+          "text": "P.",
+          "start": 37.628,
+          "end": 37.668
+        }
+      ]
+    },
+    {
+      "start": 38.388,
+      "end": 44.27,
+      "text": "Variando la soglia otteniamo la curva ROC accanto, con True Positive Rate contro False Positive",
+      "words": [
+        {
+          "text": "Variando",
+          "start": 38.388,
+          "end": 38.729
+        },
+        {
+          "text": "la",
+          "start": 38.769,
+          "end": 38.829
+        },
+        {
+          "text": "soglia",
+          "start": 38.889,
+          "end": 39.109
+        },
+        {
+          "text": "otteniamo",
+          "start": 39.129,
+          "end": 39.529
+        },
+        {
+          "text": "la",
+          "start": 39.589,
+          "end": 39.649
+        },
+        {
+          "text": "curva",
+          "start": 39.709,
+          "end": 40.029
+        },
+        {
+          "text": "ROC",
+          "start": 40.349,
+          "end": 40.629
+        },
+        {
+          "text": "accanto,",
+          "start": 40.769,
+          "end": 41.329
+        },
+        {
+          "text": "con",
+          "start": 41.669,
+          "end": 41.809
+        },
+        {
+          "text": "True",
+          "start": 41.889,
+          "end": 42.069
+        },
+        {
+          "text": "Positive",
+          "start": 42.089,
+          "end": 42.569
+        },
+        {
+          "text": "Rate",
+          "start": 42.609,
+          "end": 42.909
+        },
+        {
+          "text": "contro",
+          "start": 43.01,
+          "end": 43.31
+        },
+        {
+          "text": "False",
+          "start": 43.43,
+          "end": 43.75
+        },
+        {
+          "text": "Positive",
+          "start": 43.81,
+          "end": 44.27
+        }
+      ]
+    },
+    {
+      "start": 44.33,
+      "end": 48.991,
+      "text": "Rate: la diagonale tratteggiata è il caso con AUC zero virgola cinque,",
+      "words": [
+        {
+          "text": "Rate:",
+          "start": 44.33,
+          "end": 44.65
+        },
+        {
+          "text": "la",
+          "start": 45.11,
+          "end": 45.17
+        },
+        {
+          "text": "diagonale",
+          "start": 45.21,
+          "end": 45.61
+        },
+        {
+          "text": "tratteggiata",
+          "start": 45.65,
+          "end": 46.33
+        },
+        {
+          "text": "è",
+          "start": 46.49,
+          "end": 46.53
+        },
+        {
+          "text": "il",
+          "start": 46.59,
+          "end": 46.67
+        },
+        {
+          "text": "caso",
+          "start": 46.73,
+          "end": 47.01
+        },
+        {
+          "text": "con",
+          "start": 47.07,
+          "end": 47.21
+        },
+        {
+          "text": "AUC",
+          "start": 47.29,
+          "end": 47.571
+        },
+        {
+          "text": "zero",
+          "start": 47.951,
+          "end": 48.171
+        },
+        {
+          "text": "virgola",
+          "start": 48.211,
+          "end": 48.531
+        },
+        {
+          "text": "cinque,",
+          "start": 48.611,
+          "end": 48.991
+        }
+      ]
+    },
+    {
+      "start": 49.451,
+      "end": 52.432,
+      "text": "l'angolo in alto a sinistra è il modello ideale con AUC uno.",
+      "words": [
+        {
+          "text": "l'angolo",
+          "start": 49.451,
+          "end": 49.791
+        },
+        {
+          "text": "in",
+          "start": 49.831,
+          "end": 49.891
+        },
+        {
+          "text": "alto",
+          "start": 49.931,
+          "end": 50.111
+        },
+        {
+          "text": "a",
+          "start": 50.111,
+          "end": 50.151
+        },
+        {
+          "text": "sinistra",
+          "start": 50.191,
+          "end": 50.571
+        },
+        {
+          "text": "è",
+          "start": 50.591,
+          "end": 50.631
+        },
+        {
+          "text": "il",
+          "start": 50.631,
+          "end": 50.671
+        },
+        {
+          "text": "modello",
+          "start": 50.711,
+          "end": 50.991
+        },
+        {
+          "text": "ideale",
+          "start": 51.011,
+          "end": 51.411
+        },
+        {
+          "text": "con",
+          "start": 51.451,
+          "end": 51.591
+        },
+        {
+          "text": "AUC",
+          "start": 51.651,
+          "end": 51.871
+        },
+        {
+          "text": "uno.",
+          "start": 52.232,
+          "end": 52.432
+        }
+      ]
+    },
+    {
+      "start": 53.132,
+      "end": 57.373,
+      "text": "Nella regressione il residuo è e con i uguale a d con i meno o",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 53.132,
+          "end": 53.312
+        },
+        {
+          "text": "regressione",
+          "start": 53.372,
+          "end": 53.952
+        },
+        {
+          "text": "il",
+          "start": 54.092,
+          "end": 54.172
+        },
+        {
+          "text": "residuo",
+          "start": 54.192,
+          "end": 54.632
+        },
+        {
+          "text": "è",
+          "start": 54.772,
+          "end": 54.812
+        },
+        {
+          "text": "e",
+          "start": 55.112,
+          "end": 55.152
+        },
+        {
+          "text": "con",
+          "start": 55.252,
+          "end": 55.412
+        },
+        {
+          "text": "i",
+          "start": 55.472,
+          "end": 55.512
+        },
+        {
+          "text": "uguale",
+          "start": 55.812,
+          "end": 56.192
+        },
+        {
+          "text": "a",
+          "start": 56.252,
+          "end": 56.292
+        },
+        {
+          "text": "d",
+          "start": 56.372,
+          "end": 56.412
+        },
+        {
+          "text": "con",
+          "start": 56.552,
+          "end": 56.713
+        },
+        {
+          "text": "i",
+          "start": 56.753,
+          "end": 56.793
+        },
+        {
+          "text": "meno",
+          "start": 57.033,
+          "end": 57.253
+        },
+        {
+          "text": "o",
+          "start": 57.333,
+          "end": 57.373
+        }
+      ]
+    },
+    {
+      "start": 57.433,
+      "end": 60.893,
+      "text": "con i: M S E è la media degli e con i al quadrato;",
+      "words": [
+        {
+          "text": "con",
+          "start": 57.433,
+          "end": 57.613
+        },
+        {
+          "text": "i:",
+          "start": 57.653,
+          "end": 57.693
+        },
+        {
+          "text": "M",
+          "start": 58.393,
+          "end": 58.433
+        },
+        {
+          "text": "S",
+          "start": 58.693,
+          "end": 58.733
+        },
+        {
+          "text": "E",
+          "start": 58.893,
+          "end": 58.933
+        },
+        {
+          "text": "è",
+          "start": 59.133,
+          "end": 59.173
+        },
+        {
+          "text": "la",
+          "start": 59.213,
+          "end": 59.273
+        },
+        {
+          "text": "media",
+          "start": 59.333,
+          "end": 59.613
+        },
+        {
+          "text": "degli",
+          "start": 59.653,
+          "end": 59.873
+        },
+        {
+          "text": "e",
+          "start": 59.933,
+          "end": 59.973
+        },
+        {
+          "text": "con",
+          "start": 60.033,
+          "end": 60.173
+        },
+        {
+          "text": "i",
+          "start": 60.193,
+          "end": 60.233
+        },
+        {
+          "text": "al",
+          "start": 60.273,
+          "end": 60.373
+        },
+        {
+          "text": "quadrato;",
+          "start": 60.413,
+          "end": 60.893
+        }
+      ]
+    },
+    {
+      "start": 61.414,
+      "end": 63.734,
+      "text": "R M S, o S, è la sua radice;",
+      "words": [
+        {
+          "text": "R",
+          "start": 61.414,
+          "end": 61.454
+        },
+        {
+          "text": "M",
+          "start": 61.654,
+          "end": 61.694
+        },
+        {
+          "text": "S,",
+          "start": 62.074,
+          "end": 62.114
+        },
+        {
+          "text": "o",
+          "start": 62.394,
+          "end": 62.434
+        },
+        {
+          "text": "S,",
+          "start": 62.754,
+          "end": 62.794
+        },
+        {
+          "text": "è",
+          "start": 63.014,
+          "end": 63.054
+        },
+        {
+          "text": "la",
+          "start": 63.094,
+          "end": 63.154
+        },
+        {
+          "text": "sua",
+          "start": 63.194,
+          "end": 63.314
+        },
+        {
+          "text": "radice;",
+          "start": 63.354,
+          "end": 63.734
+        }
+      ]
+    },
+    {
+      "start": 64.274,
+      "end": 66.435,
+      "text": "M A E media il valore assoluto di e con i.",
+      "words": [
+        {
+          "text": "M",
+          "start": 64.274,
+          "end": 64.31400000000001
+        },
+        {
+          "text": "A",
+          "start": 64.354,
+          "end": 64.394
+        },
+        {
+          "text": "E",
+          "start": 64.534,
+          "end": 64.57400000000001
+        },
+        {
+          "text": "media",
+          "start": 64.774,
+          "end": 65.034
+        },
+        {
+          "text": "il",
+          "start": 65.074,
+          "end": 65.134
+        },
+        {
+          "text": "valore",
+          "start": 65.174,
+          "end": 65.454
+        },
+        {
+          "text": "assoluto",
+          "start": 65.494,
+          "end": 65.955
+        },
+        {
+          "text": "di",
+          "start": 66.015,
+          "end": 66.075
+        },
+        {
+          "text": "e",
+          "start": 66.135,
+          "end": 66.17500000000001
+        },
+        {
+          "text": "con",
+          "start": 66.215,
+          "end": 66.355
+        },
+        {
+          "text": "i.",
+          "start": 66.395,
+          "end": 66.435
+        }
+      ]
+    },
+    {
+      "start": 66.975,
+      "end": 71.436,
+      "text": "La correlazione r è radice di uno meno S quadro su S con d quadro,",
+      "words": [
+        {
+          "text": "La",
+          "start": 66.975,
+          "end": 67.055
+        },
+        {
+          "text": "correlazione",
+          "start": 67.095,
+          "end": 67.755
+        },
+        {
+          "text": "r",
+          "start": 68.155,
+          "end": 68.19500000000001
+        },
+        {
+          "text": "è",
+          "start": 68.395,
+          "end": 68.435
+        },
+        {
+          "text": "radice",
+          "start": 68.535,
+          "end": 68.895
+        },
+        {
+          "text": "di",
+          "start": 68.955,
+          "end": 69.015
+        },
+        {
+          "text": "uno",
+          "start": 69.215,
+          "end": 69.395
+        },
+        {
+          "text": "meno",
+          "start": 69.455,
+          "end": 69.635
+        },
+        {
+          "text": "S",
+          "start": 69.815,
+          "end": 69.855
+        },
+        {
+          "text": "quadro",
+          "start": 69.975,
+          "end": 70.316
+        },
+        {
+          "text": "su",
+          "start": 70.396,
+          "end": 70.476
+        },
+        {
+          "text": "S",
+          "start": 70.696,
+          "end": 70.736
+        },
+        {
+          "text": "con",
+          "start": 70.816,
+          "end": 70.936
+        },
+        {
+          "text": "d",
+          "start": 70.956,
+          "end": 70.99600000000001
+        },
+        {
+          "text": "quadro,",
+          "start": 71.096,
+          "end": 71.436
+        }
+      ]
+    },
+    {
+      "start": 71.836,
+      "end": 76.717,
+      "text": "dove S con d quadro è la varianza del target attorno alla media d soprassegnato.",
+      "words": [
+        {
+          "text": "dove",
+          "start": 71.836,
+          "end": 72.016
+        },
+        {
+          "text": "S",
+          "start": 72.176,
+          "end": 72.21600000000001
+        },
+        {
+          "text": "con",
+          "start": 72.296,
+          "end": 72.416
+        },
+        {
+          "text": "d",
+          "start": 72.416,
+          "end": 72.456
+        },
+        {
+          "text": "quadro",
+          "start": 72.556,
+          "end": 72.876
+        },
+        {
+          "text": "è",
+          "start": 73.016,
+          "end": 73.05600000000001
+        },
+        {
+          "text": "la",
+          "start": 73.096,
+          "end": 73.156
+        },
+        {
+          "text": "varianza",
+          "start": 73.196,
+          "end": 73.596
+        },
+        {
+          "text": "del",
+          "start": 73.656,
+          "end": 73.796
+        },
+        {
+          "text": "target",
+          "start": 73.856,
+          "end": 74.316
+        },
+        {
+          "text": "attorno",
+          "start": 74.536,
+          "end": 74.937
+        },
+        {
+          "text": "alla",
+          "start": 74.977,
+          "end": 75.117
+        },
+        {
+          "text": "media",
+          "start": 75.157,
+          "end": 75.437
+        },
+        {
+          "text": "d",
+          "start": 75.637,
+          "end": 75.677
+        },
+        {
+          "text": "soprassegnato.",
+          "start": 75.937,
+          "end": 76.717
+        }
+      ]
+    },
+    {
+      "start": 77.417,
+      "end": 83.859,
+      "text": "Esempio clinico: su cento pazienti con cinque malati, predire sempre sano dà novantacinque per cento",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 77.417,
+          "end": 77.737
+        },
+        {
+          "text": "clinico:",
+          "start": 77.797,
+          "end": 78.157
+        },
+        {
+          "text": "su",
+          "start": 78.757,
+          "end": 78.817
+        },
+        {
+          "text": "cento",
+          "start": 78.897,
+          "end": 79.157
+        },
+        {
+          "text": "pazienti",
+          "start": 79.198,
+          "end": 79.718
+        },
+        {
+          "text": "con",
+          "start": 79.838,
+          "end": 79.958
+        },
+        {
+          "text": "cinque",
+          "start": 80.018,
+          "end": 80.298
+        },
+        {
+          "text": "malati,",
+          "start": 80.338,
+          "end": 80.758
+        },
+        {
+          "text": "predire",
+          "start": 80.958,
+          "end": 81.398
+        },
+        {
+          "text": "sempre",
+          "start": 81.598,
+          "end": 81.958
+        },
+        {
+          "text": "sano",
+          "start": 82.058,
+          "end": 82.378
+        },
+        {
+          "text": "dà",
+          "start": 82.598,
+          "end": 82.678
+        },
+        {
+          "text": "novantacinque",
+          "start": 82.758,
+          "end": 83.398
+        },
+        {
+          "text": "per",
+          "start": 83.438,
+          "end": 83.558
+        },
+        {
+          "text": "cento",
+          "start": 83.618,
+          "end": 83.859
+        }
+      ]
+    },
+    {
+      "start": 83.899,
+      "end": 86.299,
+      "text": "di accuratezza ma zero per cento di sensibilità:",
+      "words": [
+        {
+          "text": "di",
+          "start": 83.899,
+          "end": 83.959
+        },
+        {
+          "text": "accuratezza",
+          "start": 83.979,
+          "end": 84.539
+        },
+        {
+          "text": "ma",
+          "start": 84.659,
+          "end": 84.719
+        },
+        {
+          "text": "zero",
+          "start": 84.839,
+          "end": 85.039
+        },
+        {
+          "text": "per",
+          "start": 85.059,
+          "end": 85.199
+        },
+        {
+          "text": "cento",
+          "start": 85.259,
+          "end": 85.499
+        },
+        {
+          "text": "di",
+          "start": 85.559,
+          "end": 85.619
+        },
+        {
+          "text": "sensibilità:",
+          "start": 85.679,
+          "end": 86.299
+        }
+      ]
+    },
+    {
+      "start": 86.939,
+      "end": 90.0,
+      "text": "ecco perché servono sensibilità, precisione e AUC.",
+      "words": [
+        {
+          "text": "ecco",
+          "start": 86.939,
+          "end": 87.119
+        },
+        {
+          "text": "perché",
+          "start": 87.159,
+          "end": 87.359
+        },
+        {
+          "text": "servono",
+          "start": 87.419,
+          "end": 87.779
+        },
+        {
+          "text": "sensibilità,",
+          "start": 87.859,
+          "end": 88.5
+        },
+        {
+          "text": "precisione",
+          "start": 88.74,
+          "end": 89.36
+        },
+        {
+          "text": "e",
+          "start": 89.62,
+          "end": 89.66000000000001
+        },
+        {
+          "text": "AUC.",
+          "start": 89.74,
+          "end": 90.0
+        }
+      ]
+    }
+  ]
+}

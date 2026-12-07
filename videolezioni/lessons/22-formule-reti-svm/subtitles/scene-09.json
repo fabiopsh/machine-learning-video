@@ -1,0 +1,1280 @@
+{
+  "duration": 82.04,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.421,
+      "text": "Quando i dati sono rumorosi o sovrapposti l'hard margin fallisce:",
+      "words": [
+        {
+          "text": "Quando",
+          "start": 0.0,
+          "end": 0.24
+        },
+        {
+          "text": "i",
+          "start": 0.28,
+          "end": 0.32
+        },
+        {
+          "text": "dati",
+          "start": 0.36,
+          "end": 0.6
+        },
+        {
+          "text": "sono",
+          "start": 0.68,
+          "end": 0.86
+        },
+        {
+          "text": "rumorosi",
+          "start": 0.94,
+          "end": 1.54
+        },
+        {
+          "text": "o",
+          "start": 1.64,
+          "end": 1.68
+        },
+        {
+          "text": "sovrapposti",
+          "start": 1.82,
+          "end": 2.64
+        },
+        {
+          "text": "l'hard",
+          "start": 3.12,
+          "end": 3.34
+        },
+        {
+          "text": "margin",
+          "start": 3.4,
+          "end": 3.76
+        },
+        {
+          "text": "fallisce:",
+          "start": 3.84,
+          "end": 4.421
+        }
+      ]
+    },
+    {
+      "start": 4.841,
+      "end": 6.601,
+      "text": "serve la SVM soft margin!",
+      "words": [
+        {
+          "text": "serve",
+          "start": 4.841,
+          "end": 5.121
+        },
+        {
+          "text": "la",
+          "start": 5.161,
+          "end": 5.221
+        },
+        {
+          "text": "SVM",
+          "start": 5.381,
+          "end": 5.761
+        },
+        {
+          "text": "soft",
+          "start": 5.921,
+          "end": 6.141
+        },
+        {
+          "text": "margin!",
+          "start": 6.201,
+          "end": 6.601
+        }
+      ]
+    },
+    {
+      "start": 7.381,
+      "end": 12.281,
+      "text": "Per ogni esempio i aggiungiamo una variabile slack csi con i maggiore o uguale a",
+      "words": [
+        {
+          "text": "Per",
+          "start": 7.381,
+          "end": 7.481
+        },
+        {
+          "text": "ogni",
+          "start": 7.521,
+          "end": 7.661
+        },
+        {
+          "text": "esempio",
+          "start": 7.701,
+          "end": 8.081
+        },
+        {
+          "text": "i",
+          "start": 8.281,
+          "end": 8.321
+        },
+        {
+          "text": "aggiungiamo",
+          "start": 8.821,
+          "end": 9.321
+        },
+        {
+          "text": "una",
+          "start": 9.361,
+          "end": 9.481
+        },
+        {
+          "text": "variabile",
+          "start": 9.521,
+          "end": 10.041
+        },
+        {
+          "text": "slack",
+          "start": 10.121,
+          "end": 10.541
+        },
+        {
+          "text": "csi",
+          "start": 10.761,
+          "end": 10.961
+        },
+        {
+          "text": "con",
+          "start": 11.041,
+          "end": 11.221
+        },
+        {
+          "text": "i",
+          "start": 11.281,
+          "end": 11.321
+        },
+        {
+          "text": "maggiore",
+          "start": 11.561,
+          "end": 11.921
+        },
+        {
+          "text": "o",
+          "start": 11.961,
+          "end": 12.001
+        },
+        {
+          "text": "uguale",
+          "start": 11.981,
+          "end": 12.201
+        },
+        {
+          "text": "a",
+          "start": 12.241,
+          "end": 12.281
+        }
+      ]
+    },
+    {
+      "start": 12.342,
+      "end": 16.482,
+      "text": "zero e rilassiamo il vincolo in d con i per w trasposto x con i",
+      "words": [
+        {
+          "text": "zero",
+          "start": 12.342,
+          "end": 12.642
+        },
+        {
+          "text": "e",
+          "start": 13.002,
+          "end": 13.042
+        },
+        {
+          "text": "rilassiamo",
+          "start": 13.062,
+          "end": 13.502
+        },
+        {
+          "text": "il",
+          "start": 13.542,
+          "end": 13.602
+        },
+        {
+          "text": "vincolo",
+          "start": 13.662,
+          "end": 14.042
+        },
+        {
+          "text": "in",
+          "start": 14.122,
+          "end": 14.182
+        },
+        {
+          "text": "d",
+          "start": 14.242,
+          "end": 14.282
+        },
+        {
+          "text": "con",
+          "start": 14.402,
+          "end": 14.582
+        },
+        {
+          "text": "i",
+          "start": 14.642,
+          "end": 14.682
+        },
+        {
+          "text": "per",
+          "start": 14.882,
+          "end": 15.022
+        },
+        {
+          "text": "w",
+          "start": 15.062,
+          "end": 15.102
+        },
+        {
+          "text": "trasposto",
+          "start": 15.462,
+          "end": 15.962
+        },
+        {
+          "text": "x",
+          "start": 16.122,
+          "end": 16.162
+        },
+        {
+          "text": "con",
+          "start": 16.262,
+          "end": 16.402
+        },
+        {
+          "text": "i",
+          "start": 16.442,
+          "end": 16.482
+        }
+      ]
+    },
+    {
+      "start": 16.562,
+      "end": 19.062,
+      "text": "più b maggiore o uguale a uno meno csi con i.",
+      "words": [
+        {
+          "text": "più",
+          "start": 16.562,
+          "end": 16.682
+        },
+        {
+          "text": "b",
+          "start": 16.762,
+          "end": 16.802
+        },
+        {
+          "text": "maggiore",
+          "start": 17.122,
+          "end": 17.502
+        },
+        {
+          "text": "o",
+          "start": 17.542,
+          "end": 17.582
+        },
+        {
+          "text": "uguale",
+          "start": 17.562,
+          "end": 17.842
+        },
+        {
+          "text": "a",
+          "start": 17.882,
+          "end": 17.922
+        },
+        {
+          "text": "uno",
+          "start": 18.002,
+          "end": 18.162
+        },
+        {
+          "text": "meno",
+          "start": 18.222,
+          "end": 18.442
+        },
+        {
+          "text": "csi",
+          "start": 18.542,
+          "end": 18.742
+        },
+        {
+          "text": "con",
+          "start": 18.822,
+          "end": 18.962
+        },
+        {
+          "text": "i.",
+          "start": 19.022,
+          "end": 19.062
+        }
+      ]
+    },
+    {
+      "start": 19.922,
+      "end": 21.583,
+      "text": "Guarda i tre punti blu a sinistra:",
+      "words": [
+        {
+          "text": "Guarda",
+          "start": 19.922,
+          "end": 20.162
+        },
+        {
+          "text": "i",
+          "start": 20.222,
+          "end": 20.262
+        },
+        {
+          "text": "tre",
+          "start": 20.282,
+          "end": 20.402
+        },
+        {
+          "text": "punti",
+          "start": 20.502,
+          "end": 20.763
+        },
+        {
+          "text": "blu",
+          "start": 20.823,
+          "end": 20.923
+        },
+        {
+          "text": "a",
+          "start": 20.983,
+          "end": 21.023
+        },
+        {
+          "text": "sinistra:",
+          "start": 21.103,
+          "end": 21.583
+        }
+      ]
+    },
+    {
+      "start": 22.203,
+      "end": 25.183,
+      "text": "csi uguale zero è al sicuro fuori dal margine;",
+      "words": [
+        {
+          "text": "csi",
+          "start": 22.203,
+          "end": 22.403
+        },
+        {
+          "text": "uguale",
+          "start": 22.583,
+          "end": 22.863
+        },
+        {
+          "text": "zero",
+          "start": 22.943,
+          "end": 23.223
+        },
+        {
+          "text": "è",
+          "start": 23.383,
+          "end": 23.423
+        },
+        {
+          "text": "al",
+          "start": 23.463,
+          "end": 23.543
+        },
+        {
+          "text": "sicuro",
+          "start": 23.603,
+          "end": 24.043
+        },
+        {
+          "text": "fuori",
+          "start": 24.303,
+          "end": 24.543
+        },
+        {
+          "text": "dal",
+          "start": 24.583,
+          "end": 24.703
+        },
+        {
+          "text": "margine;",
+          "start": 24.763,
+          "end": 25.183
+        }
+      ]
+    },
+    {
+      "start": 25.683,
+      "end": 29.664,
+      "text": "csi zero virgola quattro sta dentro il margine ma ancora dal lato corretto;",
+      "words": [
+        {
+          "text": "csi",
+          "start": 25.683,
+          "end": 25.863
+        },
+        {
+          "text": "zero",
+          "start": 26.043,
+          "end": 26.243
+        },
+        {
+          "text": "virgola",
+          "start": 26.243,
+          "end": 26.583
+        },
+        {
+          "text": "quattro",
+          "start": 26.583,
+          "end": 26.963
+        },
+        {
+          "text": "sta",
+          "start": 27.023,
+          "end": 27.143
+        },
+        {
+          "text": "dentro",
+          "start": 27.243,
+          "end": 27.543
+        },
+        {
+          "text": "il",
+          "start": 27.583,
+          "end": 27.643
+        },
+        {
+          "text": "margine",
+          "start": 27.683,
+          "end": 28.143
+        },
+        {
+          "text": "ma",
+          "start": 28.283,
+          "end": 28.363
+        },
+        {
+          "text": "ancora",
+          "start": 28.423,
+          "end": 28.723
+        },
+        {
+          "text": "dal",
+          "start": 28.764,
+          "end": 28.864
+        },
+        {
+          "text": "lato",
+          "start": 28.904,
+          "end": 29.104
+        },
+        {
+          "text": "corretto;",
+          "start": 29.144,
+          "end": 29.664
+        }
+      ]
+    },
+    {
+      "start": 30.044,
+      "end": 34.684,
+      "text": "csi uno virgola sei supera g uguale zero ed è misclassificato,",
+      "words": [
+        {
+          "text": "csi",
+          "start": 30.044,
+          "end": 30.244
+        },
+        {
+          "text": "uno",
+          "start": 30.464,
+          "end": 30.644
+        },
+        {
+          "text": "virgola",
+          "start": 30.724,
+          "end": 31.084
+        },
+        {
+          "text": "sei",
+          "start": 31.084,
+          "end": 31.304
+        },
+        {
+          "text": "supera",
+          "start": 31.584,
+          "end": 31.944
+        },
+        {
+          "text": "g",
+          "start": 32.104,
+          "end": 32.144
+        },
+        {
+          "text": "uguale",
+          "start": 32.284,
+          "end": 32.584
+        },
+        {
+          "text": "zero",
+          "start": 32.664,
+          "end": 32.964
+        },
+        {
+          "text": "ed",
+          "start": 33.344,
+          "end": 33.444
+        },
+        {
+          "text": "è",
+          "start": 33.484,
+          "end": 33.524
+        },
+        {
+          "text": "misclassificato,",
+          "start": 33.664,
+          "end": 34.684
+        }
+      ]
+    },
+    {
+      "start": 35.004,
+      "end": 38.265,
+      "text": "con violazione geometrica pari a csi con i diviso norma di w.",
+      "words": [
+        {
+          "text": "con",
+          "start": 35.004,
+          "end": 35.144
+        },
+        {
+          "text": "violazione",
+          "start": 35.184,
+          "end": 35.644
+        },
+        {
+          "text": "geometrica",
+          "start": 35.704,
+          "end": 36.164
+        },
+        {
+          "text": "pari",
+          "start": 36.244,
+          "end": 36.464
+        },
+        {
+          "text": "a",
+          "start": 36.504,
+          "end": 36.544
+        },
+        {
+          "text": "csi",
+          "start": 36.624,
+          "end": 36.824
+        },
+        {
+          "text": "con",
+          "start": 36.904,
+          "end": 37.065
+        },
+        {
+          "text": "i",
+          "start": 37.105,
+          "end": 37.145
+        },
+        {
+          "text": "diviso",
+          "start": 37.325,
+          "end": 37.705
+        },
+        {
+          "text": "norma",
+          "start": 37.805,
+          "end": 38.065
+        },
+        {
+          "text": "di",
+          "start": 38.105,
+          "end": 38.165
+        },
+        {
+          "text": "w.",
+          "start": 38.225,
+          "end": 38.265
+        }
+      ]
+    },
+    {
+      "start": 39.565,
+      "end": 45.226,
+      "text": "Nel primale minimizziamo un mezzo w trasposto w più C per la somma su i",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 39.565,
+          "end": 39.705
+        },
+        {
+          "text": "primale",
+          "start": 39.745,
+          "end": 40.185
+        },
+        {
+          "text": "minimizziamo",
+          "start": 40.325,
+          "end": 40.905
+        },
+        {
+          "text": "un",
+          "start": 40.965,
+          "end": 41.025
+        },
+        {
+          "text": "mezzo",
+          "start": 41.085,
+          "end": 41.505
+        },
+        {
+          "text": "w",
+          "start": 41.685,
+          "end": 41.725
+        },
+        {
+          "text": "trasposto",
+          "start": 42.205,
+          "end": 42.725
+        },
+        {
+          "text": "w",
+          "start": 42.785,
+          "end": 42.825
+        },
+        {
+          "text": "più",
+          "start": 43.165,
+          "end": 43.565
+        },
+        {
+          "text": "C",
+          "start": 43.725,
+          "end": 43.765
+        },
+        {
+          "text": "per",
+          "start": 44.165,
+          "end": 44.325
+        },
+        {
+          "text": "la",
+          "start": 44.385,
+          "end": 44.465
+        },
+        {
+          "text": "somma",
+          "start": 44.525,
+          "end": 44.865
+        },
+        {
+          "text": "su",
+          "start": 44.985,
+          "end": 45.085
+        },
+        {
+          "text": "i",
+          "start": 45.186,
+          "end": 45.226
+        }
+      ]
+    },
+    {
+      "start": 45.646,
+      "end": 49.986,
+      "text": "di csi con i, dove C pesa quanto punire le violazioni rispetto al margine.",
+      "words": [
+        {
+          "text": "di",
+          "start": 45.646,
+          "end": 45.726
+        },
+        {
+          "text": "csi",
+          "start": 45.826,
+          "end": 46.066
+        },
+        {
+          "text": "con",
+          "start": 46.126,
+          "end": 46.286
+        },
+        {
+          "text": "i,",
+          "start": 46.346,
+          "end": 46.386
+        },
+        {
+          "text": "dove",
+          "start": 46.906,
+          "end": 47.086
+        },
+        {
+          "text": "C",
+          "start": 47.146,
+          "end": 47.186
+        },
+        {
+          "text": "pesa",
+          "start": 47.346,
+          "end": 47.566
+        },
+        {
+          "text": "quanto",
+          "start": 47.626,
+          "end": 47.906
+        },
+        {
+          "text": "punire",
+          "start": 47.946,
+          "end": 48.266
+        },
+        {
+          "text": "le",
+          "start": 48.306,
+          "end": 48.366
+        },
+        {
+          "text": "violazioni",
+          "start": 48.406,
+          "end": 48.946
+        },
+        {
+          "text": "rispetto",
+          "start": 49.046,
+          "end": 49.406
+        },
+        {
+          "text": "al",
+          "start": 49.446,
+          "end": 49.506
+        },
+        {
+          "text": "margine.",
+          "start": 49.546,
+          "end": 49.986
+        }
+      ]
+    },
+    {
+      "start": 50.646,
+      "end": 53.827,
+      "text": "Nel duale la funzione Q di alfa rimane identica,",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 50.646,
+          "end": 50.806
+        },
+        {
+          "text": "duale",
+          "start": 50.866,
+          "end": 51.306
+        },
+        {
+          "text": "la",
+          "start": 51.706,
+          "end": 51.766
+        },
+        {
+          "text": "funzione",
+          "start": 51.806,
+          "end": 52.186
+        },
+        {
+          "text": "Q",
+          "start": 52.266,
+          "end": 52.306
+        },
+        {
+          "text": "di",
+          "start": 52.446,
+          "end": 52.526
+        },
+        {
+          "text": "alfa",
+          "start": 52.606,
+          "end": 52.906
+        },
+        {
+          "text": "rimane",
+          "start": 52.966,
+          "end": 53.226
+        },
+        {
+          "text": "identica,",
+          "start": 53.286,
+          "end": 53.827
+        }
+      ]
+    },
+    {
+      "start": 54.207,
+      "end": 57.847,
+      "text": "ma spunta il tetto zero minore o uguale ad alfa con i minore o uguale",
+      "words": [
+        {
+          "text": "ma",
+          "start": 54.207,
+          "end": 54.267
+        },
+        {
+          "text": "spunta",
+          "start": 54.327,
+          "end": 54.627
+        },
+        {
+          "text": "il",
+          "start": 54.667,
+          "end": 54.727
+        },
+        {
+          "text": "tetto",
+          "start": 54.787,
+          "end": 55.087
+        },
+        {
+          "text": "zero",
+          "start": 55.247,
+          "end": 55.567
+        },
+        {
+          "text": "minore",
+          "start": 55.627,
+          "end": 55.967
+        },
+        {
+          "text": "o",
+          "start": 56.007,
+          "end": 56.047
+        },
+        {
+          "text": "uguale",
+          "start": 56.027,
+          "end": 56.367
+        },
+        {
+          "text": "ad",
+          "start": 56.407,
+          "end": 56.487
+        },
+        {
+          "text": "alfa",
+          "start": 56.547,
+          "end": 56.787
+        },
+        {
+          "text": "con",
+          "start": 56.847,
+          "end": 56.987
+        },
+        {
+          "text": "i",
+          "start": 57.027,
+          "end": 57.067
+        },
+        {
+          "text": "minore",
+          "start": 57.207,
+          "end": 57.547
+        },
+        {
+          "text": "o",
+          "start": 57.587,
+          "end": 57.627
+        },
+        {
+          "text": "uguale",
+          "start": 57.607,
+          "end": 57.847
+        }
+      ]
+    },
+    {
+      "start": 57.867,
+      "end": 62.788,
+      "text": "a C: per le KKT, se alfa sta strettamente tra zero e C il punto",
+      "words": [
+        {
+          "text": "a",
+          "start": 57.867,
+          "end": 57.907
+        },
+        {
+          "text": "C:",
+          "start": 57.987,
+          "end": 58.027
+        },
+        {
+          "text": "per",
+          "start": 58.767,
+          "end": 58.907
+        },
+        {
+          "text": "le",
+          "start": 58.947,
+          "end": 59.027
+        },
+        {
+          "text": "KKT,",
+          "start": 59.107,
+          "end": 59.787
+        },
+        {
+          "text": "se",
+          "start": 60.107,
+          "end": 60.187
+        },
+        {
+          "text": "alfa",
+          "start": 60.267,
+          "end": 60.507
+        },
+        {
+          "text": "sta",
+          "start": 60.547,
+          "end": 60.667
+        },
+        {
+          "text": "strettamente",
+          "start": 60.727,
+          "end": 61.367
+        },
+        {
+          "text": "tra",
+          "start": 61.407,
+          "end": 61.527
+        },
+        {
+          "text": "zero",
+          "start": 61.628,
+          "end": 61.828
+        },
+        {
+          "text": "e",
+          "start": 61.868,
+          "end": 61.908
+        },
+        {
+          "text": "C",
+          "start": 61.968,
+          "end": 62.008
+        },
+        {
+          "text": "il",
+          "start": 62.368,
+          "end": 62.468
+        },
+        {
+          "text": "punto",
+          "start": 62.528,
+          "end": 62.788
+        }
+      ]
+    },
+    {
+      "start": 62.868,
+      "end": 65.668,
+      "text": "giace sul margine con csi zero; se alfa vale C,",
+      "words": [
+        {
+          "text": "giace",
+          "start": 62.868,
+          "end": 63.068
+        },
+        {
+          "text": "sul",
+          "start": 63.128,
+          "end": 63.268
+        },
+        {
+          "text": "margine",
+          "start": 63.308,
+          "end": 63.708
+        },
+        {
+          "text": "con",
+          "start": 63.768,
+          "end": 63.908
+        },
+        {
+          "text": "csi",
+          "start": 63.948,
+          "end": 64.108
+        },
+        {
+          "text": "zero;",
+          "start": 64.248,
+          "end": 64.548
+        },
+        {
+          "text": "se",
+          "start": 64.948,
+          "end": 65.008
+        },
+        {
+          "text": "alfa",
+          "start": 65.088,
+          "end": 65.288
+        },
+        {
+          "text": "vale",
+          "start": 65.348,
+          "end": 65.548
+        },
+        {
+          "text": "C,",
+          "start": 65.628,
+          "end": 65.668
+        }
+      ]
+    },
+    {
+      "start": 66.068,
+      "end": 68.508,
+      "text": "il punto può entrare nel margine con csi positivo.",
+      "words": [
+        {
+          "text": "il",
+          "start": 66.068,
+          "end": 66.168
+        },
+        {
+          "text": "punto",
+          "start": 66.208,
+          "end": 66.448
+        },
+        {
+          "text": "può",
+          "start": 66.488,
+          "end": 66.548
+        },
+        {
+          "text": "entrare",
+          "start": 66.608,
+          "end": 66.908
+        },
+        {
+          "text": "nel",
+          "start": 66.968,
+          "end": 67.108
+        },
+        {
+          "text": "margine",
+          "start": 67.148,
+          "end": 67.548
+        },
+        {
+          "text": "con",
+          "start": 67.608,
+          "end": 67.748
+        },
+        {
+          "text": "csi",
+          "start": 67.768,
+          "end": 67.928
+        },
+        {
+          "text": "positivo.",
+          "start": 67.988,
+          "end": 68.508
+        }
+      ]
+    },
+    {
+      "start": 69.328,
+      "end": 74.929,
+      "text": "Diagnosi medica con due pazienti etichettati male: C enorme torce il confine per inseguire il",
+      "words": [
+        {
+          "text": "Diagnosi",
+          "start": 69.328,
+          "end": 69.748
+        },
+        {
+          "text": "medica",
+          "start": 69.788,
+          "end": 70.149
+        },
+        {
+          "text": "con",
+          "start": 70.209,
+          "end": 70.349
+        },
+        {
+          "text": "due",
+          "start": 70.369,
+          "end": 70.489
+        },
+        {
+          "text": "pazienti",
+          "start": 70.529,
+          "end": 70.949
+        },
+        {
+          "text": "etichettati",
+          "start": 71.009,
+          "end": 71.589
+        },
+        {
+          "text": "male:",
+          "start": 71.629,
+          "end": 71.929
+        },
+        {
+          "text": "C",
+          "start": 72.369,
+          "end": 72.409
+        },
+        {
+          "text": "enorme",
+          "start": 72.649,
+          "end": 73.129
+        },
+        {
+          "text": "torce",
+          "start": 73.369,
+          "end": 73.689
+        },
+        {
+          "text": "il",
+          "start": 73.729,
+          "end": 73.789
+        },
+        {
+          "text": "confine",
+          "start": 73.829,
+          "end": 74.229
+        },
+        {
+          "text": "per",
+          "start": 74.269,
+          "end": 74.369
+        },
+        {
+          "text": "inseguire",
+          "start": 74.409,
+          "end": 74.849
+        },
+        {
+          "text": "il",
+          "start": 74.889,
+          "end": 74.929
+        }
+      ]
+    },
+    {
+      "start": 74.969,
+      "end": 81.09,
+      "text": "rumore facendo overfitting; un C moderato accetta csi positivo sui due outlier e mantiene un",
+      "words": [
+        {
+          "text": "rumore",
+          "start": 74.969,
+          "end": 75.309
+        },
+        {
+          "text": "facendo",
+          "start": 75.349,
+          "end": 75.689
+        },
+        {
+          "text": "overfitting;",
+          "start": 75.749,
+          "end": 76.429
+        },
+        {
+          "text": "un",
+          "start": 76.869,
+          "end": 76.969
+        },
+        {
+          "text": "C",
+          "start": 77.029,
+          "end": 77.069
+        },
+        {
+          "text": "moderato",
+          "start": 77.209,
+          "end": 77.729
+        },
+        {
+          "text": "accetta",
+          "start": 78.07,
+          "end": 78.45
+        },
+        {
+          "text": "csi",
+          "start": 78.51,
+          "end": 78.67
+        },
+        {
+          "text": "positivo",
+          "start": 78.73,
+          "end": 79.21
+        },
+        {
+          "text": "sui",
+          "start": 79.29,
+          "end": 79.45
+        },
+        {
+          "text": "due",
+          "start": 79.49,
+          "end": 79.65
+        },
+        {
+          "text": "outlier",
+          "start": 79.71,
+          "end": 80.29
+        },
+        {
+          "text": "e",
+          "start": 80.55,
+          "end": 80.59
+        },
+        {
+          "text": "mantiene",
+          "start": 80.63,
+          "end": 81.01
+        },
+        {
+          "text": "un",
+          "start": 81.03,
+          "end": 81.09
+        }
+      ]
+    },
+    {
+      "start": 81.11,
+      "end": 81.79,
+      "text": "margine largo!",
+      "words": [
+        {
+          "text": "margine",
+          "start": 81.11,
+          "end": 81.47
+        },
+        {
+          "text": "largo!",
+          "start": 81.51,
+          "end": 81.79
+        }
+      ]
+    }
+  ]
+}

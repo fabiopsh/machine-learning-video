@@ -43,6 +43,11 @@
       "id": "parte-6",
       "label": "Parte VI",
       "title": "Modelli avanzati"
+    },
+    {
+      "id": "parte-speciale",
+      "label": "Speciale",
+      "title": "Atlante Ragionato delle Formule"
     }
   ],
   "lessons": [
@@ -283,6 +288,54 @@
       "scenes_count": 12,
       "estimated_minutes": 21,
       "duration_min": 22
+    },
+    {
+      "id": "20-formule-fondamenti",
+      "chapter": 20,
+      "part": "parte-speciale",
+      "title": "Atlante Formule I · Fondamenti, Lineari, Regolarizzazione e k-NN",
+      "source_tex": "note_migliorate/capitoli/01-matematica.tex",
+      "summary": "Anatomia di simboli, pedici, grafici ed esempi reali per tutte le formule dei Cap. 01–06: algebra, gradienti, probabilità, LMS, Ridge/Lasso e k-NN.",
+      "status": "ready",
+      "scenes_count": 10,
+      "estimated_minutes": 15,
+      "duration_min": 15
+    },
+    {
+      "id": "21-formule-generalizzazione",
+      "chapter": 21,
+      "part": "parte-speciale",
+      "title": "Atlante Formule II · SLT, Bias-Varianza, Ensemble e Validazione",
+      "source_tex": "note_migliorate/capitoli/07-slt.tex",
+      "summary": "Tutte le formule dei Cap. 07–09 smontate termine per termine: rischio vero vs empirico, VC-bound, Bias-Varianza, Jensen, K-fold/Double CV e metriche ROC/MSE.",
+      "status": "ready",
+      "scenes_count": 8,
+      "estimated_minutes": 13,
+      "duration_min": 13
+    },
+    {
+      "id": "22-formule-reti-svm",
+      "chapter": 22,
+      "part": "parte-speciale",
+      "title": "Atlante Formule III · Perceptron, MLP, Backprop, Ottimizzazione e SVM",
+      "source_tex": "note_migliorate/capitoli/10-perceptron.tex",
+      "summary": "Tutte le formule dei Cap. 10–13 con pedici spiegati, grafici ed esempi numerici: convergenza Perceptron, sigmoide, Backpropagation, Momentum, SVM primale/duale, Kernel e SVR.",
+      "status": "ready",
+      "scenes_count": 11,
+      "estimated_minutes": 15,
+      "duration_min": 15
+    },
+    {
+      "id": "23-formule-deep-grafi",
+      "chapter": 23,
+      "part": "parte-speciale",
+      "title": "Atlante Formule IV · CNN, Deep, Randomizzate, Clustering, RNN e Grafi",
+      "source_tex": "note_migliorate/capitoli/14-cnn.tex",
+      "summary": "Tutte le formule dei Cap. 14–19 con grafici ed esempi reali: convoluzione 2D, vanishing gradient, ReLU, ELM, K-means, SOM, RNN, DGN/GCN/NN4G, over-squashing e Laplaciano.",
+      "status": "ready",
+      "scenes_count": 9,
+      "estimated_minutes": 13,
+      "duration_min": 13
     }
   ]
 }

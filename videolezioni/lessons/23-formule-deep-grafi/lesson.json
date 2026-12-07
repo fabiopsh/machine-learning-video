@@ -1,0 +1,962 @@
+{
+  "lesson_id": "23-formule-deep-grafi",
+  "chapter": 23,
+  "part": "Speciale · Atlante Ragionato delle Formule",
+  "title": "Atlante Formule IV · CNN, Deep, Randomizzate, Clustering, RNN e Grafi",
+  "source_tex": "note_migliorate/capitoli/14-cnn.tex",
+  "voice_config": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice_name": "Kore",
+    "style": "chiaro, didattico, calmo e preciso, stile lezione universitaria divulgativa"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "section": "Cap. 14 · Reti Convoluzionali",
+      "title": "Convoluzione 1D (TDNN), Convoluzione 2D e Cross-correlazione",
+      "duration_sec": 82.07,
+      "tts_text": "Apriamo il quarto episodio dell'atlante delle formule con la convoluzione delle reti convoluzionali. [pause:0.7] Nel continuo, f convoluto g in t è l'integrale da meno infinito a più infinito di f di tau per g di t meno tau in d tau: una finestra che pesa il segnale. [pause:0.7] Nel caso uno D, cioè la Time-Delay Neural Network, out al tempo t è la somma per i da uno a tre di w con i per x di t più i meno due: tre pesi condivisi centrati su t. [pause:0.7] In due D la convoluzione scrive S di i virgola j uguale somma su m e su n di I di m virgola n per K di i meno m virgola j meno n, ribaltando K. [pause:0.6] Le CNN usano invece la cross-correlazione, I di i più m virgola j più n per K di m virgola n: i pesi sono appresi, ribaltare non serve. [pause:0.7] Nel diagramma a sinistra, I tre per quattro scorre sotto il kernel rosso K due per due, generando S due per tre, cioè tre meno due più uno per quattro meno due più uno. [pause:0.7] Attenzione agli indici: i e j fissano la cella in S, mentre m e n scorrono dentro K. [pause:0.7] Esempio reale: un filtro per bordi verticali uno, meno uno, uno, meno uno tra cielo a valore due e ombra a zero dà più quattro, mentre sul cielo uniforme dà zero.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 14 · Reti Convoluzionali (CNN)</div>\n  <h2 class=\"slide-title\">Convoluzione 1D (TDNN), Convoluzione 2D e Cross-correlazione</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-cont}{(f*g)(t)=\\int_{-\\infty}^{\\infty} f(\\tau)g(t-\\tau)\\,d\\tau}\n      \\qquad\\quad\n      \\htmlId{f-tdnn}{\\out_t = \\sum_{i=1}^{3} w_i\\, x_{t+i-2}} \\\\[3pt]\n      \\htmlId{f-conv2d}{S(i,j)=\\sum_m\\sum_n I(m,n)K(i-m,j-n)}\n      \\quad\\text{vs}\\quad\n      \\htmlId{f-xcorr}{S(i,j)=\\sum_m\\sum_n I(i+m,j+n)K(m,n)}\n      \\quad\\Big|\\quad\n      \\htmlId{f-size}{(3-2+1)\\times(4-2+1)=2\\times 3}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Finestra scorrevole 2x2 su immagine 3x4 verso mappa 2x3\">\n        <defs>\n          <marker id=\"arr-s1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n        </defs>\n        <g id=\"svg-input\">\n          <text x=\"96\" y=\"24\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Immagine I (3 × 4)</text>\n          <!-- Row 0 -->\n          <rect x=\"24\" y=\"34\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"60\" y=\"34\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"96\" y=\"34\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"132\" y=\"34\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <!-- Row 1 -->\n          <rect x=\"24\" y=\"70\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"60\" y=\"70\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"96\" y=\"70\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"132\" y=\"70\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <!-- Row 2 -->\n          <rect x=\"24\" y=\"106\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"60\" y=\"106\" width=\"36\" height=\"36\" fill=\"#E8F0FA\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"96\" y=\"106\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <rect x=\"132\" y=\"106\" width=\"36\" height=\"36\" fill=\"#D5D8DC\" stroke=\"#7A869A\" stroke-width=\"1.1\"/>\n          <!-- Values -->\n          <text x=\"42\" y=\"57\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"78\" y=\"57\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"114\" y=\"57\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"150\" y=\"57\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"42\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"78\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"114\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"150\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"42\" y=\"129\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"78\" y=\"129\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">2</text>\n          <text x=\"114\" y=\"129\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"150\" y=\"129\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">0</text>\n          <text x=\"60\" y=\"158\" text-anchor=\"middle\" class=\"svg-caption svg-blue\">cielo (2)</text>\n          <text x=\"132\" y=\"158\" text-anchor=\"middle\" class=\"svg-caption\">ombra (0)</text>\n        </g>\n        <g id=\"svg-kernel\">\n          <rect x=\"60\" y=\"34\" width=\"72\" height=\"72\" fill=\"rgba(192,57,43,0.14)\" stroke=\"#C0392B\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/>\n          <text x=\"68\" y=\"45\" class=\"svg-legend svg-red\" font-weight=\"700\">+1</text>\n          <text x=\"104\" y=\"45\" class=\"svg-legend svg-red\" font-weight=\"700\">-1</text>\n          <text x=\"68\" y=\"81\" class=\"svg-legend svg-red\" font-weight=\"700\">+1</text>\n          <text x=\"104\" y=\"81\" class=\"svg-legend svg-red\" font-weight=\"700\">-1</text>\n          <rect x=\"34\" y=\"176\" width=\"124\" height=\"42\" rx=\"6\" fill=\"#FDF2F2\" stroke=\"#C0392B\" stroke-width=\"1.3\"/>\n          <text x=\"96\" y=\"194\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">Kernel K (2 × 2) · bordo</text>\n          <text x=\"96\" y=\"210\" text-anchor=\"middle\" class=\"svg-legend\">[[+1, -1], [+1, -1]]</text>\n        </g>\n        <g id=\"svg-output\">\n          <path d=\"M 136 70 Q 202 48 258 76\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s1)\"/>\n          <text x=\"200\" y=\"50\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"600\">Σ I·K</text>\n          <text x=\"322\" y=\"44\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Feature Map S (2 × 3)</text>\n          <!-- 2x3 grid -->\n          <rect x=\"262\" y=\"56\" width=\"40\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <rect x=\"302\" y=\"56\" width=\"40\" height=\"40\" fill=\"#D6E6F9\" stroke=\"#C0392B\" stroke-width=\"2.3\"/>\n          <rect x=\"342\" y=\"56\" width=\"40\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <rect x=\"262\" y=\"96\" width=\"40\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <rect x=\"302\" y=\"96\" width=\"40\" height=\"40\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <rect x=\"342\" y=\"96\" width=\"40\" height=\"40\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <text x=\"282\" y=\"81\" text-anchor=\"middle\" class=\"svg-tick\">0</text>\n          <text x=\"322\" y=\"81\" text-anchor=\"middle\" class=\"svg-math-sm svg-red\" font-weight=\"700\">+4</text>\n          <text x=\"362\" y=\"81\" text-anchor=\"middle\" class=\"svg-tick\">0</text>\n          <text x=\"282\" y=\"121\" text-anchor=\"middle\" class=\"svg-tick\">0</text>\n          <text x=\"322\" y=\"121\" text-anchor=\"middle\" class=\"svg-tick svg-blue\" font-weight=\"700\">+4</text>\n          <text x=\"362\" y=\"121\" text-anchor=\"middle\" class=\"svg-tick\">0</text>\n          <text x=\"322\" y=\"156\" text-anchor=\"middle\" class=\"svg-caption\">cella S(i, j) = +4 sul bordo!</text>\n          <text x=\"322\" y=\"175\" text-anchor=\"middle\" class=\"svg-caption\">0 su cielo e ombra uniformi</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\((i,j)\\): coordinate della cella di uscita in \\(S\\); \\((m,n)\\): indici locali di scorrimento sul filtro \\(K\\).</li>\n          <li id=\"p3-2\">\\(i-m, j-n\\) (convoluzione) ribalta \\(K\\); \\(i+m, j+n\\) (cross-correlazione) evita il ribaltamento nelle CNN.</li>\n          <li id=\"p3-3\">In 1D (TDNN), \\(w_1,w_2,w_3\\) sono pesi condivisi centrati su \\(t\\) applicati a \\(x_{t-1},x_t,x_{t+1}\\).</li>\n          <li id=\"p3-4\">Senza padding, la mappa ha taglia \\((H_I-H_K+1)\\times(W_I-W_K+1) = 2\\times 3\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Rivelatore di bordi verticali</div>\n        <p>Kernel \\(K=[[1,-1],[1,-1]]\\) su cielo chiaro (\\(2\\)) accanto a ombra (\\(0\\)): sul bordo \\(1{\\cdot}2 - 1{\\cdot}0 + 1{\\cdot}2 - 1{\\cdot}0 = +4\\); sul cielo uniforme \\(1{\\cdot}2 - 1{\\cdot}2 + 1{\\cdot}2 - 1{\\cdot}2 = 0\\).</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Apriamo il quarto episodio dell'atlante"
+        },
+        {
+          "at": 5.58,
+          "action": "highlight",
+          "target": "#f-cont",
+          "anchor": "Nel continuo, f convoluto g in t",
+          "duration": 11.64
+        },
+        {
+          "at": 17.24,
+          "action": "highlight",
+          "target": "#f-tdnn",
+          "anchor": "Nel caso uno D, cioè la Time-Delay",
+          "duration": 12.97
+        },
+        {
+          "at": 30.23,
+          "action": "highlight",
+          "target": "#f-conv2d",
+          "anchor": "In due D la convoluzione scrive",
+          "duration": 14.24
+        },
+        {
+          "at": 44.49,
+          "action": "highlight",
+          "target": "#f-xcorr",
+          "anchor": "Le CNN usano invece la cross-correlazione",
+          "duration": 10.38
+        },
+        {
+          "at": 54.83,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel diagramma a sinistra"
+        },
+        {
+          "at": 54.89,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Nel diagramma a sinistra",
+          "duration": 1.56
+        },
+        {
+          "at": 56.47,
+          "action": "highlight",
+          "target": "#svg-input",
+          "anchor": "I tre per quattro scorre",
+          "duration": 1.52
+        },
+        {
+          "at": 58.01,
+          "action": "highlight",
+          "target": "#svg-kernel",
+          "anchor": "sotto il kernel rosso K due per due",
+          "duration": 2.49
+        },
+        {
+          "at": 60.52,
+          "action": "highlight",
+          "target": "#svg-output",
+          "anchor": "generando S due per tre",
+          "duration": 1.59
+        },
+        {
+          "at": 62.13,
+          "action": "highlight",
+          "target": "#f-size",
+          "anchor": "cioè tre meno due più uno per quattro",
+          "duration": 3.25
+        },
+        {
+          "at": 65.34,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Attenzione agli indici: i e j"
+        },
+        {
+          "at": 65.4,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Attenzione agli indici: i e j",
+          "duration": 6.46
+        },
+        {
+          "at": 71.82,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: un filtro per bordi"
+        },
+        {
+          "at": 71.88,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: un filtro per bordi",
+          "duration": 10.04
+        }
+      ],
+      "audio_file": "audio/scene-01.wav",
+      "subtitle_file": "subtitles/scene-01.json"
+    },
+    {
+      "id": "scene-02",
+      "section": "Cap. 15 · Deep Learning e Rappresentazioni",
+      "title": "No-Flattening (Parità), Autoencoder e Algebra degli Embedding",
+      "duration_sec": 96.54,
+      "tts_text": "Nel capitolo quindici vediamo perché la profondità batte le reti piatte, grazie al principio di no-flattening e alle rappresentazioni distribuite. [pause:0.7] Prendiamo la funzione di parità su n bit: una rete piatta a due strati in forma normale disgiuntiva richiede due alla n meno uno più uno porte logiche, una crescita esponenziale. [pause:0.7] Un albero binario profondo di porte XOR usa invece solo logaritmo in base due di n livelli e tre per n meno uno porte totali: crescita lineare. [pause:0.7] Lo stesso salto nasce passando dalla codifica one-hot, dove due parole diverse hanno sempre distanza radice di due senza somiglianza, alle rappresentazioni distribuite, che con n feature da k valori codificano k alla n concetti. [pause:0.7] Come apprendere questo spazio latente senza etichette? Con un autoencoder: l'encoder mappa l'ingresso x nel codice h uguale f di x, e il decoder calcola la ricostruzione r uguale g di h circa uguale a x. [pause:0.7] Nello spazio degli embedding emerge persino l'algebra semantica: Rep di re meno Rep di maschio più Rep di femmina è circa uguale a Rep di regina. [pause:0.7] Guardate il grafico: a sinistra per n uguale otto il blocco piatto esplode a centoventinove porte contro ventuno dell'albero profondo; a destra i vettori re verso regina e maschio verso femmina formano un parallelogramma perfetto. [pause:0.7] Nell'esempio reale del controllo di parità su un byte di rete da otto bit, la rete piatta esige centoventinove porte mentre l'albero a tre livelli XOR ne usa soltanto ventuno.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 15 · Deep Learning e Rappresentazioni</div>\n  <h2 class=\"slide-title\">No-Flattening (Parità), Autoencoder e Algebra degli Embedding</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-noflat}{\\text{Parità }n\\text{ bit:}\\quad 2^{n-1}+1\\text{ porte (2 strati DNF)}}\\;\\text{ vs }\\;\\htmlId{f-xor}{3(n-1)\\text{ porte (}\\log_2 n\\text{ livelli XOR)}} \\\\[3pt]\n      \\htmlId{f-dist}{\\text{Distribuite: }k^n \\text{ vs One-hot (dist. }\\sqrt{2}\\text{)}}\n      \\quad\\Big|\\quad\n      \\htmlId{f-ae}{\\h = f(\\x),\\;\\vv{r} = g(\\h) \\approx \\x}\n      \\quad\\Big|\\quad\n      \\htmlId{f-word}{\\mathrm{Rep}(\\text{re})-\\mathrm{Rep}(\\text{maschio})+\\mathrm{Rep}(\\text{femmina})\\approx\\mathrm{Rep}(\\text{regina})}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Confronto porte parità n=8 e parallelogramma embedding re-regina\">\n        <defs>\n          <marker id=\"arr-s2-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n          <marker id=\"arr-s2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#C0392B\"/>\n          </marker>\n        </defs>\n        <g id=\"svg-bars\">\n          <text x=\"100\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Parità n = 8 bit (porte)</text>\n          <line x1=\"22\" y1=\"186\" x2=\"188\" y2=\"186\" class=\"svg-axis\"/>\n          <!-- Shallow bar 129 -->\n          <rect x=\"38\" y=\"42\" width=\"44\" height=\"144\" rx=\"4\" fill=\"rgba(192,57,43,0.22)\" stroke=\"#C0392B\" stroke-width=\"1.8\"/>\n          <text x=\"60\" y=\"36\" text-anchor=\"middle\" class=\"svg-math-sm svg-red\" font-weight=\"700\">129</text>\n          <text x=\"60\" y=\"201\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"600\">2 strati</text>\n          <text x=\"60\" y=\"214\" text-anchor=\"middle\" class=\"svg-legend\">2⁷ + 1</text>\n          <!-- Deep bar 21 + mini tree above -->\n          <rect x=\"116\" y=\"162\" width=\"44\" height=\"24\" rx=\"4\" fill=\"rgba(31,90,158,0.24)\" stroke=\"#1F5A9E\" stroke-width=\"1.8\"/>\n          <text x=\"138\" y=\"156\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">21</text>\n          <text x=\"138\" y=\"201\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"600\">Albero XOR</text>\n          <text x=\"138\" y=\"214\" text-anchor=\"middle\" class=\"svg-legend\">3(8−1)</text>\n          <!-- Mini XOR tree illustration -->\n          <circle cx=\"138\" cy=\"70\" r=\"6\" class=\"svg-node-fill\" style=\"stroke:#1F5A9E\"/>\n          <circle cx=\"120\" cy=\"96\" r=\"5\" class=\"svg-node\" style=\"stroke:#1F5A9E\"/>\n          <circle cx=\"156\" cy=\"96\" r=\"5\" class=\"svg-node\" style=\"stroke:#1F5A9E\"/>\n          <circle cx=\"110\" cy=\"122\" r=\"4\" class=\"svg-node\"/>\n          <circle cx=\"130\" cy=\"122\" r=\"4\" class=\"svg-node\"/>\n          <circle cx=\"146\" cy=\"122\" r=\"4\" class=\"svg-node\"/>\n          <circle cx=\"166\" cy=\"122\" r=\"4\" class=\"svg-node\"/>\n          <line x1=\"138\" y1=\"76\" x2=\"120\" y2=\"91\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <line x1=\"138\" y1=\"76\" x2=\"156\" y2=\"91\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <line x1=\"120\" y1=\"101\" x2=\"110\" y2=\"118\" stroke=\"#1F5A9E\" stroke-width=\"1.1\"/>\n          <line x1=\"120\" y1=\"101\" x2=\"130\" y2=\"118\" stroke=\"#1F5A9E\" stroke-width=\"1.1\"/>\n          <line x1=\"156\" y1=\"101\" x2=\"146\" y2=\"118\" stroke=\"#1F5A9E\" stroke-width=\"1.1\"/>\n          <line x1=\"156\" y1=\"101\" x2=\"166\" y2=\"118\" stroke=\"#1F5A9E\" stroke-width=\"1.1\"/>\n          <text x=\"138\" y=\"56\" text-anchor=\"middle\" class=\"svg-legend svg-blue\">log₂8 = 3 livelli</text>\n        </g>\n        <line x1=\"204\" y1=\"16\" x2=\"204\" y2=\"218\" stroke=\"#D5D2C8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/>\n        <g id=\"svg-embed\">\n          <text x=\"312\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Spazio Embedding 2D</text>\n          <line x1=\"224\" y1=\"186\" x2=\"404\" y2=\"186\" class=\"svg-axis\"/>\n          <line x1=\"234\" y1=\"196\" x2=\"234\" y2=\"36\" class=\"svg-axis\"/>\n          <!-- Parallelogram vertices: maschio(260,154), femmina(362,140), re(280,78), regina(382,64) -->\n          <line x1=\"260\" y1=\"154\" x2=\"354\" y2=\"141\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s2-b)\"/>\n          <line x1=\"280\" y1=\"78\" x2=\"374\" y2=\"65\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s2-b)\"/>\n          <line x1=\"260\" y1=\"154\" x2=\"278\" y2=\"85\" stroke=\"#C0392B\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-s2-r)\"/>\n          <line x1=\"362\" y1=\"140\" x2=\"380\" y2=\"71\" stroke=\"#C0392B\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-s2-r)\"/>\n          <circle cx=\"260\" cy=\"154\" r=\"4.5\" fill=\"#1F5A9E\"/>\n          <circle cx=\"362\" cy=\"140\" r=\"4.5\" fill=\"#1F5A9E\"/>\n          <circle cx=\"280\" cy=\"78\" r=\"4.5\" fill=\"#C0392B\"/>\n          <circle cx=\"382\" cy=\"64\" r=\"5\" fill=\"#2E7D32\"/>\n          <text x=\"256\" y=\"172\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">maschio</text>\n          <text x=\"366\" y=\"158\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">femmina</text>\n          <text x=\"276\" y=\"68\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">re</text>\n          <text x=\"382\" y=\"52\" text-anchor=\"middle\" class=\"svg-legend svg-green\" font-weight=\"700\">regina</text>\n          <text x=\"328\" y=\"106\" text-anchor=\"middle\" class=\"svg-legend svg-blue\">traslazione parallela</text>\n          <text x=\"316\" y=\"212\" text-anchor=\"middle\" class=\"svg-caption\">relazioni semantiche = vettori</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(n\\): numero di bit; \\(2^{n-1}+1\\) è il costo piatto (DNF + OR), mentre l'albero usa \\(n-1\\) blocchi XOR da \\(3\\) porte su \\(\\log_2 n\\) livelli.</li>\n          <li id=\"p3-2\">\\(k^n\\): concetti esprimibili da \\(n\\) feature distribuite a \\(k\\) livelli; nel one-hot ogni coppia dista sempre \\(\\sqrt{2}\\).</li>\n          <li id=\"p3-3\">Autoencoder: encoder \\(\\h=f(\\x)\\) estrae il codice latente; decoder \\(\\vv{r}=g(\\h)\\) ricostruisce \\(\\x\\).</li>\n          <li id=\"p3-4\">\\(\\mathrm{Rep}(\\cdot)\\): vettore continuo nello spazio semantico, dove le analogie diventano somme vettoriali.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Controllo di parità su 1 byte (8 bit)</div>\n        <p>Per rilevare errori di trasmissione su \\(n=8\\) bit: una rete piatta a 2 strati esige \\(2^{7}+1 = 129\\) porte; un albero profondo di \\(\\log_2 8 = 3\\) livelli XOR ne usa appena \\(3(8-1) = 21\\)!</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Nel capitolo quindici vediamo perché la"
+        },
+        {
+          "at": 9.08,
+          "action": "highlight",
+          "target": "#f-noflat",
+          "anchor": "Prendiamo la funzione di parità su n bit",
+          "duration": 11.98
+        },
+        {
+          "at": 21.08,
+          "action": "highlight",
+          "target": "#f-xor",
+          "anchor": "Un albero binario profondo di porte XOR",
+          "duration": 10.7
+        },
+        {
+          "at": 31.8,
+          "action": "highlight",
+          "target": "#f-dist",
+          "anchor": "Lo stesso salto nasce passando dalla codifica one-hot",
+          "duration": 15.2
+        },
+        {
+          "at": 46.96,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Come apprendere questo spazio latente senza"
+        },
+        {
+          "at": 47.02,
+          "action": "highlight",
+          "target": "#p3-3",
+          "anchor": "Come apprendere questo spazio latente senza",
+          "duration": 4.62
+        },
+        {
+          "at": 51.66,
+          "action": "highlight",
+          "target": "#f-ae",
+          "anchor": "l'encoder mappa l'ingresso x nel codice h",
+          "duration": 10.25
+        },
+        {
+          "at": 61.93,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "Nello spazio degli embedding emerge persino",
+          "duration": 3.78
+        },
+        {
+          "at": 65.73,
+          "action": "highlight",
+          "target": "#f-word",
+          "anchor": "Rep di re meno Rep di maschio",
+          "duration": 5.78
+        },
+        {
+          "at": 71.47,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Guardate il grafico"
+        },
+        {
+          "at": 71.53,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Guardate il grafico",
+          "duration": 1.42
+        },
+        {
+          "at": 72.97,
+          "action": "highlight",
+          "target": "#svg-bars",
+          "anchor": "a sinistra per n uguale otto il blocco piatto",
+          "duration": 6.86
+        },
+        {
+          "at": 79.85,
+          "action": "highlight",
+          "target": "#svg-embed",
+          "anchor": "a destra i vettori re verso regina",
+          "duration": 6.62
+        },
+        {
+          "at": 86.43,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Nell'esempio reale del controllo di parità"
+        },
+        {
+          "at": 86.49,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Nell'esempio reale del controllo di parità",
+          "duration": 9.9
+        }
+      ],
+      "audio_file": "audio/scene-02.wav",
+      "subtitle_file": "subtitles/scene-02.json"
+    },
+    {
+      "id": "scene-03",
+      "section": "Cap. 15 · Gradiente e Attivazioni",
+      "title": "Vanishing/Exploding Gradient, Clipping e Attivazioni",
+      "duration_sec": 80.79,
+      "tts_text": "Perché addestrare reti molto profonde era difficile? Tutto nasce dalla regola della catena lungo M strati. [pause:0.7] La derivata parziale di F rispetto a w con l è il prodotto degli Jacobiani dallo strato finale M fino a l più uno, moltiplicato per la derivata locale rispetto a w con l. [pause:0.7] Se ogni strato scala il segnale di un fattore rho, il modulo del gradiente al livello l scala come rho elevato a M meno l. [pause:0.7] Chiarissimo l'esponente: M è la profondità totale, l è lo strato corrente, quindi M meno l conta i passi all'indietro percorsi dall'errore. [pause:0.7] Se rho è minore di uno il gradiente svanisce, se rho supera uno esplode: qui interviene il gradient clipping, che quando la norma di g supera la soglia v riscala g a v per g diviso norma di g, tagliando la lunghezza ma conservando la direzione. [pause:0.7] Contro il vanishing si usa ReLU, massimo tra zero e x, con pendenza uno per x positivo, insieme a Leaky ReLU, ELU e Softplus contro i neuroni morti. [pause:0.7] Nel grafico vediamo le curve a sinistra e il decadimento a destra: in una rete a dieci strati con sigmoide, dove rho è zero virgola venticinque, allo strato uno il gradiente crolla a zero virgola venticinque alla nona, circa quattro per dieci alla meno sei, mentre ReLU mantiene pendenza uno.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 15 · Stabilità del Gradiente e Non-linearità</div>\n  <h2 class=\"slide-title\">Vanishing/Exploding Gradient, Clipping e Attivazioni</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-chain}{\\frac{\\partial F}{\\partial w_l} = \\frac{\\partial F_M}{\\partial \\h_{M-1}}\\cdots\\frac{\\partial F_{l+1}}{\\partial \\h_l}\\cdot\\frac{\\partial F_l}{\\partial w_l}} \\implies \\htmlId{f-scale}{\\abs{\\frac{\\partial F}{\\partial w_l}} \\propto \\rho^{M-l}}\n      \\quad\\Big|\\quad\n      \\htmlId{f-clip}{\\norm{\\vv{g}}\\gt v \\implies \\vv{g}\\leftarrow\\frac{v\\,\\vv{g}}{\\norm{\\vv{g}}}} \\\\[3pt]\n      \\htmlId{f-act}{\\text{ReLU: }\\max(0,x) \\;\\;|\\;\\; \\text{Leaky: }0.01x \\;\\;|\\;\\; \\text{ELU: }\\alpha(e^x-1) \\;\\;|\\;\\; \\text{Softplus: }\\ln(1+e^x)}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Curve di attivazione ReLU, Leaky, ELU, Softplus e decadimento esponenziale 0.25^(M-l)\">\n        <g id=\"svg-act\">\n          <text x=\"108\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Attivazioni (pendenza 1 per x &gt; 0)</text>\n          <line x1=\"18\" y1=\"154\" x2=\"202\" y2=\"154\" class=\"svg-axis\"/>\n          <line x1=\"108\" y1=\"36\" x2=\"108\" y2=\"196\" class=\"svg-axis\"/>\n          <text x=\"196\" y=\"148\" class=\"svg-tick\">x</text>\n          <text x=\"115\" y=\"44\" class=\"svg-tick\">f(x)</text>\n          <!-- Softplus (red smooth above ReLU) -->\n          <path d=\"M 24 152 Q 80 150 108 134 T 192 52\" class=\"svg-curve-red\" style=\"stroke-width:1.7\"/>\n          <!-- ELU (green smooth negative saturation) -->\n          <path d=\"M 24 180 Q 72 178 108 154 L 194 68\" class=\"svg-curve-green\" style=\"stroke-width:1.8\"/>\n          <!-- Leaky ReLU (orange dashed slight negative slope) -->\n          <path d=\"M 24 166 L 108 154 L 194 68\" fill=\"none\" stroke=\"#D9822B\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n          <!-- ReLU (solid blue) -->\n          <path d=\"M 24 154 L 108 154 L 194 68\" class=\"svg-curve-blue\" style=\"stroke-width:2.5\"/>\n          <text x=\"160\" y=\"96\" class=\"svg-legend svg-blue\" font-weight=\"700\">slope = 1</text>\n          <!-- Compact legend -->\n          <text x=\"24\" y=\"212\" class=\"svg-legend svg-blue\" font-weight=\"700\">— ReLU</text>\n          <text x=\"74\" y=\"212\" class=\"svg-legend\" style=\"fill:#D9822B\" font-weight=\"600\">-- Leaky</text>\n          <text x=\"124\" y=\"212\" class=\"svg-legend svg-green\" font-weight=\"600\">— ELU</text>\n          <text x=\"164\" y=\"212\" class=\"svg-legend svg-red\" font-weight=\"600\">— Soft+</text>\n        </g>\n        <line x1=\"214\" y1=\"16\" x2=\"214\" y2=\"218\" stroke=\"#D5D2C8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/>\n        <g id=\"svg-decay\">\n          <text x=\"318\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-red\" font-weight=\"700\">Decadimento ρ^(M−l), ρ = 0.25</text>\n          <line x1=\"230\" y1=\"176\" x2=\"404\" y2=\"176\" class=\"svg-axis\"/>\n          <!-- Bar 1: 0.25^1 = 0.25 -->\n          <rect x=\"244\" y=\"56\" width=\"38\" height=\"120\" rx=\"3\" fill=\"rgba(31,90,158,0.28)\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <text x=\"263\" y=\"49\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"700\">0.25</text>\n          <text x=\"263\" y=\"191\" text-anchor=\"middle\" class=\"svg-legend\">0.25¹</text>\n          <!-- Bar 2: 0.25^5 -->\n          <rect x=\"300\" y=\"158\" width=\"38\" height=\"18\" rx=\"3\" fill=\"rgba(217,130,43,0.34)\" stroke=\"#D9822B\" stroke-width=\"1.7\"/>\n          <text x=\"319\" y=\"150\" text-anchor=\"middle\" class=\"svg-legend\" style=\"fill:#B34B00\" font-weight=\"700\">~10⁻³</text>\n          <text x=\"319\" y=\"191\" text-anchor=\"middle\" class=\"svg-legend\">0.25⁵</text>\n          <!-- Bar 3: 0.25^10 -->\n          <rect x=\"356\" y=\"172\" width=\"38\" height=\"4\" rx=\"2\" fill=\"rgba(192,57,43,0.55)\" stroke=\"#C0392B\" stroke-width=\"1.6\"/>\n          <text x=\"375\" y=\"164\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">~10⁻⁶</text>\n          <text x=\"375\" y=\"191\" text-anchor=\"middle\" class=\"svg-legend\">0.25¹⁰</text>\n          <text x=\"318\" y=\"212\" text-anchor=\"middle\" class=\"svg-caption\">verso i primi strati: gradiente → 0</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(M\\): strati totali; \\(l\\): strato corrente; \\(M-l\\): passi di backprop dall'uscita fino a \\(w_l\\).</li>\n          <li id=\"p3-2\">\\(\\rho\\): fattore spettrale medio per strato; \\(\\rho\\lt 1\\) causa <em>vanishing</em>, \\(\\rho\\gt 1\\) causa <em>exploding</em>.</li>\n          <li id=\"p3-3\">\\(\\vv{g}\\): vettore gradiente; \\(v\\): soglia massima di norma (il clipping riduce \\(\\norm{\\vv{g}}\\) a \\(v\\) mantenendo la direzione).</li>\n          <li id=\"p3-4\">ReLU mantiene derivata \\(1\\) per \\(x\\gt 0\\); Leaky, ELU e Softplus evitano neuroni morti per \\(x\\le 0\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Rete a 10 strati con sigmoide vs ReLU</div>\n        <p>Con sigmoide (derivata max \\(0.25\\)), allo strato \\(l=1\\) su \\(M=10\\) il gradiente crolla di \\(0.25^{9} \\approx 4\\times 10^{-6}\\) (pesi congelati!); con ReLU resta pendenza \\(1\\) sui neuroni attivi.</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Perché addestrare reti molto profonde era"
+        },
+        {
+          "at": 7.04,
+          "action": "highlight",
+          "target": "#f-chain",
+          "anchor": "La derivata parziale di F rispetto a w con l",
+          "duration": 11.6
+        },
+        {
+          "at": 18.66,
+          "action": "highlight",
+          "target": "#f-scale",
+          "anchor": "Se ogni strato scala il segnale di un fattore rho",
+          "duration": 8.43
+        },
+        {
+          "at": 27.05,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Chiarissimo l'esponente: M è la profondità"
+        },
+        {
+          "at": 27.11,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Chiarissimo l'esponente: M è la profondità",
+          "duration": 9.42
+        },
+        {
+          "at": 36.55,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "Se rho è minore di uno il gradiente svanisce",
+          "duration": 4.56
+        },
+        {
+          "at": 41.13,
+          "action": "highlight",
+          "target": "#f-clip",
+          "anchor": "qui interviene il gradient clipping, che quando",
+          "duration": 8.16
+        },
+        {
+          "at": 49.31,
+          "action": "highlight",
+          "target": "#p3-3",
+          "anchor": "tagliando la lunghezza ma conservando la direzione",
+          "duration": 3.16
+        },
+        {
+          "at": 52.49,
+          "action": "highlight",
+          "target": "#f-act",
+          "anchor": "Contro il vanishing si usa ReLU, massimo",
+          "duration": 11.05
+        },
+        {
+          "at": 63.5,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel grafico vediamo le curve a sinistra"
+        },
+        {
+          "at": 63.56,
+          "action": "highlight",
+          "target": "#svg-act",
+          "anchor": "Nel grafico vediamo le curve a sinistra",
+          "duration": 2.36
+        },
+        {
+          "at": 65.94,
+          "action": "highlight",
+          "target": "#svg-decay",
+          "anchor": "e il decadimento a destra",
+          "duration": 1.82
+        },
+        {
+          "at": 67.72,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "in una rete a dieci strati con sigmoide"
+        },
+        {
+          "at": 67.78,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "in una rete a dieci strati con sigmoide",
+          "duration": 12.86
+        }
+      ],
+      "audio_file": "audio/scene-03.wav",
+      "subtitle_file": "subtitles/scene-03.json"
+    },
+    {
+      "id": "scene-04",
+      "section": "Cap. 16 · Reti Neurali Randomizzate",
+      "title": "RVFL / ELM: Proiezione Casuale Fissa e Readout Ridge",
+      "duration_sec": 91.08,
+      "tts_text": "Nel capitolo sedici scopriamo un'idea sorprendente: nelle reti neurali randomizzate come RVFL ed ELM possiamo evitare del tutto la backpropagation. [pause:0.7] Il primo strato applica una proiezione non lineare casuale: h uguale f di W per x, dove la matrice W di dimensione n h per n mappa gli n ingressi in n h unità nascoste e resta congelata dopo il campionamento casuale. [pause:0.7] Impilando le risposte di tutti gli l esempi di addestramento costruiamo la matrice H di taglia l per n h, la cui riga p-esima è esattamente f di W per x con p trasposto. [pause:0.7] A questo punto si addestra soltanto il vettore di readout lineare w out in forma chiusa: direttamente con la pseudoinversa w out uguale H più per d, oppure nella forma regolarizzata Ridge, w out uguale H trasposto H più lambda I tutto invertito per H trasposto d. [pause:0.7] In inferenza la predizione o di x è un singolo prodotto scalare tra w out trasposto ed f di W per x. [pause:0.7] Nel diagramma a blocchi a sinistra il lucchetto su W ricorda che lo strato nascosto è fisso, mentre la sola freccia blu sul readout risolve il sistema lineare Ridge. [pause:0.7] Esempio reale: su un sensore industriale IoT di vibrazioni con cinquecento campioni e cinquanta unità nascoste casuali, la matrice H trasposto H più lambda I è appena cinquanta per cinquanta e si risolve in millisecondi su un piccolo microcontrollore.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 16 · Reti Neurali Randomizzate (RVFL / ELM)</div>\n  <h2 class=\"slide-title\">Proiezione Casuale Fissa e Readout Lineare Ridge</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-proj}{\\h = f(W\\x),\\quad W\\in\\R^{n_h\\times n}\\text{ random fissa}}\n      \\quad\\Big|\\quad\n      \\htmlId{f-H}{H\\in\\R^{l\\times n_h}\\text{ con riga }p = f(W\\x_p)\\T} \\\\[3pt]\n      \\htmlId{f-pinv}{\\w^{\\out}=H^{+}\\dd}\n      \\quad\\text{oppure}\\quad\n      \\htmlId{f-ridge}{\\w^{\\out}=(H\\T H + \\lambda I)^{-1}H\\T\\dd}\n      \\quad\\Big|\\quad\n      \\htmlId{f-inf}{o(\\x)=(\\w^{\\out})\\T f(W\\x)}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Architettura a 3 stadi RVFL/ELM con W congelata e readout Ridge\">\n        <defs>\n          <marker id=\"arr-s4-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#6E6E6E\"/>\n          </marker>\n          <marker id=\"arr-s4-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n        </defs>\n        <text x=\"210\" y=\"22\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Pipeline RVFL / ELM · Zero Backpropagation</text>\n        <!-- Stage 1: Input x -->\n        <g id=\"svg-in\">\n          <rect x=\"14\" y=\"72\" width=\"66\" height=\"84\" rx=\"8\" fill=\"#FAF9F5\" stroke=\"#1A1A1A\" stroke-width=\"1.6\"/>\n          <text x=\"47\" y=\"108\" text-anchor=\"middle\" class=\"svg-math\" font-weight=\"700\">x</text>\n          <text x=\"47\" y=\"128\" text-anchor=\"middle\" class=\"svg-legend\">∈ ℝⁿ</text>\n          <text x=\"47\" y=\"172\" text-anchor=\"middle\" class=\"svg-caption\">Input</text>\n          <!-- Frozen W arrow + padlock -->\n          <line x1=\"80\" y1=\"114\" x2=\"148\" y2=\"114\" stroke=\"#6E6E6E\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#arr-s4-g)\"/>\n          <rect x=\"87\" y=\"64\" width=\"54\" height=\"36\" rx=\"6\" fill=\"#F2F4F8\" stroke=\"#6E6E6E\" stroke-width=\"1.3\"/>\n          <!-- Padlock icon -->\n          <path d=\"M 109 74 V 71 A 5 5 0 0 1 119 71 V 74\" fill=\"none\" stroke=\"#4A4945\" stroke-width=\"1.6\"/>\n          <rect x=\"106\" y=\"74\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#4A4945\"/>\n          <text x=\"114\" y=\"96\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"700\">W fissa</text>\n          <text x=\"114\" y=\"132\" text-anchor=\"middle\" class=\"svg-legend\">random</text>\n        </g>\n        <!-- Stage 2: Hidden h -->\n        <g id=\"svg-hid\">\n          <rect x=\"152\" y=\"54\" width=\"102\" height=\"120\" rx=\"9\" fill=\"#FFF8EC\" stroke=\"#D9822B\" stroke-width=\"1.9\"/>\n          <text x=\"203\" y=\"88\" text-anchor=\"middle\" class=\"svg-math\" style=\"fill:#B34B00\" font-weight=\"700\">h = f(Wx)</text>\n          <text x=\"203\" y=\"110\" text-anchor=\"middle\" class=\"svg-legend\">nₕ unità random</text>\n          <line x1=\"168\" y1=\"124\" x2=\"238\" y2=\"124\" stroke=\"#E0C49A\" stroke-width=\"1\"/>\n          <text x=\"203\" y=\"142\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">Matrice H</text>\n          <text x=\"203\" y=\"158\" text-anchor=\"middle\" class=\"svg-legend\">(l × nₕ)</text>\n          <text x=\"203\" y=\"192\" text-anchor=\"middle\" class=\"svg-caption\">Feature casuali fisse</text>\n        </g>\n        <!-- Stage 3: Ridge Readout -->\n        <g id=\"svg-readout\">\n          <line x1=\"254\" y1=\"114\" x2=\"326\" y2=\"114\" stroke=\"#1F5A9E\" stroke-width=\"2.5\" marker-end=\"url(#arr-s4-b)\"/>\n          <rect x=\"259\" y=\"64\" width=\"64\" height=\"36\" rx=\"6\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"1.5\"/>\n          <text x=\"291\" y=\"80\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"700\">solo wᵒᵘᵗ</text>\n          <text x=\"291\" y=\"94\" text-anchor=\"middle\" class=\"svg-legend svg-blue\">Ridge λI</text>\n          <rect x=\"330\" y=\"72\" width=\"76\" height=\"84\" rx=\"8\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"2\"/>\n          <text x=\"368\" y=\"108\" text-anchor=\"middle\" class=\"svg-math svg-blue\" font-weight=\"700\">o(x)</text>\n          <text x=\"368\" y=\"128\" text-anchor=\"middle\" class=\"svg-legend svg-blue\">(wᵒᵘᵗ)ᵀ h</text>\n          <text x=\"368\" y=\"172\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"600\">Output</text>\n          <text x=\"291\" y=\"135\" text-anchor=\"middle\" class=\"svg-legend svg-blue\">forma chiusa</text>\n        </g>\n        <text x=\"210\" y=\"218\" text-anchor=\"middle\" class=\"svg-caption\">Un solo sistema lineare (nₕ × nₕ), nessuna discesa iterativa</text>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(W\\in\\R^{n_h\\times n}\\): matrice casuale congelata che proietta \\(n\\) ingressi in \\(n_h\\) feature non lineari.</li>\n          <li id=\"p3-2\">\\(H\\in\\R^{l\\times n_h}\\): matrice di design sugli \\(l\\) esempi di training; la riga \\(p\\) è \\(f(W\\x_p)\\T\\).</li>\n          <li id=\"p3-3\">\\(H^+\\): pseudoinversa diretta; \\(\\lambda I\\) aggiunge regolarizzazione Ridge rendendo \\(H\\T H+\\lambda I\\) sempre invertibile.</li>\n          <li id=\"p3-4\">\\(\\dd\\in\\R^l\\): vettore target; \\(\\w^{\\out}\\) è l'unico vettore di pesi appreso e usato in inferenza \\(o(\\x)\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Monitoraggio vibrazioni IoT embedded</div>\n        <p>Con \\(l=500\\) campioni di vibrazione e \\(n_h=50\\) neuroni random: \\(H\\T H + \\lambda I\\) è una matrice \\(50\\times 50\\), risolta in forma chiusa in pochi millisecondi senza iterazioni di backprop!</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Nel capitolo sedici scopriamo un'idea sorprendente"
+        },
+        {
+          "at": 10.26,
+          "action": "highlight",
+          "target": "#f-proj",
+          "anchor": "Il primo strato applica una proiezione non lineare",
+          "duration": 16.2
+        },
+        {
+          "at": 26.48,
+          "action": "highlight",
+          "target": "#f-H",
+          "anchor": "Impilando le risposte di tutti gli l esempi",
+          "duration": 12.7
+        },
+        {
+          "at": 39.14,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "A questo punto si addestra soltanto il vettore"
+        },
+        {
+          "at": 39.2,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "A questo punto si addestra soltanto il vettore",
+          "duration": 5.3
+        },
+        {
+          "at": 44.52,
+          "action": "highlight",
+          "target": "#f-pinv",
+          "anchor": "direttamente con la pseudoinversa w out uguale",
+          "duration": 4.09
+        },
+        {
+          "at": 48.63,
+          "action": "highlight",
+          "target": "#f-ridge",
+          "anchor": "oppure nella forma regolarizzata Ridge, w out",
+          "duration": 9.06
+        },
+        {
+          "at": 57.71,
+          "action": "highlight",
+          "target": "#f-inf",
+          "anchor": "In inferenza la predizione o di x",
+          "duration": 7.62
+        },
+        {
+          "at": 65.29,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel diagramma a blocchi a sinistra"
+        },
+        {
+          "at": 65.35,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Nel diagramma a blocchi a sinistra",
+          "duration": 1.6
+        },
+        {
+          "at": 66.97,
+          "action": "highlight",
+          "target": "#svg-in",
+          "anchor": "il lucchetto su W ricorda",
+          "duration": 1.64
+        },
+        {
+          "at": 68.63,
+          "action": "highlight",
+          "target": "#svg-hid",
+          "anchor": "che lo strato nascosto è fisso",
+          "duration": 1.8
+        },
+        {
+          "at": 70.45,
+          "action": "highlight",
+          "target": "#svg-readout",
+          "anchor": "mentre la sola freccia blu sul readout",
+          "duration": 5.04
+        },
+        {
+          "at": 75.45,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: su un sensore industriale"
+        },
+        {
+          "at": 75.51,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: su un sensore industriale",
+          "duration": 15.42
+        }
+      ],
+      "audio_file": "audio/scene-04.wav",
+      "subtitle_file": "subtitles/scene-04.json"
+    },
+    {
+      "id": "scene-05",
+      "section": "Cap. 17 · Clustering e Quantizzazione",
+      "title": "Vector Quantization e K-means: Voronoi, Errore e Baricentro",
+      "duration_sec": 80.49,
+      "tts_text": "Passiamo all'apprendimento non supervisionato del capitolo diciassette con Vector Quantization e K-means, dove prototipi rappresentano gruppi di dati senza etichette. [pause:0.7] Ogni prototipo w con i genera una cella di Voronoi V con i: tutti i punti x dello spazio più vicini a w con i che a qualsiasi altro prototipo w con j. [pause:0.7] Il prototipo vincitore i stella di x è l'argomento minimo su i della norma quadrata di x meno w con i. [pause:0.7] L'errore discreto E somma sugli l dati con indice i e sui K prototipi con indice j la distanza quadrata tra x con i e w con j, per delta winner di i virgola j, che vale uno solo per il vincitore e zero altrove. [pause:0.7] Per minimizzare E abbiamo due versioni: on-line, dove delta w con i stella è uguale a eta per x con i meno w con i stella, spostando il vincitore verso il dato; e batch, dove azzerando la derivata di E ogni prototipo w con i diventa il baricentro, media esatta dei punti nel suo cluster. [pause:0.7] Nel diagramma a sinistra vediamo le tre celle di Voronoi e la freccia che sposta w uno al baricentro del gruppo. [pause:0.7] Esempio reale: quattro clienti nel cluster uno con spesa dieci, venti, trenta e sessanta euro portano il nuovo baricentro alla media esatta, trenta euro.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 17 · Apprendimento Non Supervisionato</div>\n  <h2 class=\"slide-title\">Vector Quantization e K-means: Voronoi, Errore e Baricentro</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-vor}{V_i=\\{\\x\\in V : \\norm{\\x-\\w_i}\\le\\norm{\\x-\\w_j}\\ \\forall j\\}}\n      \\quad\\Big|\\quad\n      \\htmlId{f-win}{i^*(\\x)=\\arg\\min_i\\norm{\\x-\\w_i}^2} \\\\[3pt]\n      \\htmlId{f-err}{E=\\sum_{i=1}^{l}\\sum_{j=1}^{K}\\norm{\\x_i-\\w_j}^2\\,\\delta_{\\mathit{winner}}(i,j)}\n      \\quad\\Big|\\quad\n      \\htmlId{f-online}{\\Delta\\w_{i^*}=\\eta(\\x_i-\\w_{i^*})} \\;\\;\\text{vs}\\;\\; \\htmlId{f-batch}{\\w_i=\\frac{1}{\\abs{\\mathrm{cluster}_i}}\\sum_{\\x_j\\in\\mathrm{cluster}_i}\\x_j}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Partizione di Voronoi in 3 celle con aggiornamento del baricentro w1\">\n        <defs>\n          <marker id=\"arr-s5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#C0392B\"/>\n          </marker>\n        </defs>\n        <!-- 3 Voronoi Polygons -->\n        <g id=\"svg-voronoi\">\n          <polygon points=\"18,16 218,16 196,124 18,142\" fill=\"#EEF4FC\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/>\n          <polygon points=\"218,16 402,16 402,158 196,124\" fill=\"#FFF7EB\" stroke=\"#D9822B\" stroke-width=\"1.3\"/>\n          <polygon points=\"18,142 196,124 402,158 402,214 18,214\" fill=\"#EEF7EE\" stroke=\"#2E7D32\" stroke-width=\"1.3\"/>\n          <text x=\"34\" y=\"34\" class=\"svg-caption svg-blue\" font-weight=\"700\">Cella V₁</text>\n          <text x=\"348\" y=\"34\" class=\"svg-caption\" style=\"fill:#B34B00\" font-weight=\"700\">Cella V₂</text>\n          <text x=\"34\" y=\"202\" class=\"svg-caption svg-green\" font-weight=\"700\">Cella V₃</text>\n        </g>\n        <!-- Data points -->\n        <g id=\"svg-pts\">\n          <!-- Cluster 1 dots -->\n          <circle cx=\"72\" cy=\"54\" r=\"4\" fill=\"#1F5A9E\"/>\n          <circle cx=\"104\" cy=\"48\" r=\"4\" fill=\"#1F5A9E\"/>\n          <circle cx=\"138\" cy=\"64\" r=\"4\" fill=\"#1F5A9E\"/>\n          <circle cx=\"118\" cy=\"96\" r=\"4\" fill=\"#1F5A9E\"/>\n          <circle cx=\"88\" cy=\"86\" r=\"4\" fill=\"#1F5A9E\"/>\n          <!-- Cluster 2 dots -->\n          <circle cx=\"272\" cy=\"58\" r=\"4\" fill=\"#D9822B\"/>\n          <circle cx=\"316\" cy=\"50\" r=\"4\" fill=\"#D9822B\"/>\n          <circle cx=\"348\" cy=\"86\" r=\"4\" fill=\"#D9822B\"/>\n          <circle cx=\"294\" cy=\"96\" r=\"4\" fill=\"#D9822B\"/>\n          <!-- Cluster 3 dots -->\n          <circle cx=\"164\" cy=\"176\" r=\"4\" fill=\"#2E7D32\"/>\n          <circle cx=\"206\" cy=\"186\" r=\"4\" fill=\"#2E7D32\"/>\n          <circle cx=\"246\" cy=\"172\" r=\"4\" fill=\"#2E7D32\"/>\n          <circle cx=\"220\" cy=\"158\" r=\"4\" fill=\"#2E7D32\"/>\n        </g>\n        <!-- Prototypes + Centroid shift arrow -->\n        <g id=\"svg-centroid\">\n          <!-- Old w1 -->\n          <rect x=\"48\" y=\"102\" width=\"11\" height=\"11\" fill=\"#FFFFFF\" stroke=\"#C0392B\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/>\n          <text x=\"42\" y=\"127\" class=\"svg-legend svg-red\">w₁ old</text>\n          <!-- Arrow to exact centroid (104, 70) -->\n          <line x1=\"60\" y1=\"103\" x2=\"96\" y2=\"76\" stroke=\"#C0392B\" stroke-width=\"2.2\" marker-end=\"url(#arr-s5)\"/>\n          <!-- New w1 -->\n          <rect x=\"98\" y=\"64\" width=\"12\" height=\"12\" fill=\"#C0392B\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/>\n          <text x=\"122\" y=\"75\" class=\"svg-legend svg-red\" font-weight=\"700\">w₁ (media)</text>\n          <!-- w2 -->\n          <rect x=\"302\" y=\"67\" width=\"12\" height=\"12\" fill=\"#B34B00\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/>\n          <text x=\"322\" y=\"77\" class=\"svg-legend\" style=\"fill:#B34B00\" font-weight=\"700\">w₂</text>\n          <!-- w3 -->\n          <rect x=\"203\" y=\"168\" width=\"12\" height=\"12\" fill=\"#2E7D32\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/>\n          <text x=\"223\" y=\"182\" class=\"svg-legend svg-green\" font-weight=\"700\">w₃</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(V_i\\): regione di Voronoi di \\(\\w_i\\), formata dai punti più vicini a \\(\\w_i\\) che a ogni altro prototipo \\(\\w_j\\).</li>\n          <li id=\"p3-2\">In \\(E\\), \\(i=1,\\dots,l\\) scorre i dati \\(\\x_i\\) e \\(j=1,\\dots,K\\) i prototipi \\(\\w_j\\); \\(\\delta_{\\mathit{winner}}(i,j)=1\\) solo per \\(j=i^*(\\x_i)\\).</li>\n          <li id=\"p3-3\">On-line: \\(\\eta\\) avvicina il solo vincitore \\(\\w_{i^*}\\) lungo la differenza \\(\\x_i-\\w_{i^*}\\).</li>\n          <li id=\"p3-4\">Batch: ponendo \\(\\partial E/\\partial\\w_i = 0\\), \\(\\w_i\\) è la media esatta dei \\(\\abs{\\mathrm{cluster}_i}\\) punti assegnati.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Segmentazione spesa clienti</div>\n        <p>Nel cluster 1 ci sono 4 clienti con spesa mensile \\((10, 20, 30, 60)\\) euro: il nuovo baricentro batch è \\((10+20+30+60)/4 = 30\\) euro, l'unico punto dove \\(\\partial E_C/\\partial w = 0\\)!</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Passiamo all'apprendimento non supervisionato del capitolo"
+        },
+        {
+          "at": 11.02,
+          "action": "highlight",
+          "target": "#f-vor",
+          "anchor": "Ogni prototipo w con i genera una cella",
+          "duration": 10.32
+        },
+        {
+          "at": 21.36,
+          "action": "highlight",
+          "target": "#f-win",
+          "anchor": "Il prototipo vincitore i stella di x",
+          "duration": 7.28
+        },
+        {
+          "at": 28.66,
+          "action": "highlight",
+          "target": "#f-err",
+          "anchor": "L'errore discreto E somma sugli l dati",
+          "duration": 12.01
+        },
+        {
+          "at": 40.63,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "che vale uno solo per il vincitore"
+        },
+        {
+          "at": 40.69,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "che vale uno solo per il vincitore",
+          "duration": 3.9
+        },
+        {
+          "at": 44.61,
+          "action": "highlight",
+          "target": "#f-online",
+          "anchor": "Per minimizzare E abbiamo due versioni: on-line",
+          "duration": 8.66
+        },
+        {
+          "at": 53.29,
+          "action": "highlight",
+          "target": "#p3-3",
+          "anchor": "spostando il vincitore verso il dato",
+          "duration": 2.3
+        },
+        {
+          "at": 55.61,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "e batch, dove azzerando la derivata di E",
+          "duration": 2.66
+        },
+        {
+          "at": 58.29,
+          "action": "highlight",
+          "target": "#f-batch",
+          "anchor": "ogni prototipo w con i diventa il baricentro",
+          "duration": 5.6
+        },
+        {
+          "at": 63.85,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel diagramma a sinistra vediamo"
+        },
+        {
+          "at": 63.91,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Nel diagramma a sinistra vediamo",
+          "duration": 1.52
+        },
+        {
+          "at": 65.45,
+          "action": "highlight",
+          "target": "#svg-voronoi",
+          "anchor": "le tre celle di Voronoi",
+          "duration": 1.5
+        },
+        {
+          "at": 66.97,
+          "action": "highlight",
+          "target": "#svg-centroid",
+          "anchor": "e la freccia che sposta w uno",
+          "duration": 3.76
+        },
+        {
+          "at": 70.69,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: quattro clienti nel cluster"
+        },
+        {
+          "at": 70.75,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: quattro clienti nel cluster",
+          "duration": 9.59
+        }
+      ],
+      "audio_file": "audio/scene-05.wav",
+      "subtitle_file": "subtitles/scene-05.json"
+    },
+    {
+      "id": "scene-06",
+      "section": "Cap. 17 · Mappe Auto-Organizzanti",
+      "title": "SOM: BMU, Aggiornamento Cooperativo e Vicinato Gaussiano",
+      "duration_sec": 79.57,
+      "tts_text": "Nel K-means si aggiorna solo il vincitore; nelle Self-Organizing Maps, o SOM, i neuroni stanno su una griglia topologica e cooperano. [pause:0.7] Prima la competizione: dato x, troviamo la Best Matching Unit, i stella di x, il neurone che minimizza la distanza norma di x meno w con i. [pause:0.7] Poi l'aggiornamento cooperativo: w con i al tempo t più uno è uguale a w con i al tempo t, più eta di t, per h con i virgola i stella di t, per x meno w con i al tempo t. [pause:0.7] Il cuore è il vicinato gaussiano h con i virgola i stella di t, esponenziale di meno la norma quadrata di r con i meno r con i stella diviso due sigma quadro di t. [pause:0.7] Attenzione ai due spazi distinti: w con i è il prototipo nello spazio degli input, a sinistra nel disegno, mentre r con i è la coordinata fissa del neurone sulla griglia due D a destra! [pause:0.7] Più un neurone è vicino alla BMU sulla griglia, più h è vicino a uno e più il suo peso segue x. [pause:0.7] Esempio reale: ordinando colori RGB con sigma uguale uno, la BMU ha fattore h uguale uno, il vicino a distanza uno riceve e alla meno zero virgola cinque, circa zero virgola sessantuno, mentre a distanza tre riceve appena zero virgola zero uno.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 17 · Mappe Auto-Organizzanti (SOM)</div>\n  <h2 class=\"slide-title\">SOM: BMU, Aggiornamento Cooperativo e Vicinato Gaussiano</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-bmu}{i^*(\\x)=\\arg\\min_i\\norm{\\x-\\w_i}}\n      \\qquad\\Big|\\qquad\n      \\htmlId{f-som}{\\w_i(t+1)=\\w_i(t)+\\eta(t)\\,h_{i,i^*(\\x)}(t)\\,[\\x-\\w_i(t)]} \\\\[3pt]\n      \\htmlId{f-neigh}{h_{i,i^*}(t)=\\exp\\!\\left(-\\frac{\\norm{\\vv{r}_i-\\vv{r}_{i^*}}^2}{2\\sigma^2(t)}\\right)}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Spazio input con vettori peso w_i e griglia 2D SOM con coordinate r_i e campana gaussiana\">\n        <defs>\n          <marker id=\"arr-s6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#C0392B\"/>\n          </marker>\n          <marker id=\"arr-s6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n        </defs>\n        <!-- Left: Input space -->\n        <g id=\"svg-inspace\">\n          <text x=\"98\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Spazio Input (pesi wᵢ)</text>\n          <rect x=\"16\" y=\"30\" width=\"166\" height=\"158\" rx=\"8\" fill=\"#FAF9F5\" stroke=\"#B5B2A8\" stroke-width=\"1.2\"/>\n          <!-- Input sample x -->\n          <circle cx=\"138\" cy=\"64\" r=\"6\" fill=\"#2E7D32\"/>\n          <text x=\"152\" y=\"68\" class=\"svg-math-sm svg-green\" font-weight=\"700\">x</text>\n          <!-- BMU prototype w_i* pulled strongly -->\n          <circle cx=\"80\" cy=\"108\" r=\"5.5\" fill=\"#C0392B\"/>\n          <text x=\"64\" y=\"124\" class=\"svg-legend svg-red\" font-weight=\"700\">wᵢ* (h=1)</text>\n          <line x1=\"85\" y1=\"104\" x2=\"127\" y2=\"72\" stroke=\"#C0392B\" stroke-width=\"2.4\" marker-end=\"url(#arr-s6-r)\"/>\n          <!-- Neighbor prototype w_i pulled moderately -->\n          <circle cx=\"52\" cy=\"148\" r=\"5\" fill=\"#1F5A9E\"/>\n          <text x=\"48\" y=\"166\" class=\"svg-legend svg-blue\" font-weight=\"600\">wᵢ (h≈0.61)</text>\n          <line x1=\"57\" y1=\"143\" x2=\"88\" y2=\"112\" stroke=\"#1F5A9E\" stroke-width=\"1.9\" stroke-dasharray=\"4 2\" marker-end=\"url(#arr-s6-b)\"/>\n          <text x=\"98\" y=\"208\" text-anchor=\"middle\" class=\"svg-caption\">i prototipi si tirano verso x</text>\n        </g>\n        <line x1=\"198\" y1=\"16\" x2=\"198\" y2=\"218\" stroke=\"#D5D2C8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/>\n        <!-- Right: 2D Neuron Grid r_i + Gaussian neighborhood -->\n        <g id=\"svg-grid\">\n          <text x=\"308\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Griglia Neuroni 2D (coord. rᵢ)</text>\n          <!-- Concentric Gaussian rings centered at (292, 108) -->\n          <circle cx=\"292\" cy=\"108\" r=\"70\" fill=\"rgba(31,90,158,0.06)\" stroke=\"#1F5A9E\" stroke-width=\"1.1\" stroke-dasharray=\"4 3\"/>\n          <circle cx=\"292\" cy=\"108\" r=\"42\" fill=\"rgba(31,90,158,0.14)\" stroke=\"#1F5A9E\" stroke-width=\"1.5\"/>\n          <!-- 4x4 lattice lines -->\n          <line x1=\"224\" y1=\"66\" x2=\"360\" y2=\"66\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <line x1=\"224\" y1=\"108\" x2=\"360\" y2=\"108\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <line x1=\"224\" y1=\"150\" x2=\"360\" y2=\"150\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <line x1=\"248\" y1=\"46\" x2=\"248\" y2=\"170\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <line x1=\"292\" y1=\"46\" x2=\"292\" y2=\"170\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <line x1=\"336\" y1=\"46\" x2=\"336\" y2=\"170\" stroke=\"#B5B2A8\" stroke-width=\"1\"/>\n          <!-- Lattice nodes -->\n          <circle cx=\"248\" cy=\"66\" r=\"5\" class=\"svg-node\"/>\n          <circle cx=\"292\" cy=\"66\" r=\"6\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"1.6\"/>\n          <circle cx=\"336\" cy=\"66\" r=\"5\" class=\"svg-node\"/>\n          <circle cx=\"248\" cy=\"108\" r=\"6\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"1.6\"/>\n          <circle cx=\"292\" cy=\"108\" r=\"8\" fill=\"#C0392B\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/>\n          <circle cx=\"336\" cy=\"108\" r=\"6\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"1.6\"/>\n          <circle cx=\"248\" cy=\"150\" r=\"5\" class=\"svg-node\"/>\n          <circle cx=\"292\" cy=\"150\" r=\"6\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"1.6\"/>\n          <circle cx=\"336\" cy=\"150\" r=\"5\" class=\"svg-node\"/>\n          <text x=\"307\" y=\"102\" class=\"svg-legend svg-red\" font-weight=\"700\">BMU i*</text>\n          <text x=\"352\" y=\"122\" class=\"svg-legend svg-blue\" font-weight=\"600\">rᵢ</text>\n          <text x=\"358\" y=\"54\" class=\"svg-legend svg-blue\">σ(t)</text>\n          <text x=\"308\" y=\"192\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"600\">campana hᵢ,ᵢ*(t): 1 → 0.61 → 0.01</text>\n          <text x=\"308\" y=\"208\" text-anchor=\"middle\" class=\"svg-caption\">preserva la topologia sulla mappa</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(\\w_i\\) vive nello spazio degli input (prototipo); \\(\\vv{r}_i\\) è la coordinata fissa del neurone \\(i\\) sulla griglia 2D!</li>\n          <li id=\"p3-2\">\\(i^*(\\x)\\): Best Matching Unit (BMU), il neurone il cui prototipo \\(\\w_{i^*}\\) è più vicino a \\(\\x\\).</li>\n          <li id=\"p3-3\">\\(h_{i,i^*}(t)\\in(0,1]\\): fattore di cooperazione gaussiano basato sulla distanza topologica \\(\\norm{\\vv{r}_i-\\vv{r}_{i^*}}\\).</li>\n          <li id=\"p3-4\">\\(\\eta(t)\\) e il raggio \\(\\sigma(t)\\) decrescono nel tempo \\(t\\): prima ordine globale, poi rifinitura locale.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Organizzare colori RGB su mappa 2D (σ = 1)</div>\n        <p>La BMU (distanza \\(0\\)) riceve \\(h=1\\); il vicino sulla griglia a distanza \\(1\\) riceve \\(e^{-1/2}\\approx 0.61\\); un neurone lontano a distanza \\(3\\) riceve \\(e^{-9/2}\\approx 0.01\\) (quasi immobile).</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Nel K-means si aggiorna solo il"
+        },
+        {
+          "at": 9.44,
+          "action": "highlight",
+          "target": "#f-bmu",
+          "anchor": "Prima la competizione: dato x, troviamo la Best",
+          "duration": 10.31
+        },
+        {
+          "at": 19.77,
+          "action": "highlight",
+          "target": "#f-som",
+          "anchor": "Poi l'aggiornamento cooperativo: w con i",
+          "duration": 12.88
+        },
+        {
+          "at": 32.67,
+          "action": "highlight",
+          "target": "#f-neigh",
+          "anchor": "Il cuore è il vicinato gaussiano",
+          "duration": 11.98
+        },
+        {
+          "at": 44.61,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Attenzione ai due spazi distinti: w con i"
+        },
+        {
+          "at": 44.67,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Attenzione ai due spazi distinti: w con i",
+          "duration": 5.06
+        },
+        {
+          "at": 49.69,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "a sinistra nel disegno"
+        },
+        {
+          "at": 49.75,
+          "action": "highlight",
+          "target": "#svg-inspace",
+          "anchor": "a sinistra nel disegno",
+          "duration": 1.66
+        },
+        {
+          "at": 51.43,
+          "action": "highlight",
+          "target": "#svg-grid",
+          "anchor": "mentre r con i è la coordinata fissa",
+          "duration": 5.5
+        },
+        {
+          "at": 56.95,
+          "action": "highlight",
+          "target": "#p3-3",
+          "anchor": "Più un neurone è vicino alla BMU",
+          "duration": 6.27
+        },
+        {
+          "at": 63.18,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: ordinando colori RGB con"
+        },
+        {
+          "at": 63.24,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: ordinando colori RGB con",
+          "duration": 16.18
+        }
+      ],
+      "audio_file": "audio/scene-06.wav",
+      "subtitle_file": "subtitles/scene-06.json"
+    },
+    {
+      "id": "scene-07",
+      "section": "Cap. 18 · Sequenze e Alberi",
+      "title": "Reti Ricorrenti (Elman RNN) e Ricorsive su Alberi (RecNN)",
+      "duration_sec": 79.94,
+      "tts_text": "Nel capitolo diciotto affrontiamo sequenze e alberi con le reti ricorrenti di Elman e le reti ricorsive. [pause:0.7] Una singola unità ricorrente calcola h di t uguale f di w trasposto x di t, più w cappuccio per h di t meno uno, più theta, partendo da h di zero uguale zero. [pause:0.7] In forma spazio di stato scriviamo h di t uguale tau di h di t meno uno virgola x di t, e il readout o di t uguale g di h di t virgola x di t. [pause:0.7] Nella rete di Elman questo diventa h di t uguale f di W per x di t, più W cappuccio per h di t meno uno, più il vettore theta. [pause:0.7] Notate i simboli chiave: t è l'istante attuale e t meno uno il ritardo di un passo; W senza cappuccio pesa l'input corrente x di t, mentre W cappuccio pesa lo stato precedente, entrambe condivise nel tempo come nello schema in alto. [pause:0.7] Su un albero sintattico nasce la rete ricorsiva: h di v uguale tau degli stati h dei figli di v e di x di v, calcolati dal basso verso la radice nel disegno sotto. [pause:0.7] Esempio reale: un contatore esatto di bit con w uguale uno, w cappuccio uguale uno e theta uguale zero fa h di t uguale x di t più h di t meno uno; su uno, zero, uno, uno dà stati uno, uno, due e tre.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 18 · Sequenze e Alberi</div>\n  <h2 class=\"slide-title\">Reti Ricorrenti (Elman RNN) e Reti Ricorsive su Alberi (RecNN)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-unit}{h(t)=f(\\w\\T\\x(t)+\\hat w\\,h(t-1)+\\theta),\\;\\;h(0)=0}\n      \\quad\\Big|\\quad\n      \\htmlId{f-ss}{\\h(t)=\\tau(\\h(t-1),\\x(t)),\\;\\;\\vv{o}(t)=g(\\h(t),\\x(t))} \\\\[3pt]\n      \\htmlId{f-elman}{\\text{Elman: }\\h(t)=f(W\\x(t)+\\hat W\\h(t-1)+\\boldsymbol{\\theta})}\n      \\quad\\Big|\\quad\n      \\htmlId{f-rec}{\\text{RecNN: }\\h(v)=\\tau(\\h(\\text{figli di }v),\\x(v))}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"RNN di Elman srotolata nel tempo e albero sintattico RecNN bottom-up\">\n        <defs>\n          <marker id=\"arr-s7-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n          <marker id=\"arr-s7-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#C0392B\"/>\n          </marker>\n          <marker id=\"arr-s7-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#2E7D32\"/>\n          </marker>\n        </defs>\n        <!-- Top: Unrolled Elman RNN -->\n        <g id=\"svg-rnn\">\n          <text x=\"210\" y=\"16\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Elman RNN srotolata nel tempo (W e Ŵ condivise)</text>\n          <!-- 3 state cells -->\n          <rect x=\"46\" y=\"42\" width=\"70\" height=\"32\" rx=\"6\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <text x=\"81\" y=\"62\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">h(t−1)</text>\n          <rect x=\"175\" y=\"42\" width=\"70\" height=\"32\" rx=\"6\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"2\"/>\n          <text x=\"210\" y=\"62\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">h(t)</text>\n          <rect x=\"304\" y=\"42\" width=\"70\" height=\"32\" rx=\"6\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <text x=\"339\" y=\"62\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">h(t+1)</text>\n          <!-- Recurrent arrows with W-hat -->\n          <line x1=\"116\" y1=\"58\" x2=\"171\" y2=\"58\" stroke=\"#C0392B\" stroke-width=\"2.1\" marker-end=\"url(#arr-s7-r)\"/>\n          <text x=\"145\" y=\"51\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">Ŵ</text>\n          <line x1=\"245\" y1=\"58\" x2=\"300\" y2=\"58\" stroke=\"#C0392B\" stroke-width=\"2.1\" marker-end=\"url(#arr-s7-r)\"/>\n          <text x=\"274\" y=\"51\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">Ŵ</text>\n          <!-- Input arrows with W -->\n          <line x1=\"81\" y1=\"100\" x2=\"81\" y2=\"78\" stroke=\"#1F5A9E\" stroke-width=\"1.7\" marker-end=\"url(#arr-s7-b)\"/>\n          <text x=\"81\" y=\"112\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">x(t−1)</text>\n          <text x=\"93\" y=\"92\" class=\"svg-legend svg-blue\">W</text>\n          <line x1=\"210\" y1=\"100\" x2=\"210\" y2=\"78\" stroke=\"#1F5A9E\" stroke-width=\"1.7\" marker-end=\"url(#arr-s7-b)\"/>\n          <text x=\"210\" y=\"112\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">x(t)</text>\n          <text x=\"222\" y=\"92\" class=\"svg-legend svg-blue\">W</text>\n          <line x1=\"339\" y1=\"100\" x2=\"339\" y2=\"78\" stroke=\"#1F5A9E\" stroke-width=\"1.7\" marker-end=\"url(#arr-s7-b)\"/>\n          <text x=\"339\" y=\"112\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">x(t+1)</text>\n          <text x=\"351\" y=\"92\" class=\"svg-legend svg-blue\">W</text>\n        </g>\n        <line x1=\"18\" y1=\"126\" x2=\"402\" y2=\"126\" stroke=\"#D5D2C8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/>\n        <!-- Bottom: Bottom-up syntax tree RecNN -->\n        <g id=\"svg-tree\">\n          <text x=\"210\" y=\"142\" text-anchor=\"middle\" class=\"svg-caption svg-green\" font-weight=\"700\">RecNN su albero: stato h(v) calcolato bottom-up</text>\n          <!-- Edges bottom-up -->\n          <line x1=\"138\" y1=\"184\" x2=\"196\" y2=\"162\" stroke=\"#2E7D32\" stroke-width=\"1.8\" marker-end=\"url(#arr-s7-g)\"/>\n          <line x1=\"282\" y1=\"184\" x2=\"224\" y2=\"162\" stroke=\"#2E7D32\" stroke-width=\"1.8\" marker-end=\"url(#arr-s7-g)\"/>\n          <line x1=\"92\" y1=\"210\" x2=\"124\" y2=\"196\" stroke=\"#2E7D32\" stroke-width=\"1.5\" marker-end=\"url(#arr-s7-g)\"/>\n          <line x1=\"176\" y1=\"210\" x2=\"148\" y2=\"196\" stroke=\"#2E7D32\" stroke-width=\"1.5\" marker-end=\"url(#arr-s7-g)\"/>\n          <!-- Nodes -->\n          <rect x=\"180\" y=\"149\" width=\"60\" height=\"22\" rx=\"11\" fill=\"#E8F5E9\" stroke=\"#2E7D32\" stroke-width=\"1.8\"/>\n          <text x=\"210\" y=\"164\" text-anchor=\"middle\" class=\"svg-legend svg-green\" font-weight=\"700\">h(radice)</text>\n          <rect x=\"108\" y=\"180\" width=\"54\" height=\"20\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#2E7D32\" stroke-width=\"1.5\"/>\n          <text x=\"135\" y=\"194\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">h(v₁)</text>\n          <rect x=\"258\" y=\"180\" width=\"54\" height=\"20\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#2E7D32\" stroke-width=\"1.5\"/>\n          <text x=\"285\" y=\"194\" text-anchor=\"middle\" class=\"svg-legend\" font-weight=\"600\">h(v₂)</text>\n          <circle cx=\"84\" cy=\"215\" r=\"9\" class=\"svg-node\"/>\n          <text x=\"84\" y=\"219\" text-anchor=\"middle\" class=\"svg-legend\">f₁</text>\n          <circle cx=\"184\" cy=\"215\" r=\"9\" class=\"svg-node\"/>\n          <text x=\"184\" y=\"219\" text-anchor=\"middle\" class=\"svg-legend\">f₂</text>\n          <text x=\"352\" y=\"194\" text-anchor=\"middle\" class=\"svg-legend svg-green\">τ(figli, x(v))</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(t\\): istante corrente; \\(t-1\\): passo precedente; \\(\\h(t-1)\\) comprime la storia passata a partire da \\(\\h(0)=\\vv{0}\\).</li>\n          <li id=\"p3-2\">\\(W\\) (senza cappuccio) pesa l'ingresso attuale \\(\\x(t)\\); \\(\\hat W\\) (con cappuccio) pesa lo stato ricorrente \\(\\h(t-1)\\).</li>\n          <li id=\"p3-3\">\\(\\tau\\): funzione di transizione di stato; \\(g\\): readout che produce \\(\\vv{o}(t)\\); \\(\\boldsymbol{\\theta}\\): vettore di bias.</li>\n          <li id=\"p3-4\">In RecNN, il predecessore lineare \\(t-1\\) si generalizza ai <em>figli</em> di \\(v\\) in un albero, risalendo dalle foglie alla radice.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Contatore esatto di bit (f lineare)</div>\n        <p>Con \\(w=1,\\; \\hat w=1,\\; \\theta=0,\\; h(0)=0\\) si ha \\(h(t)=x(t)+h(t-1)\\). Sulla sequenza \\(1, 0, 1, 1\\): \\(h(1)=1,\\; h(2)=1,\\; h(3)=2,\\; h(4)=3\\)!</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Nel capitolo diciotto affrontiamo sequenze e"
+        },
+        {
+          "at": 5.88,
+          "action": "highlight",
+          "target": "#f-unit",
+          "anchor": "Una singola unità ricorrente calcola h",
+          "duration": 11.34
+        },
+        {
+          "at": 17.24,
+          "action": "highlight",
+          "target": "#f-ss",
+          "anchor": "In forma spazio di stato scriviamo",
+          "duration": 10.6
+        },
+        {
+          "at": 27.86,
+          "action": "highlight",
+          "target": "#f-elman",
+          "anchor": "Nella rete di Elman questo diventa",
+          "duration": 9.27
+        },
+        {
+          "at": 37.09,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Notate i simboli chiave: t è"
+        },
+        {
+          "at": 37.15,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Notate i simboli chiave: t è",
+          "duration": 4.8
+        },
+        {
+          "at": 41.97,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "W senza cappuccio pesa l'input corrente",
+          "duration": 5.92
+        },
+        {
+          "at": 47.85,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "entrambe condivise nel tempo come"
+        },
+        {
+          "at": 47.91,
+          "action": "highlight",
+          "target": "#svg-rnn",
+          "anchor": "entrambe condivise nel tempo come",
+          "duration": 3.18
+        },
+        {
+          "at": 51.11,
+          "action": "highlight",
+          "target": "#f-rec",
+          "anchor": "Su un albero sintattico nasce la",
+          "duration": 7.42
+        },
+        {
+          "at": 58.55,
+          "action": "highlight",
+          "target": "#svg-tree",
+          "anchor": "calcolati dal basso verso la radice",
+          "duration": 3.5
+        },
+        {
+          "at": 62.01,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: un contatore esatto di"
+        },
+        {
+          "at": 62.07,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: un contatore esatto di",
+          "duration": 17.72
+        }
+      ],
+      "audio_file": "audio/scene-07.wav",
+      "subtitle_file": "subtitles/scene-07.json"
+    },
+    {
+      "id": "scene-08",
+      "section": "Cap. 19 · Deep Graph Networks",
+      "title": "Message Passing, GCN, GraphConv, NN4G, GraphESN e Readout",
+      "duration_sec": 83,
+      "tts_text": "Nel capitolo diciannove portiamo i modelli direttamente sui grafi con le Deep Graph Networks e il message passing. [pause:0.7] Lo stato h con v allo strato l aggrega, con pesi W allo strato l, l'etichetta x con v, il proprio stato precedente h con v allo strato l meno uno, e gli stati dei vicini u in N di v. [pause:0.7] Chiarissimo ogni simbolo: v è il nodo bersaglio, u scorre i vicini diretti in N di v, e l'apice l conta gli hop di contesto fusi. [pause:0.7] In forma matriciale la GCN fa ReLU di A cappuccio per H allo strato l meno uno per W allo strato l; GraphConv separa lo stato proprio con W uno dai vicini A per H per W due. [pause:0.7] Due alternative chiave: NN4G cresce strato per strato sommando x con v e tutti gli strati precedenti i da uno a l meno uno; GraphESN usa un reservoir fisso, tangente iperbolica di W in per x con v più la somma sui vicini di W cappuccio per h con u. [pause:0.7] Infine il readout globale o di g uguale W out per chi di h di g combina tutti i nodi. [pause:0.7] Nel grafo molecolare a sinistra, per predire la tossicità, il carbonio v fonde i messaggi dei suoi tre atomi legati in N di v, poi il readout chi classifica la molecola.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 19 · Deep Graph Networks (DGN)</div>\n  <h2 class=\"slide-title\">Message Passing, GCN, GraphConv, NN4G, GraphESN e Readout</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:8px 12px;font-size:0.9rem;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-mp}{\\h_v^{(l)}=\\mathrm{AGG}_{W^{(l)}}\\!\\big(\\x_v,\\,\\h_v^{(l-1)},\\,\\{\\h_u^{(l-1)}:u\\in\\mathcal{N}(v)\\}\\big)}\n      \\quad\\Big|\\quad\n      \\htmlId{f-gcn}{\\text{GCN: }\\mathrm{ReLU}(\\hat A H^{(l-1)}W^{(l)})} \\;\\;\\text{vs}\\;\\; \\htmlId{f-gconv}{\\text{GraphConv: }f(H^{(l-1)}W_1^{(l)}+A H^{(l-1)}W_2^{(l)})} \\\\[3pt]\n      \\htmlId{f-nn4g}{\\text{NN4G: }h_v^{(l)}=f\\!\\Big(\\sum_j\\bar w_{lj}x_{v,j}+\\sum_{i=1}^{l-1}\\hat w_{li}\\sum_{u\\in\\mathcal{N}(v)}h_u^{(i)}\\Big)}\n      \\quad\\Big|\\quad\n      \\htmlId{f-gesn}{\\text{GraphESN: }\\tanh\\!\\Big(W_{\\mathit{in}}\\x_v+\\sum_{u\\in\\mathcal{N}(v)}\\hat W\\h_u^{(l-1)}\\Big)} \\;\\;\\&\\;\\; \\htmlId{f-readout}{o(g)=W_{\\mathit{out}}\\chi(\\h(g))}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Grafo molecolare a 5 nodi con message passing dai 3 vicini verso v e readout globale\">\n        <defs>\n          <marker id=\"arr-s8-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1F5A9E\"/>\n          </marker>\n          <marker id=\"arr-s8-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#2E7D32\"/>\n          </marker>\n        </defs>\n        <g id=\"svg-graph\">\n          <text x=\"128\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Message Passing su molecola</text>\n          <!-- Static bonds -->\n          <line x1=\"42\" y1=\"68\" x2=\"104\" y2=\"62\" stroke=\"#9A978E\" stroke-width=\"1.6\"/>\n          <line x1=\"104\" y1=\"62\" x2=\"132\" y2=\"122\" stroke=\"#B5B2A8\" stroke-width=\"1.6\"/>\n          <line x1=\"66\" y1=\"158\" x2=\"132\" y2=\"122\" stroke=\"#B5B2A8\" stroke-width=\"1.6\"/>\n          <line x1=\"198\" y1=\"142\" x2=\"132\" y2=\"122\" stroke=\"#B5B2A8\" stroke-width=\"1.6\"/>\n          <!-- Message arrows from u1, u2, u3 -> v -->\n          <path d=\"M 109 76 Q 116 94 124 106\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s8-b)\"/>\n          <path d=\"M 80 151 Q 102 140 117 131\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s8-b)\"/>\n          <path d=\"M 183 137 Q 164 132 149 127\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"2.1\" marker-end=\"url(#arr-s8-b)\"/>\n          <!-- 2-hop distant node -->\n          <circle cx=\"42\" cy=\"68\" r=\"13\" fill=\"#F3F2EE\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <text x=\"42\" y=\"72\" text-anchor=\"middle\" class=\"svg-legend\" style=\"fill:#1A1A1A\" font-weight=\"700\">w</text>\n          <!-- Neighbors u1, u2, u3 -->\n          <circle cx=\"104\" cy=\"62\" r=\"14\" fill=\"#FFF7EB\" stroke=\"#D9822B\" stroke-width=\"1.8\"/>\n          <text x=\"104\" y=\"66\" text-anchor=\"middle\" class=\"svg-legend\" style=\"fill:#B34B00\" font-weight=\"700\">u₁</text>\n          <circle cx=\"66\" cy=\"158\" r=\"14\" fill=\"#FFF7EB\" stroke=\"#D9822B\" stroke-width=\"1.8\"/>\n          <text x=\"66\" y=\"162\" text-anchor=\"middle\" class=\"svg-legend\" style=\"fill:#B34B00\" font-weight=\"700\">u₂</text>\n          <circle cx=\"198\" cy=\"142\" r=\"14\" fill=\"#FFF7EB\" stroke=\"#D9822B\" stroke-width=\"1.8\"/>\n          <text x=\"198\" y=\"146\" text-anchor=\"middle\" class=\"svg-legend\" style=\"fill:#B34B00\" font-weight=\"700\">u₃</text>\n          <!-- Central atom v -->\n          <circle cx=\"132\" cy=\"122\" r=\"17\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"2.3\"/>\n          <text x=\"132\" y=\"126\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">v (C)</text>\n          <text x=\"128\" y=\"190\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"600\">N(v) = {u₁, u₂, u₃}</text>\n          <text x=\"128\" y=\"206\" text-anchor=\"middle\" class=\"svg-caption\">aggrega i 3 atomi legati</text>\n        </g>\n        <!-- Global Readout -->\n        <g id=\"svg-readout\">\n          <line x1=\"224\" y1=\"118\" x2=\"264\" y2=\"118\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#arr-s8-g)\"/>\n          <rect x=\"268\" y=\"76\" width=\"60\" height=\"84\" rx=\"8\" fill=\"#E8F5E9\" stroke=\"#2E7D32\" stroke-width=\"1.8\"/>\n          <text x=\"298\" y=\"108\" text-anchor=\"middle\" class=\"svg-math svg-green\" font-weight=\"700\">χ</text>\n          <text x=\"298\" y=\"126\" text-anchor=\"middle\" class=\"svg-legend svg-green\">pooling</text>\n          <text x=\"298\" y=\"142\" text-anchor=\"middle\" class=\"svg-legend\">Σ hᵥ⁽ᴸ⁾</text>\n          <line x1=\"328\" y1=\"118\" x2=\"352\" y2=\"118\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#arr-s8-g)\"/>\n          <rect x=\"356\" y=\"88\" width=\"54\" height=\"60\" rx=\"8\" fill=\"#E8F0FA\" stroke=\"#1F5A9E\" stroke-width=\"1.8\"/>\n          <text x=\"383\" y=\"114\" text-anchor=\"middle\" class=\"svg-math-sm svg-blue\" font-weight=\"700\">o(g)</text>\n          <text x=\"383\" y=\"132\" text-anchor=\"middle\" class=\"svg-legend\">tossica?</text>\n          <text x=\"336\" y=\"190\" text-anchor=\"middle\" class=\"svg-legend svg-green\" font-weight=\"600\">Readout globale</text>\n          <text x=\"336\" y=\"206\" text-anchor=\"middle\" class=\"svg-caption\">Wₒᵤₜ · χ(h(g))</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(v\\): nodo bersaglio; \\(u\\in\\mathcal{N}(v)\\): suoi vicini; apice \\((l)\\): strato (raggio in hop del contesto).</li>\n          <li id=\"p3-2\">GCN usa adiacenza normalizzata \\(\\hat A\\); GraphConv separa lo stato proprio (\\(W_1\\)) dai vicini (\\(A\\cdot W_2\\)).</li>\n          <li id=\"p3-3\">NN4G somma tutti gli strati precedenti \\(i\\lt l\\) (costruttiva); GraphESN congela \\(W_{\\mathit{in}},\\hat W\\) casuali.</li>\n          <li id=\"p3-4\">\\(\\chi(\\h(g))\\): pooling permutazione-invariante (somma/media sui nodi), poi \\(W_{\\mathit{out}}\\) produce \\(o(g)\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Predire la tossicità di una molecola</div>\n        <p>L'atomo di carbonio \\(v\\) aggiorna \\(\\h_v^{(l)}\\) sommando le feature dei suoi \\(3\\) atomi legati \\(u\\in\\mathcal{N}(v)\\); dopo \\(L\\) strati, il readout globale \\(\\chi\\) somma gli stati atomici per classificare l'intera molecola.</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Nel capitolo diciannove portiamo i modelli"
+        },
+        {
+          "at": 7.82,
+          "action": "highlight",
+          "target": "#f-mp",
+          "anchor": "Lo stato h con v allo strato l aggrega",
+          "duration": 14.22
+        },
+        {
+          "at": 22,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Chiarissimo ogni simbolo: v è il nodo"
+        },
+        {
+          "at": 22.06,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Chiarissimo ogni simbolo: v è il nodo",
+          "duration": 9
+        },
+        {
+          "at": 31.08,
+          "action": "highlight",
+          "target": "#f-gcn",
+          "anchor": "In forma matriciale la GCN fa",
+          "duration": 7.53
+        },
+        {
+          "at": 38.63,
+          "action": "highlight",
+          "target": "#f-gconv",
+          "anchor": "GraphConv separa lo stato proprio con",
+          "duration": 6.45
+        },
+        {
+          "at": 45.1,
+          "action": "highlight",
+          "target": "#f-nn4g",
+          "anchor": "Due alternative chiave: NN4G cresce",
+          "duration": 9.35
+        },
+        {
+          "at": 54.47,
+          "action": "highlight",
+          "target": "#f-gesn",
+          "anchor": "GraphESN usa un reservoir fisso, tangente",
+          "duration": 10.5
+        },
+        {
+          "at": 64.99,
+          "action": "highlight",
+          "target": "#f-readout",
+          "anchor": "Infine il readout globale o di g uguale",
+          "duration": 7.44
+        },
+        {
+          "at": 72.39,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel grafo molecolare a sinistra"
+        },
+        {
+          "at": 72.45,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Nel grafo molecolare a sinistra",
+          "duration": 1.66
+        },
+        {
+          "at": 74.07,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "per predire la tossicità, il carbonio v"
+        },
+        {
+          "at": 74.13,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "per predire la tossicità, il carbonio v",
+          "duration": 8.72
+        }
+      ],
+      "audio_file": "audio/scene-08.wav",
+      "subtitle_file": "subtitles/scene-08.json"
+    },
+    {
+      "id": "scene-09",
+      "section": "Cap. 19 · Analisi dei Grafi",
+      "title": "Over-Squashing, Energia di Dirichlet, Laplaciano e Kernel",
+      "duration_sec": 94.77,
+      "tts_text": "Chiudiamo l'atlante con gli strumenti teorici del capitolo diciannove che spiegano i limiti delle reti su grafi. [pause:0.7] Primo, l'over-squashing: la sensibilità di h con v allo strato L rispetto all'input x con u di un nodo lontano è limitata dal prodotto per l da uno a L delle norme di W allo strato l, per A alla L elemento u virgola v. [pause:0.7] A alla L elemento u virgola v conta i cammini di lunghezza L tra u e v: quando i messaggi passano attraverso un solo ponte stretto, come nel grafo a farfalla a sinistra, l'informazione si schiaccia mentre il prodotto dei pesi decade. [pause:0.7] Secondo, il Laplaciano L calligrafica uguale D meno A, con D matrice dei gradi, legato all'energia di Dirichlet E di h, somma su v e sui vicini u in N di v della norma quadrata di h con v meno h con u. [pause:0.7] A destra del disegno, E piccola indica stati lisci o omofili fino all'over-smoothing; E grande rivela grafi eterofili con vicini opposti. [pause:0.7] Restano infine i kernel su strutture, k di s virgola s primo uguale prodotto scalare tra phi di s e phi di s primo. [pause:0.7] Esempio reale: in un social network con due comunità unite da un ponte e norma di W pari a zero virgola cinque su quattro salti, la sensibilità crolla a zero virgola cinque alla quarta, cioè zero virgola zero seicentoventicinque, mentre E di h verifica se gli amici condividono la classe.",
+      "slide_html": "<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 19 · Analisi Spettrale e Limiti delle GNN</div>\n  <h2 class=\"slide-title\">Over-Squashing, Energia di Dirichlet, Laplaciano e Kernel</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:9px 14px;\">\n    \\[\\begin{gathered}\n      \\htmlId{f-os}{\\norm{\\frac{\\partial \\h_v^{(L)}}{\\partial \\x_u}} \\le \\prod_{l=1}^{L}\\norm{W^{(l)}}\\cdot (A^{L})_{u,v}}\n      \\qquad\\Big|\\qquad\n      \\htmlId{f-kern}{k(s,s')=\\langle\\phi(s),\\phi(s')\\rangle} \\\\[3pt]\n      \\htmlId{f-lap}{\\mathcal{L}=D-A}\n      \\qquad\\Big|\\qquad\n      \\htmlId{f-dir}{E(\\h)=\\sum_{v}\\sum_{u\\in\\mathcal{N}(v)}\\norm{\\h_v-\\h_u}^{2}}\n    \\end{gathered}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Grafo a farfalla con collo di bottiglia over-squashing e confronto energia di Dirichlet omofilo vs eterofilo\">\n        <!-- Left: Bowtie / Bottleneck -->\n        <g id=\"svg-bowtie\">\n          <text x=\"108\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-red\" font-weight=\"700\">Collo di bottiglia (Over-Squashing)</text>\n          <!-- Left community triangle -->\n          <line x1=\"34\" y1=\"68\" x2=\"34\" y2=\"152\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <line x1=\"34\" y1=\"68\" x2=\"86\" y2=\"110\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <line x1=\"34\" y1=\"152\" x2=\"86\" y2=\"110\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <!-- Narrow red bridge -->\n          <line x1=\"86\" y1=\"110\" x2=\"132\" y2=\"110\" stroke=\"#C0392B\" stroke-width=\"3.2\"/>\n          <text x=\"109\" y=\"99\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">ponte</text>\n          <!-- Right community triangle -->\n          <line x1=\"132\" y1=\"110\" x2=\"184\" y2=\"68\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <line x1=\"132\" y1=\"110\" x2=\"184\" y2=\"152\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <line x1=\"184\" y1=\"68\" x2=\"184\" y2=\"152\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/>\n          <!-- Nodes -->\n          <circle cx=\"34\" cy=\"68\" r=\"10\" fill=\"#D6E6F9\" stroke=\"#1F5A9E\" stroke-width=\"1.9\"/>\n          <text x=\"34\" y=\"72\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"700\">u</text>\n          <circle cx=\"34\" cy=\"152\" r=\"9\" class=\"svg-node\"/>\n          <circle cx=\"86\" cy=\"110\" r=\"9\" fill=\"#FDF2F2\" stroke=\"#C0392B\" stroke-width=\"1.8\"/>\n          <circle cx=\"132\" cy=\"110\" r=\"9\" fill=\"#FDF2F2\" stroke=\"#C0392B\" stroke-width=\"1.8\"/>\n          <circle cx=\"184\" cy=\"68\" r=\"10\" fill=\"#E8F5E9\" stroke=\"#2E7D32\" stroke-width=\"1.9\"/>\n          <text x=\"184\" y=\"72\" text-anchor=\"middle\" class=\"svg-legend svg-green\" font-weight=\"700\">v</text>\n          <circle cx=\"184\" cy=\"152\" r=\"9\" class=\"svg-node\"/>\n          <text x=\"108\" y=\"182\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"600\">segnale u → v schiacciato</text>\n          <text x=\"108\" y=\"200\" text-anchor=\"middle\" class=\"svg-caption\">cammini (Aᴸ)ᵤ,ᵥ su 1 solo arco</text>\n        </g>\n        <line x1=\"214\" y1=\"16\" x2=\"214\" y2=\"218\" stroke=\"#D5D2C8\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/>\n        <!-- Right: Dirichlet energy smooth vs alternating -->\n        <g id=\"svg-dirichlet\">\n          <text x=\"318\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption svg-blue\" font-weight=\"700\">Energia di Dirichlet E(h)</text>\n          <!-- Top: Homophilic / smooth -->\n          <rect x=\"228\" y=\"32\" width=\"180\" height=\"78\" rx=\"7\" fill=\"#EEF4FC\" stroke=\"#1F5A9E\" stroke-width=\"1.2\"/>\n          <line x1=\"256\" y1=\"68\" x2=\"298\" y2=\"68\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <line x1=\"298\" y1=\"68\" x2=\"340\" y2=\"68\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <line x1=\"340\" y1=\"68\" x2=\"382\" y2=\"68\" stroke=\"#1F5A9E\" stroke-width=\"1.7\"/>\n          <circle cx=\"256\" cy=\"68\" r=\"9\" fill=\"#1F5A9E\"/>\n          <circle cx=\"298\" cy=\"68\" r=\"9\" fill=\"#2B6CB0\"/>\n          <circle cx=\"340\" cy=\"68\" r=\"9\" fill=\"#3B82C4\"/>\n          <circle cx=\"382\" cy=\"68\" r=\"9\" fill=\"#2B6CB0\"/>\n          <text x=\"318\" y=\"99\" text-anchor=\"middle\" class=\"svg-legend svg-blue\" font-weight=\"700\">Omofilo / liscio · E(h) piccolo</text>\n          <!-- Bottom: Heterophilic / alternating -->\n          <rect x=\"228\" y=\"122\" width=\"180\" height=\"78\" rx=\"7\" fill=\"#FDF2F2\" stroke=\"#C0392B\" stroke-width=\"1.2\"/>\n          <line x1=\"256\" y1=\"158\" x2=\"298\" y2=\"158\" stroke=\"#6E6E6E\" stroke-width=\"1.7\"/>\n          <line x1=\"298\" y1=\"158\" x2=\"340\" y2=\"158\" stroke=\"#6E6E6E\" stroke-width=\"1.7\"/>\n          <line x1=\"340\" y1=\"158\" x2=\"382\" y2=\"158\" stroke=\"#6E6E6E\" stroke-width=\"1.7\"/>\n          <circle cx=\"256\" cy=\"158\" r=\"9\" fill=\"#1F5A9E\"/>\n          <circle cx=\"298\" cy=\"158\" r=\"9\" fill=\"#C0392B\"/>\n          <circle cx=\"340\" cy=\"158\" r=\"9\" fill=\"#1F5A9E\"/>\n          <circle cx=\"382\" cy=\"158\" r=\"9\" fill=\"#C0392B\"/>\n          <text x=\"318\" y=\"189\" text-anchor=\"middle\" class=\"svg-legend svg-red\" font-weight=\"700\">Eterofilo / alternato · E(h) grande</text>\n          <text x=\"318\" y=\"216\" text-anchor=\"middle\" class=\"svg-caption\">E(h) → 0 indica over-smoothing</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(\\partial\\h_v^{(L)}/\\partial\\x_u\\): Jacobiano che misura l'influenza del nodo lontano \\(u\\) su \\(v\\) dopo \\(L\\) strati.</li>\n          <li id=\"p3-2\">\\((A^L)_{u,v}\\): numero di cammini di lunghezza \\(L\\) da \\(u\\) a \\(v\\); i ponti causano <em>over-squashing</em>.</li>\n          <li id=\"p3-3\">\\(\\mathcal{L}=D-A\\): Laplaciano (\\(D\\) gradi, \\(A\\) adiacenza); \\(E(\\h)\\) pesa le differenze tra vicini (\\(E\\to 0\\): <em>over-smoothing</em>).</li>\n          <li id=\"p3-4\">\\(k(s,s')=\\langle\\phi(s),\\phi(s')\\rangle\\): kernel su strutture (alberi/grafi) via prodotto scalare di feature \\(\\phi\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 13px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Social network con 2 comunità e 1 ponte</div>\n        <p>Con \\(\\norm{W^{(l)}}=0.5\\) su \\(L=4\\) salti, il fattore dei pesi crolla a \\(0.5^{4}=0.0625\\) (info lontana attenuata); intanto \\(E(\\h)\\) verifica se gli amici condividono la stessa etichetta.</p>\n      </div>\n    </div>\n  </div>\n</div>",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Chiudiamo l'atlante con gli strumenti teorici"
+        },
+        {
+          "at": 6.68,
+          "action": "highlight",
+          "target": "#f-os",
+          "anchor": "Primo, l'over-squashing: la sensibilità di h",
+          "duration": 18.07
+        },
+        {
+          "at": 24.71,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "A alla L elemento u virgola v conta"
+        },
+        {
+          "at": 24.77,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "A alla L elemento u virgola v conta",
+          "duration": 5
+        },
+        {
+          "at": 29.73,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "quando i messaggi passano attraverso un solo ponte"
+        },
+        {
+          "at": 29.79,
+          "action": "highlight",
+          "target": "#svg-bowtie",
+          "anchor": "quando i messaggi passano attraverso un solo ponte",
+          "duration": 10.24
+        },
+        {
+          "at": 40.05,
+          "action": "highlight",
+          "target": "#f-lap",
+          "anchor": "Secondo, il Laplaciano L calligrafica uguale",
+          "duration": 6.38
+        },
+        {
+          "at": 46.45,
+          "action": "highlight",
+          "target": "#f-dir",
+          "anchor": "legato all'energia di Dirichlet E di h",
+          "duration": 9.72
+        },
+        {
+          "at": 56.19,
+          "action": "highlight",
+          "target": "#svg-dirichlet",
+          "anchor": "A destra del disegno, E piccola indica",
+          "duration": 10.2
+        },
+        {
+          "at": 66.41,
+          "action": "highlight",
+          "target": "#f-kern",
+          "anchor": "Restano infine i kernel su strutture, k di s",
+          "duration": 9.41
+        },
+        {
+          "at": 75.78,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: in un social network"
+        },
+        {
+          "at": 75.84,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: in un social network",
+          "duration": 18.78
+        }
+      ],
+      "audio_file": "audio/scene-09.wav",
+      "subtitle_file": "subtitles/scene-09.json"
+    }
+  ]
+}

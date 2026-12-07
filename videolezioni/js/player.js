@@ -312,7 +312,7 @@ function configureChapterNextBanner() {
     if (dom.chapterNextLink) dom.chapterNextLink.href = buildLessonSceneUrl(state.nextLesson.id, 0, ASSET_ROOT, IS_CLEAN_PAGE);
   } else if (state.isLastChapter) {
     if (dom.chapterNextKicker) dom.chapterNextKicker.textContent = "Percorso completato ✓";
-    if (dom.chapterNextTitle) dom.chapterNextTitle.textContent = "Hai completato tutti i 20 capitoli!";
+    if (dom.chapterNextTitle) dom.chapterNextTitle.textContent = "Hai completato tutto il corso!";
     if (dom.chapterNextCta) dom.chapterNextCta.textContent = "Torna al catalogo";
     if (dom.chapterNextLink) dom.chapterNextLink.href = CATALOG_HREF;
   }

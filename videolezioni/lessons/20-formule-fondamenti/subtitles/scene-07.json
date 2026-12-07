@@ -1,0 +1,1411 @@
+{
+  "duration": 90.37,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.501,
+      "text": "Quando i dataset sono enormi, invertire matrici non conviene:",
+      "words": [
+        {
+          "text": "Quando",
+          "start": 0.0,
+          "end": 0.22
+        },
+        {
+          "text": "i",
+          "start": 0.24,
+          "end": 0.28
+        },
+        {
+          "text": "dataset",
+          "start": 0.3,
+          "end": 0.8
+        },
+        {
+          "text": "sono",
+          "start": 0.94,
+          "end": 1.14
+        },
+        {
+          "text": "enormi,",
+          "start": 1.2,
+          "end": 1.64
+        },
+        {
+          "text": "invertire",
+          "start": 1.84,
+          "end": 2.301
+        },
+        {
+          "text": "matrici",
+          "start": 2.341,
+          "end": 2.741
+        },
+        {
+          "text": "non",
+          "start": 2.821,
+          "end": 2.941
+        },
+        {
+          "text": "conviene:",
+          "start": 3.001,
+          "end": 3.501
+        }
+      ]
+    },
+    {
+      "start": 3.961,
+      "end": 6.041,
+      "text": "usiamo la discesa del gradiente iterativa.",
+      "words": [
+        {
+          "text": "usiamo",
+          "start": 3.961,
+          "end": 4.261
+        },
+        {
+          "text": "la",
+          "start": 4.301,
+          "end": 4.361
+        },
+        {
+          "text": "discesa",
+          "start": 4.401,
+          "end": 4.761
+        },
+        {
+          "text": "del",
+          "start": 4.801,
+          "end": 4.941
+        },
+        {
+          "text": "gradiente",
+          "start": 5.001,
+          "end": 5.481
+        },
+        {
+          "text": "iterativa.",
+          "start": 5.501,
+          "end": 6.041
+        }
+      ]
+    },
+    {
+      "start": 6.741,
+      "end": 11.643,
+      "text": "Fissiamo la direzione delta w uguale meno nabla E di w e aggiorniamo",
+      "words": [
+        {
+          "text": "Fissiamo",
+          "start": 6.741,
+          "end": 7.082
+        },
+        {
+          "text": "la",
+          "start": 7.142,
+          "end": 7.202
+        },
+        {
+          "text": "direzione",
+          "start": 7.222,
+          "end": 7.702
+        },
+        {
+          "text": "delta",
+          "start": 7.802,
+          "end": 8.062
+        },
+        {
+          "text": "w",
+          "start": 8.482,
+          "end": 8.522
+        },
+        {
+          "text": "uguale",
+          "start": 8.782,
+          "end": 9.122
+        },
+        {
+          "text": "meno",
+          "start": 9.362,
+          "end": 9.642
+        },
+        {
+          "text": "nabla",
+          "start": 9.722,
+          "end": 9.982
+        },
+        {
+          "text": "E",
+          "start": 10.082,
+          "end": 10.122
+        },
+        {
+          "text": "di",
+          "start": 10.162,
+          "end": 10.242
+        },
+        {
+          "text": "w",
+          "start": 10.642,
+          "end": 10.682
+        },
+        {
+          "text": "e",
+          "start": 10.962,
+          "end": 11.002
+        },
+        {
+          "text": "aggiorniamo",
+          "start": 11.062,
+          "end": 11.643
+        }
+      ]
+    },
+    {
+      "start": 12.243,
+      "end": 15.183,
+      "text": "w nuovo uguale w più eta per delta w:",
+      "words": [
+        {
+          "text": "w",
+          "start": 12.243,
+          "end": 12.283
+        },
+        {
+          "text": "nuovo",
+          "start": 12.383,
+          "end": 12.683
+        },
+        {
+          "text": "uguale",
+          "start": 12.703,
+          "end": 12.943
+        },
+        {
+          "text": "w",
+          "start": 13.303,
+          "end": 13.343
+        },
+        {
+          "text": "più",
+          "start": 13.503,
+          "end": 13.623
+        },
+        {
+          "text": "eta",
+          "start": 13.903,
+          "end": 14.163
+        },
+        {
+          "text": "per",
+          "start": 14.323,
+          "end": 14.463
+        },
+        {
+          "text": "delta",
+          "start": 14.523,
+          "end": 14.763
+        },
+        {
+          "text": "w:",
+          "start": 15.143,
+          "end": 15.183
+        }
+      ]
+    },
+    {
+      "start": 15.843,
+      "end": 20.064,
+      "text": "il segno meno inverte la pendenza in discesa, mentre lo scalare positivo eta,",
+      "words": [
+        {
+          "text": "il",
+          "start": 15.843,
+          "end": 15.924
+        },
+        {
+          "text": "segno",
+          "start": 15.964,
+          "end": 16.184
+        },
+        {
+          "text": "meno",
+          "start": 16.244,
+          "end": 16.444
+        },
+        {
+          "text": "inverte",
+          "start": 16.584,
+          "end": 16.924
+        },
+        {
+          "text": "la",
+          "start": 16.964,
+          "end": 17.024
+        },
+        {
+          "text": "pendenza",
+          "start": 17.064,
+          "end": 17.484
+        },
+        {
+          "text": "in",
+          "start": 17.524,
+          "end": 17.584
+        },
+        {
+          "text": "discesa,",
+          "start": 17.604,
+          "end": 18.104
+        },
+        {
+          "text": "mentre",
+          "start": 18.304,
+          "end": 18.604
+        },
+        {
+          "text": "lo",
+          "start": 18.664,
+          "end": 18.724
+        },
+        {
+          "text": "scalare",
+          "start": 18.764,
+          "end": 19.124
+        },
+        {
+          "text": "positivo",
+          "start": 19.164,
+          "end": 19.624
+        },
+        {
+          "text": "eta,",
+          "start": 19.824,
+          "end": 20.064
+        }
+      ]
+    },
+    {
+      "start": 20.304,
+      "end": 23.285,
+      "text": "il learning rate, decide quanto è lungo il passo.",
+      "words": [
+        {
+          "text": "il",
+          "start": 20.304,
+          "end": 20.404
+        },
+        {
+          "text": "learning",
+          "start": 20.465,
+          "end": 20.825
+        },
+        {
+          "text": "rate,",
+          "start": 20.905,
+          "end": 21.245
+        },
+        {
+          "text": "decide",
+          "start": 21.625,
+          "end": 21.945
+        },
+        {
+          "text": "quanto",
+          "start": 22.025,
+          "end": 22.385
+        },
+        {
+          "text": "è",
+          "start": 22.425,
+          "end": 22.465
+        },
+        {
+          "text": "lungo",
+          "start": 22.525,
+          "end": 22.765
+        },
+        {
+          "text": "il",
+          "start": 22.805,
+          "end": 22.865
+        },
+        {
+          "text": "passo.",
+          "start": 22.905,
+          "end": 23.285
+        }
+      ]
+    },
+    {
+      "start": 24.005,
+      "end": 28.406,
+      "text": "Derivando E di w rispetto al peso w con pedice j con la regola della",
+      "words": [
+        {
+          "text": "Derivando",
+          "start": 24.005,
+          "end": 24.445
+        },
+        {
+          "text": "E",
+          "start": 24.605,
+          "end": 24.645
+        },
+        {
+          "text": "di",
+          "start": 24.825,
+          "end": 25.026
+        },
+        {
+          "text": "w",
+          "start": 25.166,
+          "end": 25.206
+        },
+        {
+          "text": "rispetto",
+          "start": 25.306,
+          "end": 25.666
+        },
+        {
+          "text": "al",
+          "start": 25.686,
+          "end": 25.766
+        },
+        {
+          "text": "peso",
+          "start": 25.826,
+          "end": 26.046
+        },
+        {
+          "text": "w",
+          "start": 26.446,
+          "end": 26.486
+        },
+        {
+          "text": "con",
+          "start": 26.666,
+          "end": 26.806
+        },
+        {
+          "text": "pedice",
+          "start": 26.866,
+          "end": 27.206
+        },
+        {
+          "text": "j",
+          "start": 27.326,
+          "end": 27.366
+        },
+        {
+          "text": "con",
+          "start": 27.726,
+          "end": 27.826
+        },
+        {
+          "text": "la",
+          "start": 27.866,
+          "end": 27.906
+        },
+        {
+          "text": "regola",
+          "start": 27.946,
+          "end": 28.206
+        },
+        {
+          "text": "della",
+          "start": 28.246,
+          "end": 28.406
+        }
+      ]
+    },
+    {
+      "start": 28.426,
+      "end": 32.687,
+      "text": "catena, otteniamo meno due per la somma, da p uguale uno a elle,",
+      "words": [
+        {
+          "text": "catena,",
+          "start": 28.426,
+          "end": 28.806
+        },
+        {
+          "text": "otteniamo",
+          "start": 29.266,
+          "end": 29.787
+        },
+        {
+          "text": "meno",
+          "start": 29.947,
+          "end": 30.147
+        },
+        {
+          "text": "due",
+          "start": 30.247,
+          "end": 30.467
+        },
+        {
+          "text": "per",
+          "start": 30.587,
+          "end": 30.727
+        },
+        {
+          "text": "la",
+          "start": 30.807,
+          "end": 30.867
+        },
+        {
+          "text": "somma,",
+          "start": 30.987,
+          "end": 31.367
+        },
+        {
+          "text": "da",
+          "start": 31.447,
+          "end": 31.507
+        },
+        {
+          "text": "p",
+          "start": 31.607,
+          "end": 31.647
+        },
+        {
+          "text": "uguale",
+          "start": 31.687,
+          "end": 31.967
+        },
+        {
+          "text": "uno",
+          "start": 32.047,
+          "end": 32.207
+        },
+        {
+          "text": "a",
+          "start": 32.247,
+          "end": 32.287
+        },
+        {
+          "text": "elle,",
+          "start": 32.387,
+          "end": 32.687
+        }
+      ]
+    },
+    {
+      "start": 32.947,
+      "end": 35.848,
+      "text": "di delta con p per x con p virgola j,",
+      "words": [
+        {
+          "text": "di",
+          "start": 32.947,
+          "end": 33.047
+        },
+        {
+          "text": "delta",
+          "start": 33.187,
+          "end": 33.467
+        },
+        {
+          "text": "con",
+          "start": 33.527,
+          "end": 33.687
+        },
+        {
+          "text": "p",
+          "start": 33.767,
+          "end": 33.807
+        },
+        {
+          "text": "per",
+          "start": 34.168,
+          "end": 34.368
+        },
+        {
+          "text": "x",
+          "start": 34.708,
+          "end": 34.748
+        },
+        {
+          "text": "con",
+          "start": 35.048,
+          "end": 35.208
+        },
+        {
+          "text": "p",
+          "start": 35.288,
+          "end": 35.328
+        },
+        {
+          "text": "virgola",
+          "start": 35.448,
+          "end": 35.748
+        },
+        {
+          "text": "j,",
+          "start": 35.808,
+          "end": 35.848
+        }
+      ]
+    },
+    {
+      "start": 36.508,
+      "end": 40.829,
+      "text": "dove delta con p è l'errore con segno d con p meno x con p",
+      "words": [
+        {
+          "text": "dove",
+          "start": 36.508,
+          "end": 36.688
+        },
+        {
+          "text": "delta",
+          "start": 36.768,
+          "end": 37.008
+        },
+        {
+          "text": "con",
+          "start": 37.048,
+          "end": 37.188
+        },
+        {
+          "text": "p",
+          "start": 37.248,
+          "end": 37.288
+        },
+        {
+          "text": "è",
+          "start": 37.508,
+          "end": 37.548
+        },
+        {
+          "text": "l'errore",
+          "start": 37.588,
+          "end": 38.008
+        },
+        {
+          "text": "con",
+          "start": 38.068,
+          "end": 38.208
+        },
+        {
+          "text": "segno",
+          "start": 38.328,
+          "end": 38.689
+        },
+        {
+          "text": "d",
+          "start": 38.909,
+          "end": 38.949
+        },
+        {
+          "text": "con",
+          "start": 39.069,
+          "end": 39.249
+        },
+        {
+          "text": "p",
+          "start": 39.329,
+          "end": 39.369
+        },
+        {
+          "text": "meno",
+          "start": 39.689,
+          "end": 39.909
+        },
+        {
+          "text": "x",
+          "start": 40.269,
+          "end": 40.309
+        },
+        {
+          "text": "con",
+          "start": 40.569,
+          "end": 40.729
+        },
+        {
+          "text": "p",
+          "start": 40.789,
+          "end": 40.829
+        }
+      ]
+    },
+    {
+      "start": 40.949,
+      "end": 41.989,
+      "text": "trasposto w.",
+      "words": [
+        {
+          "text": "trasposto",
+          "start": 40.949,
+          "end": 41.529
+        },
+        {
+          "text": "w.",
+          "start": 41.949,
+          "end": 41.989
+        }
+      ]
+    },
+    {
+      "start": 42.809,
+      "end": 46.35,
+      "text": "I due segni meno si elidono, generando la regola Delta positiva:",
+      "words": [
+        {
+          "text": "I",
+          "start": 42.809,
+          "end": 42.849
+        },
+        {
+          "text": "due",
+          "start": 42.889,
+          "end": 43.009
+        },
+        {
+          "text": "segni",
+          "start": 43.05,
+          "end": 43.27
+        },
+        {
+          "text": "meno",
+          "start": 43.31,
+          "end": 43.53
+        },
+        {
+          "text": "si",
+          "start": 43.69,
+          "end": 43.75
+        },
+        {
+          "text": "elidono,",
+          "start": 43.81,
+          "end": 44.21
+        },
+        {
+          "text": "generando",
+          "start": 44.51,
+          "end": 44.95
+        },
+        {
+          "text": "la",
+          "start": 44.99,
+          "end": 45.05
+        },
+        {
+          "text": "regola",
+          "start": 45.09,
+          "end": 45.37
+        },
+        {
+          "text": "Delta",
+          "start": 45.47,
+          "end": 45.79
+        },
+        {
+          "text": "positiva:",
+          "start": 45.85,
+          "end": 46.35
+        }
+      ]
+    },
+    {
+      "start": 47.05,
+      "end": 51.491,
+      "text": "in modalità Batch sommiamo due delta con p per x con p virgola j su",
+      "words": [
+        {
+          "text": "in",
+          "start": 47.05,
+          "end": 47.11
+        },
+        {
+          "text": "modalità",
+          "start": 47.15,
+          "end": 47.531
+        },
+        {
+          "text": "Batch",
+          "start": 47.611,
+          "end": 47.911
+        },
+        {
+          "text": "sommiamo",
+          "start": 48.071,
+          "end": 48.451
+        },
+        {
+          "text": "due",
+          "start": 48.651,
+          "end": 48.871
+        },
+        {
+          "text": "delta",
+          "start": 48.991,
+          "end": 49.271
+        },
+        {
+          "text": "con",
+          "start": 49.331,
+          "end": 49.471
+        },
+        {
+          "text": "p",
+          "start": 49.531,
+          "end": 49.571
+        },
+        {
+          "text": "per",
+          "start": 49.771,
+          "end": 49.911
+        },
+        {
+          "text": "x",
+          "start": 50.051,
+          "end": 50.091
+        },
+        {
+          "text": "con",
+          "start": 50.311,
+          "end": 50.471
+        },
+        {
+          "text": "p",
+          "start": 50.511,
+          "end": 50.551
+        },
+        {
+          "text": "virgola",
+          "start": 50.671,
+          "end": 50.991
+        },
+        {
+          "text": "j",
+          "start": 51.051,
+          "end": 51.091
+        },
+        {
+          "text": "su",
+          "start": 51.411,
+          "end": 51.491
+        }
+      ]
+    },
+    {
+      "start": 51.591,
+      "end": 56.613,
+      "text": "tutti gli elle esempi; nella variante stocastica SGD il pedice p su delta con p",
+      "words": [
+        {
+          "text": "tutti",
+          "start": 51.591,
+          "end": 51.851
+        },
+        {
+          "text": "gli",
+          "start": 51.891,
+          "end": 51.991
+        },
+        {
+          "text": "elle",
+          "start": 52.011,
+          "end": 52.192
+        },
+        {
+          "text": "esempi;",
+          "start": 52.272,
+          "end": 52.712
+        },
+        {
+          "text": "nella",
+          "start": 53.032,
+          "end": 53.212
+        },
+        {
+          "text": "variante",
+          "start": 53.232,
+          "end": 53.552
+        },
+        {
+          "text": "stocastica",
+          "start": 53.632,
+          "end": 54.232
+        },
+        {
+          "text": "SGD",
+          "start": 54.492,
+          "end": 54.832
+        },
+        {
+          "text": "il",
+          "start": 55.152,
+          "end": 55.232
+        },
+        {
+          "text": "pedice",
+          "start": 55.292,
+          "end": 55.612
+        },
+        {
+          "text": "p",
+          "start": 55.732,
+          "end": 55.772
+        },
+        {
+          "text": "su",
+          "start": 55.952,
+          "end": 56.032
+        },
+        {
+          "text": "delta",
+          "start": 56.092,
+          "end": 56.312
+        },
+        {
+          "text": "con",
+          "start": 56.372,
+          "end": 56.512
+        },
+        {
+          "text": "p",
+          "start": 56.573,
+          "end": 56.613
+        }
+      ]
+    },
+    {
+      "start": 57.433,
+      "end": 60.433,
+      "text": "w con j aggiorna subito dopo ogni singolo esempio,",
+      "words": [
+        {
+          "text": "w",
+          "start": 57.433,
+          "end": 57.473
+        },
+        {
+          "text": "con",
+          "start": 57.613,
+          "end": 57.793
+        },
+        {
+          "text": "j",
+          "start": 57.873,
+          "end": 57.913
+        },
+        {
+          "text": "aggiorna",
+          "start": 58.313,
+          "end": 58.753
+        },
+        {
+          "text": "subito",
+          "start": 58.893,
+          "end": 59.193
+        },
+        {
+          "text": "dopo",
+          "start": 59.233,
+          "end": 59.393
+        },
+        {
+          "text": "ogni",
+          "start": 59.433,
+          "end": 59.593
+        },
+        {
+          "text": "singolo",
+          "start": 59.673,
+          "end": 59.993
+        },
+        {
+          "text": "esempio,",
+          "start": 60.013,
+          "end": 60.433
+        }
+      ]
+    },
+    {
+      "start": 60.653,
+      "end": 62.154,
+      "text": "più rumoroso ma velocissimo.",
+      "words": [
+        {
+          "text": "più",
+          "start": 60.653,
+          "end": 60.733
+        },
+        {
+          "text": "rumoroso",
+          "start": 60.793,
+          "end": 61.234
+        },
+        {
+          "text": "ma",
+          "start": 61.374,
+          "end": 61.454
+        },
+        {
+          "text": "velocissimo.",
+          "start": 61.514,
+          "end": 62.154
+        }
+      ]
+    },
+    {
+      "start": 62.894,
+      "end": 65.034,
+      "text": "Sulla parabola a sinistra vedete il ruolo di eta:",
+      "words": [
+        {
+          "text": "Sulla",
+          "start": 62.894,
+          "end": 63.074
+        },
+        {
+          "text": "parabola",
+          "start": 63.094,
+          "end": 63.494
+        },
+        {
+          "text": "a",
+          "start": 63.514,
+          "end": 63.554
+        },
+        {
+          "text": "sinistra",
+          "start": 63.554,
+          "end": 63.954
+        },
+        {
+          "text": "vedete",
+          "start": 64.034,
+          "end": 64.294
+        },
+        {
+          "text": "il",
+          "start": 64.334,
+          "end": 64.37400000000001
+        },
+        {
+          "text": "ruolo",
+          "start": 64.394,
+          "end": 64.614
+        },
+        {
+          "text": "di",
+          "start": 64.654,
+          "end": 64.714
+        },
+        {
+          "text": "eta:",
+          "start": 64.814,
+          "end": 65.034
+        }
+      ]
+    },
+    {
+      "start": 65.334,
+      "end": 68.975,
+      "text": "con eta moderato i passi verdi convergono al minimo w asterisco,",
+      "words": [
+        {
+          "text": "con",
+          "start": 65.334,
+          "end": 65.474
+        },
+        {
+          "text": "eta",
+          "start": 65.514,
+          "end": 65.655
+        },
+        {
+          "text": "moderato",
+          "start": 65.695,
+          "end": 66.135
+        },
+        {
+          "text": "i",
+          "start": 66.215,
+          "end": 66.25500000000001
+        },
+        {
+          "text": "passi",
+          "start": 66.275,
+          "end": 66.515
+        },
+        {
+          "text": "verdi",
+          "start": 66.555,
+          "end": 66.795
+        },
+        {
+          "text": "convergono",
+          "start": 66.855,
+          "end": 67.335
+        },
+        {
+          "text": "al",
+          "start": 67.375,
+          "end": 67.455
+        },
+        {
+          "text": "minimo",
+          "start": 67.495,
+          "end": 67.815
+        },
+        {
+          "text": "w",
+          "start": 68.295,
+          "end": 68.33500000000001
+        },
+        {
+          "text": "asterisco,",
+          "start": 68.435,
+          "end": 68.975
+        }
+      ]
+    },
+    {
+      "start": 69.375,
+      "end": 72.616,
+      "text": "con eta troppo grande i salti rossi rimbalzano e divergono.",
+      "words": [
+        {
+          "text": "con",
+          "start": 69.375,
+          "end": 69.475
+        },
+        {
+          "text": "eta",
+          "start": 69.555,
+          "end": 69.695
+        },
+        {
+          "text": "troppo",
+          "start": 69.735,
+          "end": 69.995
+        },
+        {
+          "text": "grande",
+          "start": 70.035,
+          "end": 70.396
+        },
+        {
+          "text": "i",
+          "start": 70.496,
+          "end": 70.536
+        },
+        {
+          "text": "salti",
+          "start": 70.576,
+          "end": 70.816
+        },
+        {
+          "text": "rossi",
+          "start": 70.856,
+          "end": 71.096
+        },
+        {
+          "text": "rimbalzano",
+          "start": 71.156,
+          "end": 71.876
+        },
+        {
+          "text": "e",
+          "start": 71.996,
+          "end": 72.036
+        },
+        {
+          "text": "divergono.",
+          "start": 72.076,
+          "end": 72.616
+        }
+      ]
+    },
+    {
+      "start": 73.276,
+      "end": 78.017,
+      "text": "Esempio reale: su una casa di cinquanta metri quadri con errore delta con p uguale",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 73.276,
+          "end": 73.636
+        },
+        {
+          "text": "reale:",
+          "start": 73.676,
+          "end": 74.016
+        },
+        {
+          "text": "su",
+          "start": 74.456,
+          "end": 74.516
+        },
+        {
+          "text": "una",
+          "start": 74.576,
+          "end": 74.677
+        },
+        {
+          "text": "casa",
+          "start": 74.737,
+          "end": 74.937
+        },
+        {
+          "text": "di",
+          "start": 74.977,
+          "end": 75.037
+        },
+        {
+          "text": "cinquanta",
+          "start": 75.097,
+          "end": 75.537
+        },
+        {
+          "text": "metri",
+          "start": 75.577,
+          "end": 75.777
+        },
+        {
+          "text": "quadri",
+          "start": 75.837,
+          "end": 76.217
+        },
+        {
+          "text": "con",
+          "start": 76.297,
+          "end": 76.437
+        },
+        {
+          "text": "errore",
+          "start": 76.477,
+          "end": 76.757
+        },
+        {
+          "text": "delta",
+          "start": 76.837,
+          "end": 77.077
+        },
+        {
+          "text": "con",
+          "start": 77.137,
+          "end": 77.277
+        },
+        {
+          "text": "p",
+          "start": 77.357,
+          "end": 77.397
+        },
+        {
+          "text": "uguale",
+          "start": 77.697,
+          "end": 78.017
+        }
+      ]
+    },
+    {
+      "start": 78.097,
+      "end": 83.098,
+      "text": "più venti mila euro, assorbendo il fattore due in eta uguale zero virgola zero zero",
+      "words": [
+        {
+          "text": "più",
+          "start": 78.097,
+          "end": 78.257
+        },
+        {
+          "text": "venti",
+          "start": 78.357,
+          "end": 78.617
+        },
+        {
+          "text": "mila",
+          "start": 78.677,
+          "end": 78.837
+        },
+        {
+          "text": "euro,",
+          "start": 78.937,
+          "end": 79.158
+        },
+        {
+          "text": "assorbendo",
+          "start": 79.578,
+          "end": 80.078
+        },
+        {
+          "text": "il",
+          "start": 80.118,
+          "end": 80.178
+        },
+        {
+          "text": "fattore",
+          "start": 80.198,
+          "end": 80.558
+        },
+        {
+          "text": "due",
+          "start": 80.658,
+          "end": 80.858
+        },
+        {
+          "text": "in",
+          "start": 80.938,
+          "end": 81.018
+        },
+        {
+          "text": "eta",
+          "start": 81.098,
+          "end": 81.318
+        },
+        {
+          "text": "uguale",
+          "start": 81.378,
+          "end": 81.658
+        },
+        {
+          "text": "zero",
+          "start": 81.798,
+          "end": 82.038
+        },
+        {
+          "text": "virgola",
+          "start": 82.078,
+          "end": 82.378
+        },
+        {
+          "text": "zero",
+          "start": 82.538,
+          "end": 82.798
+        },
+        {
+          "text": "zero",
+          "start": 82.898,
+          "end": 83.098
+        }
+      ]
+    },
+    {
+      "start": 83.198,
+      "end": 87.859,
+      "text": "zero uno, w uno cresce di zero virgola zero zero zero uno per venti per",
+      "words": [
+        {
+          "text": "zero",
+          "start": 83.198,
+          "end": 83.378
+        },
+        {
+          "text": "uno,",
+          "start": 83.498,
+          "end": 84.179
+        },
+        {
+          "text": "w",
+          "start": 84.419,
+          "end": 84.459
+        },
+        {
+          "text": "uno",
+          "start": 84.459,
+          "end": 84.739
+        },
+        {
+          "text": "cresce",
+          "start": 84.799,
+          "end": 85.139
+        },
+        {
+          "text": "di",
+          "start": 85.179,
+          "end": 85.259
+        },
+        {
+          "text": "zero",
+          "start": 85.379,
+          "end": 85.599
+        },
+        {
+          "text": "virgola",
+          "start": 85.639,
+          "end": 85.959
+        },
+        {
+          "text": "zero",
+          "start": 86.099,
+          "end": 86.319
+        },
+        {
+          "text": "zero",
+          "start": 86.419,
+          "end": 86.599
+        },
+        {
+          "text": "zero",
+          "start": 86.679,
+          "end": 86.839
+        },
+        {
+          "text": "uno",
+          "start": 86.979,
+          "end": 87.119
+        },
+        {
+          "text": "per",
+          "start": 87.179,
+          "end": 87.319
+        },
+        {
+          "text": "venti",
+          "start": 87.399,
+          "end": 87.679
+        },
+        {
+          "text": "per",
+          "start": 87.739,
+          "end": 87.859
+        }
+      ]
+    },
+    {
+      "start": 87.899,
+      "end": 90.12,
+      "text": "cinquanta, cioè più zero virgola uno.",
+      "words": [
+        {
+          "text": "cinquanta,",
+          "start": 87.899,
+          "end": 88.54
+        },
+        {
+          "text": "cioè",
+          "start": 88.68,
+          "end": 88.86
+        },
+        {
+          "text": "più",
+          "start": 89.04,
+          "end": 89.16
+        },
+        {
+          "text": "zero",
+          "start": 89.32,
+          "end": 89.52
+        },
+        {
+          "text": "virgola",
+          "start": 89.56,
+          "end": 89.88
+        },
+        {
+          "text": "uno.",
+          "start": 89.96,
+          "end": 90.12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1318 @@
+{
+  "duration": 101.95,
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 3.441,
+      "text": "Entriamo nel Machine Learning con la matrice dataset X,",
+      "words": [
+        {
+          "text": "Entriamo",
+          "start": 0.06,
+          "end": 0.52
+        },
+        {
+          "text": "nel",
+          "start": 0.58,
+          "end": 0.72
+        },
+        {
+          "text": "Machine",
+          "start": 0.76,
+          "end": 1.14
+        },
+        {
+          "text": "Learning",
+          "start": 1.2,
+          "end": 1.62
+        },
+        {
+          "text": "con",
+          "start": 1.74,
+          "end": 1.86
+        },
+        {
+          "text": "la",
+          "start": 1.9,
+          "end": 1.96
+        },
+        {
+          "text": "matrice",
+          "start": 2.0,
+          "end": 2.44
+        },
+        {
+          "text": "dataset",
+          "start": 2.52,
+          "end": 3.061
+        },
+        {
+          "text": "X,",
+          "start": 3.401,
+          "end": 3.441
+        }
+      ]
+    },
+    {
+      "start": 4.181,
+      "end": 6.941,
+      "text": "le funzioni di perdita e il bias induttivo.",
+      "words": [
+        {
+          "text": "le",
+          "start": 4.181,
+          "end": 4.261
+        },
+        {
+          "text": "funzioni",
+          "start": 4.301,
+          "end": 4.701
+        },
+        {
+          "text": "di",
+          "start": 4.761,
+          "end": 4.821
+        },
+        {
+          "text": "perdita",
+          "start": 4.881,
+          "end": 5.421
+        },
+        {
+          "text": "e",
+          "start": 5.641,
+          "end": 5.681
+        },
+        {
+          "text": "il",
+          "start": 5.721,
+          "end": 5.801
+        },
+        {
+          "text": "bias",
+          "start": 5.841,
+          "end": 6.241
+        },
+        {
+          "text": "induttivo.",
+          "start": 6.381,
+          "end": 6.941
+        }
+      ]
+    },
+    {
+      "start": 7.782,
+      "end": 11.162,
+      "text": "Il dataset è la matrice X di dimensione elle per enne:",
+      "words": [
+        {
+          "text": "Il",
+          "start": 7.782,
+          "end": 7.882
+        },
+        {
+          "text": "dataset",
+          "start": 7.942,
+          "end": 8.482
+        },
+        {
+          "text": "è",
+          "start": 8.642,
+          "end": 8.682
+        },
+        {
+          "text": "la",
+          "start": 8.722,
+          "end": 8.782
+        },
+        {
+          "text": "matrice",
+          "start": 8.822,
+          "end": 9.182
+        },
+        {
+          "text": "X",
+          "start": 9.342,
+          "end": 9.382
+        },
+        {
+          "text": "di",
+          "start": 9.622,
+          "end": 9.682
+        },
+        {
+          "text": "dimensione",
+          "start": 9.742,
+          "end": 10.282
+        },
+        {
+          "text": "elle",
+          "start": 10.442,
+          "end": 10.662
+        },
+        {
+          "text": "per",
+          "start": 10.742,
+          "end": 10.862
+        },
+        {
+          "text": "enne:",
+          "start": 10.922,
+          "end": 11.162
+        }
+      ]
+    },
+    {
+      "start": 11.662,
+      "end": 14.543,
+      "text": "il pedice p da uno a elle indica l'esempio,",
+      "words": [
+        {
+          "text": "il",
+          "start": 11.662,
+          "end": 11.742
+        },
+        {
+          "text": "pedice",
+          "start": 11.782,
+          "end": 12.162
+        },
+        {
+          "text": "p",
+          "start": 12.262,
+          "end": 12.302
+        },
+        {
+          "text": "da",
+          "start": 12.742,
+          "end": 12.803
+        },
+        {
+          "text": "uno",
+          "start": 12.903,
+          "end": 13.063
+        },
+        {
+          "text": "a",
+          "start": 13.123,
+          "end": 13.163
+        },
+        {
+          "text": "elle",
+          "start": 13.183,
+          "end": 13.463
+        },
+        {
+          "text": "indica",
+          "start": 13.643,
+          "end": 13.963
+        },
+        {
+          "text": "l'esempio,",
+          "start": 14.003,
+          "end": 14.543
+        }
+      ]
+    },
+    {
+      "start": 15.003,
+      "end": 20.324,
+      "text": "riga x con p trasposto, mentre il pedice i da uno a enne indica la",
+      "words": [
+        {
+          "text": "riga",
+          "start": 15.003,
+          "end": 15.263
+        },
+        {
+          "text": "x",
+          "start": 15.863,
+          "end": 15.903
+        },
+        {
+          "text": "con",
+          "start": 16.123,
+          "end": 16.283
+        },
+        {
+          "text": "p",
+          "start": 16.363,
+          "end": 16.403
+        },
+        {
+          "text": "trasposto,",
+          "start": 16.543,
+          "end": 17.143
+        },
+        {
+          "text": "mentre",
+          "start": 17.583,
+          "end": 17.863
+        },
+        {
+          "text": "il",
+          "start": 17.904,
+          "end": 17.944
+        },
+        {
+          "text": "pedice",
+          "start": 17.984,
+          "end": 18.364
+        },
+        {
+          "text": "i",
+          "start": 18.564,
+          "end": 18.604
+        },
+        {
+          "text": "da",
+          "start": 18.904,
+          "end": 18.984
+        },
+        {
+          "text": "uno",
+          "start": 19.084,
+          "end": 19.264
+        },
+        {
+          "text": "a",
+          "start": 19.304,
+          "end": 19.344
+        },
+        {
+          "text": "enne",
+          "start": 19.404,
+          "end": 19.664
+        },
+        {
+          "text": "indica",
+          "start": 19.884,
+          "end": 20.224
+        },
+        {
+          "text": "la",
+          "start": 20.264,
+          "end": 20.324
+        }
+      ]
+    },
+    {
+      "start": 20.384,
+      "end": 24.125,
+      "text": "feature, così x con p virgola i è una singola cella,",
+      "words": [
+        {
+          "text": "feature,",
+          "start": 20.384,
+          "end": 20.764
+        },
+        {
+          "text": "così",
+          "start": 21.084,
+          "end": 21.284
+        },
+        {
+          "text": "x",
+          "start": 21.604,
+          "end": 21.644
+        },
+        {
+          "text": "con",
+          "start": 21.944,
+          "end": 22.104
+        },
+        {
+          "text": "p",
+          "start": 22.184,
+          "end": 22.224
+        },
+        {
+          "text": "virgola",
+          "start": 22.504,
+          "end": 22.864
+        },
+        {
+          "text": "i",
+          "start": 22.964,
+          "end": 23.004
+        },
+        {
+          "text": "è",
+          "start": 23.185,
+          "end": 23.225
+        },
+        {
+          "text": "una",
+          "start": 23.265,
+          "end": 23.365
+        },
+        {
+          "text": "singola",
+          "start": 23.425,
+          "end": 23.745
+        },
+        {
+          "text": "cella,",
+          "start": 23.785,
+          "end": 24.125
+        }
+      ]
+    },
+    {
+      "start": 24.765,
+      "end": 26.785,
+      "text": "affiancata dal vettore target d con p.",
+      "words": [
+        {
+          "text": "affiancata",
+          "start": 24.765,
+          "end": 25.245
+        },
+        {
+          "text": "dal",
+          "start": 25.285,
+          "end": 25.405
+        },
+        {
+          "text": "vettore",
+          "start": 25.445,
+          "end": 25.745
+        },
+        {
+          "text": "target",
+          "start": 25.805,
+          "end": 26.185
+        },
+        {
+          "text": "d",
+          "start": 26.325,
+          "end": 26.365
+        },
+        {
+          "text": "con",
+          "start": 26.505,
+          "end": 26.665
+        },
+        {
+          "text": "p.",
+          "start": 26.745,
+          "end": 26.785
+        }
+      ]
+    },
+    {
+      "start": 27.745,
+      "end": 32.326,
+      "text": "L'errore empirico E di w è la media, uno su elle per somma da p",
+      "words": [
+        {
+          "text": "L'errore",
+          "start": 27.745,
+          "end": 28.085
+        },
+        {
+          "text": "empirico",
+          "start": 28.126,
+          "end": 28.626
+        },
+        {
+          "text": "E",
+          "start": 28.866,
+          "end": 28.906
+        },
+        {
+          "text": "di",
+          "start": 29.086,
+          "end": 29.146
+        },
+        {
+          "text": "w",
+          "start": 29.586,
+          "end": 29.626
+        },
+        {
+          "text": "è",
+          "start": 30.006,
+          "end": 30.046
+        },
+        {
+          "text": "la",
+          "start": 30.086,
+          "end": 30.166
+        },
+        {
+          "text": "media,",
+          "start": 30.206,
+          "end": 30.586
+        },
+        {
+          "text": "uno",
+          "start": 30.846,
+          "end": 31.006
+        },
+        {
+          "text": "su",
+          "start": 31.086,
+          "end": 31.166
+        },
+        {
+          "text": "elle",
+          "start": 31.246,
+          "end": 31.486
+        },
+        {
+          "text": "per",
+          "start": 31.606,
+          "end": 31.746
+        },
+        {
+          "text": "somma",
+          "start": 31.826,
+          "end": 32.086
+        },
+        {
+          "text": "da",
+          "start": 32.126,
+          "end": 32.206
+        },
+        {
+          "text": "p",
+          "start": 32.286,
+          "end": 32.326
+        }
+      ]
+    },
+    {
+      "start": 32.546,
+      "end": 38.207,
+      "text": "uguale uno a elle, della perdita L maiuscola tra predizione h con w di x",
+      "words": [
+        {
+          "text": "uguale",
+          "start": 32.546,
+          "end": 32.886
+        },
+        {
+          "text": "uno",
+          "start": 33.046,
+          "end": 33.226
+        },
+        {
+          "text": "a",
+          "start": 33.267,
+          "end": 33.307
+        },
+        {
+          "text": "elle,",
+          "start": 33.367,
+          "end": 33.627
+        },
+        {
+          "text": "della",
+          "start": 34.027,
+          "end": 34.227
+        },
+        {
+          "text": "perdita",
+          "start": 34.267,
+          "end": 34.687
+        },
+        {
+          "text": "L",
+          "start": 35.007,
+          "end": 35.047
+        },
+        {
+          "text": "maiuscola",
+          "start": 35.127,
+          "end": 35.727
+        },
+        {
+          "text": "tra",
+          "start": 35.827,
+          "end": 35.927
+        },
+        {
+          "text": "predizione",
+          "start": 36.007,
+          "end": 36.587
+        },
+        {
+          "text": "h",
+          "start": 36.987,
+          "end": 37.027
+        },
+        {
+          "text": "con",
+          "start": 37.107,
+          "end": 37.247
+        },
+        {
+          "text": "w",
+          "start": 37.607,
+          "end": 37.647
+        },
+        {
+          "text": "di",
+          "start": 37.947,
+          "end": 38.007
+        },
+        {
+          "text": "x",
+          "start": 38.167,
+          "end": 38.207
+        }
+      ]
+    },
+    {
+      "start": 38.327,
+      "end": 40.288,
+      "text": "con p e target d con p.",
+      "words": [
+        {
+          "text": "con",
+          "start": 38.327,
+          "end": 38.468
+        },
+        {
+          "text": "p",
+          "start": 38.548,
+          "end": 38.588
+        },
+        {
+          "text": "e",
+          "start": 39.128,
+          "end": 39.168
+        },
+        {
+          "text": "target",
+          "start": 39.248,
+          "end": 39.628
+        },
+        {
+          "text": "d",
+          "start": 39.828,
+          "end": 39.868
+        },
+        {
+          "text": "con",
+          "start": 39.988,
+          "end": 40.168
+        },
+        {
+          "text": "p.",
+          "start": 40.248,
+          "end": 40.288
+        }
+      ]
+    },
+    {
+      "start": 41.228,
+      "end": 43.428,
+      "text": "La perdita L cambia col compito:",
+      "words": [
+        {
+          "text": "La",
+          "start": 41.228,
+          "end": 41.288
+        },
+        {
+          "text": "perdita",
+          "start": 41.328,
+          "end": 41.728
+        },
+        {
+          "text": "L",
+          "start": 42.108,
+          "end": 42.148
+        },
+        {
+          "text": "cambia",
+          "start": 42.408,
+          "end": 42.668
+        },
+        {
+          "text": "col",
+          "start": 42.728,
+          "end": 42.868
+        },
+        {
+          "text": "compito:",
+          "start": 42.948,
+          "end": 43.428
+        }
+      ]
+    },
+    {
+      "start": 44.069,
+      "end": 48.61,
+      "text": "errore quadratico medio d con p meno predizione al quadrato per regressione;",
+      "words": [
+        {
+          "text": "errore",
+          "start": 44.069,
+          "end": 44.409
+        },
+        {
+          "text": "quadratico",
+          "start": 44.469,
+          "end": 45.009
+        },
+        {
+          "text": "medio",
+          "start": 45.049,
+          "end": 45.389
+        },
+        {
+          "text": "d",
+          "start": 45.729,
+          "end": 45.769
+        },
+        {
+          "text": "con",
+          "start": 45.889,
+          "end": 46.049
+        },
+        {
+          "text": "p",
+          "start": 46.129,
+          "end": 46.169
+        },
+        {
+          "text": "meno",
+          "start": 46.469,
+          "end": 46.669
+        },
+        {
+          "text": "predizione",
+          "start": 46.729,
+          "end": 47.209
+        },
+        {
+          "text": "al",
+          "start": 47.229,
+          "end": 47.309
+        },
+        {
+          "text": "quadrato",
+          "start": 47.349,
+          "end": 47.769
+        },
+        {
+          "text": "per",
+          "start": 47.829,
+          "end": 47.929
+        },
+        {
+          "text": "regressione;",
+          "start": 47.989,
+          "end": 48.61
+        }
+      ]
+    },
+    {
+      "start": 49.17,
+      "end": 51.25,
+      "text": "perdita zero uno per classificazione;",
+      "words": [
+        {
+          "text": "perdita",
+          "start": 49.17,
+          "end": 49.57
+        },
+        {
+          "text": "zero",
+          "start": 49.69,
+          "end": 49.87
+        },
+        {
+          "text": "uno",
+          "start": 49.97,
+          "end": 50.13
+        },
+        {
+          "text": "per",
+          "start": 50.19,
+          "end": 50.29
+        },
+        {
+          "text": "classificazione;",
+          "start": 50.35,
+          "end": 51.25
+        }
+      ]
+    },
+    {
+      "start": 51.97,
+      "end": 54.471,
+      "text": "norma al quadrato dal centroide per clustering;",
+      "words": [
+        {
+          "text": "norma",
+          "start": 51.97,
+          "end": 52.29
+        },
+        {
+          "text": "al",
+          "start": 52.33,
+          "end": 52.37
+        },
+        {
+          "text": "quadrato",
+          "start": 52.41,
+          "end": 52.85
+        },
+        {
+          "text": "dal",
+          "start": 52.91,
+          "end": 53.05
+        },
+        {
+          "text": "centroide",
+          "start": 53.09,
+          "end": 53.65
+        },
+        {
+          "text": "per",
+          "start": 53.691,
+          "end": 53.771
+        },
+        {
+          "text": "clustering;",
+          "start": 53.831,
+          "end": 54.471
+        }
+      ]
+    },
+    {
+      "start": 55.091,
+      "end": 61.552,
+      "text": "meno logaritmo naturale della probabilità per modelli probabilistici, dove il segno meno trasforma probabilità alta",
+      "words": [
+        {
+          "text": "meno",
+          "start": 55.091,
+          "end": 55.311
+        },
+        {
+          "text": "logaritmo",
+          "start": 55.371,
+          "end": 55.851
+        },
+        {
+          "text": "naturale",
+          "start": 55.911,
+          "end": 56.391
+        },
+        {
+          "text": "della",
+          "start": 56.431,
+          "end": 56.611
+        },
+        {
+          "text": "probabilità",
+          "start": 56.651,
+          "end": 57.231
+        },
+        {
+          "text": "per",
+          "start": 57.411,
+          "end": 57.531
+        },
+        {
+          "text": "modelli",
+          "start": 57.571,
+          "end": 57.911
+        },
+        {
+          "text": "probabilistici,",
+          "start": 57.971,
+          "end": 58.792
+        },
+        {
+          "text": "dove",
+          "start": 59.152,
+          "end": 59.312
+        },
+        {
+          "text": "il",
+          "start": 59.332,
+          "end": 59.392
+        },
+        {
+          "text": "segno",
+          "start": 59.432,
+          "end": 59.652
+        },
+        {
+          "text": "meno",
+          "start": 59.692,
+          "end": 59.892
+        },
+        {
+          "text": "trasforma",
+          "start": 59.932,
+          "end": 60.392
+        },
+        {
+          "text": "probabilità",
+          "start": 60.472,
+          "end": 61.032
+        },
+        {
+          "text": "alta",
+          "start": 61.252,
+          "end": 61.552
+        }
+      ]
+    },
+    {
+      "start": 61.712,
+      "end": 62.512,
+      "text": "in costo basso.",
+      "words": [
+        {
+          "text": "in",
+          "start": 61.712,
+          "end": 61.792
+        },
+        {
+          "text": "costo",
+          "start": 61.852,
+          "end": 62.112
+        },
+        {
+          "text": "basso.",
+          "start": 62.152,
+          "end": 62.512
+        }
+      ]
+    },
+    {
+      "start": 63.372,
+      "end": 66.293,
+      "text": "Sulla destra vedete perché serve un bias induttivo:",
+      "words": [
+        {
+          "text": "Sulla",
+          "start": 63.372,
+          "end": 63.572
+        },
+        {
+          "text": "destra",
+          "start": 63.612,
+          "end": 63.953
+        },
+        {
+          "text": "vedete",
+          "start": 64.053,
+          "end": 64.353
+        },
+        {
+          "text": "perché",
+          "start": 64.393,
+          "end": 64.613
+        },
+        {
+          "text": "serve",
+          "start": 64.673,
+          "end": 64.933
+        },
+        {
+          "text": "un",
+          "start": 64.993,
+          "end": 65.073
+        },
+        {
+          "text": "bias",
+          "start": 65.133,
+          "end": 65.553
+        },
+        {
+          "text": "induttivo:",
+          "start": 65.693,
+          "end": 66.293
+        }
+      ]
+    },
+    {
+      "start": 66.933,
+      "end": 72.394,
+      "text": "con enne ingressi binari ci sono due alla enne configurazioni e ben due elevato a",
+      "words": [
+        {
+          "text": "con",
+          "start": 66.933,
+          "end": 67.093
+        },
+        {
+          "text": "enne",
+          "start": 67.293,
+          "end": 67.533
+        },
+        {
+          "text": "ingressi",
+          "start": 67.593,
+          "end": 67.993
+        },
+        {
+          "text": "binari",
+          "start": 68.033,
+          "end": 68.413
+        },
+        {
+          "text": "ci",
+          "start": 68.513,
+          "end": 68.613
+        },
+        {
+          "text": "sono",
+          "start": 68.673,
+          "end": 68.893
+        },
+        {
+          "text": "due",
+          "start": 69.014,
+          "end": 69.214
+        },
+        {
+          "text": "alla",
+          "start": 69.254,
+          "end": 69.434
+        },
+        {
+          "text": "enne",
+          "start": 69.474,
+          "end": 69.654
+        },
+        {
+          "text": "configurazioni",
+          "start": 69.714,
+          "end": 70.594
+        },
+        {
+          "text": "e",
+          "start": 71.014,
+          "end": 71.054
+        },
+        {
+          "text": "ben",
+          "start": 71.094,
+          "end": 71.274
+        },
+        {
+          "text": "due",
+          "start": 71.374,
+          "end": 71.634
+        },
+        {
+          "text": "elevato",
+          "start": 71.794,
+          "end": 72.294
+        },
+        {
+          "text": "a",
+          "start": 72.354,
+          "end": 72.394
+        }
+      ]
+    },
+    {
+      "start": 72.474,
+      "end": 74.715,
+      "text": "due alla enne funzioni booleane libere.",
+      "words": [
+        {
+          "text": "due",
+          "start": 72.474,
+          "end": 72.634
+        },
+        {
+          "text": "alla",
+          "start": 72.674,
+          "end": 72.834
+        },
+        {
+          "text": "enne",
+          "start": 72.934,
+          "end": 73.174
+        },
+        {
+          "text": "funzioni",
+          "start": 73.314,
+          "end": 73.774
+        },
+        {
+          "text": "booleane",
+          "start": 73.834,
+          "end": 74.295
+        },
+        {
+          "text": "libere.",
+          "start": 74.355,
+          "end": 74.715
+        }
+      ]
+    },
+    {
+      "start": 75.475,
+      "end": 79.496,
+      "text": "Limitandoci a congiunzioni, ogni feature ha tre stati, vero,",
+      "words": [
+        {
+          "text": "Limitandoci",
+          "start": 75.475,
+          "end": 76.075
+        },
+        {
+          "text": "a",
+          "start": 76.155,
+          "end": 76.19500000000001
+        },
+        {
+          "text": "congiunzioni,",
+          "start": 76.275,
+          "end": 77.095
+        },
+        {
+          "text": "ogni",
+          "start": 77.375,
+          "end": 77.555
+        },
+        {
+          "text": "feature",
+          "start": 77.635,
+          "end": 77.995
+        },
+        {
+          "text": "ha",
+          "start": 78.055,
+          "end": 78.115
+        },
+        {
+          "text": "tre",
+          "start": 78.195,
+          "end": 78.315
+        },
+        {
+          "text": "stati,",
+          "start": 78.395,
+          "end": 78.775
+        },
+        {
+          "text": "vero,",
+          "start": 79.235,
+          "end": 79.496
+        }
+      ]
+    },
+    {
+      "start": 79.876,
+      "end": 83.936,
+      "text": "falso o ignorato, dando solo tre alla enne più uno ipotesi.",
+      "words": [
+        {
+          "text": "falso",
+          "start": 79.876,
+          "end": 80.256
+        },
+        {
+          "text": "o",
+          "start": 80.556,
+          "end": 80.596
+        },
+        {
+          "text": "ignorato,",
+          "start": 80.656,
+          "end": 81.156
+        },
+        {
+          "text": "dando",
+          "start": 81.556,
+          "end": 81.776
+        },
+        {
+          "text": "solo",
+          "start": 81.856,
+          "end": 82.056
+        },
+        {
+          "text": "tre",
+          "start": 82.176,
+          "end": 82.336
+        },
+        {
+          "text": "alla",
+          "start": 82.496,
+          "end": 82.676
+        },
+        {
+          "text": "enne",
+          "start": 82.776,
+          "end": 82.956
+        },
+        {
+          "text": "più",
+          "start": 83.016,
+          "end": 83.116
+        },
+        {
+          "text": "uno",
+          "start": 83.216,
+          "end": 83.376
+        },
+        {
+          "text": "ipotesi.",
+          "start": 83.456,
+          "end": 83.936
+        }
+      ]
+    },
+    {
+      "start": 84.877,
+      "end": 89.598,
+      "text": "Esempio reale: in un triage medico con quattro sintomi esistono sedici profili;",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 84.877,
+          "end": 85.217
+        },
+        {
+          "text": "reale:",
+          "start": 85.257,
+          "end": 85.597
+        },
+        {
+          "text": "in",
+          "start": 86.017,
+          "end": 86.097
+        },
+        {
+          "text": "un",
+          "start": 86.157,
+          "end": 86.217
+        },
+        {
+          "text": "triage",
+          "start": 86.257,
+          "end": 86.597
+        },
+        {
+          "text": "medico",
+          "start": 86.617,
+          "end": 86.997
+        },
+        {
+          "text": "con",
+          "start": 87.077,
+          "end": 87.197
+        },
+        {
+          "text": "quattro",
+          "start": 87.257,
+          "end": 87.537
+        },
+        {
+          "text": "sintomi",
+          "start": 87.597,
+          "end": 88.017
+        },
+        {
+          "text": "esistono",
+          "start": 88.137,
+          "end": 88.617
+        },
+        {
+          "text": "sedici",
+          "start": 88.757,
+          "end": 89.097
+        },
+        {
+          "text": "profili;",
+          "start": 89.157,
+          "end": 89.598
+        }
+      ]
+    },
+    {
+      "start": 90.118,
+      "end": 97.479,
+      "text": "le regole libere sono sessantacinquemilacinquecentotrentasei, impossibile generalizzare, mentre le congiunzioni scendono a",
+      "words": [
+        {
+          "text": "le",
+          "start": 90.118,
+          "end": 90.178
+        },
+        {
+          "text": "regole",
+          "start": 90.218,
+          "end": 90.498
+        },
+        {
+          "text": "libere",
+          "start": 90.558,
+          "end": 90.858
+        },
+        {
+          "text": "sono",
+          "start": 90.918,
+          "end": 91.118
+        },
+        {
+          "text": "sessantacinquemilacinquecentotrentasei,",
+          "start": 91.238,
+          "end": 93.578
+        },
+        {
+          "text": "impossibile",
+          "start": 93.978,
+          "end": 94.639
+        },
+        {
+          "text": "generalizzare,",
+          "start": 94.699,
+          "end": 95.479
+        },
+        {
+          "text": "mentre",
+          "start": 95.959,
+          "end": 96.199
+        },
+        {
+          "text": "le",
+          "start": 96.259,
+          "end": 96.319
+        },
+        {
+          "text": "congiunzioni",
+          "start": 96.379,
+          "end": 96.959
+        },
+        {
+          "text": "scendono",
+          "start": 97.039,
+          "end": 97.399
+        },
+        {
+          "text": "a",
+          "start": 97.439,
+          "end": 97.479
+        }
+      ]
+    },
+    {
+      "start": 99.339,
+      "end": 101.7,
+      "text": "ottantadue.",
+      "words": [
+        {
+          "text": "ottantadue.",
+          "start": 99.339,
+          "end": 101.7
+        }
+      ]
+    }
+  ]
+}

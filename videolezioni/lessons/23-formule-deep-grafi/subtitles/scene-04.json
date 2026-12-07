@@ -1,0 +1,1310 @@
+{
+  "duration": 91.08,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 7.661,
+      "text": "Nel capitolo sedici scopriamo un'idea sorprendente: nelle reti neurali randomizzate come RVFL ed ELM possiamo",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 0.02,
+          "end": 0.12
+        },
+        {
+          "text": "capitolo",
+          "start": 0.16,
+          "end": 0.58
+        },
+        {
+          "text": "sedici",
+          "start": 0.64,
+          "end": 1.0
+        },
+        {
+          "text": "scopriamo",
+          "start": 1.06,
+          "end": 1.46
+        },
+        {
+          "text": "un'idea",
+          "start": 1.48,
+          "end": 1.82
+        },
+        {
+          "text": "sorprendente:",
+          "start": 1.94,
+          "end": 2.78
+        },
+        {
+          "text": "nelle",
+          "start": 3.06,
+          "end": 3.26
+        },
+        {
+          "text": "reti",
+          "start": 3.3,
+          "end": 3.5
+        },
+        {
+          "text": "neurali",
+          "start": 3.54,
+          "end": 3.94
+        },
+        {
+          "text": "randomizzate",
+          "start": 4.02,
+          "end": 4.721
+        },
+        {
+          "text": "come",
+          "start": 4.781,
+          "end": 4.961
+        },
+        {
+          "text": "RVFL",
+          "start": 5.301,
+          "end": 6.121
+        },
+        {
+          "text": "ed",
+          "start": 6.321,
+          "end": 6.441
+        },
+        {
+          "text": "ELM",
+          "start": 6.481,
+          "end": 6.981
+        },
+        {
+          "text": "possiamo",
+          "start": 7.381,
+          "end": 7.661
+        }
+      ]
+    },
+    {
+      "start": 7.701,
+      "end": 9.501,
+      "text": "evitare del tutto la backpropagation.",
+      "words": [
+        {
+          "text": "evitare",
+          "start": 7.701,
+          "end": 8.001
+        },
+        {
+          "text": "del",
+          "start": 8.041,
+          "end": 8.161
+        },
+        {
+          "text": "tutto",
+          "start": 8.201,
+          "end": 8.461
+        },
+        {
+          "text": "la",
+          "start": 8.521,
+          "end": 8.581
+        },
+        {
+          "text": "backpropagation.",
+          "start": 8.621,
+          "end": 9.501
+        }
+      ]
+    },
+    {
+      "start": 10.261,
+      "end": 13.521,
+      "text": "Il primo strato applica una proiezione non lineare casuale:",
+      "words": [
+        {
+          "text": "Il",
+          "start": 10.261,
+          "end": 10.341
+        },
+        {
+          "text": "primo",
+          "start": 10.381,
+          "end": 10.601
+        },
+        {
+          "text": "strato",
+          "start": 10.661,
+          "end": 10.981
+        },
+        {
+          "text": "applica",
+          "start": 11.041,
+          "end": 11.341
+        },
+        {
+          "text": "una",
+          "start": 11.421,
+          "end": 11.541
+        },
+        {
+          "text": "proiezione",
+          "start": 11.601,
+          "end": 12.161
+        },
+        {
+          "text": "non",
+          "start": 12.281,
+          "end": 12.441
+        },
+        {
+          "text": "lineare",
+          "start": 12.481,
+          "end": 12.921
+        },
+        {
+          "text": "casuale:",
+          "start": 12.961,
+          "end": 13.521
+        }
+      ]
+    },
+    {
+      "start": 14.062,
+      "end": 19.182,
+      "text": "h uguale f di W per x, dove la matrice W di dimensione n h",
+      "words": [
+        {
+          "text": "h",
+          "start": 14.062,
+          "end": 14.102
+        },
+        {
+          "text": "uguale",
+          "start": 14.182,
+          "end": 14.462
+        },
+        {
+          "text": "f",
+          "start": 14.922,
+          "end": 14.962
+        },
+        {
+          "text": "di",
+          "start": 15.102,
+          "end": 15.182
+        },
+        {
+          "text": "W",
+          "start": 15.242,
+          "end": 15.282
+        },
+        {
+          "text": "per",
+          "start": 15.822,
+          "end": 15.962
+        },
+        {
+          "text": "x,",
+          "start": 16.102,
+          "end": 16.142
+        },
+        {
+          "text": "dove",
+          "start": 16.602,
+          "end": 16.762
+        },
+        {
+          "text": "la",
+          "start": 16.782,
+          "end": 16.842
+        },
+        {
+          "text": "matrice",
+          "start": 16.882,
+          "end": 17.282
+        },
+        {
+          "text": "W",
+          "start": 17.362,
+          "end": 17.402
+        },
+        {
+          "text": "di",
+          "start": 17.922,
+          "end": 17.982
+        },
+        {
+          "text": "dimensione",
+          "start": 18.042,
+          "end": 18.542
+        },
+        {
+          "text": "n",
+          "start": 18.862,
+          "end": 18.902
+        },
+        {
+          "text": "h",
+          "start": 19.142,
+          "end": 19.182
+        }
+      ]
+    },
+    {
+      "start": 19.242,
+      "end": 24.563,
+      "text": "per n mappa gli n ingressi in n h unità nascoste e resta congelata dopo",
+      "words": [
+        {
+          "text": "per",
+          "start": 19.242,
+          "end": 19.362
+        },
+        {
+          "text": "n",
+          "start": 19.542,
+          "end": 19.582
+        },
+        {
+          "text": "mappa",
+          "start": 19.982,
+          "end": 20.262
+        },
+        {
+          "text": "gli",
+          "start": 20.322,
+          "end": 20.402
+        },
+        {
+          "text": "n",
+          "start": 20.582,
+          "end": 20.622
+        },
+        {
+          "text": "ingressi",
+          "start": 20.702,
+          "end": 21.202
+        },
+        {
+          "text": "in",
+          "start": 21.362,
+          "end": 21.462
+        },
+        {
+          "text": "n",
+          "start": 21.642,
+          "end": 21.682
+        },
+        {
+          "text": "h",
+          "start": 21.902,
+          "end": 21.942
+        },
+        {
+          "text": "unità",
+          "start": 22.022,
+          "end": 22.262
+        },
+        {
+          "text": "nascoste",
+          "start": 22.342,
+          "end": 22.863
+        },
+        {
+          "text": "e",
+          "start": 23.023,
+          "end": 23.063
+        },
+        {
+          "text": "resta",
+          "start": 23.243,
+          "end": 23.563
+        },
+        {
+          "text": "congelata",
+          "start": 23.663,
+          "end": 24.243
+        },
+        {
+          "text": "dopo",
+          "start": 24.363,
+          "end": 24.563
+        }
+      ]
+    },
+    {
+      "start": 24.603,
+      "end": 25.783,
+      "text": "il campionamento casuale.",
+      "words": [
+        {
+          "text": "il",
+          "start": 24.603,
+          "end": 24.663
+        },
+        {
+          "text": "campionamento",
+          "start": 24.703,
+          "end": 25.243
+        },
+        {
+          "text": "casuale.",
+          "start": 25.303,
+          "end": 25.783
+        }
+      ]
+    },
+    {
+      "start": 26.483,
+      "end": 31.323,
+      "text": "Impilando le risposte di tutti gli l esempi di addestramento costruiamo la matrice H di",
+      "words": [
+        {
+          "text": "Impilando",
+          "start": 26.483,
+          "end": 26.943
+        },
+        {
+          "text": "le",
+          "start": 26.983,
+          "end": 27.043
+        },
+        {
+          "text": "risposte",
+          "start": 27.083,
+          "end": 27.523
+        },
+        {
+          "text": "di",
+          "start": 27.583,
+          "end": 27.643
+        },
+        {
+          "text": "tutti",
+          "start": 27.703,
+          "end": 27.943
+        },
+        {
+          "text": "gli",
+          "start": 27.963,
+          "end": 28.063
+        },
+        {
+          "text": "l",
+          "start": 28.263,
+          "end": 28.303
+        },
+        {
+          "text": "esempi",
+          "start": 28.363,
+          "end": 28.683
+        },
+        {
+          "text": "di",
+          "start": 28.723,
+          "end": 28.783
+        },
+        {
+          "text": "addestramento",
+          "start": 28.823,
+          "end": 29.483
+        },
+        {
+          "text": "costruiamo",
+          "start": 29.763,
+          "end": 30.243
+        },
+        {
+          "text": "la",
+          "start": 30.283,
+          "end": 30.343
+        },
+        {
+          "text": "matrice",
+          "start": 30.363,
+          "end": 30.763
+        },
+        {
+          "text": "H",
+          "start": 31.043,
+          "end": 31.083
+        },
+        {
+          "text": "di",
+          "start": 31.263,
+          "end": 31.323
+        }
+      ]
+    },
+    {
+      "start": 31.383,
+      "end": 36.944,
+      "text": "taglia l per n h, la cui riga p-esima è esattamente f di W per",
+      "words": [
+        {
+          "text": "taglia",
+          "start": 31.383,
+          "end": 31.643
+        },
+        {
+          "text": "l",
+          "start": 31.964,
+          "end": 32.004
+        },
+        {
+          "text": "per",
+          "start": 32.184,
+          "end": 32.324
+        },
+        {
+          "text": "n",
+          "start": 32.484,
+          "end": 32.524
+        },
+        {
+          "text": "h,",
+          "start": 32.844,
+          "end": 32.884
+        },
+        {
+          "text": "la",
+          "start": 33.264,
+          "end": 33.324
+        },
+        {
+          "text": "cui",
+          "start": 33.384,
+          "end": 33.484
+        },
+        {
+          "text": "riga",
+          "start": 33.544,
+          "end": 33.764
+        },
+        {
+          "text": "p-esima",
+          "start": 33.844,
+          "end": 34.344
+        },
+        {
+          "text": "è",
+          "start": 34.504,
+          "end": 34.544
+        },
+        {
+          "text": "esattamente",
+          "start": 34.644,
+          "end": 35.304
+        },
+        {
+          "text": "f",
+          "start": 35.684,
+          "end": 35.724
+        },
+        {
+          "text": "di",
+          "start": 35.944,
+          "end": 36.024
+        },
+        {
+          "text": "W",
+          "start": 36.504,
+          "end": 36.544
+        },
+        {
+          "text": "per",
+          "start": 36.784,
+          "end": 36.944
+        }
+      ]
+    },
+    {
+      "start": 37.244,
+      "end": 38.404,
+      "text": "x con p trasposto.",
+      "words": [
+        {
+          "text": "x",
+          "start": 37.244,
+          "end": 37.284
+        },
+        {
+          "text": "con",
+          "start": 37.424,
+          "end": 37.584
+        },
+        {
+          "text": "p",
+          "start": 37.644,
+          "end": 37.684
+        },
+        {
+          "text": "trasposto.",
+          "start": 37.804,
+          "end": 38.404
+        }
+      ]
+    },
+    {
+      "start": 39.204,
+      "end": 43.645,
+      "text": "A questo punto si addestra soltanto il vettore di readout lineare w out in forma",
+      "words": [
+        {
+          "text": "A",
+          "start": 39.204,
+          "end": 39.244
+        },
+        {
+          "text": "questo",
+          "start": 39.284,
+          "end": 39.484
+        },
+        {
+          "text": "punto",
+          "start": 39.524,
+          "end": 39.824
+        },
+        {
+          "text": "si",
+          "start": 39.884,
+          "end": 39.944
+        },
+        {
+          "text": "addestra",
+          "start": 39.984,
+          "end": 40.304
+        },
+        {
+          "text": "soltanto",
+          "start": 40.364,
+          "end": 40.744
+        },
+        {
+          "text": "il",
+          "start": 40.784,
+          "end": 40.844
+        },
+        {
+          "text": "vettore",
+          "start": 40.884,
+          "end": 41.225
+        },
+        {
+          "text": "di",
+          "start": 41.285,
+          "end": 41.345
+        },
+        {
+          "text": "readout",
+          "start": 41.425,
+          "end": 41.785
+        },
+        {
+          "text": "lineare",
+          "start": 41.885,
+          "end": 42.365
+        },
+        {
+          "text": "w",
+          "start": 42.425,
+          "end": 42.465
+        },
+        {
+          "text": "out",
+          "start": 42.605,
+          "end": 43.145
+        },
+        {
+          "text": "in",
+          "start": 43.305,
+          "end": 43.385
+        },
+        {
+          "text": "forma",
+          "start": 43.425,
+          "end": 43.645
+        }
+      ]
+    },
+    {
+      "start": 43.725,
+      "end": 48.145,
+      "text": "chiusa: direttamente con la pseudoinversa w out uguale H più per d,",
+      "words": [
+        {
+          "text": "chiusa:",
+          "start": 43.725,
+          "end": 44.045
+        },
+        {
+          "text": "direttamente",
+          "start": 44.525,
+          "end": 45.085
+        },
+        {
+          "text": "con",
+          "start": 45.125,
+          "end": 45.205
+        },
+        {
+          "text": "la",
+          "start": 45.245,
+          "end": 45.305
+        },
+        {
+          "text": "pseudoinversa",
+          "start": 45.345,
+          "end": 46.105
+        },
+        {
+          "text": "w",
+          "start": 46.265,
+          "end": 46.305
+        },
+        {
+          "text": "out",
+          "start": 46.445,
+          "end": 46.865
+        },
+        {
+          "text": "uguale",
+          "start": 46.905,
+          "end": 47.205
+        },
+        {
+          "text": "H",
+          "start": 47.565,
+          "end": 47.605
+        },
+        {
+          "text": "più",
+          "start": 47.705,
+          "end": 47.825
+        },
+        {
+          "text": "per",
+          "start": 47.905,
+          "end": 48.045
+        },
+        {
+          "text": "d,",
+          "start": 48.105,
+          "end": 48.145
+        }
+      ]
+    },
+    {
+      "start": 48.625,
+      "end": 54.786,
+      "text": "oppure nella forma regolarizzata Ridge, w out uguale H trasposto H più lambda I tutto",
+      "words": [
+        {
+          "text": "oppure",
+          "start": 48.625,
+          "end": 48.945
+        },
+        {
+          "text": "nella",
+          "start": 48.985,
+          "end": 49.185
+        },
+        {
+          "text": "forma",
+          "start": 49.225,
+          "end": 49.505
+        },
+        {
+          "text": "regolarizzata",
+          "start": 49.645,
+          "end": 50.406
+        },
+        {
+          "text": "Ridge,",
+          "start": 50.506,
+          "end": 50.826
+        },
+        {
+          "text": "w",
+          "start": 51.146,
+          "end": 51.186
+        },
+        {
+          "text": "out",
+          "start": 51.326,
+          "end": 51.786
+        },
+        {
+          "text": "uguale",
+          "start": 51.866,
+          "end": 52.146
+        },
+        {
+          "text": "H",
+          "start": 52.466,
+          "end": 52.506
+        },
+        {
+          "text": "trasposto",
+          "start": 52.566,
+          "end": 53.086
+        },
+        {
+          "text": "H",
+          "start": 53.346,
+          "end": 53.386
+        },
+        {
+          "text": "più",
+          "start": 53.506,
+          "end": 53.626
+        },
+        {
+          "text": "lambda",
+          "start": 53.746,
+          "end": 54.046
+        },
+        {
+          "text": "I",
+          "start": 54.126,
+          "end": 54.166
+        },
+        {
+          "text": "tutto",
+          "start": 54.526,
+          "end": 54.786
+        }
+      ]
+    },
+    {
+      "start": 54.846,
+      "end": 56.746,
+      "text": "invertito per H trasposto d.",
+      "words": [
+        {
+          "text": "invertito",
+          "start": 54.846,
+          "end": 55.386
+        },
+        {
+          "text": "per",
+          "start": 55.506,
+          "end": 55.666
+        },
+        {
+          "text": "H",
+          "start": 56.006,
+          "end": 56.046
+        },
+        {
+          "text": "trasposto",
+          "start": 56.106,
+          "end": 56.626
+        },
+        {
+          "text": "d.",
+          "start": 56.706,
+          "end": 56.746
+        }
+      ]
+    },
+    {
+      "start": 57.706,
+      "end": 62.167,
+      "text": "In inferenza la predizione o di x è un singolo prodotto scalare tra w out",
+      "words": [
+        {
+          "text": "In",
+          "start": 57.706,
+          "end": 57.786
+        },
+        {
+          "text": "inferenza",
+          "start": 57.826,
+          "end": 58.346
+        },
+        {
+          "text": "la",
+          "start": 58.486,
+          "end": 58.566
+        },
+        {
+          "text": "predizione",
+          "start": 58.606,
+          "end": 59.106
+        },
+        {
+          "text": "o",
+          "start": 59.287,
+          "end": 59.327
+        },
+        {
+          "text": "di",
+          "start": 59.387,
+          "end": 59.467
+        },
+        {
+          "text": "x",
+          "start": 59.647,
+          "end": 59.687
+        },
+        {
+          "text": "è",
+          "start": 59.987,
+          "end": 60.027
+        },
+        {
+          "text": "un",
+          "start": 60.087,
+          "end": 60.187
+        },
+        {
+          "text": "singolo",
+          "start": 60.247,
+          "end": 60.607
+        },
+        {
+          "text": "prodotto",
+          "start": 60.627,
+          "end": 60.967
+        },
+        {
+          "text": "scalare",
+          "start": 61.007,
+          "end": 61.387
+        },
+        {
+          "text": "tra",
+          "start": 61.427,
+          "end": 61.527
+        },
+        {
+          "text": "w",
+          "start": 61.627,
+          "end": 61.667
+        },
+        {
+          "text": "out",
+          "start": 61.827,
+          "end": 62.167
+        }
+      ]
+    },
+    {
+      "start": 62.267,
+      "end": 64.367,
+      "text": "trasposto ed f di W per x.",
+      "words": [
+        {
+          "text": "trasposto",
+          "start": 62.267,
+          "end": 62.827
+        },
+        {
+          "text": "ed",
+          "start": 62.967,
+          "end": 63.127
+        },
+        {
+          "text": "f",
+          "start": 63.327,
+          "end": 63.367
+        },
+        {
+          "text": "di",
+          "start": 63.467,
+          "end": 63.547
+        },
+        {
+          "text": "W",
+          "start": 63.907,
+          "end": 63.947
+        },
+        {
+          "text": "per",
+          "start": 64.067,
+          "end": 64.187
+        },
+        {
+          "text": "x.",
+          "start": 64.327,
+          "end": 64.367
+        }
+      ]
+    },
+    {
+      "start": 65.347,
+      "end": 69.548,
+      "text": "Nel diagramma a blocchi a sinistra il lucchetto su W ricorda che lo strato nascosto",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 65.347,
+          "end": 65.487
+        },
+        {
+          "text": "diagramma",
+          "start": 65.527,
+          "end": 65.927
+        },
+        {
+          "text": "a",
+          "start": 65.947,
+          "end": 65.98700000000001
+        },
+        {
+          "text": "blocchi",
+          "start": 65.987,
+          "end": 66.227
+        },
+        {
+          "text": "a",
+          "start": 66.247,
+          "end": 66.287
+        },
+        {
+          "text": "sinistra",
+          "start": 66.347,
+          "end": 66.767
+        },
+        {
+          "text": "il",
+          "start": 66.967,
+          "end": 67.047
+        },
+        {
+          "text": "lucchetto",
+          "start": 67.067,
+          "end": 67.427
+        },
+        {
+          "text": "su",
+          "start": 67.487,
+          "end": 67.547
+        },
+        {
+          "text": "W",
+          "start": 67.627,
+          "end": 67.667
+        },
+        {
+          "text": "ricorda",
+          "start": 68.187,
+          "end": 68.568
+        },
+        {
+          "text": "che",
+          "start": 68.628,
+          "end": 68.688
+        },
+        {
+          "text": "lo",
+          "start": 68.728,
+          "end": 68.788
+        },
+        {
+          "text": "strato",
+          "start": 68.848,
+          "end": 69.108
+        },
+        {
+          "text": "nascosto",
+          "start": 69.148,
+          "end": 69.548
+        }
+      ]
+    },
+    {
+      "start": 69.608,
+      "end": 74.648,
+      "text": "è fisso, mentre la sola freccia blu sul readout risolve il sistema lineare Ridge.",
+      "words": [
+        {
+          "text": "è",
+          "start": 69.608,
+          "end": 69.64800000000001
+        },
+        {
+          "text": "fisso,",
+          "start": 69.728,
+          "end": 70.088
+        },
+        {
+          "text": "mentre",
+          "start": 70.448,
+          "end": 70.708
+        },
+        {
+          "text": "la",
+          "start": 70.828,
+          "end": 70.888
+        },
+        {
+          "text": "sola",
+          "start": 70.988,
+          "end": 71.208
+        },
+        {
+          "text": "freccia",
+          "start": 71.268,
+          "end": 71.588
+        },
+        {
+          "text": "blu",
+          "start": 71.668,
+          "end": 71.788
+        },
+        {
+          "text": "sul",
+          "start": 71.908,
+          "end": 72.048
+        },
+        {
+          "text": "readout",
+          "start": 72.108,
+          "end": 72.548
+        },
+        {
+          "text": "risolve",
+          "start": 72.928,
+          "end": 73.288
+        },
+        {
+          "text": "il",
+          "start": 73.328,
+          "end": 73.408
+        },
+        {
+          "text": "sistema",
+          "start": 73.468,
+          "end": 73.848
+        },
+        {
+          "text": "lineare",
+          "start": 73.908,
+          "end": 74.288
+        },
+        {
+          "text": "Ridge.",
+          "start": 74.368,
+          "end": 74.648
+        }
+      ]
+    },
+    {
+      "start": 75.508,
+      "end": 81.469,
+      "text": "Esempio reale: su un sensore industriale IoT di vibrazioni con cinquecento campioni e cinquanta unità",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 75.508,
+          "end": 75.888
+        },
+        {
+          "text": "reale:",
+          "start": 75.928,
+          "end": 76.268
+        },
+        {
+          "text": "su",
+          "start": 76.828,
+          "end": 76.86800000000001
+        },
+        {
+          "text": "un",
+          "start": 76.908,
+          "end": 76.988
+        },
+        {
+          "text": "sensore",
+          "start": 77.008,
+          "end": 77.348
+        },
+        {
+          "text": "industriale",
+          "start": 77.388,
+          "end": 77.909
+        },
+        {
+          "text": "IoT",
+          "start": 78.049,
+          "end": 78.269
+        },
+        {
+          "text": "di",
+          "start": 78.389,
+          "end": 78.449
+        },
+        {
+          "text": "vibrazioni",
+          "start": 78.509,
+          "end": 79.089
+        },
+        {
+          "text": "con",
+          "start": 79.149,
+          "end": 79.289
+        },
+        {
+          "text": "cinquecento",
+          "start": 79.369,
+          "end": 79.949
+        },
+        {
+          "text": "campioni",
+          "start": 79.989,
+          "end": 80.489
+        },
+        {
+          "text": "e",
+          "start": 80.629,
+          "end": 80.66900000000001
+        },
+        {
+          "text": "cinquanta",
+          "start": 80.749,
+          "end": 81.209
+        },
+        {
+          "text": "unità",
+          "start": 81.269,
+          "end": 81.469
+        }
+      ]
+    },
+    {
+      "start": 81.549,
+      "end": 87.45,
+      "text": "nascoste casuali, la matrice H trasposto H più lambda I è appena cinquanta per cinquanta",
+      "words": [
+        {
+          "text": "nascoste",
+          "start": 81.549,
+          "end": 81.989
+        },
+        {
+          "text": "casuali,",
+          "start": 82.049,
+          "end": 82.549
+        },
+        {
+          "text": "la",
+          "start": 82.969,
+          "end": 83.029
+        },
+        {
+          "text": "matrice",
+          "start": 83.069,
+          "end": 83.409
+        },
+        {
+          "text": "H",
+          "start": 83.589,
+          "end": 83.629
+        },
+        {
+          "text": "trasposto",
+          "start": 83.709,
+          "end": 84.229
+        },
+        {
+          "text": "H",
+          "start": 84.489,
+          "end": 84.52900000000001
+        },
+        {
+          "text": "più",
+          "start": 84.669,
+          "end": 84.809
+        },
+        {
+          "text": "lambda",
+          "start": 84.929,
+          "end": 85.209
+        },
+        {
+          "text": "I",
+          "start": 85.309,
+          "end": 85.349
+        },
+        {
+          "text": "è",
+          "start": 85.709,
+          "end": 85.74900000000001
+        },
+        {
+          "text": "appena",
+          "start": 85.809,
+          "end": 86.069
+        },
+        {
+          "text": "cinquanta",
+          "start": 86.189,
+          "end": 86.69
+        },
+        {
+          "text": "per",
+          "start": 86.73,
+          "end": 86.85
+        },
+        {
+          "text": "cinquanta",
+          "start": 86.91,
+          "end": 87.45
+        }
+      ]
+    },
+    {
+      "start": 87.73,
+      "end": 90.83,
+      "text": "e si risolve in millisecondi su un piccolo microcontrollore.",
+      "words": [
+        {
+          "text": "e",
+          "start": 87.73,
+          "end": 87.77000000000001
+        },
+        {
+          "text": "si",
+          "start": 87.83,
+          "end": 87.91
+        },
+        {
+          "text": "risolve",
+          "start": 87.95,
+          "end": 88.29
+        },
+        {
+          "text": "in",
+          "start": 88.33,
+          "end": 88.39
+        },
+        {
+          "text": "millisecondi",
+          "start": 88.45,
+          "end": 89.19
+        },
+        {
+          "text": "su",
+          "start": 89.33,
+          "end": 89.39
+        },
+        {
+          "text": "un",
+          "start": 89.45,
+          "end": 89.51
+        },
+        {
+          "text": "piccolo",
+          "start": 89.57,
+          "end": 89.93
+        },
+        {
+          "text": "microcontrollore.",
+          "start": 89.97,
+          "end": 90.83
+        }
+      ]
+    }
+  ]
+}

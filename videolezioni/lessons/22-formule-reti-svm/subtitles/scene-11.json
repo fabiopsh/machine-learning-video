@@ -1,0 +1,1302 @@
+{
+  "duration": 78.97,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 5.321,
+      "text": "Chiudiamo l'episodio estendendo le SVM alla regressione con la Support Vector Regression,",
+      "words": [
+        {
+          "text": "Chiudiamo",
+          "start": 0.02,
+          "end": 0.4
+        },
+        {
+          "text": "l'episodio",
+          "start": 0.44,
+          "end": 0.96
+        },
+        {
+          "text": "estendendo",
+          "start": 1.06,
+          "end": 1.6
+        },
+        {
+          "text": "le",
+          "start": 1.64,
+          "end": 1.72
+        },
+        {
+          "text": "SVM",
+          "start": 1.72,
+          "end": 2.361
+        },
+        {
+          "text": "alla",
+          "start": 2.521,
+          "end": 2.681
+        },
+        {
+          "text": "regressione",
+          "start": 2.741,
+          "end": 3.421
+        },
+        {
+          "text": "con",
+          "start": 3.541,
+          "end": 3.681
+        },
+        {
+          "text": "la",
+          "start": 3.721,
+          "end": 3.781
+        },
+        {
+          "text": "Support",
+          "start": 3.861,
+          "end": 4.301
+        },
+        {
+          "text": "Vector",
+          "start": 4.401,
+          "end": 4.741
+        },
+        {
+          "text": "Regression,",
+          "start": 4.821,
+          "end": 5.321
+        }
+      ]
+    },
+    {
+      "start": 5.441,
+      "end": 6.262,
+      "text": "o SVR.",
+      "words": [
+        {
+          "text": "o",
+          "start": 5.441,
+          "end": 5.481
+        },
+        {
+          "text": "SVR.",
+          "start": 5.781,
+          "end": 6.262
+        }
+      ]
+    },
+    {
+      "start": 6.782,
+      "end": 12.783,
+      "text": "Per mantenere la sparsità usiamo la loss epsilon-insensitive: L con epsilon vale il massimo tra",
+      "words": [
+        {
+          "text": "Per",
+          "start": 6.782,
+          "end": 6.902
+        },
+        {
+          "text": "mantenere",
+          "start": 6.942,
+          "end": 7.362
+        },
+        {
+          "text": "la",
+          "start": 7.422,
+          "end": 7.482
+        },
+        {
+          "text": "sparsità",
+          "start": 7.542,
+          "end": 8.042
+        },
+        {
+          "text": "usiamo",
+          "start": 8.202,
+          "end": 8.462
+        },
+        {
+          "text": "la",
+          "start": 8.502,
+          "end": 8.562
+        },
+        {
+          "text": "loss",
+          "start": 8.602,
+          "end": 8.802
+        },
+        {
+          "text": "epsilon-insensitive:",
+          "start": 9.002,
+          "end": 11.063
+        },
+        {
+          "text": "L",
+          "start": 11.163,
+          "end": 11.203
+        },
+        {
+          "text": "con",
+          "start": 11.283,
+          "end": 11.423
+        },
+        {
+          "text": "epsilon",
+          "start": 11.463,
+          "end": 11.843
+        },
+        {
+          "text": "vale",
+          "start": 11.903,
+          "end": 12.103
+        },
+        {
+          "text": "il",
+          "start": 12.143,
+          "end": 12.203
+        },
+        {
+          "text": "massimo",
+          "start": 12.243,
+          "end": 12.623
+        },
+        {
+          "text": "tra",
+          "start": 12.683,
+          "end": 12.783
+        }
+      ]
+    },
+    {
+      "start": 12.903,
+      "end": 16.464,
+      "text": "zero e valore assoluto di d meno h di x meno epsilon.",
+      "words": [
+        {
+          "text": "zero",
+          "start": 12.903,
+          "end": 13.163
+        },
+        {
+          "text": "e",
+          "start": 13.223,
+          "end": 13.263
+        },
+        {
+          "text": "valore",
+          "start": 13.323,
+          "end": 13.603
+        },
+        {
+          "text": "assoluto",
+          "start": 13.643,
+          "end": 14.104
+        },
+        {
+          "text": "di",
+          "start": 14.164,
+          "end": 14.244
+        },
+        {
+          "text": "d",
+          "start": 14.324,
+          "end": 14.364
+        },
+        {
+          "text": "meno",
+          "start": 14.644,
+          "end": 14.864
+        },
+        {
+          "text": "h",
+          "start": 15.104,
+          "end": 15.144
+        },
+        {
+          "text": "di",
+          "start": 15.224,
+          "end": 15.364
+        },
+        {
+          "text": "x",
+          "start": 15.444,
+          "end": 15.484
+        },
+        {
+          "text": "meno",
+          "start": 15.744,
+          "end": 15.944
+        },
+        {
+          "text": "epsilon.",
+          "start": 16.024,
+          "end": 16.464
+        }
+      ]
+    },
+    {
+      "start": 17.164,
+      "end": 21.225,
+      "text": "Nel grafico nasce attorno a h di x un tubo più o meno epsilon:",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 17.164,
+          "end": 17.304
+        },
+        {
+          "text": "grafico",
+          "start": 17.344,
+          "end": 17.785
+        },
+        {
+          "text": "nasce",
+          "start": 17.925,
+          "end": 18.185
+        },
+        {
+          "text": "attorno",
+          "start": 18.225,
+          "end": 18.605
+        },
+        {
+          "text": "a",
+          "start": 18.685,
+          "end": 18.725
+        },
+        {
+          "text": "h",
+          "start": 18.925,
+          "end": 18.965
+        },
+        {
+          "text": "di",
+          "start": 19.025,
+          "end": 19.185
+        },
+        {
+          "text": "x",
+          "start": 19.245,
+          "end": 19.285
+        },
+        {
+          "text": "un",
+          "start": 19.545,
+          "end": 19.665
+        },
+        {
+          "text": "tubo",
+          "start": 19.745,
+          "end": 19.985
+        },
+        {
+          "text": "più",
+          "start": 20.125,
+          "end": 20.265
+        },
+        {
+          "text": "o",
+          "start": 20.385,
+          "end": 20.425
+        },
+        {
+          "text": "meno",
+          "start": 20.525,
+          "end": 20.725
+        },
+        {
+          "text": "epsilon:",
+          "start": 20.805,
+          "end": 21.225
+        }
+      ]
+    },
+    {
+      "start": 21.645,
+      "end": 23.586,
+      "text": "ogni punto blu dentro il tubo paga zero!",
+      "words": [
+        {
+          "text": "ogni",
+          "start": 21.645,
+          "end": 21.826
+        },
+        {
+          "text": "punto",
+          "start": 21.866,
+          "end": 22.106
+        },
+        {
+          "text": "blu",
+          "start": 22.146,
+          "end": 22.266
+        },
+        {
+          "text": "dentro",
+          "start": 22.326,
+          "end": 22.586
+        },
+        {
+          "text": "il",
+          "start": 22.626,
+          "end": 22.686
+        },
+        {
+          "text": "tubo",
+          "start": 22.726,
+          "end": 22.926
+        },
+        {
+          "text": "paga",
+          "start": 22.986,
+          "end": 23.206
+        },
+        {
+          "text": "zero!",
+          "start": 23.326,
+          "end": 23.586
+        }
+      ]
+    },
+    {
+      "start": 24.186,
+      "end": 27.387,
+      "text": "I punti rossi esterni richiedono doppie slack non negative:",
+      "words": [
+        {
+          "text": "I",
+          "start": 24.186,
+          "end": 24.226
+        },
+        {
+          "text": "punti",
+          "start": 24.266,
+          "end": 24.526
+        },
+        {
+          "text": "rossi",
+          "start": 24.586,
+          "end": 24.786
+        },
+        {
+          "text": "esterni",
+          "start": 24.826,
+          "end": 25.226
+        },
+        {
+          "text": "richiedono",
+          "start": 25.386,
+          "end": 25.827
+        },
+        {
+          "text": "doppie",
+          "start": 25.927,
+          "end": 26.227
+        },
+        {
+          "text": "slack",
+          "start": 26.287,
+          "end": 26.607
+        },
+        {
+          "text": "non",
+          "start": 26.727,
+          "end": 26.867
+        },
+        {
+          "text": "negative:",
+          "start": 26.927,
+          "end": 27.387
+        }
+      ]
+    },
+    {
+      "start": 27.687,
+      "end": 30.468,
+      "text": "csi con i per chi sfora sopra, csi primo con i sotto,",
+      "words": [
+        {
+          "text": "csi",
+          "start": 27.687,
+          "end": 27.867
+        },
+        {
+          "text": "con",
+          "start": 27.927,
+          "end": 28.067
+        },
+        {
+          "text": "i",
+          "start": 28.107,
+          "end": 28.147
+        },
+        {
+          "text": "per",
+          "start": 28.247,
+          "end": 28.367
+        },
+        {
+          "text": "chi",
+          "start": 28.427,
+          "end": 28.527
+        },
+        {
+          "text": "sfora",
+          "start": 28.567,
+          "end": 28.807
+        },
+        {
+          "text": "sopra,",
+          "start": 28.867,
+          "end": 29.147
+        },
+        {
+          "text": "csi",
+          "start": 29.267,
+          "end": 29.427
+        },
+        {
+          "text": "primo",
+          "start": 29.487,
+          "end": 29.707
+        },
+        {
+          "text": "con",
+          "start": 29.748,
+          "end": 29.888
+        },
+        {
+          "text": "i",
+          "start": 29.908,
+          "end": 29.948
+        },
+        {
+          "text": "sotto,",
+          "start": 30.128,
+          "end": 30.468
+        }
+      ]
+    },
+    {
+      "start": 30.868,
+      "end": 35.249,
+      "text": "con vincoli meno csi primo meno epsilon minore o uguale a d con i meno",
+      "words": [
+        {
+          "text": "con",
+          "start": 30.868,
+          "end": 30.988
+        },
+        {
+          "text": "vincoli",
+          "start": 31.028,
+          "end": 31.428
+        },
+        {
+          "text": "meno",
+          "start": 31.648,
+          "end": 31.928
+        },
+        {
+          "text": "csi",
+          "start": 32.028,
+          "end": 32.208
+        },
+        {
+          "text": "primo",
+          "start": 32.268,
+          "end": 32.568
+        },
+        {
+          "text": "meno",
+          "start": 32.688,
+          "end": 32.888
+        },
+        {
+          "text": "epsilon",
+          "start": 32.968,
+          "end": 33.388
+        },
+        {
+          "text": "minore",
+          "start": 33.488,
+          "end": 33.789
+        },
+        {
+          "text": "o",
+          "start": 33.809,
+          "end": 33.849
+        },
+        {
+          "text": "uguale",
+          "start": 33.829,
+          "end": 34.169
+        },
+        {
+          "text": "a",
+          "start": 34.309,
+          "end": 34.349
+        },
+        {
+          "text": "d",
+          "start": 34.449,
+          "end": 34.489
+        },
+        {
+          "text": "con",
+          "start": 34.609,
+          "end": 34.749
+        },
+        {
+          "text": "i",
+          "start": 34.789,
+          "end": 34.829
+        },
+        {
+          "text": "meno",
+          "start": 35.029,
+          "end": 35.249
+        }
+      ]
+    },
+    {
+      "start": 35.329,
+      "end": 40.29,
+      "text": "w trasposto phi di x con i minore o uguale a epsilon più csi con",
+      "words": [
+        {
+          "text": "w",
+          "start": 35.329,
+          "end": 35.369
+        },
+        {
+          "text": "trasposto",
+          "start": 35.769,
+          "end": 36.349
+        },
+        {
+          "text": "phi",
+          "start": 36.489,
+          "end": 36.609
+        },
+        {
+          "text": "di",
+          "start": 36.689,
+          "end": 36.769
+        },
+        {
+          "text": "x",
+          "start": 37.049,
+          "end": 37.089
+        },
+        {
+          "text": "con",
+          "start": 37.249,
+          "end": 37.389
+        },
+        {
+          "text": "i",
+          "start": 37.429,
+          "end": 37.469
+        },
+        {
+          "text": "minore",
+          "start": 38.01,
+          "end": 38.31
+        },
+        {
+          "text": "o",
+          "start": 38.33,
+          "end": 38.37
+        },
+        {
+          "text": "uguale",
+          "start": 38.35,
+          "end": 38.69
+        },
+        {
+          "text": "a",
+          "start": 38.81,
+          "end": 38.85
+        },
+        {
+          "text": "epsilon",
+          "start": 38.99,
+          "end": 39.41
+        },
+        {
+          "text": "più",
+          "start": 39.55,
+          "end": 39.67
+        },
+        {
+          "text": "csi",
+          "start": 39.83,
+          "end": 40.03
+        },
+        {
+          "text": "con",
+          "start": 40.13,
+          "end": 40.29
+        }
+      ]
+    },
+    {
+      "start": 40.33,
+      "end": 45.071,
+      "text": "i, e primale un mezzo w trasposto w più C per la somma di csi",
+      "words": [
+        {
+          "text": "i,",
+          "start": 40.33,
+          "end": 40.37
+        },
+        {
+          "text": "e",
+          "start": 40.95,
+          "end": 40.99
+        },
+        {
+          "text": "primale",
+          "start": 41.03,
+          "end": 41.45
+        },
+        {
+          "text": "un",
+          "start": 41.591,
+          "end": 41.671
+        },
+        {
+          "text": "mezzo",
+          "start": 41.731,
+          "end": 41.991
+        },
+        {
+          "text": "w",
+          "start": 42.031,
+          "end": 42.071
+        },
+        {
+          "text": "trasposto",
+          "start": 42.431,
+          "end": 42.931
+        },
+        {
+          "text": "w",
+          "start": 42.971,
+          "end": 43.011
+        },
+        {
+          "text": "più",
+          "start": 43.311,
+          "end": 43.731
+        },
+        {
+          "text": "C",
+          "start": 43.871,
+          "end": 43.911
+        },
+        {
+          "text": "per",
+          "start": 44.151,
+          "end": 44.271
+        },
+        {
+          "text": "la",
+          "start": 44.331,
+          "end": 44.391
+        },
+        {
+          "text": "somma",
+          "start": 44.451,
+          "end": 44.691
+        },
+        {
+          "text": "di",
+          "start": 44.771,
+          "end": 44.831
+        },
+        {
+          "text": "csi",
+          "start": 44.891,
+          "end": 45.071
+        }
+      ]
+    },
+    {
+      "start": 45.151,
+      "end": 46.372,
+      "text": "con i più csi primo con i.",
+      "words": [
+        {
+          "text": "con",
+          "start": 45.151,
+          "end": 45.291
+        },
+        {
+          "text": "i",
+          "start": 45.331,
+          "end": 45.371
+        },
+        {
+          "text": "più",
+          "start": 45.471,
+          "end": 45.592
+        },
+        {
+          "text": "csi",
+          "start": 45.692,
+          "end": 45.852
+        },
+        {
+          "text": "primo",
+          "start": 45.892,
+          "end": 46.132
+        },
+        {
+          "text": "con",
+          "start": 46.172,
+          "end": 46.292
+        },
+        {
+          "text": "i.",
+          "start": 46.332,
+          "end": 46.372
+        }
+      ]
+    },
+    {
+      "start": 47.172,
+      "end": 50.653,
+      "text": "Nel duale arrivano alfa con i e alfa primo con i in zero C,",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 47.172,
+          "end": 47.312
+        },
+        {
+          "text": "duale",
+          "start": 47.352,
+          "end": 47.672
+        },
+        {
+          "text": "arrivano",
+          "start": 47.812,
+          "end": 48.252
+        },
+        {
+          "text": "alfa",
+          "start": 48.312,
+          "end": 48.552
+        },
+        {
+          "text": "con",
+          "start": 48.612,
+          "end": 48.752
+        },
+        {
+          "text": "i",
+          "start": 48.772,
+          "end": 48.812
+        },
+        {
+          "text": "e",
+          "start": 48.952,
+          "end": 48.992
+        },
+        {
+          "text": "alfa",
+          "start": 49.032,
+          "end": 49.212
+        },
+        {
+          "text": "primo",
+          "start": 49.272,
+          "end": 49.473
+        },
+        {
+          "text": "con",
+          "start": 49.513,
+          "end": 49.653
+        },
+        {
+          "text": "i",
+          "start": 49.693,
+          "end": 49.733
+        },
+        {
+          "text": "in",
+          "start": 49.893,
+          "end": 50.013
+        },
+        {
+          "text": "zero",
+          "start": 50.273,
+          "end": 50.513
+        },
+        {
+          "text": "C,",
+          "start": 50.613,
+          "end": 50.653
+        }
+      ]
+    },
+    {
+      "start": 51.073,
+      "end": 53.213,
+      "text": "con somma delle differenze uguale zero.",
+      "words": [
+        {
+          "text": "con",
+          "start": 51.073,
+          "end": 51.233
+        },
+        {
+          "text": "somma",
+          "start": 51.313,
+          "end": 51.553
+        },
+        {
+          "text": "delle",
+          "start": 51.613,
+          "end": 51.813
+        },
+        {
+          "text": "differenze",
+          "start": 51.833,
+          "end": 52.413
+        },
+        {
+          "text": "uguale",
+          "start": 52.573,
+          "end": 52.853
+        },
+        {
+          "text": "zero.",
+          "start": 52.953,
+          "end": 53.213
+        }
+      ]
+    },
+    {
+      "start": 53.754,
+      "end": 57.094,
+      "text": "Posto gamma con i uguale alfa con i meno alfa primo con i,",
+      "words": [
+        {
+          "text": "Posto",
+          "start": 53.754,
+          "end": 54.054
+        },
+        {
+          "text": "gamma",
+          "start": 54.154,
+          "end": 54.434
+        },
+        {
+          "text": "con",
+          "start": 54.514,
+          "end": 54.654
+        },
+        {
+          "text": "i",
+          "start": 54.694,
+          "end": 54.734
+        },
+        {
+          "text": "uguale",
+          "start": 54.994,
+          "end": 55.434
+        },
+        {
+          "text": "alfa",
+          "start": 55.594,
+          "end": 55.814
+        },
+        {
+          "text": "con",
+          "start": 55.874,
+          "end": 55.994
+        },
+        {
+          "text": "i",
+          "start": 56.034,
+          "end": 56.074
+        },
+        {
+          "text": "meno",
+          "start": 56.134,
+          "end": 56.314
+        },
+        {
+          "text": "alfa",
+          "start": 56.374,
+          "end": 56.574
+        },
+        {
+          "text": "primo",
+          "start": 56.614,
+          "end": 56.834
+        },
+        {
+          "text": "con",
+          "start": 56.874,
+          "end": 57.014
+        },
+        {
+          "text": "i,",
+          "start": 57.054,
+          "end": 57.094
+        }
+      ]
+    },
+    {
+      "start": 57.455,
+      "end": 61.436,
+      "text": "la curva è h di x uguale somma su i di gamma con i k",
+      "words": [
+        {
+          "text": "la",
+          "start": 57.455,
+          "end": 57.535
+        },
+        {
+          "text": "curva",
+          "start": 57.595,
+          "end": 57.895
+        },
+        {
+          "text": "è",
+          "start": 57.995,
+          "end": 58.035
+        },
+        {
+          "text": "h",
+          "start": 58.395,
+          "end": 58.435
+        },
+        {
+          "text": "di",
+          "start": 58.515,
+          "end": 58.675
+        },
+        {
+          "text": "x",
+          "start": 58.735,
+          "end": 58.775
+        },
+        {
+          "text": "uguale",
+          "start": 59.055,
+          "end": 59.435
+        },
+        {
+          "text": "somma",
+          "start": 59.615,
+          "end": 59.915
+        },
+        {
+          "text": "su",
+          "start": 60.015,
+          "end": 60.115
+        },
+        {
+          "text": "i",
+          "start": 60.215,
+          "end": 60.255
+        },
+        {
+          "text": "di",
+          "start": 60.435,
+          "end": 60.515
+        },
+        {
+          "text": "gamma",
+          "start": 60.595,
+          "end": 60.835
+        },
+        {
+          "text": "con",
+          "start": 60.895,
+          "end": 61.035
+        },
+        {
+          "text": "i",
+          "start": 61.075,
+          "end": 61.115
+        },
+        {
+          "text": "k",
+          "start": 61.396,
+          "end": 61.436
+        }
+      ]
+    },
+    {
+      "start": 61.736,
+      "end": 62.816,
+      "text": "di x con i virgola x:",
+      "words": [
+        {
+          "text": "di",
+          "start": 61.736,
+          "end": 61.836
+        },
+        {
+          "text": "x",
+          "start": 61.896,
+          "end": 61.936
+        },
+        {
+          "text": "con",
+          "start": 62.016,
+          "end": 62.156
+        },
+        {
+          "text": "i",
+          "start": 62.176,
+          "end": 62.216
+        },
+        {
+          "text": "virgola",
+          "start": 62.256,
+          "end": 62.596
+        },
+        {
+          "text": "x:",
+          "start": 62.776,
+          "end": 62.816
+        }
+      ]
+    },
+    {
+      "start": 63.376,
+      "end": 66.177,
+      "text": "solo i punti al bordo o fuori sono support vector!",
+      "words": [
+        {
+          "text": "solo",
+          "start": 63.376,
+          "end": 63.576
+        },
+        {
+          "text": "i",
+          "start": 63.596,
+          "end": 63.636
+        },
+        {
+          "text": "punti",
+          "start": 63.656,
+          "end": 63.896
+        },
+        {
+          "text": "al",
+          "start": 63.936,
+          "end": 64.016
+        },
+        {
+          "text": "bordo",
+          "start": 64.056,
+          "end": 64.356
+        },
+        {
+          "text": "o",
+          "start": 64.496,
+          "end": 64.536
+        },
+        {
+          "text": "fuori",
+          "start": 64.636,
+          "end": 64.936
+        },
+        {
+          "text": "sono",
+          "start": 65.056,
+          "end": 65.237
+        },
+        {
+          "text": "support",
+          "start": 65.317,
+          "end": 65.717
+        },
+        {
+          "text": "vector!",
+          "start": 65.777,
+          "end": 66.177
+        }
+      ]
+    },
+    {
+      "start": 66.817,
+      "end": 71.578,
+      "text": "Esempio domanda elettrica con epsilon cinque chilowattora: prevista centoventi,",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 66.817,
+          "end": 67.177
+        },
+        {
+          "text": "domanda",
+          "start": 67.297,
+          "end": 67.657
+        },
+        {
+          "text": "elettrica",
+          "start": 67.697,
+          "end": 68.157
+        },
+        {
+          "text": "con",
+          "start": 68.277,
+          "end": 68.397
+        },
+        {
+          "text": "epsilon",
+          "start": 68.437,
+          "end": 68.817
+        },
+        {
+          "text": "cinque",
+          "start": 68.977,
+          "end": 69.298
+        },
+        {
+          "text": "chilowattora:",
+          "start": 69.378,
+          "end": 70.038
+        },
+        {
+          "text": "prevista",
+          "start": 70.498,
+          "end": 70.878
+        },
+        {
+          "text": "centoventi,",
+          "start": 70.978,
+          "end": 71.578
+        }
+      ]
+    },
+    {
+      "start": 71.738,
+      "end": 74.759,
+      "text": "un consumo di centoventitré scarta di tre e costa zero;",
+      "words": [
+        {
+          "text": "un",
+          "start": 71.738,
+          "end": 71.818
+        },
+        {
+          "text": "consumo",
+          "start": 71.858,
+          "end": 72.298
+        },
+        {
+          "text": "di",
+          "start": 72.338,
+          "end": 72.398
+        },
+        {
+          "text": "centoventitré",
+          "start": 72.458,
+          "end": 73.159
+        },
+        {
+          "text": "scarta",
+          "start": 73.279,
+          "end": 73.599
+        },
+        {
+          "text": "di",
+          "start": 73.639,
+          "end": 73.699
+        },
+        {
+          "text": "tre",
+          "start": 73.759,
+          "end": 73.859
+        },
+        {
+          "text": "e",
+          "start": 74.019,
+          "end": 74.05900000000001
+        },
+        {
+          "text": "costa",
+          "start": 74.119,
+          "end": 74.419
+        },
+        {
+          "text": "zero;",
+          "start": 74.519,
+          "end": 74.759
+        }
+      ]
+    },
+    {
+      "start": 75.219,
+      "end": 78.72,
+      "text": "un picco a centotrentuno sfora di sei e diventa support vector.",
+      "words": [
+        {
+          "text": "un",
+          "start": 75.219,
+          "end": 75.299
+        },
+        {
+          "text": "picco",
+          "start": 75.339,
+          "end": 75.579
+        },
+        {
+          "text": "a",
+          "start": 75.639,
+          "end": 75.679
+        },
+        {
+          "text": "centotrentuno",
+          "start": 75.719,
+          "end": 76.479
+        },
+        {
+          "text": "sfora",
+          "start": 76.619,
+          "end": 76.859
+        },
+        {
+          "text": "di",
+          "start": 76.899,
+          "end": 76.959
+        },
+        {
+          "text": "sei",
+          "start": 77.019,
+          "end": 77.22
+        },
+        {
+          "text": "e",
+          "start": 77.38,
+          "end": 77.42
+        },
+        {
+          "text": "diventa",
+          "start": 77.48,
+          "end": 77.82
+        },
+        {
+          "text": "support",
+          "start": 77.88,
+          "end": 78.26
+        },
+        {
+          "text": "vector.",
+          "start": 78.32,
+          "end": 78.72
+        }
+      ]
+    }
+  ]
+}

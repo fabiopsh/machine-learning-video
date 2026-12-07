@@ -1,0 +1,1406 @@
+{
+  "duration": 91.65,
+  "segments": [
+    {
+      "start": 0.04,
+      "end": 5.961,
+      "text": "Dimostriamo in cinque passi la decomposizione Bias-Varianza e colleghiamola al teorema del comitato di Jensen.",
+      "words": [
+        {
+          "text": "Dimostriamo",
+          "start": 0.04,
+          "end": 0.54
+        },
+        {
+          "text": "in",
+          "start": 0.6,
+          "end": 0.68
+        },
+        {
+          "text": "cinque",
+          "start": 0.72,
+          "end": 0.98
+        },
+        {
+          "text": "passi",
+          "start": 1.04,
+          "end": 1.32
+        },
+        {
+          "text": "la",
+          "start": 1.38,
+          "end": 1.44
+        },
+        {
+          "text": "decomposizione",
+          "start": 1.48,
+          "end": 2.24
+        },
+        {
+          "text": "Bias-Varianza",
+          "start": 2.321,
+          "end": 3.181
+        },
+        {
+          "text": "e",
+          "start": 3.561,
+          "end": 3.601
+        },
+        {
+          "text": "colleghiamola",
+          "start": 3.721,
+          "end": 4.281
+        },
+        {
+          "text": "al",
+          "start": 4.301,
+          "end": 4.381
+        },
+        {
+          "text": "teorema",
+          "start": 4.421,
+          "end": 4.781
+        },
+        {
+          "text": "del",
+          "start": 4.841,
+          "end": 4.961
+        },
+        {
+          "text": "comitato",
+          "start": 5.001,
+          "end": 5.401
+        },
+        {
+          "text": "di",
+          "start": 5.441,
+          "end": 5.501
+        },
+        {
+          "text": "Jensen.",
+          "start": 5.561,
+          "end": 5.961
+        }
+      ]
+    },
+    {
+      "start": 6.661,
+      "end": 10.202,
+      "text": "Passo uno: sviluppiamo d meno h al quadrato per linearità,",
+      "words": [
+        {
+          "text": "Passo",
+          "start": 6.661,
+          "end": 6.942
+        },
+        {
+          "text": "uno:",
+          "start": 7.042,
+          "end": 7.222
+        },
+        {
+          "text": "sviluppiamo",
+          "start": 7.682,
+          "end": 8.222
+        },
+        {
+          "text": "d",
+          "start": 8.342,
+          "end": 8.382
+        },
+        {
+          "text": "meno",
+          "start": 8.542,
+          "end": 8.722
+        },
+        {
+          "text": "h",
+          "start": 8.882,
+          "end": 8.922
+        },
+        {
+          "text": "al",
+          "start": 8.942,
+          "end": 9.022
+        },
+        {
+          "text": "quadrato",
+          "start": 9.042,
+          "end": 9.482
+        },
+        {
+          "text": "per",
+          "start": 9.542,
+          "end": 9.662
+        },
+        {
+          "text": "linearità,",
+          "start": 9.702,
+          "end": 10.202
+        }
+      ]
+    },
+    {
+      "start": 10.622,
+      "end": 16.104,
+      "text": "ottenendo valore atteso di h quadro più valore atteso di d quadro meno due volte",
+      "words": [
+        {
+          "text": "ottenendo",
+          "start": 10.622,
+          "end": 11.142
+        },
+        {
+          "text": "valore",
+          "start": 11.743,
+          "end": 12.023
+        },
+        {
+          "text": "atteso",
+          "start": 12.063,
+          "end": 12.443
+        },
+        {
+          "text": "di",
+          "start": 12.483,
+          "end": 12.543
+        },
+        {
+          "text": "h",
+          "start": 12.723,
+          "end": 12.763
+        },
+        {
+          "text": "quadro",
+          "start": 12.843,
+          "end": 13.243
+        },
+        {
+          "text": "più",
+          "start": 13.403,
+          "end": 13.523
+        },
+        {
+          "text": "valore",
+          "start": 13.603,
+          "end": 13.863
+        },
+        {
+          "text": "atteso",
+          "start": 13.903,
+          "end": 14.283
+        },
+        {
+          "text": "di",
+          "start": 14.363,
+          "end": 14.443
+        },
+        {
+          "text": "d",
+          "start": 14.583,
+          "end": 14.623
+        },
+        {
+          "text": "quadro",
+          "start": 14.743,
+          "end": 15.123
+        },
+        {
+          "text": "meno",
+          "start": 15.443,
+          "end": 15.603
+        },
+        {
+          "text": "due",
+          "start": 15.643,
+          "end": 15.763
+        },
+        {
+          "text": "volte",
+          "start": 15.803,
+          "end": 16.104
+        }
+      ]
+    },
+    {
+      "start": 16.144,
+      "end": 17.864,
+      "text": "valore atteso di d per h.",
+      "words": [
+        {
+          "text": "valore",
+          "start": 16.144,
+          "end": 16.404
+        },
+        {
+          "text": "atteso",
+          "start": 16.444,
+          "end": 16.824
+        },
+        {
+          "text": "di",
+          "start": 16.944,
+          "end": 17.044
+        },
+        {
+          "text": "d",
+          "start": 17.184,
+          "end": 17.224
+        },
+        {
+          "text": "per",
+          "start": 17.424,
+          "end": 17.564
+        },
+        {
+          "text": "h.",
+          "start": 17.824,
+          "end": 17.864
+        }
+      ]
+    },
+    {
+      "start": 18.644,
+      "end": 22.965,
+      "text": "Passo due: il nuovo target d è indipendente dal training set di h,",
+      "words": [
+        {
+          "text": "Passo",
+          "start": 18.644,
+          "end": 18.924
+        },
+        {
+          "text": "due:",
+          "start": 18.984,
+          "end": 19.144
+        },
+        {
+          "text": "il",
+          "start": 19.784,
+          "end": 19.844
+        },
+        {
+          "text": "nuovo",
+          "start": 19.864,
+          "end": 20.044
+        },
+        {
+          "text": "target",
+          "start": 20.124,
+          "end": 20.464
+        },
+        {
+          "text": "d",
+          "start": 20.604,
+          "end": 20.644
+        },
+        {
+          "text": "è",
+          "start": 20.985,
+          "end": 21.025
+        },
+        {
+          "text": "indipendente",
+          "start": 21.085,
+          "end": 21.645
+        },
+        {
+          "text": "dal",
+          "start": 21.685,
+          "end": 21.805
+        },
+        {
+          "text": "training",
+          "start": 21.865,
+          "end": 22.165
+        },
+        {
+          "text": "set",
+          "start": 22.245,
+          "end": 22.465
+        },
+        {
+          "text": "di",
+          "start": 22.565,
+          "end": 22.645
+        },
+        {
+          "text": "h,",
+          "start": 22.925,
+          "end": 22.965
+        }
+      ]
+    },
+    {
+      "start": 23.305,
+      "end": 27.946,
+      "text": "con rumore a media zero, quindi il termine misto è meno due f di x",
+      "words": [
+        {
+          "text": "con",
+          "start": 23.305,
+          "end": 23.445
+        },
+        {
+          "text": "rumore",
+          "start": 23.485,
+          "end": 23.825
+        },
+        {
+          "text": "a",
+          "start": 23.865,
+          "end": 23.905
+        },
+        {
+          "text": "media",
+          "start": 23.965,
+          "end": 24.185
+        },
+        {
+          "text": "zero,",
+          "start": 24.285,
+          "end": 24.545
+        },
+        {
+          "text": "quindi",
+          "start": 24.945,
+          "end": 25.246
+        },
+        {
+          "text": "il",
+          "start": 25.306,
+          "end": 25.366
+        },
+        {
+          "text": "termine",
+          "start": 25.406,
+          "end": 25.746
+        },
+        {
+          "text": "misto",
+          "start": 25.786,
+          "end": 26.126
+        },
+        {
+          "text": "è",
+          "start": 26.326,
+          "end": 26.366
+        },
+        {
+          "text": "meno",
+          "start": 26.546,
+          "end": 26.806
+        },
+        {
+          "text": "due",
+          "start": 26.886,
+          "end": 27.086
+        },
+        {
+          "text": "f",
+          "start": 27.486,
+          "end": 27.526
+        },
+        {
+          "text": "di",
+          "start": 27.646,
+          "end": 27.706
+        },
+        {
+          "text": "x",
+          "start": 27.906,
+          "end": 27.946
+        }
+      ]
+    },
+    {
+      "start": 28.226,
+      "end": 29.786,
+      "text": "per h soprassegnato di x.",
+      "words": [
+        {
+          "text": "per",
+          "start": 28.226,
+          "end": 28.346
+        },
+        {
+          "text": "h",
+          "start": 28.686,
+          "end": 28.726
+        },
+        {
+          "text": "soprassegnato",
+          "start": 28.806,
+          "end": 29.466
+        },
+        {
+          "text": "di",
+          "start": 29.506,
+          "end": 29.566
+        },
+        {
+          "text": "x.",
+          "start": 29.746,
+          "end": 29.786
+        }
+      ]
+    },
+    {
+      "start": 30.687,
+      "end": 31.807,
+      "text": "Passi tre e quattro:",
+      "words": [
+        {
+          "text": "Passi",
+          "start": 30.687,
+          "end": 31.007
+        },
+        {
+          "text": "tre",
+          "start": 31.107,
+          "end": 31.247
+        },
+        {
+          "text": "e",
+          "start": 31.327,
+          "end": 31.367
+        },
+        {
+          "text": "quattro:",
+          "start": 31.427,
+          "end": 31.807
+        }
+      ]
+    },
+    {
+      "start": 32.467,
+      "end": 37.448,
+      "text": "applichiamo il lemma della varianza, valore atteso di Z quadro uguale a varianza più media",
+      "words": [
+        {
+          "text": "applichiamo",
+          "start": 32.467,
+          "end": 32.927
+        },
+        {
+          "text": "il",
+          "start": 32.987,
+          "end": 33.047
+        },
+        {
+          "text": "lemma",
+          "start": 33.067,
+          "end": 33.267
+        },
+        {
+          "text": "della",
+          "start": 33.327,
+          "end": 33.487
+        },
+        {
+          "text": "varianza,",
+          "start": 33.527,
+          "end": 34.027
+        },
+        {
+          "text": "valore",
+          "start": 34.488,
+          "end": 34.748
+        },
+        {
+          "text": "atteso",
+          "start": 34.768,
+          "end": 35.128
+        },
+        {
+          "text": "di",
+          "start": 35.188,
+          "end": 35.268
+        },
+        {
+          "text": "Z",
+          "start": 35.368,
+          "end": 35.408
+        },
+        {
+          "text": "quadro",
+          "start": 35.648,
+          "end": 36.008
+        },
+        {
+          "text": "uguale",
+          "start": 36.028,
+          "end": 36.328
+        },
+        {
+          "text": "a",
+          "start": 36.368,
+          "end": 36.408
+        },
+        {
+          "text": "varianza",
+          "start": 36.468,
+          "end": 36.988
+        },
+        {
+          "text": "più",
+          "start": 37.048,
+          "end": 37.148
+        },
+        {
+          "text": "media",
+          "start": 37.228,
+          "end": 37.448
+        }
+      ]
+    },
+    {
+      "start": 37.508,
+      "end": 39.649,
+      "text": "quadra, sia a h sia a d.",
+      "words": [
+        {
+          "text": "quadra,",
+          "start": 37.508,
+          "end": 37.868
+        },
+        {
+          "text": "sia",
+          "start": 38.248,
+          "end": 38.408
+        },
+        {
+          "text": "a",
+          "start": 38.608,
+          "end": 38.648
+        },
+        {
+          "text": "h",
+          "start": 38.948,
+          "end": 38.988
+        },
+        {
+          "text": "sia",
+          "start": 39.289,
+          "end": 39.449
+        },
+        {
+          "text": "a",
+          "start": 39.469,
+          "end": 39.509
+        },
+        {
+          "text": "d.",
+          "start": 39.609,
+          "end": 39.649
+        }
+      ]
+    },
+    {
+      "start": 40.369,
+      "end": 47.53,
+      "text": "Passo cinque: raccogliendo h soprassegnato quadro meno due f h soprassegnato più f quadro esce",
+      "words": [
+        {
+          "text": "Passo",
+          "start": 40.369,
+          "end": 40.589
+        },
+        {
+          "text": "cinque:",
+          "start": 40.649,
+          "end": 41.009
+        },
+        {
+          "text": "raccogliendo",
+          "start": 41.469,
+          "end": 42.029
+        },
+        {
+          "text": "h",
+          "start": 42.469,
+          "end": 42.509
+        },
+        {
+          "text": "soprassegnato",
+          "start": 42.589,
+          "end": 43.229
+        },
+        {
+          "text": "quadro",
+          "start": 43.289,
+          "end": 43.69
+        },
+        {
+          "text": "meno",
+          "start": 43.91,
+          "end": 44.15
+        },
+        {
+          "text": "due",
+          "start": 44.35,
+          "end": 44.53
+        },
+        {
+          "text": "f",
+          "start": 44.71,
+          "end": 44.75
+        },
+        {
+          "text": "h",
+          "start": 45.03,
+          "end": 45.07
+        },
+        {
+          "text": "soprassegnato",
+          "start": 45.13,
+          "end": 45.87
+        },
+        {
+          "text": "più",
+          "start": 45.99,
+          "end": 46.09
+        },
+        {
+          "text": "f",
+          "start": 46.29,
+          "end": 46.33
+        },
+        {
+          "text": "quadro",
+          "start": 46.45,
+          "end": 46.79
+        },
+        {
+          "text": "esce",
+          "start": 47.27,
+          "end": 47.53
+        }
+      ]
+    },
+    {
+      "start": 47.61,
+      "end": 51.891,
+      "text": "il bias quadro, lasciando varianza più bias quadro più sigma quadro.",
+      "words": [
+        {
+          "text": "il",
+          "start": 47.61,
+          "end": 47.69
+        },
+        {
+          "text": "bias",
+          "start": 47.77,
+          "end": 48.09
+        },
+        {
+          "text": "quadro,",
+          "start": 48.151,
+          "end": 48.511
+        },
+        {
+          "text": "lasciando",
+          "start": 48.751,
+          "end": 49.131
+        },
+        {
+          "text": "varianza",
+          "start": 49.251,
+          "end": 49.791
+        },
+        {
+          "text": "più",
+          "start": 49.911,
+          "end": 50.011
+        },
+        {
+          "text": "bias",
+          "start": 50.091,
+          "end": 50.371
+        },
+        {
+          "text": "quadro",
+          "start": 50.431,
+          "end": 50.811
+        },
+        {
+          "text": "più",
+          "start": 50.951,
+          "end": 51.071
+        },
+        {
+          "text": "sigma",
+          "start": 51.231,
+          "end": 51.511
+        },
+        {
+          "text": "quadro.",
+          "start": 51.571,
+          "end": 51.891
+        }
+      ]
+    },
+    {
+      "start": 52.832,
+      "end": 55.712,
+      "text": "Da qui nasce il comitato a media semplice o di x:",
+      "words": [
+        {
+          "text": "Da",
+          "start": 52.832,
+          "end": 52.892
+        },
+        {
+          "text": "qui",
+          "start": 52.952,
+          "end": 53.072
+        },
+        {
+          "text": "nasce",
+          "start": 53.272,
+          "end": 53.532
+        },
+        {
+          "text": "il",
+          "start": 53.592,
+          "end": 53.652
+        },
+        {
+          "text": "comitato",
+          "start": 53.672,
+          "end": 54.152
+        },
+        {
+          "text": "a",
+          "start": 54.192,
+          "end": 54.232
+        },
+        {
+          "text": "media",
+          "start": 54.272,
+          "end": 54.492
+        },
+        {
+          "text": "semplice",
+          "start": 54.552,
+          "end": 55.032
+        },
+        {
+          "text": "o",
+          "start": 55.292,
+          "end": 55.332
+        },
+        {
+          "text": "di",
+          "start": 55.412,
+          "end": 55.592
+        },
+        {
+          "text": "x:",
+          "start": 55.672,
+          "end": 55.712
+        }
+      ]
+    },
+    {
+      "start": 56.472,
+      "end": 60.513,
+      "text": "uno diviso K per la sommatoria con i da uno a K di h con",
+      "words": [
+        {
+          "text": "uno",
+          "start": 56.472,
+          "end": 56.672
+        },
+        {
+          "text": "diviso",
+          "start": 56.772,
+          "end": 57.072
+        },
+        {
+          "text": "K",
+          "start": 57.132,
+          "end": 57.172
+        },
+        {
+          "text": "per",
+          "start": 57.533,
+          "end": 57.653
+        },
+        {
+          "text": "la",
+          "start": 57.693,
+          "end": 57.753
+        },
+        {
+          "text": "sommatoria",
+          "start": 57.813,
+          "end": 58.453
+        },
+        {
+          "text": "con",
+          "start": 58.553,
+          "end": 58.713
+        },
+        {
+          "text": "i",
+          "start": 58.793,
+          "end": 58.833
+        },
+        {
+          "text": "da",
+          "start": 58.933,
+          "end": 58.993
+        },
+        {
+          "text": "uno",
+          "start": 59.073,
+          "end": 59.193
+        },
+        {
+          "text": "a",
+          "start": 59.233,
+          "end": 59.273
+        },
+        {
+          "text": "K",
+          "start": 59.333,
+          "end": 59.373
+        },
+        {
+          "text": "di",
+          "start": 59.773,
+          "end": 59.873
+        },
+        {
+          "text": "h",
+          "start": 60.253,
+          "end": 60.293
+        },
+        {
+          "text": "con",
+          "start": 60.373,
+          "end": 60.513
+        }
+      ]
+    },
+    {
+      "start": 60.553,
+      "end": 60.953,
+      "text": "i di x.",
+      "words": [
+        {
+          "text": "i",
+          "start": 60.553,
+          "end": 60.593
+        },
+        {
+          "text": "di",
+          "start": 60.653,
+          "end": 60.713
+        },
+        {
+          "text": "x.",
+          "start": 60.913,
+          "end": 60.953
+        }
+      ]
+    },
+    {
+      "start": 61.653,
+      "end": 66.254,
+      "text": "Per la disuguaglianza di Jensen, su loss convessa la loss della media è minore o",
+      "words": [
+        {
+          "text": "Per",
+          "start": 61.653,
+          "end": 61.773
+        },
+        {
+          "text": "la",
+          "start": 61.833,
+          "end": 61.893
+        },
+        {
+          "text": "disuguaglianza",
+          "start": 61.954,
+          "end": 62.614
+        },
+        {
+          "text": "di",
+          "start": 62.674,
+          "end": 62.734
+        },
+        {
+          "text": "Jensen,",
+          "start": 62.794,
+          "end": 63.234
+        },
+        {
+          "text": "su",
+          "start": 63.494,
+          "end": 63.574
+        },
+        {
+          "text": "loss",
+          "start": 63.634,
+          "end": 63.794
+        },
+        {
+          "text": "convessa",
+          "start": 63.854,
+          "end": 64.394
+        },
+        {
+          "text": "la",
+          "start": 64.654,
+          "end": 64.714
+        },
+        {
+          "text": "loss",
+          "start": 64.774,
+          "end": 64.954
+        },
+        {
+          "text": "della",
+          "start": 65.034,
+          "end": 65.194
+        },
+        {
+          "text": "media",
+          "start": 65.254,
+          "end": 65.554
+        },
+        {
+          "text": "è",
+          "start": 65.714,
+          "end": 65.754
+        },
+        {
+          "text": "minore",
+          "start": 65.834,
+          "end": 66.194
+        },
+        {
+          "text": "o",
+          "start": 66.214,
+          "end": 66.254
+        }
+      ]
+    },
+    {
+      "start": 66.254,
+      "end": 67.555,
+      "text": "uguale alla media delle loss.",
+      "words": [
+        {
+          "text": "uguale",
+          "start": 66.254,
+          "end": 66.575
+        },
+        {
+          "text": "alla",
+          "start": 66.615,
+          "end": 66.755
+        },
+        {
+          "text": "media",
+          "start": 66.795,
+          "end": 67.035
+        },
+        {
+          "text": "delle",
+          "start": 67.075,
+          "end": 67.255
+        },
+        {
+          "text": "loss.",
+          "start": 67.295,
+          "end": 67.555
+        }
+      ]
+    },
+    {
+      "start": 68.295,
+      "end": 72.956,
+      "text": "Nella parabola convessa a sinistra la corda rossa tra h con uno e h con",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 68.295,
+          "end": 68.455
+        },
+        {
+          "text": "parabola",
+          "start": 68.495,
+          "end": 68.875
+        },
+        {
+          "text": "convessa",
+          "start": 68.935,
+          "end": 69.435
+        },
+        {
+          "text": "a",
+          "start": 69.595,
+          "end": 69.635
+        },
+        {
+          "text": "sinistra",
+          "start": 69.715,
+          "end": 70.195
+        },
+        {
+          "text": "la",
+          "start": 70.635,
+          "end": 70.715
+        },
+        {
+          "text": "corda",
+          "start": 70.775,
+          "end": 70.995
+        },
+        {
+          "text": "rossa",
+          "start": 71.035,
+          "end": 71.336
+        },
+        {
+          "text": "tra",
+          "start": 71.416,
+          "end": 71.516
+        },
+        {
+          "text": "h",
+          "start": 71.916,
+          "end": 71.956
+        },
+        {
+          "text": "con",
+          "start": 72.036,
+          "end": 72.196
+        },
+        {
+          "text": "uno",
+          "start": 72.256,
+          "end": 72.416
+        },
+        {
+          "text": "e",
+          "start": 72.476,
+          "end": 72.516
+        },
+        {
+          "text": "h",
+          "start": 72.696,
+          "end": 72.736
+        },
+        {
+          "text": "con",
+          "start": 72.796,
+          "end": 72.956
+        }
+      ]
+    },
+    {
+      "start": 73.016,
+      "end": 76.997,
+      "text": "due sta sopra la curva: il punto medio rosso è sopra il punto verde.",
+      "words": [
+        {
+          "text": "due",
+          "start": 73.016,
+          "end": 73.216
+        },
+        {
+          "text": "sta",
+          "start": 73.416,
+          "end": 73.516
+        },
+        {
+          "text": "sopra",
+          "start": 73.596,
+          "end": 73.816
+        },
+        {
+          "text": "la",
+          "start": 73.896,
+          "end": 73.936
+        },
+        {
+          "text": "curva:",
+          "start": 73.976,
+          "end": 74.316
+        },
+        {
+          "text": "il",
+          "start": 74.796,
+          "end": 74.856
+        },
+        {
+          "text": "punto",
+          "start": 74.896,
+          "end": 75.136
+        },
+        {
+          "text": "medio",
+          "start": 75.156,
+          "end": 75.356
+        },
+        {
+          "text": "rosso",
+          "start": 75.396,
+          "end": 75.697
+        },
+        {
+          "text": "è",
+          "start": 75.917,
+          "end": 75.95700000000001
+        },
+        {
+          "text": "sopra",
+          "start": 76.037,
+          "end": 76.277
+        },
+        {
+          "text": "il",
+          "start": 76.317,
+          "end": 76.357
+        },
+        {
+          "text": "punto",
+          "start": 76.397,
+          "end": 76.637
+        },
+        {
+          "text": "verde.",
+          "start": 76.677,
+          "end": 76.997
+        }
+      ]
+    },
+    {
+      "start": 77.637,
+      "end": 81.178,
+      "text": "Con tre modelli meteo su ventiquattro gradi veri che predicono ventidue,",
+      "words": [
+        {
+          "text": "Con",
+          "start": 77.637,
+          "end": 77.757
+        },
+        {
+          "text": "tre",
+          "start": 77.777,
+          "end": 77.897
+        },
+        {
+          "text": "modelli",
+          "start": 77.917,
+          "end": 78.217
+        },
+        {
+          "text": "meteo",
+          "start": 78.237,
+          "end": 78.517
+        },
+        {
+          "text": "su",
+          "start": 78.577,
+          "end": 78.637
+        },
+        {
+          "text": "ventiquattro",
+          "start": 78.717,
+          "end": 79.217
+        },
+        {
+          "text": "gradi",
+          "start": 79.257,
+          "end": 79.497
+        },
+        {
+          "text": "veri",
+          "start": 79.537,
+          "end": 79.817
+        },
+        {
+          "text": "che",
+          "start": 79.937,
+          "end": 80.017
+        },
+        {
+          "text": "predicono",
+          "start": 80.057,
+          "end": 80.538
+        },
+        {
+          "text": "ventidue,",
+          "start": 80.658,
+          "end": 81.178
+        }
+      ]
+    },
+    {
+      "start": 81.398,
+      "end": 86.759,
+      "text": "ventotto e venticinque, gli errori quadratici sono quattro, sedici e uno con media sette;",
+      "words": [
+        {
+          "text": "ventotto",
+          "start": 81.398,
+          "end": 81.878
+        },
+        {
+          "text": "e",
+          "start": 81.898,
+          "end": 81.938
+        },
+        {
+          "text": "venticinque,",
+          "start": 81.978,
+          "end": 82.618
+        },
+        {
+          "text": "gli",
+          "start": 83.038,
+          "end": 83.138
+        },
+        {
+          "text": "errori",
+          "start": 83.178,
+          "end": 83.418
+        },
+        {
+          "text": "quadratici",
+          "start": 83.478,
+          "end": 84.018
+        },
+        {
+          "text": "sono",
+          "start": 84.118,
+          "end": 84.298
+        },
+        {
+          "text": "quattro,",
+          "start": 84.398,
+          "end": 84.818
+        },
+        {
+          "text": "sedici",
+          "start": 85.039,
+          "end": 85.439
+        },
+        {
+          "text": "e",
+          "start": 85.499,
+          "end": 85.539
+        },
+        {
+          "text": "uno",
+          "start": 85.619,
+          "end": 85.799
+        },
+        {
+          "text": "con",
+          "start": 86.039,
+          "end": 86.179
+        },
+        {
+          "text": "media",
+          "start": 86.179,
+          "end": 86.399
+        },
+        {
+          "text": "sette;",
+          "start": 86.459,
+          "end": 86.759
+        }
+      ]
+    },
+    {
+      "start": 87.259,
+      "end": 90.14,
+      "text": "il comitato media a venticinque e fa errore uno,",
+      "words": [
+        {
+          "text": "il",
+          "start": 87.259,
+          "end": 87.339
+        },
+        {
+          "text": "comitato",
+          "start": 87.379,
+          "end": 87.879
+        },
+        {
+          "text": "media",
+          "start": 88.039,
+          "end": 88.279
+        },
+        {
+          "text": "a",
+          "start": 88.319,
+          "end": 88.35900000000001
+        },
+        {
+          "text": "venticinque",
+          "start": 88.399,
+          "end": 89.079
+        },
+        {
+          "text": "e",
+          "start": 89.379,
+          "end": 89.41900000000001
+        },
+        {
+          "text": "fa",
+          "start": 89.44,
+          "end": 89.52
+        },
+        {
+          "text": "errore",
+          "start": 89.58,
+          "end": 89.88
+        },
+        {
+          "text": "uno,",
+          "start": 89.96,
+          "end": 90.14
+        }
+      ]
+    },
+    {
+      "start": 90.4,
+      "end": 91.4,
+      "text": "minore o uguale a sette.",
+      "words": [
+        {
+          "text": "minore",
+          "start": 90.4,
+          "end": 90.74
+        },
+        {
+          "text": "o",
+          "start": 90.76,
+          "end": 90.80000000000001
+        },
+        {
+          "text": "uguale",
+          "start": 90.78,
+          "end": 91.0
+        },
+        {
+          "text": "a",
+          "start": 91.04,
+          "end": 91.08000000000001
+        },
+        {
+          "text": "sette.",
+          "start": 91.1,
+          "end": 91.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1352 @@
+{
+  "duration": 90.08,
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 5.501,
+      "text": "Nel capitolo tredici entrano le Support Vector Machines, con un cambio chiave di notazione:",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 0.06,
+          "end": 0.2
+        },
+        {
+          "text": "capitolo",
+          "start": 0.26,
+          "end": 0.7
+        },
+        {
+          "text": "tredici",
+          "start": 0.76,
+          "end": 1.18
+        },
+        {
+          "text": "entrano",
+          "start": 1.34,
+          "end": 1.7
+        },
+        {
+          "text": "le",
+          "start": 1.8,
+          "end": 1.86
+        },
+        {
+          "text": "Support",
+          "start": 1.96,
+          "end": 2.36
+        },
+        {
+          "text": "Vector",
+          "start": 2.44,
+          "end": 2.78
+        },
+        {
+          "text": "Machines,",
+          "start": 2.86,
+          "end": 3.4
+        },
+        {
+          "text": "con",
+          "start": 3.84,
+          "end": 3.96
+        },
+        {
+          "text": "un",
+          "start": 4.0,
+          "end": 4.08
+        },
+        {
+          "text": "cambio",
+          "start": 4.1,
+          "end": 4.4
+        },
+        {
+          "text": "chiave",
+          "start": 4.46,
+          "end": 4.721
+        },
+        {
+          "text": "di",
+          "start": 4.761,
+          "end": 4.821
+        },
+        {
+          "text": "notazione:",
+          "start": 4.861,
+          "end": 5.501
+        }
+      ]
+    },
+    {
+      "start": 6.061,
+      "end": 10.301,
+      "text": "il bias non è più w con zero, ma uno scalare b separato da w!",
+      "words": [
+        {
+          "text": "il",
+          "start": 6.061,
+          "end": 6.161
+        },
+        {
+          "text": "bias",
+          "start": 6.221,
+          "end": 6.581
+        },
+        {
+          "text": "non",
+          "start": 6.661,
+          "end": 6.781
+        },
+        {
+          "text": "è",
+          "start": 6.821,
+          "end": 6.861
+        },
+        {
+          "text": "più",
+          "start": 6.901,
+          "end": 7.001
+        },
+        {
+          "text": "w",
+          "start": 7.161,
+          "end": 7.201
+        },
+        {
+          "text": "con",
+          "start": 7.601,
+          "end": 7.741
+        },
+        {
+          "text": "zero,",
+          "start": 7.801,
+          "end": 8.101
+        },
+        {
+          "text": "ma",
+          "start": 8.301,
+          "end": 8.361
+        },
+        {
+          "text": "uno",
+          "start": 8.461,
+          "end": 8.581
+        },
+        {
+          "text": "scalare",
+          "start": 8.621,
+          "end": 8.981
+        },
+        {
+          "text": "b",
+          "start": 9.181,
+          "end": 9.221
+        },
+        {
+          "text": "separato",
+          "start": 9.641,
+          "end": 10.061
+        },
+        {
+          "text": "da",
+          "start": 10.121,
+          "end": 10.181
+        },
+        {
+          "text": "w!",
+          "start": 10.261,
+          "end": 10.301
+        }
+      ]
+    },
+    {
+      "start": 11.381,
+      "end": 14.902,
+      "text": "Scriviamo g di x uguale w trasposto x più b,",
+      "words": [
+        {
+          "text": "Scriviamo",
+          "start": 11.381,
+          "end": 11.901
+        },
+        {
+          "text": "g",
+          "start": 12.021,
+          "end": 12.061
+        },
+        {
+          "text": "di",
+          "start": 12.221,
+          "end": 12.401
+        },
+        {
+          "text": "x",
+          "start": 12.461,
+          "end": 12.501
+        },
+        {
+          "text": "uguale",
+          "start": 12.841,
+          "end": 13.181
+        },
+        {
+          "text": "w",
+          "start": 13.261,
+          "end": 13.301
+        },
+        {
+          "text": "trasposto",
+          "start": 13.722,
+          "end": 14.242
+        },
+        {
+          "text": "x",
+          "start": 14.442,
+          "end": 14.482
+        },
+        {
+          "text": "più",
+          "start": 14.682,
+          "end": 14.782
+        },
+        {
+          "text": "b,",
+          "start": 14.862,
+          "end": 14.902
+        }
+      ]
+    },
+    {
+      "start": 15.462,
+      "end": 17.022,
+      "text": "così minimizzare la norma di w",
+      "words": [
+        {
+          "text": "così",
+          "start": 15.462,
+          "end": 15.682
+        },
+        {
+          "text": "minimizzare",
+          "start": 15.782,
+          "end": 16.322
+        },
+        {
+          "text": "la",
+          "start": 16.382,
+          "end": 16.442
+        },
+        {
+          "text": "norma",
+          "start": 16.502,
+          "end": 16.782
+        },
+        {
+          "text": "di",
+          "start": 16.842,
+          "end": 16.922
+        },
+        {
+          "text": "w",
+          "start": 16.982,
+          "end": 17.022
+        }
+      ]
+    },
+    {
+      "start": 17.642,
+      "end": 20.502,
+      "text": "non penalizzerà mai la traslazione dell'iperpiano.",
+      "words": [
+        {
+          "text": "non",
+          "start": 17.642,
+          "end": 17.802
+        },
+        {
+          "text": "penalizzerà",
+          "start": 17.862,
+          "end": 18.402
+        },
+        {
+          "text": "mai",
+          "start": 18.502,
+          "end": 18.702
+        },
+        {
+          "text": "la",
+          "start": 18.782,
+          "end": 18.842
+        },
+        {
+          "text": "traslazione",
+          "start": 18.882,
+          "end": 19.562
+        },
+        {
+          "text": "dell'iperpiano.",
+          "start": 19.702,
+          "end": 20.502
+        }
+      ]
+    },
+    {
+      "start": 21.242,
+      "end": 26.663,
+      "text": "Nel caso hard margin senza errori sfruttiamo la libertà di scala imponendo i vincoli canonici:",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 21.242,
+          "end": 21.382
+        },
+        {
+          "text": "caso",
+          "start": 21.442,
+          "end": 21.682
+        },
+        {
+          "text": "hard",
+          "start": 21.782,
+          "end": 22.022
+        },
+        {
+          "text": "margin",
+          "start": 22.142,
+          "end": 22.542
+        },
+        {
+          "text": "senza",
+          "start": 22.683,
+          "end": 22.943
+        },
+        {
+          "text": "errori",
+          "start": 22.983,
+          "end": 23.363
+        },
+        {
+          "text": "sfruttiamo",
+          "start": 23.763,
+          "end": 24.223
+        },
+        {
+          "text": "la",
+          "start": 24.263,
+          "end": 24.323
+        },
+        {
+          "text": "libertà",
+          "start": 24.383,
+          "end": 24.683
+        },
+        {
+          "text": "di",
+          "start": 24.743,
+          "end": 24.803
+        },
+        {
+          "text": "scala",
+          "start": 24.843,
+          "end": 25.143
+        },
+        {
+          "text": "imponendo",
+          "start": 25.183,
+          "end": 25.603
+        },
+        {
+          "text": "i",
+          "start": 25.643,
+          "end": 25.683
+        },
+        {
+          "text": "vincoli",
+          "start": 25.703,
+          "end": 26.063
+        },
+        {
+          "text": "canonici:",
+          "start": 26.103,
+          "end": 26.663
+        }
+      ]
+    },
+    {
+      "start": 27.143,
+      "end": 29.963,
+      "text": "d con i per w trasposto x con i più b",
+      "words": [
+        {
+          "text": "d",
+          "start": 27.143,
+          "end": 27.183
+        },
+        {
+          "text": "con",
+          "start": 27.283,
+          "end": 27.443
+        },
+        {
+          "text": "i",
+          "start": 27.503,
+          "end": 27.543
+        },
+        {
+          "text": "per",
+          "start": 27.783,
+          "end": 27.903
+        },
+        {
+          "text": "w",
+          "start": 27.963,
+          "end": 28.003
+        },
+        {
+          "text": "trasposto",
+          "start": 28.403,
+          "end": 28.983
+        },
+        {
+          "text": "x",
+          "start": 29.123,
+          "end": 29.163
+        },
+        {
+          "text": "con",
+          "start": 29.263,
+          "end": 29.403
+        },
+        {
+          "text": "i",
+          "start": 29.463,
+          "end": 29.503
+        },
+        {
+          "text": "più",
+          "start": 29.703,
+          "end": 29.823
+        },
+        {
+          "text": "b",
+          "start": 29.923,
+          "end": 29.963
+        }
+      ]
+    },
+    {
+      "start": 30.523,
+      "end": 33.124,
+      "text": "maggiore o uguale a uno per ogni i da uno a l.",
+      "words": [
+        {
+          "text": "maggiore",
+          "start": 30.523,
+          "end": 30.903
+        },
+        {
+          "text": "o",
+          "start": 30.923,
+          "end": 30.963
+        },
+        {
+          "text": "uguale",
+          "start": 30.943,
+          "end": 31.223
+        },
+        {
+          "text": "a",
+          "start": 31.263,
+          "end": 31.303
+        },
+        {
+          "text": "uno",
+          "start": 31.383,
+          "end": 31.543
+        },
+        {
+          "text": "per",
+          "start": 31.744,
+          "end": 31.864
+        },
+        {
+          "text": "ogni",
+          "start": 31.924,
+          "end": 32.104
+        },
+        {
+          "text": "i",
+          "start": 32.204,
+          "end": 32.244
+        },
+        {
+          "text": "da",
+          "start": 32.324,
+          "end": 32.404
+        },
+        {
+          "text": "uno",
+          "start": 32.524,
+          "end": 32.684
+        },
+        {
+          "text": "a",
+          "start": 32.864,
+          "end": 32.904
+        },
+        {
+          "text": "l.",
+          "start": 33.084,
+          "end": 33.124
+        }
+      ]
+    },
+    {
+      "start": 34.064,
+      "end": 37.124,
+      "text": "I punti più vicini, i support vector cerchiati nel grafico,",
+      "words": [
+        {
+          "text": "I",
+          "start": 34.064,
+          "end": 34.104
+        },
+        {
+          "text": "punti",
+          "start": 34.144,
+          "end": 34.384
+        },
+        {
+          "text": "più",
+          "start": 34.444,
+          "end": 34.524
+        },
+        {
+          "text": "vicini,",
+          "start": 34.584,
+          "end": 35.004
+        },
+        {
+          "text": "i",
+          "start": 35.144,
+          "end": 35.184
+        },
+        {
+          "text": "support",
+          "start": 35.244,
+          "end": 35.584
+        },
+        {
+          "text": "vector",
+          "start": 35.684,
+          "end": 36.004
+        },
+        {
+          "text": "cerchiati",
+          "start": 36.064,
+          "end": 36.484
+        },
+        {
+          "text": "nel",
+          "start": 36.524,
+          "end": 36.644
+        },
+        {
+          "text": "grafico,",
+          "start": 36.684,
+          "end": 37.124
+        }
+      ]
+    },
+    {
+      "start": 37.564,
+      "end": 41.245,
+      "text": "giacciono esattamente sui bordi g uguale più uno e meno uno.",
+      "words": [
+        {
+          "text": "giacciono",
+          "start": 37.564,
+          "end": 37.924
+        },
+        {
+          "text": "esattamente",
+          "start": 37.984,
+          "end": 38.524
+        },
+        {
+          "text": "sui",
+          "start": 38.604,
+          "end": 38.744
+        },
+        {
+          "text": "bordi",
+          "start": 38.784,
+          "end": 39.124
+        },
+        {
+          "text": "g",
+          "start": 39.404,
+          "end": 39.444
+        },
+        {
+          "text": "uguale",
+          "start": 39.804,
+          "end": 40.144
+        },
+        {
+          "text": "più",
+          "start": 40.224,
+          "end": 40.324
+        },
+        {
+          "text": "uno",
+          "start": 40.444,
+          "end": 40.604
+        },
+        {
+          "text": "e",
+          "start": 40.745,
+          "end": 40.785
+        },
+        {
+          "text": "meno",
+          "start": 40.825,
+          "end": 41.005
+        },
+        {
+          "text": "uno.",
+          "start": 41.085,
+          "end": 41.245
+        }
+      ]
+    },
+    {
+      "start": 41.985,
+      "end": 46.725,
+      "text": "Scomponendo un punto x nella sua proiezione x con p sul confine più r volte",
+      "words": [
+        {
+          "text": "Scomponendo",
+          "start": 41.985,
+          "end": 42.565
+        },
+        {
+          "text": "un",
+          "start": 42.605,
+          "end": 42.665
+        },
+        {
+          "text": "punto",
+          "start": 42.685,
+          "end": 42.965
+        },
+        {
+          "text": "x",
+          "start": 43.125,
+          "end": 43.165
+        },
+        {
+          "text": "nella",
+          "start": 43.325,
+          "end": 43.485
+        },
+        {
+          "text": "sua",
+          "start": 43.545,
+          "end": 43.665
+        },
+        {
+          "text": "proiezione",
+          "start": 43.705,
+          "end": 44.305
+        },
+        {
+          "text": "x",
+          "start": 44.405,
+          "end": 44.445
+        },
+        {
+          "text": "con",
+          "start": 44.545,
+          "end": 44.685
+        },
+        {
+          "text": "p",
+          "start": 44.765,
+          "end": 44.805
+        },
+        {
+          "text": "sul",
+          "start": 44.945,
+          "end": 45.105
+        },
+        {
+          "text": "confine",
+          "start": 45.145,
+          "end": 45.665
+        },
+        {
+          "text": "più",
+          "start": 46.045,
+          "end": 46.145
+        },
+        {
+          "text": "r",
+          "start": 46.365,
+          "end": 46.405
+        },
+        {
+          "text": "volte",
+          "start": 46.485,
+          "end": 46.725
+        }
+      ]
+    },
+    {
+      "start": 46.765,
+      "end": 48.505,
+      "text": "il versore w su norma di w,",
+      "words": [
+        {
+          "text": "il",
+          "start": 46.765,
+          "end": 46.825
+        },
+        {
+          "text": "versore",
+          "start": 46.845,
+          "end": 47.265
+        },
+        {
+          "text": "w",
+          "start": 47.345,
+          "end": 47.385
+        },
+        {
+          "text": "su",
+          "start": 47.885,
+          "end": 47.945
+        },
+        {
+          "text": "norma",
+          "start": 48.065,
+          "end": 48.305
+        },
+        {
+          "text": "di",
+          "start": 48.365,
+          "end": 48.425
+        },
+        {
+          "text": "w,",
+          "start": 48.465,
+          "end": 48.505
+        }
+      ]
+    },
+    {
+      "start": 49.525,
+      "end": 54.346,
+      "text": "ricaviamo la distanza con segno r uguale g di x diviso norma di w.",
+      "words": [
+        {
+          "text": "ricaviamo",
+          "start": 49.525,
+          "end": 49.966
+        },
+        {
+          "text": "la",
+          "start": 50.026,
+          "end": 50.086
+        },
+        {
+          "text": "distanza",
+          "start": 50.126,
+          "end": 50.606
+        },
+        {
+          "text": "con",
+          "start": 50.666,
+          "end": 50.806
+        },
+        {
+          "text": "segno",
+          "start": 50.866,
+          "end": 51.166
+        },
+        {
+          "text": "r",
+          "start": 51.586,
+          "end": 51.626
+        },
+        {
+          "text": "uguale",
+          "start": 52.086,
+          "end": 52.446
+        },
+        {
+          "text": "g",
+          "start": 52.566,
+          "end": 52.606
+        },
+        {
+          "text": "di",
+          "start": 52.726,
+          "end": 52.906
+        },
+        {
+          "text": "x",
+          "start": 52.966,
+          "end": 53.006
+        },
+        {
+          "text": "diviso",
+          "start": 53.446,
+          "end": 53.786
+        },
+        {
+          "text": "norma",
+          "start": 53.866,
+          "end": 54.146
+        },
+        {
+          "text": "di",
+          "start": 54.206,
+          "end": 54.266
+        },
+        {
+          "text": "w.",
+          "start": 54.306,
+          "end": 54.346
+        }
+      ]
+    },
+    {
+      "start": 55.446,
+      "end": 57.666,
+      "text": "Sui due bordi dove g vale più o meno uno,",
+      "words": [
+        {
+          "text": "Sui",
+          "start": 55.446,
+          "end": 55.606
+        },
+        {
+          "text": "due",
+          "start": 55.646,
+          "end": 55.746
+        },
+        {
+          "text": "bordi",
+          "start": 55.806,
+          "end": 56.086
+        },
+        {
+          "text": "dove",
+          "start": 56.146,
+          "end": 56.326
+        },
+        {
+          "text": "g",
+          "start": 56.386,
+          "end": 56.426
+        },
+        {
+          "text": "vale",
+          "start": 56.606,
+          "end": 56.826
+        },
+        {
+          "text": "più",
+          "start": 56.906,
+          "end": 57.026
+        },
+        {
+          "text": "o",
+          "start": 57.106,
+          "end": 57.146
+        },
+        {
+          "text": "meno",
+          "start": 57.206,
+          "end": 57.386
+        },
+        {
+          "text": "uno,",
+          "start": 57.506,
+          "end": 57.666
+        }
+      ]
+    },
+    {
+      "start": 58.066,
+      "end": 61.907,
+      "text": "il corridoio totale ha ampiezza ro uguale due diviso norma di w!",
+      "words": [
+        {
+          "text": "il",
+          "start": 58.066,
+          "end": 58.146
+        },
+        {
+          "text": "corridoio",
+          "start": 58.206,
+          "end": 58.687
+        },
+        {
+          "text": "totale",
+          "start": 58.747,
+          "end": 59.107
+        },
+        {
+          "text": "ha",
+          "start": 59.147,
+          "end": 59.187
+        },
+        {
+          "text": "ampiezza",
+          "start": 59.207,
+          "end": 59.667
+        },
+        {
+          "text": "ro",
+          "start": 59.887,
+          "end": 59.987
+        },
+        {
+          "text": "uguale",
+          "start": 60.387,
+          "end": 60.707
+        },
+        {
+          "text": "due",
+          "start": 60.807,
+          "end": 61.007
+        },
+        {
+          "text": "diviso",
+          "start": 61.067,
+          "end": 61.407
+        },
+        {
+          "text": "norma",
+          "start": 61.467,
+          "end": 61.727
+        },
+        {
+          "text": "di",
+          "start": 61.767,
+          "end": 61.827
+        },
+        {
+          "text": "w!",
+          "start": 61.867,
+          "end": 61.907
+        }
+      ]
+    },
+    {
+      "start": 62.967,
+      "end": 66.707,
+      "text": "Massimizzare il margine ro equivale quindi al problema primale convesso:",
+      "words": [
+        {
+          "text": "Massimizzare",
+          "start": 62.967,
+          "end": 63.547
+        },
+        {
+          "text": "il",
+          "start": 63.587,
+          "end": 63.647
+        },
+        {
+          "text": "margine",
+          "start": 63.687,
+          "end": 64.067
+        },
+        {
+          "text": "ro",
+          "start": 64.107,
+          "end": 64.187
+        },
+        {
+          "text": "equivale",
+          "start": 64.427,
+          "end": 64.847
+        },
+        {
+          "text": "quindi",
+          "start": 64.927,
+          "end": 65.167
+        },
+        {
+          "text": "al",
+          "start": 65.207,
+          "end": 65.267
+        },
+        {
+          "text": "problema",
+          "start": 65.307,
+          "end": 65.687
+        },
+        {
+          "text": "primale",
+          "start": 65.747,
+          "end": 66.107
+        },
+        {
+          "text": "convesso:",
+          "start": 66.167,
+          "end": 66.707
+        }
+      ]
+    },
+    {
+      "start": 67.187,
+      "end": 70.668,
+      "text": "minimizzare su w e b un mezzo w trasposto w.",
+      "words": [
+        {
+          "text": "minimizzare",
+          "start": 67.187,
+          "end": 67.768
+        },
+        {
+          "text": "su",
+          "start": 67.848,
+          "end": 67.908
+        },
+        {
+          "text": "w",
+          "start": 67.988,
+          "end": 68.028
+        },
+        {
+          "text": "e",
+          "start": 68.508,
+          "end": 68.548
+        },
+        {
+          "text": "b",
+          "start": 68.608,
+          "end": 68.64800000000001
+        },
+        {
+          "text": "un",
+          "start": 69.168,
+          "end": 69.248
+        },
+        {
+          "text": "mezzo",
+          "start": 69.288,
+          "end": 69.548
+        },
+        {
+          "text": "w",
+          "start": 69.588,
+          "end": 69.628
+        },
+        {
+          "text": "trasposto",
+          "start": 70.068,
+          "end": 70.568
+        },
+        {
+          "text": "w.",
+          "start": 70.628,
+          "end": 70.668
+        }
+      ]
+    },
+    {
+      "start": 71.908,
+      "end": 75.868,
+      "text": "Verifica su due punti: uno uno positivo e meno uno meno uno negativo.",
+      "words": [
+        {
+          "text": "Verifica",
+          "start": 71.908,
+          "end": 72.328
+        },
+        {
+          "text": "su",
+          "start": 72.368,
+          "end": 72.428
+        },
+        {
+          "text": "due",
+          "start": 72.488,
+          "end": 72.608
+        },
+        {
+          "text": "punti:",
+          "start": 72.648,
+          "end": 73.008
+        },
+        {
+          "text": "uno",
+          "start": 73.268,
+          "end": 73.428
+        },
+        {
+          "text": "uno",
+          "start": 73.528,
+          "end": 73.688
+        },
+        {
+          "text": "positivo",
+          "start": 73.728,
+          "end": 74.228
+        },
+        {
+          "text": "e",
+          "start": 74.388,
+          "end": 74.42800000000001
+        },
+        {
+          "text": "meno",
+          "start": 74.488,
+          "end": 74.668
+        },
+        {
+          "text": "uno",
+          "start": 74.748,
+          "end": 74.888
+        },
+        {
+          "text": "meno",
+          "start": 74.988,
+          "end": 75.148
+        },
+        {
+          "text": "uno",
+          "start": 75.228,
+          "end": 75.348
+        },
+        {
+          "text": "negativo.",
+          "start": 75.408,
+          "end": 75.868
+        }
+      ]
+    },
+    {
+      "start": 76.388,
+      "end": 81.289,
+      "text": "L'ottimo è w uguale zero virgola cinque, zero virgola cinque e b uguale zero,",
+      "words": [
+        {
+          "text": "L'ottimo",
+          "start": 76.388,
+          "end": 76.809
+        },
+        {
+          "text": "è",
+          "start": 76.889,
+          "end": 76.929
+        },
+        {
+          "text": "w",
+          "start": 76.969,
+          "end": 77.009
+        },
+        {
+          "text": "uguale",
+          "start": 77.029,
+          "end": 77.769
+        },
+        {
+          "text": "zero",
+          "start": 77.929,
+          "end": 78.129
+        },
+        {
+          "text": "virgola",
+          "start": 78.169,
+          "end": 78.489
+        },
+        {
+          "text": "cinque,",
+          "start": 78.549,
+          "end": 78.889
+        },
+        {
+          "text": "zero",
+          "start": 78.969,
+          "end": 79.129
+        },
+        {
+          "text": "virgola",
+          "start": 79.169,
+          "end": 79.469
+        },
+        {
+          "text": "cinque",
+          "start": 79.529,
+          "end": 79.889
+        },
+        {
+          "text": "e",
+          "start": 80.349,
+          "end": 80.38900000000001
+        },
+        {
+          "text": "b",
+          "start": 80.489,
+          "end": 80.52900000000001
+        },
+        {
+          "text": "uguale",
+          "start": 80.629,
+          "end": 80.929
+        },
+        {
+          "text": "zero,",
+          "start": 81.009,
+          "end": 81.289
+        }
+      ]
+    },
+    {
+      "start": 81.729,
+      "end": 85.89,
+      "text": "con norma radice di due mezzi e margine ro uguale due radice di due,",
+      "words": [
+        {
+          "text": "con",
+          "start": 81.729,
+          "end": 81.889
+        },
+        {
+          "text": "norma",
+          "start": 81.949,
+          "end": 82.229
+        },
+        {
+          "text": "radice",
+          "start": 82.349,
+          "end": 82.689
+        },
+        {
+          "text": "di",
+          "start": 82.729,
+          "end": 82.769
+        },
+        {
+          "text": "due",
+          "start": 82.809,
+          "end": 82.929
+        },
+        {
+          "text": "mezzi",
+          "start": 82.969,
+          "end": 83.329
+        },
+        {
+          "text": "e",
+          "start": 83.649,
+          "end": 83.68900000000001
+        },
+        {
+          "text": "margine",
+          "start": 83.809,
+          "end": 84.229
+        },
+        {
+          "text": "ro",
+          "start": 84.289,
+          "end": 84.369
+        },
+        {
+          "text": "uguale",
+          "start": 84.629,
+          "end": 84.949
+        },
+        {
+          "text": "due",
+          "start": 85.029,
+          "end": 85.149
+        },
+        {
+          "text": "radice",
+          "start": 85.189,
+          "end": 85.509
+        },
+        {
+          "text": "di",
+          "start": 85.549,
+          "end": 85.629
+        },
+        {
+          "text": "due,",
+          "start": 85.669,
+          "end": 85.89
+        }
+      ]
+    },
+    {
+      "start": 86.29,
+      "end": 89.83,
+      "text": "circa due virgola ottantatré: esattamente la distanza tra i due punti!",
+      "words": [
+        {
+          "text": "circa",
+          "start": 86.29,
+          "end": 86.55
+        },
+        {
+          "text": "due",
+          "start": 86.59,
+          "end": 86.71
+        },
+        {
+          "text": "virgola",
+          "start": 86.73,
+          "end": 87.01
+        },
+        {
+          "text": "ottantatré:",
+          "start": 87.07,
+          "end": 87.91
+        },
+        {
+          "text": "esattamente",
+          "start": 87.95,
+          "end": 88.55
+        },
+        {
+          "text": "la",
+          "start": 88.59,
+          "end": 88.65
+        },
+        {
+          "text": "distanza",
+          "start": 88.69,
+          "end": 89.11
+        },
+        {
+          "text": "tra",
+          "start": 89.17,
+          "end": 89.27
+        },
+        {
+          "text": "i",
+          "start": 89.31,
+          "end": 89.35000000000001
+        },
+        {
+          "text": "due",
+          "start": 89.35,
+          "end": 89.47
+        },
+        {
+          "text": "punti!",
+          "start": 89.51,
+          "end": 89.83
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1389 @@
+{
+  "duration": 101.31,
+  "segments": [
+    {
+      "start": 0.04,
+      "end": 5.941,
+      "text": "Nel capitolo otto guardiamo la generalizzazione con la decomposizione Bias-Varianza-Rumore.",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 0.04,
+          "end": 0.18
+        },
+        {
+          "text": "capitolo",
+          "start": 0.22,
+          "end": 0.66
+        },
+        {
+          "text": "otto",
+          "start": 0.78,
+          "end": 1.02
+        },
+        {
+          "text": "guardiamo",
+          "start": 1.1,
+          "end": 1.56
+        },
+        {
+          "text": "la",
+          "start": 1.68,
+          "end": 1.74
+        },
+        {
+          "text": "generalizzazione",
+          "start": 1.84,
+          "end": 2.841
+        },
+        {
+          "text": "con",
+          "start": 2.901,
+          "end": 3.041
+        },
+        {
+          "text": "la",
+          "start": 3.081,
+          "end": 3.161
+        },
+        {
+          "text": "decomposizione",
+          "start": 3.221,
+          "end": 4.121
+        },
+        {
+          "text": "Bias-Varianza-Rumore.",
+          "start": 4.281,
+          "end": 5.941
+        }
+      ]
+    },
+    {
+      "start": 6.581,
+      "end": 10.622,
+      "text": "In un punto x, il valore atteso rispetto a P di d meno h di",
+      "words": [
+        {
+          "text": "In",
+          "start": 6.581,
+          "end": 6.681
+        },
+        {
+          "text": "un",
+          "start": 6.721,
+          "end": 6.781
+        },
+        {
+          "text": "punto",
+          "start": 6.821,
+          "end": 7.121
+        },
+        {
+          "text": "x,",
+          "start": 7.341,
+          "end": 7.381
+        },
+        {
+          "text": "il",
+          "start": 7.762,
+          "end": 7.862
+        },
+        {
+          "text": "valore",
+          "start": 7.902,
+          "end": 8.202
+        },
+        {
+          "text": "atteso",
+          "start": 8.242,
+          "end": 8.662
+        },
+        {
+          "text": "rispetto",
+          "start": 8.702,
+          "end": 9.102
+        },
+        {
+          "text": "a",
+          "start": 9.142,
+          "end": 9.182
+        },
+        {
+          "text": "P",
+          "start": 9.262,
+          "end": 9.302
+        },
+        {
+          "text": "di",
+          "start": 9.442,
+          "end": 9.522
+        },
+        {
+          "text": "d",
+          "start": 9.642,
+          "end": 9.682
+        },
+        {
+          "text": "meno",
+          "start": 9.982,
+          "end": 10.202
+        },
+        {
+          "text": "h",
+          "start": 10.442,
+          "end": 10.482
+        },
+        {
+          "text": "di",
+          "start": 10.542,
+          "end": 10.622
+        }
+      ]
+    },
+    {
+      "start": 10.762,
+      "end": 16.323,
+      "text": "x al quadrato media su due fonti casuali: l'estrazione del training set che genera h,",
+      "words": [
+        {
+          "text": "x",
+          "start": 10.762,
+          "end": 10.802
+        },
+        {
+          "text": "al",
+          "start": 10.922,
+          "end": 11.002
+        },
+        {
+          "text": "quadrato",
+          "start": 11.042,
+          "end": 11.502
+        },
+        {
+          "text": "media",
+          "start": 12.042,
+          "end": 12.322
+        },
+        {
+          "text": "su",
+          "start": 12.422,
+          "end": 12.502
+        },
+        {
+          "text": "due",
+          "start": 12.602,
+          "end": 12.743
+        },
+        {
+          "text": "fonti",
+          "start": 12.783,
+          "end": 13.063
+        },
+        {
+          "text": "casuali:",
+          "start": 13.123,
+          "end": 13.623
+        },
+        {
+          "text": "l'estrazione",
+          "start": 14.103,
+          "end": 14.723
+        },
+        {
+          "text": "del",
+          "start": 14.743,
+          "end": 14.863
+        },
+        {
+          "text": "training",
+          "start": 14.903,
+          "end": 15.263
+        },
+        {
+          "text": "set",
+          "start": 15.323,
+          "end": 15.503
+        },
+        {
+          "text": "che",
+          "start": 15.563,
+          "end": 15.643
+        },
+        {
+          "text": "genera",
+          "start": 15.703,
+          "end": 16.003
+        },
+        {
+          "text": "h,",
+          "start": 16.283,
+          "end": 16.323
+        }
+      ]
+    },
+    {
+      "start": 16.763,
+      "end": 18.624,
+      "text": "e il rumore sul nuovo target d.",
+      "words": [
+        {
+          "text": "e",
+          "start": 16.763,
+          "end": 16.803
+        },
+        {
+          "text": "il",
+          "start": 16.883,
+          "end": 16.983
+        },
+        {
+          "text": "rumore",
+          "start": 17.043,
+          "end": 17.403
+        },
+        {
+          "text": "sul",
+          "start": 17.483,
+          "end": 17.623
+        },
+        {
+          "text": "nuovo",
+          "start": 17.683,
+          "end": 17.884
+        },
+        {
+          "text": "target",
+          "start": 17.924,
+          "end": 18.324
+        },
+        {
+          "text": "d.",
+          "start": 18.584,
+          "end": 18.624
+        }
+      ]
+    },
+    {
+      "start": 19.544,
+      "end": 24.325,
+      "text": "Chiamiamo h soprassegnato di x il valore atteso rispetto a P di h di x,",
+      "words": [
+        {
+          "text": "Chiamiamo",
+          "start": 19.544,
+          "end": 19.964
+        },
+        {
+          "text": "h",
+          "start": 20.424,
+          "end": 20.464
+        },
+        {
+          "text": "soprassegnato",
+          "start": 20.584,
+          "end": 21.284
+        },
+        {
+          "text": "di",
+          "start": 21.324,
+          "end": 21.384
+        },
+        {
+          "text": "x",
+          "start": 21.564,
+          "end": 21.604
+        },
+        {
+          "text": "il",
+          "start": 21.984,
+          "end": 22.064
+        },
+        {
+          "text": "valore",
+          "start": 22.124,
+          "end": 22.404
+        },
+        {
+          "text": "atteso",
+          "start": 22.444,
+          "end": 22.764
+        },
+        {
+          "text": "rispetto",
+          "start": 22.825,
+          "end": 23.205
+        },
+        {
+          "text": "a",
+          "start": 23.245,
+          "end": 23.285
+        },
+        {
+          "text": "P",
+          "start": 23.345,
+          "end": 23.385
+        },
+        {
+          "text": "di",
+          "start": 23.645,
+          "end": 23.725
+        },
+        {
+          "text": "h",
+          "start": 23.965,
+          "end": 24.005
+        },
+        {
+          "text": "di",
+          "start": 24.065,
+          "end": 24.125
+        },
+        {
+          "text": "x,",
+          "start": 24.285,
+          "end": 24.325
+        }
+      ]
+    },
+    {
+      "start": 24.905,
+      "end": 27.345,
+      "text": "cioè la predizione media su infiniti dataset.",
+      "words": [
+        {
+          "text": "cioè",
+          "start": 24.905,
+          "end": 25.085
+        },
+        {
+          "text": "la",
+          "start": 25.165,
+          "end": 25.225
+        },
+        {
+          "text": "predizione",
+          "start": 25.265,
+          "end": 25.765
+        },
+        {
+          "text": "media",
+          "start": 25.825,
+          "end": 26.085
+        },
+        {
+          "text": "su",
+          "start": 26.145,
+          "end": 26.205
+        },
+        {
+          "text": "infiniti",
+          "start": 26.305,
+          "end": 26.765
+        },
+        {
+          "text": "dataset.",
+          "start": 26.805,
+          "end": 27.345
+        }
+      ]
+    },
+    {
+      "start": 28.086,
+      "end": 31.986,
+      "text": "L'errore atteso si spezza in tre termini: la varianza di h,",
+      "words": [
+        {
+          "text": "L'errore",
+          "start": 28.086,
+          "end": 28.426
+        },
+        {
+          "text": "atteso",
+          "start": 28.486,
+          "end": 28.826
+        },
+        {
+          "text": "si",
+          "start": 29.006,
+          "end": 29.086
+        },
+        {
+          "text": "spezza",
+          "start": 29.146,
+          "end": 29.506
+        },
+        {
+          "text": "in",
+          "start": 29.586,
+          "end": 29.646
+        },
+        {
+          "text": "tre",
+          "start": 29.706,
+          "end": 29.826
+        },
+        {
+          "text": "termini:",
+          "start": 29.946,
+          "end": 30.406
+        },
+        {
+          "text": "la",
+          "start": 30.926,
+          "end": 30.986
+        },
+        {
+          "text": "varianza",
+          "start": 31.026,
+          "end": 31.486
+        },
+        {
+          "text": "di",
+          "start": 31.546,
+          "end": 31.626
+        },
+        {
+          "text": "h,",
+          "start": 31.946,
+          "end": 31.986
+        }
+      ]
+    },
+    {
+      "start": 32.426,
+      "end": 35.967,
+      "text": "media dello scarto quadratico tra ogni h e h soprassegnato;",
+      "words": [
+        {
+          "text": "media",
+          "start": 32.426,
+          "end": 32.706
+        },
+        {
+          "text": "dello",
+          "start": 32.746,
+          "end": 32.927
+        },
+        {
+          "text": "scarto",
+          "start": 32.967,
+          "end": 33.287
+        },
+        {
+          "text": "quadratico",
+          "start": 33.327,
+          "end": 33.847
+        },
+        {
+          "text": "tra",
+          "start": 33.927,
+          "end": 34.027
+        },
+        {
+          "text": "ogni",
+          "start": 34.127,
+          "end": 34.307
+        },
+        {
+          "text": "h",
+          "start": 34.547,
+          "end": 34.587
+        },
+        {
+          "text": "e",
+          "start": 34.827,
+          "end": 34.867
+        },
+        {
+          "text": "h",
+          "start": 35.067,
+          "end": 35.107
+        },
+        {
+          "text": "soprassegnato;",
+          "start": 35.187,
+          "end": 35.967
+        }
+      ]
+    },
+    {
+      "start": 36.567,
+      "end": 41.828,
+      "text": "il bias al quadrato, cioè h soprassegnato meno la funzione vera f al quadrato,",
+      "words": [
+        {
+          "text": "il",
+          "start": 36.567,
+          "end": 36.667
+        },
+        {
+          "text": "bias",
+          "start": 36.747,
+          "end": 37.127
+        },
+        {
+          "text": "al",
+          "start": 37.187,
+          "end": 37.267
+        },
+        {
+          "text": "quadrato,",
+          "start": 37.307,
+          "end": 37.767
+        },
+        {
+          "text": "cioè",
+          "start": 38.168,
+          "end": 38.348
+        },
+        {
+          "text": "h",
+          "start": 38.708,
+          "end": 38.748
+        },
+        {
+          "text": "soprassegnato",
+          "start": 38.848,
+          "end": 39.548
+        },
+        {
+          "text": "meno",
+          "start": 39.668,
+          "end": 39.908
+        },
+        {
+          "text": "la",
+          "start": 39.948,
+          "end": 40.008
+        },
+        {
+          "text": "funzione",
+          "start": 40.048,
+          "end": 40.408
+        },
+        {
+          "text": "vera",
+          "start": 40.468,
+          "end": 40.648
+        },
+        {
+          "text": "f",
+          "start": 40.908,
+          "end": 40.948
+        },
+        {
+          "text": "al",
+          "start": 41.208,
+          "end": 41.308
+        },
+        {
+          "text": "quadrato,",
+          "start": 41.368,
+          "end": 41.828
+        }
+      ]
+    },
+    {
+      "start": 42.248,
+      "end": 43.969,
+      "text": "errore sistematico di rigidità;",
+      "words": [
+        {
+          "text": "errore",
+          "start": 42.248,
+          "end": 42.548
+        },
+        {
+          "text": "sistematico",
+          "start": 42.628,
+          "end": 43.229
+        },
+        {
+          "text": "di",
+          "start": 43.289,
+          "end": 43.369
+        },
+        {
+          "text": "rigidità;",
+          "start": 43.449,
+          "end": 43.969
+        }
+      ]
+    },
+    {
+      "start": 44.689,
+      "end": 49.63,
+      "text": "e sigma al quadrato, varianza del rumore irriducibile tra d e f.",
+      "words": [
+        {
+          "text": "e",
+          "start": 44.689,
+          "end": 44.729
+        },
+        {
+          "text": "sigma",
+          "start": 44.949,
+          "end": 45.289
+        },
+        {
+          "text": "al",
+          "start": 45.329,
+          "end": 45.389
+        },
+        {
+          "text": "quadrato,",
+          "start": 45.449,
+          "end": 45.909
+        },
+        {
+          "text": "varianza",
+          "start": 46.349,
+          "end": 46.849
+        },
+        {
+          "text": "del",
+          "start": 46.909,
+          "end": 47.029
+        },
+        {
+          "text": "rumore",
+          "start": 47.069,
+          "end": 47.429
+        },
+        {
+          "text": "irriducibile",
+          "start": 47.589,
+          "end": 48.39
+        },
+        {
+          "text": "tra",
+          "start": 48.65,
+          "end": 48.79
+        },
+        {
+          "text": "d",
+          "start": 48.89,
+          "end": 48.93
+        },
+        {
+          "text": "e",
+          "start": 49.29,
+          "end": 49.33
+        },
+        {
+          "text": "f.",
+          "start": 49.59,
+          "end": 49.63
+        }
+      ]
+    },
+    {
+      "start": 50.59,
+      "end": 55.131,
+      "text": "Nei quattro bersagli a sinistra il centro rosso è f e ogni puntino blu un",
+      "words": [
+        {
+          "text": "Nei",
+          "start": 50.59,
+          "end": 50.73
+        },
+        {
+          "text": "quattro",
+          "start": 50.81,
+          "end": 51.15
+        },
+        {
+          "text": "bersagli",
+          "start": 51.19,
+          "end": 51.61
+        },
+        {
+          "text": "a",
+          "start": 51.63,
+          "end": 51.67
+        },
+        {
+          "text": "sinistra",
+          "start": 51.75,
+          "end": 52.23
+        },
+        {
+          "text": "il",
+          "start": 52.29,
+          "end": 52.37
+        },
+        {
+          "text": "centro",
+          "start": 52.41,
+          "end": 52.73
+        },
+        {
+          "text": "rosso",
+          "start": 52.79,
+          "end": 53.09
+        },
+        {
+          "text": "è",
+          "start": 53.251,
+          "end": 53.291
+        },
+        {
+          "text": "f",
+          "start": 53.531,
+          "end": 53.571
+        },
+        {
+          "text": "e",
+          "start": 53.951,
+          "end": 53.991
+        },
+        {
+          "text": "ogni",
+          "start": 54.051,
+          "end": 54.251
+        },
+        {
+          "text": "puntino",
+          "start": 54.291,
+          "end": 54.651
+        },
+        {
+          "text": "blu",
+          "start": 54.711,
+          "end": 54.831
+        },
+        {
+          "text": "un",
+          "start": 55.031,
+          "end": 55.131
+        }
+      ]
+    },
+    {
+      "start": 55.191,
+      "end": 61.892,
+      "text": "dataset: alto bias e bassa varianza è underfitting, basso bias e alta varianza è overfitting.",
+      "words": [
+        {
+          "text": "dataset:",
+          "start": 55.191,
+          "end": 55.711
+        },
+        {
+          "text": "alto",
+          "start": 56.291,
+          "end": 56.511
+        },
+        {
+          "text": "bias",
+          "start": 56.571,
+          "end": 56.971
+        },
+        {
+          "text": "e",
+          "start": 57.031,
+          "end": 57.071
+        },
+        {
+          "text": "bassa",
+          "start": 57.111,
+          "end": 57.351
+        },
+        {
+          "text": "varianza",
+          "start": 57.391,
+          "end": 57.891
+        },
+        {
+          "text": "è",
+          "start": 58.051,
+          "end": 58.091
+        },
+        {
+          "text": "underfitting,",
+          "start": 58.151,
+          "end": 58.892
+        },
+        {
+          "text": "basso",
+          "start": 59.392,
+          "end": 59.672
+        },
+        {
+          "text": "bias",
+          "start": 59.732,
+          "end": 60.132
+        },
+        {
+          "text": "e",
+          "start": 60.192,
+          "end": 60.232
+        },
+        {
+          "text": "alta",
+          "start": 60.252,
+          "end": 60.452
+        },
+        {
+          "text": "varianza",
+          "start": 60.472,
+          "end": 60.932
+        },
+        {
+          "text": "è",
+          "start": 61.112,
+          "end": 61.152
+        },
+        {
+          "text": "overfitting.",
+          "start": 61.232,
+          "end": 61.892
+        }
+      ]
+    },
+    {
+      "start": 62.632,
+      "end": 68.073,
+      "text": "Nella curva a U accanto, al crescere della complessità il bias quadro cala e la",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 62.632,
+          "end": 62.852
+        },
+        {
+          "text": "curva",
+          "start": 62.892,
+          "end": 63.172
+        },
+        {
+          "text": "a",
+          "start": 63.333,
+          "end": 63.373
+        },
+        {
+          "text": "U",
+          "start": 63.513,
+          "end": 63.553
+        },
+        {
+          "text": "accanto,",
+          "start": 63.693,
+          "end": 64.333
+        },
+        {
+          "text": "al",
+          "start": 64.593,
+          "end": 64.713
+        },
+        {
+          "text": "crescere",
+          "start": 64.753,
+          "end": 65.153
+        },
+        {
+          "text": "della",
+          "start": 65.193,
+          "end": 65.353
+        },
+        {
+          "text": "complessità",
+          "start": 65.393,
+          "end": 65.953
+        },
+        {
+          "text": "il",
+          "start": 66.253,
+          "end": 66.333
+        },
+        {
+          "text": "bias",
+          "start": 66.413,
+          "end": 66.733
+        },
+        {
+          "text": "quadro",
+          "start": 66.813,
+          "end": 67.173
+        },
+        {
+          "text": "cala",
+          "start": 67.313,
+          "end": 67.633
+        },
+        {
+          "text": "e",
+          "start": 67.913,
+          "end": 67.953
+        },
+        {
+          "text": "la",
+          "start": 68.013,
+          "end": 68.073
+        }
+      ]
+    },
+    {
+      "start": 68.113,
+      "end": 70.654,
+      "text": "varianza sale sopra il pavimento sigma quadro.",
+      "words": [
+        {
+          "text": "varianza",
+          "start": 68.113,
+          "end": 68.554
+        },
+        {
+          "text": "sale",
+          "start": 68.674,
+          "end": 68.954
+        },
+        {
+          "text": "sopra",
+          "start": 69.014,
+          "end": 69.254
+        },
+        {
+          "text": "il",
+          "start": 69.294,
+          "end": 69.354
+        },
+        {
+          "text": "pavimento",
+          "start": 69.374,
+          "end": 69.874
+        },
+        {
+          "text": "sigma",
+          "start": 69.954,
+          "end": 70.254
+        },
+        {
+          "text": "quadro.",
+          "start": 70.334,
+          "end": 70.654
+        }
+      ]
+    },
+    {
+      "start": 71.354,
+      "end": 76.355,
+      "text": "Con la loss di Tikhonov, somma degli scarti quadratici più lambda per la norma quadra",
+      "words": [
+        {
+          "text": "Con",
+          "start": 71.354,
+          "end": 71.514
+        },
+        {
+          "text": "la",
+          "start": 71.554,
+          "end": 71.614
+        },
+        {
+          "text": "loss",
+          "start": 71.654,
+          "end": 71.814
+        },
+        {
+          "text": "di",
+          "start": 71.854,
+          "end": 71.934
+        },
+        {
+          "text": "Tikhonov,",
+          "start": 71.994,
+          "end": 72.514
+        },
+        {
+          "text": "somma",
+          "start": 72.834,
+          "end": 73.114
+        },
+        {
+          "text": "degli",
+          "start": 73.174,
+          "end": 73.374
+        },
+        {
+          "text": "scarti",
+          "start": 73.414,
+          "end": 73.755
+        },
+        {
+          "text": "quadratici",
+          "start": 73.795,
+          "end": 74.375
+        },
+        {
+          "text": "più",
+          "start": 74.455,
+          "end": 74.575
+        },
+        {
+          "text": "lambda",
+          "start": 74.855,
+          "end": 75.255
+        },
+        {
+          "text": "per",
+          "start": 75.375,
+          "end": 75.515
+        },
+        {
+          "text": "la",
+          "start": 75.575,
+          "end": 75.635
+        },
+        {
+          "text": "norma",
+          "start": 75.715,
+          "end": 75.975
+        },
+        {
+          "text": "quadra",
+          "start": 76.035,
+          "end": 76.355
+        }
+      ]
+    },
+    {
+      "start": 76.415,
+      "end": 80.696,
+      "text": "dei pesi w, un lambda alto blocca i pesi alzando il bias,",
+      "words": [
+        {
+          "text": "dei",
+          "start": 76.415,
+          "end": 76.555
+        },
+        {
+          "text": "pesi",
+          "start": 76.595,
+          "end": 76.855
+        },
+        {
+          "text": "w,",
+          "start": 76.895,
+          "end": 76.935
+        },
+        {
+          "text": "un",
+          "start": 77.895,
+          "end": 77.975
+        },
+        {
+          "text": "lambda",
+          "start": 78.015,
+          "end": 78.315
+        },
+        {
+          "text": "alto",
+          "start": 78.415,
+          "end": 78.676
+        },
+        {
+          "text": "blocca",
+          "start": 78.756,
+          "end": 79.096
+        },
+        {
+          "text": "i",
+          "start": 79.176,
+          "end": 79.21600000000001
+        },
+        {
+          "text": "pesi",
+          "start": 79.236,
+          "end": 79.576
+        },
+        {
+          "text": "alzando",
+          "start": 79.716,
+          "end": 80.116
+        },
+        {
+          "text": "il",
+          "start": 80.156,
+          "end": 80.216
+        },
+        {
+          "text": "bias,",
+          "start": 80.256,
+          "end": 80.696
+        }
+      ]
+    },
+    {
+      "start": 81.096,
+      "end": 83.136,
+      "text": "mentre un lambda basso scatena la varianza.",
+      "words": [
+        {
+          "text": "mentre",
+          "start": 81.096,
+          "end": 81.336
+        },
+        {
+          "text": "un",
+          "start": 81.376,
+          "end": 81.436
+        },
+        {
+          "text": "lambda",
+          "start": 81.476,
+          "end": 81.716
+        },
+        {
+          "text": "basso",
+          "start": 81.756,
+          "end": 82.076
+        },
+        {
+          "text": "scatena",
+          "start": 82.196,
+          "end": 82.536
+        },
+        {
+          "text": "la",
+          "start": 82.596,
+          "end": 82.656
+        },
+        {
+          "text": "varianza.",
+          "start": 82.676,
+          "end": 83.136
+        }
+      ]
+    },
+    {
+      "start": 83.917,
+      "end": 88.097,
+      "text": "Per una casa da ottanta metri quadrati dal prezzo vero di duecentomila euro,",
+      "words": [
+        {
+          "text": "Per",
+          "start": 83.917,
+          "end": 84.037
+        },
+        {
+          "text": "una",
+          "start": 84.077,
+          "end": 84.217
+        },
+        {
+          "text": "casa",
+          "start": 84.257,
+          "end": 84.477
+        },
+        {
+          "text": "da",
+          "start": 84.517,
+          "end": 84.577
+        },
+        {
+          "text": "ottanta",
+          "start": 84.637,
+          "end": 84.977
+        },
+        {
+          "text": "metri",
+          "start": 85.037,
+          "end": 85.257
+        },
+        {
+          "text": "quadrati",
+          "start": 85.297,
+          "end": 85.817
+        },
+        {
+          "text": "dal",
+          "start": 85.977,
+          "end": 86.117
+        },
+        {
+          "text": "prezzo",
+          "start": 86.157,
+          "end": 86.457
+        },
+        {
+          "text": "vero",
+          "start": 86.497,
+          "end": 86.717
+        },
+        {
+          "text": "di",
+          "start": 86.777,
+          "end": 86.857
+        },
+        {
+          "text": "duecentomila",
+          "start": 86.957,
+          "end": 87.717
+        },
+        {
+          "text": "euro,",
+          "start": 87.837,
+          "end": 88.097
+        }
+      ]
+    },
+    {
+      "start": 88.417,
+      "end": 92.898,
+      "text": "su cinque campioni una retta rigida predice sempre centosettantamila euro,",
+      "words": [
+        {
+          "text": "su",
+          "start": 88.417,
+          "end": 88.497
+        },
+        {
+          "text": "cinque",
+          "start": 88.557,
+          "end": 88.838
+        },
+        {
+          "text": "campioni",
+          "start": 88.878,
+          "end": 89.338
+        },
+        {
+          "text": "una",
+          "start": 89.478,
+          "end": 89.638
+        },
+        {
+          "text": "retta",
+          "start": 89.678,
+          "end": 89.938
+        },
+        {
+          "text": "rigida",
+          "start": 90.038,
+          "end": 90.418
+        },
+        {
+          "text": "predice",
+          "start": 90.558,
+          "end": 90.958
+        },
+        {
+          "text": "sempre",
+          "start": 91.078,
+          "end": 91.458
+        },
+        {
+          "text": "centosettantamila",
+          "start": 91.538,
+          "end": 92.578
+        },
+        {
+          "text": "euro,",
+          "start": 92.698,
+          "end": 92.898
+        }
+      ]
+    },
+    {
+      "start": 93.218,
+      "end": 99.68,
+      "text": "con alto bias; un polinomio di grado nove oscilla fra centoquarantamila e duecentosessantamila euro,",
+      "words": [
+        {
+          "text": "con",
+          "start": 93.218,
+          "end": 93.398
+        },
+        {
+          "text": "alto",
+          "start": 93.458,
+          "end": 93.658
+        },
+        {
+          "text": "bias;",
+          "start": 93.698,
+          "end": 94.139
+        },
+        {
+          "text": "un",
+          "start": 94.759,
+          "end": 94.859
+        },
+        {
+          "text": "polinomio",
+          "start": 94.939,
+          "end": 95.499
+        },
+        {
+          "text": "di",
+          "start": 95.559,
+          "end": 95.619
+        },
+        {
+          "text": "grado",
+          "start": 95.659,
+          "end": 95.899
+        },
+        {
+          "text": "nove",
+          "start": 95.939,
+          "end": 96.179
+        },
+        {
+          "text": "oscilla",
+          "start": 96.379,
+          "end": 96.759
+        },
+        {
+          "text": "fra",
+          "start": 96.799,
+          "end": 96.899
+        },
+        {
+          "text": "centoquarantamila",
+          "start": 97.019,
+          "end": 97.959
+        },
+        {
+          "text": "e",
+          "start": 98.179,
+          "end": 98.21900000000001
+        },
+        {
+          "text": "duecentosessantamila",
+          "start": 98.279,
+          "end": 99.4
+        },
+        {
+          "text": "euro,",
+          "start": 99.48,
+          "end": 99.68
+        }
+      ]
+    },
+    {
+      "start": 100.06,
+      "end": 101.06,
+      "text": "con varianza enorme.",
+      "words": [
+        {
+          "text": "con",
+          "start": 100.06,
+          "end": 100.2
+        },
+        {
+          "text": "varianza",
+          "start": 100.24,
+          "end": 100.66
+        },
+        {
+          "text": "enorme.",
+          "start": 100.72,
+          "end": 101.06
+        }
+      ]
+    }
+  ]
+}

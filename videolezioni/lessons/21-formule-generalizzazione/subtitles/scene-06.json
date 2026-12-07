@@ -1,0 +1,1401 @@
+{
+  "duration": 105.56,
+  "segments": [
+    {
+      "start": 0.04,
+      "end": 4.74,
+      "text": "Nel capitolo nove formalizziamo la validazione empirica con la sua notazione precisa,",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 0.04,
+          "end": 0.16
+        },
+        {
+          "text": "capitolo",
+          "start": 0.2,
+          "end": 0.64
+        },
+        {
+          "text": "nove",
+          "start": 0.7,
+          "end": 0.96
+        },
+        {
+          "text": "formalizziamo",
+          "start": 1.12,
+          "end": 1.86
+        },
+        {
+          "text": "la",
+          "start": 1.94,
+          "end": 2.0
+        },
+        {
+          "text": "validazione",
+          "start": 2.06,
+          "end": 2.62
+        },
+        {
+          "text": "empirica",
+          "start": 2.68,
+          "end": 3.22
+        },
+        {
+          "text": "con",
+          "start": 3.32,
+          "end": 3.44
+        },
+        {
+          "text": "la",
+          "start": 3.48,
+          "end": 3.54
+        },
+        {
+          "text": "sua",
+          "start": 3.58,
+          "end": 3.7
+        },
+        {
+          "text": "notazione",
+          "start": 3.74,
+          "end": 4.22
+        },
+        {
+          "text": "precisa,",
+          "start": 4.26,
+          "end": 4.74
+        }
+      ]
+    },
+    {
+      "start": 5.16,
+      "end": 7.921,
+      "text": "lo schema hold-out e il costo della grid search.",
+      "words": [
+        {
+          "text": "lo",
+          "start": 5.16,
+          "end": 5.22
+        },
+        {
+          "text": "schema",
+          "start": 5.26,
+          "end": 5.521
+        },
+        {
+          "text": "hold-out",
+          "start": 5.601,
+          "end": 6.181
+        },
+        {
+          "text": "e",
+          "start": 6.461,
+          "end": 6.501
+        },
+        {
+          "text": "il",
+          "start": 6.541,
+          "end": 6.601
+        },
+        {
+          "text": "costo",
+          "start": 6.661,
+          "end": 7.021
+        },
+        {
+          "text": "della",
+          "start": 7.061,
+          "end": 7.241
+        },
+        {
+          "text": "grid",
+          "start": 7.281,
+          "end": 7.501
+        },
+        {
+          "text": "search.",
+          "start": 7.581,
+          "end": 7.921
+        }
+      ]
+    },
+    {
+      "start": 8.721,
+      "end": 11.681,
+      "text": "Chiamiamo z con i la coppia x con i,",
+      "words": [
+        {
+          "text": "Chiamiamo",
+          "start": 8.721,
+          "end": 9.161
+        },
+        {
+          "text": "z",
+          "start": 9.501,
+          "end": 9.541
+        },
+        {
+          "text": "con",
+          "start": 9.861,
+          "end": 10.021
+        },
+        {
+          "text": "i",
+          "start": 10.081,
+          "end": 10.121
+        },
+        {
+          "text": "la",
+          "start": 10.441,
+          "end": 10.501
+        },
+        {
+          "text": "coppia",
+          "start": 10.561,
+          "end": 10.901
+        },
+        {
+          "text": "x",
+          "start": 11.261,
+          "end": 11.301
+        },
+        {
+          "text": "con",
+          "start": 11.441,
+          "end": 11.581
+        },
+        {
+          "text": "i,",
+          "start": 11.641,
+          "end": 11.681
+        }
+      ]
+    },
+    {
+      "start": 12.181,
+      "end": 16.822,
+      "text": "d con i, e D con r un generico insieme di r elementi.",
+      "words": [
+        {
+          "text": "d",
+          "start": 12.181,
+          "end": 12.221
+        },
+        {
+          "text": "con",
+          "start": 12.381,
+          "end": 12.561
+        },
+        {
+          "text": "i,",
+          "start": 12.621,
+          "end": 12.661
+        },
+        {
+          "text": "e",
+          "start": 13.361,
+          "end": 13.401
+        },
+        {
+          "text": "D",
+          "start": 13.841,
+          "end": 13.881
+        },
+        {
+          "text": "con",
+          "start": 14.041,
+          "end": 14.221
+        },
+        {
+          "text": "r",
+          "start": 14.481,
+          "end": 14.521
+        },
+        {
+          "text": "un",
+          "start": 14.781,
+          "end": 14.901
+        },
+        {
+          "text": "generico",
+          "start": 14.961,
+          "end": 15.361
+        },
+        {
+          "text": "insieme",
+          "start": 15.441,
+          "end": 15.821
+        },
+        {
+          "text": "di",
+          "start": 15.902,
+          "end": 15.962
+        },
+        {
+          "text": "r",
+          "start": 16.202,
+          "end": 16.242
+        },
+        {
+          "text": "elementi.",
+          "start": 16.302,
+          "end": 16.822
+        }
+      ]
+    },
+    {
+      "start": 17.602,
+      "end": 21.702,
+      "text": "Il rischio empirico R emp di h su D con r",
+      "words": [
+        {
+          "text": "Il",
+          "start": 17.602,
+          "end": 17.702
+        },
+        {
+          "text": "rischio",
+          "start": 17.782,
+          "end": 18.062
+        },
+        {
+          "text": "empirico",
+          "start": 18.122,
+          "end": 18.702
+        },
+        {
+          "text": "R",
+          "start": 19.202,
+          "end": 19.242
+        },
+        {
+          "text": "emp",
+          "start": 19.282,
+          "end": 19.802
+        },
+        {
+          "text": "di",
+          "start": 20.102,
+          "end": 20.202
+        },
+        {
+          "text": "h",
+          "start": 20.562,
+          "end": 20.602
+        },
+        {
+          "text": "su",
+          "start": 20.922,
+          "end": 21.002
+        },
+        {
+          "text": "D",
+          "start": 21.142,
+          "end": 21.182
+        },
+        {
+          "text": "con",
+          "start": 21.322,
+          "end": 21.482
+        },
+        {
+          "text": "r",
+          "start": 21.662,
+          "end": 21.702
+        }
+      ]
+    },
+    {
+      "start": 22.262,
+      "end": 27.023,
+      "text": "vale uno diviso r per la sommatoria con i da uno a r di",
+      "words": [
+        {
+          "text": "vale",
+          "start": 22.262,
+          "end": 22.482
+        },
+        {
+          "text": "uno",
+          "start": 22.762,
+          "end": 23.002
+        },
+        {
+          "text": "diviso",
+          "start": 23.082,
+          "end": 23.422
+        },
+        {
+          "text": "r",
+          "start": 23.702,
+          "end": 23.742
+        },
+        {
+          "text": "per",
+          "start": 24.082,
+          "end": 24.182
+        },
+        {
+          "text": "la",
+          "start": 24.222,
+          "end": 24.302
+        },
+        {
+          "text": "sommatoria",
+          "start": 24.362,
+          "end": 24.842
+        },
+        {
+          "text": "con",
+          "start": 24.942,
+          "end": 25.102
+        },
+        {
+          "text": "i",
+          "start": 25.142,
+          "end": 25.182
+        },
+        {
+          "text": "da",
+          "start": 25.462,
+          "end": 25.542
+        },
+        {
+          "text": "uno",
+          "start": 25.682,
+          "end": 25.902
+        },
+        {
+          "text": "a",
+          "start": 26.082,
+          "end": 26.122
+        },
+        {
+          "text": "r",
+          "start": 26.443,
+          "end": 26.483
+        },
+        {
+          "text": "di",
+          "start": 26.943,
+          "end": 27.023
+        }
+      ]
+    },
+    {
+      "start": 27.623,
+      "end": 31.983,
+      "text": "L di z con i e h: è un surrogato generale di R,",
+      "words": [
+        {
+          "text": "L",
+          "start": 27.623,
+          "end": 27.663
+        },
+        {
+          "text": "di",
+          "start": 27.963,
+          "end": 28.063
+        },
+        {
+          "text": "z",
+          "start": 28.423,
+          "end": 28.463
+        },
+        {
+          "text": "con",
+          "start": 28.763,
+          "end": 28.923
+        },
+        {
+          "text": "i",
+          "start": 28.963,
+          "end": 29.003
+        },
+        {
+          "text": "e",
+          "start": 29.303,
+          "end": 29.343
+        },
+        {
+          "text": "h:",
+          "start": 29.663,
+          "end": 29.703
+        },
+        {
+          "text": "è",
+          "start": 30.223,
+          "end": 30.263
+        },
+        {
+          "text": "un",
+          "start": 30.363,
+          "end": 30.443
+        },
+        {
+          "text": "surrogato",
+          "start": 30.503,
+          "end": 30.983
+        },
+        {
+          "text": "generale",
+          "start": 31.063,
+          "end": 31.543
+        },
+        {
+          "text": "di",
+          "start": 31.583,
+          "end": 31.663
+        },
+        {
+          "text": "R,",
+          "start": 31.943,
+          "end": 31.983
+        }
+      ]
+    },
+    {
+      "start": 32.343,
+      "end": 35.203,
+      "text": "calcolabile su training, validation o test.",
+      "words": [
+        {
+          "text": "calcolabile",
+          "start": 32.343,
+          "end": 32.963
+        },
+        {
+          "text": "su",
+          "start": 33.023,
+          "end": 33.083
+        },
+        {
+          "text": "training,",
+          "start": 33.183,
+          "end": 33.643
+        },
+        {
+          "text": "validation",
+          "start": 33.903,
+          "end": 34.543
+        },
+        {
+          "text": "o",
+          "start": 34.743,
+          "end": 34.783
+        },
+        {
+          "text": "test.",
+          "start": 34.903,
+          "end": 35.203
+        }
+      ]
+    },
+    {
+      "start": 36.463,
+      "end": 41.224,
+      "text": "Nell'hold-out dividiamo i dati in tre insiemi disgiunti, visibili in alto a sinistra:",
+      "words": [
+        {
+          "text": "Nell'hold-out",
+          "start": 36.463,
+          "end": 37.164
+        },
+        {
+          "text": "dividiamo",
+          "start": 37.424,
+          "end": 37.844
+        },
+        {
+          "text": "i",
+          "start": 37.884,
+          "end": 37.924
+        },
+        {
+          "text": "dati",
+          "start": 37.944,
+          "end": 38.164
+        },
+        {
+          "text": "in",
+          "start": 38.224,
+          "end": 38.284
+        },
+        {
+          "text": "tre",
+          "start": 38.304,
+          "end": 38.404
+        },
+        {
+          "text": "insiemi",
+          "start": 38.484,
+          "end": 38.824
+        },
+        {
+          "text": "disgiunti,",
+          "start": 38.884,
+          "end": 39.484
+        },
+        {
+          "text": "visibili",
+          "start": 39.784,
+          "end": 40.224
+        },
+        {
+          "text": "in",
+          "start": 40.284,
+          "end": 40.344
+        },
+        {
+          "text": "alto",
+          "start": 40.404,
+          "end": 40.584
+        },
+        {
+          "text": "a",
+          "start": 40.624,
+          "end": 40.664
+        },
+        {
+          "text": "sinistra:",
+          "start": 40.744,
+          "end": 41.224
+        }
+      ]
+    },
+    {
+      "start": 41.684,
+      "end": 46.244,
+      "text": "training T R, validation V L e test T S.",
+      "words": [
+        {
+          "text": "training",
+          "start": 41.684,
+          "end": 42.204
+        },
+        {
+          "text": "T",
+          "start": 42.504,
+          "end": 42.544
+        },
+        {
+          "text": "R,",
+          "start": 42.904,
+          "end": 42.944
+        },
+        {
+          "text": "validation",
+          "start": 43.384,
+          "end": 44.024
+        },
+        {
+          "text": "V",
+          "start": 44.324,
+          "end": 44.364
+        },
+        {
+          "text": "L",
+          "start": 44.684,
+          "end": 44.724
+        },
+        {
+          "text": "e",
+          "start": 45.064,
+          "end": 45.104
+        },
+        {
+          "text": "test",
+          "start": 45.224,
+          "end": 45.524
+        },
+        {
+          "text": "T",
+          "start": 45.824,
+          "end": 45.864
+        },
+        {
+          "text": "S.",
+          "start": 46.204,
+          "end": 46.244
+        }
+      ]
+    },
+    {
+      "start": 47.304,
+      "end": 53.765,
+      "text": "Per l'm-esima configurazione di iperparametri theta con m, l'ipotesi ottima h asterisco di theta con",
+      "words": [
+        {
+          "text": "Per",
+          "start": 47.304,
+          "end": 47.424
+        },
+        {
+          "text": "l'm-esima",
+          "start": 47.464,
+          "end": 47.925
+        },
+        {
+          "text": "configurazione",
+          "start": 47.985,
+          "end": 48.685
+        },
+        {
+          "text": "di",
+          "start": 48.745,
+          "end": 48.825
+        },
+        {
+          "text": "iperparametri",
+          "start": 48.845,
+          "end": 49.545
+        },
+        {
+          "text": "theta",
+          "start": 49.745,
+          "end": 50.005
+        },
+        {
+          "text": "con",
+          "start": 50.065,
+          "end": 50.225
+        },
+        {
+          "text": "m,",
+          "start": 50.445,
+          "end": 50.485
+        },
+        {
+          "text": "l'ipotesi",
+          "start": 50.945,
+          "end": 51.445
+        },
+        {
+          "text": "ottima",
+          "start": 51.525,
+          "end": 51.865
+        },
+        {
+          "text": "h",
+          "start": 52.365,
+          "end": 52.405
+        },
+        {
+          "text": "asterisco",
+          "start": 52.505,
+          "end": 53.105
+        },
+        {
+          "text": "di",
+          "start": 53.245,
+          "end": 53.325
+        },
+        {
+          "text": "theta",
+          "start": 53.385,
+          "end": 53.585
+        },
+        {
+          "text": "con",
+          "start": 53.625,
+          "end": 53.765
+        }
+      ]
+    },
+    {
+      "start": 53.965,
+      "end": 59.946,
+      "text": "m su D T R è l'argomento minimo di R emp nello spazio H con",
+      "words": [
+        {
+          "text": "m",
+          "start": 53.965,
+          "end": 54.005
+        },
+        {
+          "text": "su",
+          "start": 54.265,
+          "end": 54.365
+        },
+        {
+          "text": "D",
+          "start": 54.625,
+          "end": 54.665
+        },
+        {
+          "text": "T",
+          "start": 54.865,
+          "end": 54.905
+        },
+        {
+          "text": "R",
+          "start": 55.305,
+          "end": 55.345
+        },
+        {
+          "text": "è",
+          "start": 55.865,
+          "end": 55.905
+        },
+        {
+          "text": "l'argomento",
+          "start": 55.965,
+          "end": 56.505
+        },
+        {
+          "text": "minimo",
+          "start": 56.545,
+          "end": 56.885
+        },
+        {
+          "text": "di",
+          "start": 57.065,
+          "end": 57.145
+        },
+        {
+          "text": "R",
+          "start": 57.585,
+          "end": 57.625
+        },
+        {
+          "text": "emp",
+          "start": 57.665,
+          "end": 58.005
+        },
+        {
+          "text": "nello",
+          "start": 58.206,
+          "end": 58.406
+        },
+        {
+          "text": "spazio",
+          "start": 58.426,
+          "end": 58.866
+        },
+        {
+          "text": "H",
+          "start": 59.406,
+          "end": 59.446
+        },
+        {
+          "text": "con",
+          "start": 59.786,
+          "end": 59.946
+        }
+      ]
+    },
+    {
+      "start": 60.006,
+      "end": 61.326,
+      "text": "pedice theta con m:",
+      "words": [
+        {
+          "text": "pedice",
+          "start": 60.006,
+          "end": 60.426
+        },
+        {
+          "text": "theta",
+          "start": 60.666,
+          "end": 60.906
+        },
+        {
+          "text": "con",
+          "start": 60.946,
+          "end": 61.086
+        },
+        {
+          "text": "m:",
+          "start": 61.286,
+          "end": 61.326
+        }
+      ]
+    },
+    {
+      "start": 61.886,
+      "end": 64.246,
+      "text": "l'asterisco indica il vincitore sul training.",
+      "words": [
+        {
+          "text": "l'asterisco",
+          "start": 61.886,
+          "end": 62.386
+        },
+        {
+          "text": "indica",
+          "start": 62.566,
+          "end": 62.886
+        },
+        {
+          "text": "il",
+          "start": 62.946,
+          "end": 63.006
+        },
+        {
+          "text": "vincitore",
+          "start": 63.066,
+          "end": 63.566
+        },
+        {
+          "text": "sul",
+          "start": 63.606,
+          "end": 63.746
+        },
+        {
+          "text": "training.",
+          "start": 63.806,
+          "end": 64.246
+        }
+      ]
+    },
+    {
+      "start": 65.026,
+      "end": 70.607,
+      "text": "La model selection sceglie poi theta asterisco con m come argomento minimo del rischio empirico",
+      "words": [
+        {
+          "text": "La",
+          "start": 65.026,
+          "end": 65.106
+        },
+        {
+          "text": "model",
+          "start": 65.166,
+          "end": 65.406
+        },
+        {
+          "text": "selection",
+          "start": 65.466,
+          "end": 65.986
+        },
+        {
+          "text": "sceglie",
+          "start": 66.166,
+          "end": 66.466
+        },
+        {
+          "text": "poi",
+          "start": 66.506,
+          "end": 66.726
+        },
+        {
+          "text": "theta",
+          "start": 67.006,
+          "end": 67.306
+        },
+        {
+          "text": "asterisco",
+          "start": 67.386,
+          "end": 67.926
+        },
+        {
+          "text": "con",
+          "start": 67.986,
+          "end": 68.126
+        },
+        {
+          "text": "m",
+          "start": 68.346,
+          "end": 68.38600000000001
+        },
+        {
+          "text": "come",
+          "start": 68.586,
+          "end": 68.767
+        },
+        {
+          "text": "argomento",
+          "start": 68.827,
+          "end": 69.227
+        },
+        {
+          "text": "minimo",
+          "start": 69.287,
+          "end": 69.587
+        },
+        {
+          "text": "del",
+          "start": 69.647,
+          "end": 69.767
+        },
+        {
+          "text": "rischio",
+          "start": 69.827,
+          "end": 70.087
+        },
+        {
+          "text": "empirico",
+          "start": 70.127,
+          "end": 70.607
+        }
+      ]
+    },
+    {
+      "start": 70.787,
+      "end": 72.747,
+      "text": "sul validation D V L;",
+      "words": [
+        {
+          "text": "sul",
+          "start": 70.787,
+          "end": 70.947
+        },
+        {
+          "text": "validation",
+          "start": 71.007,
+          "end": 71.667
+        },
+        {
+          "text": "D",
+          "start": 71.967,
+          "end": 72.007
+        },
+        {
+          "text": "V",
+          "start": 72.327,
+          "end": 72.367
+        },
+        {
+          "text": "L;",
+          "start": 72.707,
+          "end": 72.747
+        }
+      ]
+    },
+    {
+      "start": 73.347,
+      "end": 76.847,
+      "text": "il test set T S resta separato fino all'assessment finale.",
+      "words": [
+        {
+          "text": "il",
+          "start": 73.347,
+          "end": 73.427
+        },
+        {
+          "text": "test",
+          "start": 73.487,
+          "end": 73.687
+        },
+        {
+          "text": "set",
+          "start": 73.807,
+          "end": 74.007
+        },
+        {
+          "text": "T",
+          "start": 74.127,
+          "end": 74.167
+        },
+        {
+          "text": "S",
+          "start": 74.447,
+          "end": 74.48700000000001
+        },
+        {
+          "text": "resta",
+          "start": 74.727,
+          "end": 74.967
+        },
+        {
+          "text": "separato",
+          "start": 75.027,
+          "end": 75.467
+        },
+        {
+          "text": "fino",
+          "start": 75.527,
+          "end": 75.727
+        },
+        {
+          "text": "all'assessment",
+          "start": 75.767,
+          "end": 76.367
+        },
+        {
+          "text": "finale.",
+          "start": 76.447,
+          "end": 76.847
+        }
+      ]
+    },
+    {
+      "start": 77.787,
+      "end": 82.148,
+      "text": "La griglia in basso prova tutte le coppie di iperparametri come lambda ed eta:",
+      "words": [
+        {
+          "text": "La",
+          "start": 77.787,
+          "end": 77.867
+        },
+        {
+          "text": "griglia",
+          "start": 77.927,
+          "end": 78.207
+        },
+        {
+          "text": "in",
+          "start": 78.267,
+          "end": 78.327
+        },
+        {
+          "text": "basso",
+          "start": 78.387,
+          "end": 78.727
+        },
+        {
+          "text": "prova",
+          "start": 78.787,
+          "end": 79.007
+        },
+        {
+          "text": "tutte",
+          "start": 79.127,
+          "end": 79.388
+        },
+        {
+          "text": "le",
+          "start": 79.428,
+          "end": 79.488
+        },
+        {
+          "text": "coppie",
+          "start": 79.528,
+          "end": 79.808
+        },
+        {
+          "text": "di",
+          "start": 79.868,
+          "end": 79.948
+        },
+        {
+          "text": "iperparametri",
+          "start": 79.988,
+          "end": 80.668
+        },
+        {
+          "text": "come",
+          "start": 80.728,
+          "end": 80.928
+        },
+        {
+          "text": "lambda",
+          "start": 81.148,
+          "end": 81.568
+        },
+        {
+          "text": "ed",
+          "start": 81.748,
+          "end": 81.868
+        },
+        {
+          "text": "eta:",
+          "start": 81.908,
+          "end": 82.148
+        }
+      ]
+    },
+    {
+      "start": 82.668,
+      "end": 87.028,
+      "text": "il costo della grid search è il numero di valori elevato al numero di iperparametri.",
+      "words": [
+        {
+          "text": "il",
+          "start": 82.668,
+          "end": 82.768
+        },
+        {
+          "text": "costo",
+          "start": 82.808,
+          "end": 83.108
+        },
+        {
+          "text": "della",
+          "start": 83.148,
+          "end": 83.328
+        },
+        {
+          "text": "grid",
+          "start": 83.368,
+          "end": 83.568
+        },
+        {
+          "text": "search",
+          "start": 83.668,
+          "end": 83.968
+        },
+        {
+          "text": "è",
+          "start": 84.128,
+          "end": 84.168
+        },
+        {
+          "text": "il",
+          "start": 84.228,
+          "end": 84.308
+        },
+        {
+          "text": "numero",
+          "start": 84.368,
+          "end": 84.668
+        },
+        {
+          "text": "di",
+          "start": 84.708,
+          "end": 84.768
+        },
+        {
+          "text": "valori",
+          "start": 84.788,
+          "end": 85.108
+        },
+        {
+          "text": "elevato",
+          "start": 85.268,
+          "end": 85.648
+        },
+        {
+          "text": "al",
+          "start": 85.688,
+          "end": 85.768
+        },
+        {
+          "text": "numero",
+          "start": 85.828,
+          "end": 86.108
+        },
+        {
+          "text": "di",
+          "start": 86.168,
+          "end": 86.248
+        },
+        {
+          "text": "iperparametri.",
+          "start": 86.288,
+          "end": 87.028
+        }
+      ]
+    },
+    {
+      "start": 88.008,
+      "end": 91.489,
+      "text": "Con mille record clienti divisi in cinquecento T R,",
+      "words": [
+        {
+          "text": "Con",
+          "start": 88.008,
+          "end": 88.148
+        },
+        {
+          "text": "mille",
+          "start": 88.228,
+          "end": 88.488
+        },
+        {
+          "text": "record",
+          "start": 88.528,
+          "end": 88.868
+        },
+        {
+          "text": "clienti",
+          "start": 88.968,
+          "end": 89.508
+        },
+        {
+          "text": "divisi",
+          "start": 89.628,
+          "end": 89.989
+        },
+        {
+          "text": "in",
+          "start": 90.049,
+          "end": 90.109
+        },
+        {
+          "text": "cinquecento",
+          "start": 90.229,
+          "end": 90.909
+        },
+        {
+          "text": "T",
+          "start": 91.049,
+          "end": 91.08900000000001
+        },
+        {
+          "text": "R,",
+          "start": 91.449,
+          "end": 91.489
+        }
+      ]
+    },
+    {
+      "start": 91.889,
+      "end": 99.529,
+      "text": "duecentocinquanta V L e duecentocinquanta T S, ottimizzare tre iperparametri con cinque valori ciascuno addestra",
+      "words": [
+        {
+          "text": "duecentocinquanta",
+          "start": 91.889,
+          "end": 92.789
+        },
+        {
+          "text": "V",
+          "start": 92.969,
+          "end": 93.009
+        },
+        {
+          "text": "L",
+          "start": 93.329,
+          "end": 93.369
+        },
+        {
+          "text": "e",
+          "start": 93.649,
+          "end": 93.68900000000001
+        },
+        {
+          "text": "duecentocinquanta",
+          "start": 93.769,
+          "end": 94.629
+        },
+        {
+          "text": "T",
+          "start": 94.689,
+          "end": 94.729
+        },
+        {
+          "text": "S,",
+          "start": 95.029,
+          "end": 95.069
+        },
+        {
+          "text": "ottimizzare",
+          "start": 95.569,
+          "end": 96.189
+        },
+        {
+          "text": "tre",
+          "start": 96.289,
+          "end": 96.429
+        },
+        {
+          "text": "iperparametri",
+          "start": 96.529,
+          "end": 97.289
+        },
+        {
+          "text": "con",
+          "start": 97.389,
+          "end": 97.549
+        },
+        {
+          "text": "cinque",
+          "start": 97.629,
+          "end": 97.969
+        },
+        {
+          "text": "valori",
+          "start": 98.009,
+          "end": 98.269
+        },
+        {
+          "text": "ciascuno",
+          "start": 98.329,
+          "end": 98.809
+        },
+        {
+          "text": "addestra",
+          "start": 99.149,
+          "end": 99.529
+        }
+      ]
+    },
+    {
+      "start": 99.729,
+      "end": 103.17,
+      "text": "cinque alla terza, cioè centoventicinque modelli su T R,",
+      "words": [
+        {
+          "text": "cinque",
+          "start": 99.729,
+          "end": 100.109
+        },
+        {
+          "text": "alla",
+          "start": 100.149,
+          "end": 100.309
+        },
+        {
+          "text": "terza,",
+          "start": 100.349,
+          "end": 100.75
+        },
+        {
+          "text": "cioè",
+          "start": 100.95,
+          "end": 101.11
+        },
+        {
+          "text": "centoventicinque",
+          "start": 101.31,
+          "end": 102.21
+        },
+        {
+          "text": "modelli",
+          "start": 102.25,
+          "end": 102.61
+        },
+        {
+          "text": "su",
+          "start": 102.67,
+          "end": 102.73
+        },
+        {
+          "text": "T",
+          "start": 102.85,
+          "end": 102.89
+        },
+        {
+          "text": "R,",
+          "start": 103.13,
+          "end": 103.17
+        }
+      ]
+    },
+    {
+      "start": 103.63,
+      "end": 105.31,
+      "text": "classificati poi su V L.",
+      "words": [
+        {
+          "text": "classificati",
+          "start": 103.63,
+          "end": 104.31
+        },
+        {
+          "text": "poi",
+          "start": 104.37,
+          "end": 104.59
+        },
+        {
+          "text": "su",
+          "start": 104.77,
+          "end": 104.83
+        },
+        {
+          "text": "V",
+          "start": 104.93,
+          "end": 104.97000000000001
+        },
+        {
+          "text": "L.",
+          "start": 105.27,
+          "end": 105.31
+        }
+      ]
+    }
+  ]
+}

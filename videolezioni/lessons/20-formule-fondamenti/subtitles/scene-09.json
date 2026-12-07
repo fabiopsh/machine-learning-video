@@ -1,0 +1,1299 @@
+{
+  "duration": 87.61,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 4.021,
+      "text": "Per domare l'overfitting e i pesi enormi entrano in campo Tikhonov,",
+      "words": [
+        {
+          "text": "Per",
+          "start": 0.02,
+          "end": 0.12
+        },
+        {
+          "text": "domare",
+          "start": 0.18,
+          "end": 0.48
+        },
+        {
+          "text": "l'overfitting",
+          "start": 0.56,
+          "end": 1.44
+        },
+        {
+          "text": "e",
+          "start": 1.6,
+          "end": 1.6400000000000001
+        },
+        {
+          "text": "i",
+          "start": 1.7,
+          "end": 1.74
+        },
+        {
+          "text": "pesi",
+          "start": 1.82,
+          "end": 2.06
+        },
+        {
+          "text": "enormi",
+          "start": 2.12,
+          "end": 2.581
+        },
+        {
+          "text": "entrano",
+          "start": 2.701,
+          "end": 2.981
+        },
+        {
+          "text": "in",
+          "start": 3.021,
+          "end": 3.081
+        },
+        {
+          "text": "campo",
+          "start": 3.121,
+          "end": 3.401
+        },
+        {
+          "text": "Tikhonov,",
+          "start": 3.501,
+          "end": 4.021
+        }
+      ]
+    },
+    {
+      "start": 4.301,
+      "end": 6.942,
+      "text": "cioè Ridge, il Weight Decay e il Lasso.",
+      "words": [
+        {
+          "text": "cioè",
+          "start": 4.301,
+          "end": 4.481
+        },
+        {
+          "text": "Ridge,",
+          "start": 4.681,
+          "end": 5.001
+        },
+        {
+          "text": "il",
+          "start": 5.381,
+          "end": 5.481
+        },
+        {
+          "text": "Weight",
+          "start": 5.561,
+          "end": 5.741
+        },
+        {
+          "text": "Decay",
+          "start": 5.781,
+          "end": 6.161
+        },
+        {
+          "text": "e",
+          "start": 6.361,
+          "end": 6.401
+        },
+        {
+          "text": "il",
+          "start": 6.461,
+          "end": 6.521
+        },
+        {
+          "text": "Lasso.",
+          "start": 6.561,
+          "end": 6.942
+        }
+      ]
+    },
+    {
+      "start": 7.642,
+      "end": 11.343,
+      "text": "Prima normalizziamo l'errore con E con pedice R M S:",
+      "words": [
+        {
+          "text": "Prima",
+          "start": 7.642,
+          "end": 7.842
+        },
+        {
+          "text": "normalizziamo",
+          "start": 7.902,
+          "end": 8.422
+        },
+        {
+          "text": "l'errore",
+          "start": 8.462,
+          "end": 8.882
+        },
+        {
+          "text": "con",
+          "start": 9.002,
+          "end": 9.202
+        },
+        {
+          "text": "E",
+          "start": 9.602,
+          "end": 9.642
+        },
+        {
+          "text": "con",
+          "start": 9.902,
+          "end": 10.042
+        },
+        {
+          "text": "pedice",
+          "start": 10.102,
+          "end": 10.502
+        },
+        {
+          "text": "R",
+          "start": 10.662,
+          "end": 10.702
+        },
+        {
+          "text": "M",
+          "start": 10.882,
+          "end": 10.922
+        },
+        {
+          "text": "S:",
+          "start": 11.303,
+          "end": 11.343
+        }
+      ]
+    },
+    {
+      "start": 11.783,
+      "end": 14.603,
+      "text": "radice di uno su elle per la somma dei quadrati dei residui,",
+      "words": [
+        {
+          "text": "radice",
+          "start": 11.783,
+          "end": 12.163
+        },
+        {
+          "text": "di",
+          "start": 12.223,
+          "end": 12.263
+        },
+        {
+          "text": "uno",
+          "start": 12.343,
+          "end": 12.463
+        },
+        {
+          "text": "su",
+          "start": 12.503,
+          "end": 12.603
+        },
+        {
+          "text": "elle",
+          "start": 12.703,
+          "end": 12.943
+        },
+        {
+          "text": "per",
+          "start": 13.043,
+          "end": 13.163
+        },
+        {
+          "text": "la",
+          "start": 13.183,
+          "end": 13.243
+        },
+        {
+          "text": "somma",
+          "start": 13.283,
+          "end": 13.483
+        },
+        {
+          "text": "dei",
+          "start": 13.523,
+          "end": 13.623
+        },
+        {
+          "text": "quadrati",
+          "start": 13.623,
+          "end": 14.003
+        },
+        {
+          "text": "dei",
+          "start": 14.043,
+          "end": 14.143
+        },
+        {
+          "text": "residui,",
+          "start": 14.183,
+          "end": 14.603
+        }
+      ]
+    },
+    {
+      "start": 15.103,
+      "end": 18.444,
+      "text": "così torna nell'unità di misura del target ed è indipendente da elle.",
+      "words": [
+        {
+          "text": "così",
+          "start": 15.103,
+          "end": 15.283
+        },
+        {
+          "text": "torna",
+          "start": 15.343,
+          "end": 15.584
+        },
+        {
+          "text": "nell'unità",
+          "start": 15.644,
+          "end": 16.024
+        },
+        {
+          "text": "di",
+          "start": 16.084,
+          "end": 16.124
+        },
+        {
+          "text": "misura",
+          "start": 16.164,
+          "end": 16.424
+        },
+        {
+          "text": "del",
+          "start": 16.464,
+          "end": 16.584
+        },
+        {
+          "text": "target",
+          "start": 16.644,
+          "end": 17.044
+        },
+        {
+          "text": "ed",
+          "start": 17.164,
+          "end": 17.244
+        },
+        {
+          "text": "è",
+          "start": 17.264,
+          "end": 17.304
+        },
+        {
+          "text": "indipendente",
+          "start": 17.364,
+          "end": 17.984
+        },
+        {
+          "text": "da",
+          "start": 18.024,
+          "end": 18.084
+        },
+        {
+          "text": "elle.",
+          "start": 18.184,
+          "end": 18.444
+        }
+      ]
+    },
+    {
+      "start": 19.604,
+      "end": 24.166,
+      "text": "Nella penalità Ridge aggiungiamo alla perdita lambda per la norma al quadrato di w,",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 19.604,
+          "end": 19.805
+        },
+        {
+          "text": "penalità",
+          "start": 19.845,
+          "end": 20.225
+        },
+        {
+          "text": "Ridge",
+          "start": 20.345,
+          "end": 20.605
+        },
+        {
+          "text": "aggiungiamo",
+          "start": 20.725,
+          "end": 21.145
+        },
+        {
+          "text": "alla",
+          "start": 21.165,
+          "end": 21.305
+        },
+        {
+          "text": "perdita",
+          "start": 21.345,
+          "end": 21.785
+        },
+        {
+          "text": "lambda",
+          "start": 22.025,
+          "end": 22.445
+        },
+        {
+          "text": "per",
+          "start": 22.605,
+          "end": 22.725
+        },
+        {
+          "text": "la",
+          "start": 22.765,
+          "end": 22.825
+        },
+        {
+          "text": "norma",
+          "start": 22.885,
+          "end": 23.085
+        },
+        {
+          "text": "al",
+          "start": 23.125,
+          "end": 23.165
+        },
+        {
+          "text": "quadrato",
+          "start": 23.205,
+          "end": 23.585
+        },
+        {
+          "text": "di",
+          "start": 23.625,
+          "end": 23.685
+        },
+        {
+          "text": "w,",
+          "start": 24.126,
+          "end": 24.166
+        }
+      ]
+    },
+    {
+      "start": 24.466,
+      "end": 27.646,
+      "text": "con iperparametro lambda maggiore o uguale a zero.",
+      "words": [
+        {
+          "text": "con",
+          "start": 24.466,
+          "end": 24.646
+        },
+        {
+          "text": "iperparametro",
+          "start": 24.826,
+          "end": 25.626
+        },
+        {
+          "text": "lambda",
+          "start": 25.826,
+          "end": 26.186
+        },
+        {
+          "text": "maggiore",
+          "start": 26.366,
+          "end": 26.746
+        },
+        {
+          "text": "o",
+          "start": 26.886,
+          "end": 26.926
+        },
+        {
+          "text": "uguale",
+          "start": 26.946,
+          "end": 27.246
+        },
+        {
+          "text": "a",
+          "start": 27.266,
+          "end": 27.306
+        },
+        {
+          "text": "zero.",
+          "start": 27.386,
+          "end": 27.646
+        }
+      ]
+    },
+    {
+      "start": 28.727,
+      "end": 32.607,
+      "text": "La soluzione chiusa diventa X trasposto X più lambda I,",
+      "words": [
+        {
+          "text": "La",
+          "start": 28.727,
+          "end": 28.787
+        },
+        {
+          "text": "soluzione",
+          "start": 28.827,
+          "end": 29.227
+        },
+        {
+          "text": "chiusa",
+          "start": 29.287,
+          "end": 29.507
+        },
+        {
+          "text": "diventa",
+          "start": 29.547,
+          "end": 29.947
+        },
+        {
+          "text": "X",
+          "start": 30.307,
+          "end": 30.347
+        },
+        {
+          "text": "trasposto",
+          "start": 30.427,
+          "end": 30.987
+        },
+        {
+          "text": "X",
+          "start": 31.207,
+          "end": 31.247
+        },
+        {
+          "text": "più",
+          "start": 31.567,
+          "end": 31.707
+        },
+        {
+          "text": "lambda",
+          "start": 32.007,
+          "end": 32.407
+        },
+        {
+          "text": "I,",
+          "start": 32.567,
+          "end": 32.607
+        }
+      ]
+    },
+    {
+      "start": 32.948,
+      "end": 35.228,
+      "text": "tutto alla meno uno, per X trasposto d:",
+      "words": [
+        {
+          "text": "tutto",
+          "start": 32.948,
+          "end": 33.248
+        },
+        {
+          "text": "alla",
+          "start": 33.288,
+          "end": 33.428
+        },
+        {
+          "text": "meno",
+          "start": 33.468,
+          "end": 33.648
+        },
+        {
+          "text": "uno,",
+          "start": 33.768,
+          "end": 33.928
+        },
+        {
+          "text": "per",
+          "start": 34.088,
+          "end": 34.228
+        },
+        {
+          "text": "X",
+          "start": 34.468,
+          "end": 34.508
+        },
+        {
+          "text": "trasposto",
+          "start": 34.568,
+          "end": 35.088
+        },
+        {
+          "text": "d:",
+          "start": 35.188,
+          "end": 35.228
+        }
+      ]
+    },
+    {
+      "start": 36.028,
+      "end": 41.589,
+      "text": "sommare lambda lungo la diagonale tramite la matrice identità I rende la matrice sempre invertibile.",
+      "words": [
+        {
+          "text": "sommare",
+          "start": 36.028,
+          "end": 36.348
+        },
+        {
+          "text": "lambda",
+          "start": 36.408,
+          "end": 36.768
+        },
+        {
+          "text": "lungo",
+          "start": 36.928,
+          "end": 37.148
+        },
+        {
+          "text": "la",
+          "start": 37.168,
+          "end": 37.228
+        },
+        {
+          "text": "diagonale",
+          "start": 37.269,
+          "end": 37.749
+        },
+        {
+          "text": "tramite",
+          "start": 37.809,
+          "end": 38.129
+        },
+        {
+          "text": "la",
+          "start": 38.169,
+          "end": 38.229
+        },
+        {
+          "text": "matrice",
+          "start": 38.269,
+          "end": 38.609
+        },
+        {
+          "text": "identità",
+          "start": 38.669,
+          "end": 39.109
+        },
+        {
+          "text": "I",
+          "start": 39.349,
+          "end": 39.389
+        },
+        {
+          "text": "rende",
+          "start": 39.649,
+          "end": 39.849
+        },
+        {
+          "text": "la",
+          "start": 39.889,
+          "end": 39.949
+        },
+        {
+          "text": "matrice",
+          "start": 39.969,
+          "end": 40.329
+        },
+        {
+          "text": "sempre",
+          "start": 40.589,
+          "end": 40.929
+        },
+        {
+          "text": "invertibile.",
+          "start": 40.969,
+          "end": 41.589
+        }
+      ]
+    },
+    {
+      "start": 42.59,
+      "end": 47.791,
+      "text": "Nella discesa del gradiente nasce il weight decay: sottraiamo due lambda w a ogni passo,",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 42.59,
+          "end": 42.77
+        },
+        {
+          "text": "discesa",
+          "start": 42.81,
+          "end": 43.11
+        },
+        {
+          "text": "del",
+          "start": 43.15,
+          "end": 43.25
+        },
+        {
+          "text": "gradiente",
+          "start": 43.29,
+          "end": 43.69
+        },
+        {
+          "text": "nasce",
+          "start": 43.75,
+          "end": 43.97
+        },
+        {
+          "text": "il",
+          "start": 43.99,
+          "end": 44.05
+        },
+        {
+          "text": "weight",
+          "start": 44.09,
+          "end": 44.25
+        },
+        {
+          "text": "decay:",
+          "start": 44.27,
+          "end": 44.61
+        },
+        {
+          "text": "sottraiamo",
+          "start": 44.99,
+          "end": 45.57
+        },
+        {
+          "text": "due",
+          "start": 45.81,
+          "end": 46.051
+        },
+        {
+          "text": "lambda",
+          "start": 46.131,
+          "end": 46.731
+        },
+        {
+          "text": "w",
+          "start": 46.811,
+          "end": 46.851
+        },
+        {
+          "text": "a",
+          "start": 47.011,
+          "end": 47.051
+        },
+        {
+          "text": "ogni",
+          "start": 47.131,
+          "end": 47.351
+        },
+        {
+          "text": "passo,",
+          "start": 47.391,
+          "end": 47.791
+        }
+      ]
+    },
+    {
+      "start": 47.891,
+      "end": 48.731,
+      "text": "accorciando i pesi.",
+      "words": [
+        {
+          "text": "accorciando",
+          "start": 47.891,
+          "end": 48.351
+        },
+        {
+          "text": "i",
+          "start": 48.391,
+          "end": 48.431
+        },
+        {
+          "text": "pesi.",
+          "start": 48.451,
+          "end": 48.731
+        }
+      ]
+    },
+    {
+      "start": 49.671,
+      "end": 52.452,
+      "text": "Sostituendo la norma elle due con la norma elle uno del Lasso,",
+      "words": [
+        {
+          "text": "Sostituendo",
+          "start": 49.671,
+          "end": 50.191
+        },
+        {
+          "text": "la",
+          "start": 50.231,
+          "end": 50.291
+        },
+        {
+          "text": "norma",
+          "start": 50.331,
+          "end": 50.552
+        },
+        {
+          "text": "elle",
+          "start": 50.612,
+          "end": 50.752
+        },
+        {
+          "text": "due",
+          "start": 50.812,
+          "end": 50.992
+        },
+        {
+          "text": "con",
+          "start": 51.052,
+          "end": 51.152
+        },
+        {
+          "text": "la",
+          "start": 51.172,
+          "end": 51.232
+        },
+        {
+          "text": "norma",
+          "start": 51.272,
+          "end": 51.452
+        },
+        {
+          "text": "elle",
+          "start": 51.512,
+          "end": 51.672
+        },
+        {
+          "text": "uno",
+          "start": 51.752,
+          "end": 51.872
+        },
+        {
+          "text": "del",
+          "start": 51.912,
+          "end": 52.032
+        },
+        {
+          "text": "Lasso,",
+          "start": 52.072,
+          "end": 52.452
+        }
+      ]
+    },
+    {
+      "start": 52.712,
+      "end": 56.113,
+      "text": "lambda per somma su j del valore assoluto di w con j,",
+      "words": [
+        {
+          "text": "lambda",
+          "start": 52.712,
+          "end": 53.092
+        },
+        {
+          "text": "per",
+          "start": 53.192,
+          "end": 53.332
+        },
+        {
+          "text": "somma",
+          "start": 53.412,
+          "end": 53.672
+        },
+        {
+          "text": "su",
+          "start": 53.732,
+          "end": 53.812
+        },
+        {
+          "text": "j",
+          "start": 53.932,
+          "end": 53.972
+        },
+        {
+          "text": "del",
+          "start": 54.372,
+          "end": 54.492
+        },
+        {
+          "text": "valore",
+          "start": 54.532,
+          "end": 54.792
+        },
+        {
+          "text": "assoluto",
+          "start": 54.833,
+          "end": 55.253
+        },
+        {
+          "text": "di",
+          "start": 55.393,
+          "end": 55.593
+        },
+        {
+          "text": "w",
+          "start": 55.733,
+          "end": 55.773
+        },
+        {
+          "text": "con",
+          "start": 55.853,
+          "end": 56.013
+        },
+        {
+          "text": "j,",
+          "start": 56.073,
+          "end": 56.113
+        }
+      ]
+    },
+    {
+      "start": 56.853,
+      "end": 61.194,
+      "text": "i due grafici a sinistra rivelano tutto: sul cerchio liscio di Ridge entrambi i pesi",
+      "words": [
+        {
+          "text": "i",
+          "start": 56.853,
+          "end": 56.893
+        },
+        {
+          "text": "due",
+          "start": 56.933,
+          "end": 57.053
+        },
+        {
+          "text": "grafici",
+          "start": 57.073,
+          "end": 57.433
+        },
+        {
+          "text": "a",
+          "start": 57.473,
+          "end": 57.513
+        },
+        {
+          "text": "sinistra",
+          "start": 57.553,
+          "end": 57.933
+        },
+        {
+          "text": "rivelano",
+          "start": 57.993,
+          "end": 58.353
+        },
+        {
+          "text": "tutto:",
+          "start": 58.393,
+          "end": 58.713
+        },
+        {
+          "text": "sul",
+          "start": 59.153,
+          "end": 59.294
+        },
+        {
+          "text": "cerchio",
+          "start": 59.334,
+          "end": 59.614
+        },
+        {
+          "text": "liscio",
+          "start": 59.634,
+          "end": 59.874
+        },
+        {
+          "text": "di",
+          "start": 59.934,
+          "end": 59.994
+        },
+        {
+          "text": "Ridge",
+          "start": 60.054,
+          "end": 60.354
+        },
+        {
+          "text": "entrambi",
+          "start": 60.574,
+          "end": 60.894
+        },
+        {
+          "text": "i",
+          "start": 60.934,
+          "end": 60.974
+        },
+        {
+          "text": "pesi",
+          "start": 60.974,
+          "end": 61.194
+        }
+      ]
+    },
+    {
+      "start": 61.254,
+      "end": 62.714,
+      "text": "restano piccoli ma non nulli;",
+      "words": [
+        {
+          "text": "restano",
+          "start": 61.254,
+          "end": 61.554
+        },
+        {
+          "text": "piccoli",
+          "start": 61.594,
+          "end": 61.934
+        },
+        {
+          "text": "ma",
+          "start": 61.994,
+          "end": 62.074
+        },
+        {
+          "text": "non",
+          "start": 62.174,
+          "end": 62.254
+        },
+        {
+          "text": "nulli;",
+          "start": 62.374,
+          "end": 62.714
+        }
+      ]
+    },
+    {
+      "start": 63.294,
+      "end": 68.996,
+      "text": "sugli spigoli del rombo Lasso, la spinta costante lambda per segno di w azzera esattamente",
+      "words": [
+        {
+          "text": "sugli",
+          "start": 63.294,
+          "end": 63.474
+        },
+        {
+          "text": "spigoli",
+          "start": 63.514,
+          "end": 63.875
+        },
+        {
+          "text": "del",
+          "start": 63.915,
+          "end": 64.015
+        },
+        {
+          "text": "rombo",
+          "start": 64.035,
+          "end": 64.255
+        },
+        {
+          "text": "Lasso,",
+          "start": 64.295,
+          "end": 64.635
+        },
+        {
+          "text": "la",
+          "start": 64.815,
+          "end": 64.895
+        },
+        {
+          "text": "spinta",
+          "start": 64.935,
+          "end": 65.215
+        },
+        {
+          "text": "costante",
+          "start": 65.275,
+          "end": 65.815
+        },
+        {
+          "text": "lambda",
+          "start": 66.035,
+          "end": 66.415
+        },
+        {
+          "text": "per",
+          "start": 66.475,
+          "end": 66.615
+        },
+        {
+          "text": "segno",
+          "start": 66.715,
+          "end": 66.975
+        },
+        {
+          "text": "di",
+          "start": 67.015,
+          "end": 67.075
+        },
+        {
+          "text": "w",
+          "start": 67.455,
+          "end": 67.495
+        },
+        {
+          "text": "azzera",
+          "start": 67.715,
+          "end": 68.096
+        },
+        {
+          "text": "esattamente",
+          "start": 68.336,
+          "end": 68.996
+        }
+      ]
+    },
+    {
+      "start": 69.036,
+      "end": 69.476,
+      "text": "un peso!",
+      "words": [
+        {
+          "text": "un",
+          "start": 69.036,
+          "end": 69.096
+        },
+        {
+          "text": "peso!",
+          "start": 69.156,
+          "end": 69.476
+        }
+      ]
+    },
+    {
+      "start": 70.296,
+      "end": 74.477,
+      "text": "Esempio reale: stimando consumi elettrici da due termometri quasi gemelli,",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 70.296,
+          "end": 70.616
+        },
+        {
+          "text": "reale:",
+          "start": 70.656,
+          "end": 70.956
+        },
+        {
+          "text": "stimando",
+          "start": 71.416,
+          "end": 71.796
+        },
+        {
+          "text": "consumi",
+          "start": 71.836,
+          "end": 72.156
+        },
+        {
+          "text": "elettrici",
+          "start": 72.216,
+          "end": 72.657
+        },
+        {
+          "text": "da",
+          "start": 72.717,
+          "end": 72.777
+        },
+        {
+          "text": "due",
+          "start": 72.837,
+          "end": 72.977
+        },
+        {
+          "text": "termometri",
+          "start": 73.017,
+          "end": 73.537
+        },
+        {
+          "text": "quasi",
+          "start": 73.637,
+          "end": 73.957
+        },
+        {
+          "text": "gemelli,",
+          "start": 73.997,
+          "end": 74.477
+        }
+      ]
+    },
+    {
+      "start": 75.037,
+      "end": 80.318,
+      "text": "X trasposto X è quasi singolare con pesi instabili più cinquecento e meno quattrocentonovantotto;",
+      "words": [
+        {
+          "text": "X",
+          "start": 75.037,
+          "end": 75.07700000000001
+        },
+        {
+          "text": "trasposto",
+          "start": 75.137,
+          "end": 75.637
+        },
+        {
+          "text": "X",
+          "start": 75.817,
+          "end": 75.857
+        },
+        {
+          "text": "è",
+          "start": 76.117,
+          "end": 76.15700000000001
+        },
+        {
+          "text": "quasi",
+          "start": 76.217,
+          "end": 76.437
+        },
+        {
+          "text": "singolare",
+          "start": 76.497,
+          "end": 76.978
+        },
+        {
+          "text": "con",
+          "start": 77.018,
+          "end": 77.158
+        },
+        {
+          "text": "pesi",
+          "start": 77.218,
+          "end": 77.418
+        },
+        {
+          "text": "instabili",
+          "start": 77.458,
+          "end": 77.958
+        },
+        {
+          "text": "più",
+          "start": 78.098,
+          "end": 78.238
+        },
+        {
+          "text": "cinquecento",
+          "start": 78.358,
+          "end": 78.938
+        },
+        {
+          "text": "e",
+          "start": 78.978,
+          "end": 79.018
+        },
+        {
+          "text": "meno",
+          "start": 79.038,
+          "end": 79.178
+        },
+        {
+          "text": "quattrocentonovantotto;",
+          "start": 79.218,
+          "end": 80.318
+        }
+      ]
+    },
+    {
+      "start": 80.958,
+      "end": 86.8,
+      "text": "Ridge li stabilizza a uno e uno, mentre Lasso elimina il sensore ridondante lasciando due",
+      "words": [
+        {
+          "text": "Ridge",
+          "start": 80.958,
+          "end": 81.259
+        },
+        {
+          "text": "li",
+          "start": 81.399,
+          "end": 81.479
+        },
+        {
+          "text": "stabilizza",
+          "start": 81.499,
+          "end": 82.059
+        },
+        {
+          "text": "a",
+          "start": 82.239,
+          "end": 82.27900000000001
+        },
+        {
+          "text": "uno",
+          "start": 82.419,
+          "end": 82.619
+        },
+        {
+          "text": "e",
+          "start": 82.839,
+          "end": 82.879
+        },
+        {
+          "text": "uno,",
+          "start": 83.019,
+          "end": 83.219
+        },
+        {
+          "text": "mentre",
+          "start": 83.599,
+          "end": 83.859
+        },
+        {
+          "text": "Lasso",
+          "start": 83.919,
+          "end": 84.239
+        },
+        {
+          "text": "elimina",
+          "start": 84.419,
+          "end": 84.739
+        },
+        {
+          "text": "il",
+          "start": 84.799,
+          "end": 84.83900000000001
+        },
+        {
+          "text": "sensore",
+          "start": 84.879,
+          "end": 85.219
+        },
+        {
+          "text": "ridondante",
+          "start": 85.279,
+          "end": 85.86
+        },
+        {
+          "text": "lasciando",
+          "start": 85.98,
+          "end": 86.38
+        },
+        {
+          "text": "due",
+          "start": 86.6,
+          "end": 86.8
+        }
+      ]
+    },
+    {
+      "start": 87.02,
+      "end": 87.36,
+      "text": "e zero.",
+      "words": [
+        {
+          "text": "e",
+          "start": 87.02,
+          "end": 87.06
+        },
+        {
+          "text": "zero.",
+          "start": 87.14,
+          "end": 87.36
+        }
+      ]
+    }
+  ]
+}

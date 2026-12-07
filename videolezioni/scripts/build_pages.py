@@ -48,6 +48,7 @@ PART_ACCENTS: dict[str, tuple[str, str]] = {
     "parte-4": ("#C82829", "#1D4ED8"),
     "parte-5": ("#15803D", "#1D4ED8"),
     "parte-6": ("#6D28D9", "#1D4ED8"),
+    "parte-speciale": ("#B45309", "#1D4ED8"),
 }
 
 
@@ -549,7 +550,7 @@ def draw_chapter_visual(chapter: int, width: int = 380, height: int = 350) -> An
             if i < 2:
                 _draw_arrow(d, (cx + 68, cy), (xs[i + 1] - 68, cy), AMBER, width=7, head=18)
 
-    else:
+    elif chapter == 19:
         # Chapter 19: Graph Neural Networks & Message Passing
         nodes = [(380, 340), (205, 195), (565, 200), (165, 445), (595, 455), (375, 555)]
         edges = [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 3), (2, 4), (3, 5), (4, 5)]
@@ -570,6 +571,27 @@ def draw_chapter_visual(chapter: int, width: int = 380, height: int = 350) -> An
             else:
                 d.ellipse([nx - 24, ny - 24, nx + 24, ny + 24], fill=WHITE, outline=BLUE, width=5)
         d.text((175, 84), "Message Passing", font=f_lbl, fill=PURPLE)
+
+    else:
+        # Chapters 20-23: Special Formula Atlas thematic card
+        atlas_meta = {
+            20: ("ATLANTE FORMULE I", "w = (X^T X + λI)^-1 X^T d", "Cap. 01–06 · Fondamenti & Lineari", BLUE, BLUE_S),
+            21: ("ATLANTE FORMULE II", "E[(d-h)^2] = Var + Bias^2 + σ^2", "Cap. 07–09 · SLT, Bias-Var & CV", AMBER, AMBER_S),
+            22: ("ATLANTE FORMULE III", "δ_j = (Σ δ_k w_kj) f'(net_j)", "Cap. 10–13 · Reti Neurali & SVM", RED, RED_S),
+            23: ("ATLANTE FORMULE IV", "h_v^(l) = AGG(x_v, h_u^(l-1))", "Cap. 14–19 · CNN, Deep, RNN & GNN", PURPLE, PURPLE_S),
+        }
+        kicker, formula_txt, sub_txt, col, soft = atlas_meta.get(
+            chapter, ("ATLANTE FORMULE", "R[h] <= R_emp[h] + ε", "Tutte le formule spiegate", AMBER, AMBER_S)
+        )
+        d.rounded_rectangle([58, 92, W - 58, H - 92], radius=34, fill=WHITE, outline=col, width=7)
+        d.rounded_rectangle([94, 134, 444, 198], radius=24, fill=soft, outline=col, width=3)
+        d.text((120, 150), kicker, font=f_sm, fill=col)
+        f_eq = load_font(34, bold=True)
+        bb = d.textbbox((0, 0), formula_txt, font=f_eq)
+        d.text(((W - (bb[2] - bb[0])) // 2, 310), formula_txt, font=f_eq, fill=INK)
+        d.line([(120, 410), (W - 120, 410)], fill=soft, width=6)
+        bb2 = d.textbbox((0, 0), sub_txt, font=f_sm)
+        d.text(((W - (bb2[2] - bb2[0])) // 2, 468), sub_txt, font=f_sm, fill=SOFT)
 
     return canvas.resize((width, height), Image.LANCZOS)
 

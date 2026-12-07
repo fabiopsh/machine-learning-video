@@ -318,8 +318,9 @@ const SPOKEN_MATH_GRAMMAR = [
   { keys: ["var:w_j_sq", "var:w_j"], rx: /^w\s*(?:con\s+)?j\s+(?:al\s+quadrato|quadro)$/, spec: 11 },
   { keys: ["var:w_sq", "var:w"], rx: /^w\s+(?:al\s+quadrato|quadro)$/, spec: 10 },
   { keys: ["pow:x^2", "var:x"], rx: /^x\s+(?:al\s+quadrato|quadro)$/, spec: 10 },
-  { keys: ["norm:L1"], rx: /^(?:norma\s+)?l\s+uno$/, spec: 11 },
-  { keys: ["norm:L2"], rx: /^(?:norma\s+)?l\s+due$/, spec: 11 },
+  { keys: ["norm:L1"], rx: /^(?:norma\s+)?(?:l|elle)\s+uno$/, spec: 11 },
+  { keys: ["norm:L2"], rx: /^(?:norma\s+)?(?:l|elle)\s+due$/, spec: 11 },
+  { keys: ["norm:Linf"], rx: /^(?:norma\s+)?(?:l|elle)\s+infinit[oa]$/, spec: 11 },
   { keys: ["set:R^n", "set:R"], rx: /^r\s+alla\s+n$/, spec: 11 },
   { keys: ["set:R^K", "set:R"], rx: /^r\s+alla\s+k$/, spec: 11 },
   { keys: ["dim:lxn"], rx: /^l\s+per\s+n$/, spec: 10 },
@@ -339,6 +340,8 @@ const SPOKEN_MATH_GRAMMAR = [
   { keys: ["var:w_o", "var:w_0"], rx: /^w\s+(?:con\s+)?o$/, spec: 10 },
   { keys: ["var:b_o", "var:b_0"], rx: /^b\s+(?:con\s+)?(?:o|zero)$/, spec: 10 },
   { keys: ["var:a_T"], rx: /^a\s+trasposto$/, spec: 10 },
+  { keys: ["var:a_i"], rx: /^a\s+con\s+i$/, spec: 10 },
+  { keys: ["var:b_i"], rx: /^b\s+con\s+i$/, spec: 10 },
   { keys: ["var:x_1_sq"], rx: /^x\s+(?:con\s+)?uno\s+(?:al\s+quadrato|quadro)$/, spec: 11 },
   { keys: ["var:x_2_sq"], rx: /^x\s+(?:con\s+)?due\s+(?:al\s+quadrato|quadro)$/, spec: 11 },
   { keys: ["var:y_sq"], rx: /^y\s+(?:al\s+quadrato|quadro)$/, spec: 10 },
@@ -411,6 +414,7 @@ const SPOKEN_MATH_GRAMMAR = [
   { keys: ["var:d_i"], rx: /^d\s+(?:con\s+)?i$/, spec: 10 },
   { keys: ["var:d_k"], rx: /^d\s+(?:con\s+)?k$/, spec: 10 },
   { keys: ["var:d_r"], rx: /^d\s+(?:con\s+)?r$/, spec: 10 },
+  { keys: ["var:D_u", "var:D"], rx: /^d\s+(?:con\s+)?u$/, rawTest: (r) => /^D\b/.test(r), spec: 10 },
   { keys: ["var:D_l"], rx: /^d\s+(?:con\s+)?l$/, rawTest: (r) => /^D\b/.test(r), spec: 10 },
   { keys: ["var:D_r"], rx: /^d\s+(?:con\s+)?r$/, rawTest: (r) => /^D\b/.test(r), spec: 10 },
   { keys: ["var:D_k"], rx: /^d\s+(?:con\s+)?k$/, rawTest: (r) => /^D\b/.test(r), spec: 10 },
@@ -454,10 +458,10 @@ const SPOKEN_MATH_GRAMMAR = [
   { keys: ["var:R_prime"], rx: /^r\s+primo$/, spec: 10 },
   { keys: ["var:x_prime"], rx: /^x\s+primo$/, spec: 10 },
   { keys: ["var:d_prime"], rx: /^d\s+primo$/, spec: 10 },
-  { keys: ["bar:h"], rx: /^h\s+soprassegnat[oa]$/, spec: 10 },
-  { keys: ["bar:d"], rx: /^d\s+soprassegnat[oa]$/, spec: 10 },
-  { keys: ["bar:x"], rx: /^x\s+soprassegnat[oa]$/, spec: 10 },
-  { keys: ["bar:D_k"], rx: /^d\s+soprassegnat[oa]\s+k$/, spec: 10 },
+  { keys: ["bar:h"], rx: /^h\s+(?:soprassegnat[oa]|barrat[oa])$/, spec: 10 },
+  { keys: ["bar:d"], rx: /^d\s+(?:soprassegnat[oa]|barrat[oa])$/, spec: 10 },
+  { keys: ["bar:x"], rx: /^x\s+(?:soprassegnat[oa]|barrat[oa])$/, spec: 10 },
+  { keys: ["bar:D_k"], rx: /^d\s+(?:soprassegnat[oa]|barrat[oa])(?:\s+con)?\s+k$/, spec: 10 },
   { keys: ["var:h_w"], rx: /^h\s+con\s+w$/, spec: 10 },
   { keys: ["var:f_sigma_prime", "var:f_prime"], rx: /^f\s+primo\s+sigma$/, spec: 11 },
   { keys: ["var:f_sigma"], rx: /^f\s+sigma$/, spec: 10 },
@@ -482,8 +486,8 @@ const SPOKEN_MATH_GRAMMAR = [
   { keys: ["var:delta_h", "var:delta"], rx: /^delta\s*(?:con\s+)?h$/, spec: 10 },
   { keys: ["var:alpha_i", "sym:alpha"], rx: /^al(?:fa|pha)\s*(?:con\s+)?i$/, spec: 10 },
   { keys: ["var:xi_i", "sym:xi"], rx: /^(?:csi|xi)\s*(?:con\s+)?i$/, spec: 10 },
-  { keys: ["var:theta_m_star", "var:theta_m", "sym:theta"], rx: /^theta\s+stella(?:\s+(?:con\s+)?m)?$/, spec: 10 },
-  { keys: ["var:theta_m", "sym:theta"], rx: /^theta\s+(?:con\s+)?m$/, spec: 10 },
+  { keys: ["var:theta_m_star", "var:theta_m", "sym:theta"], rx: /^the?ta\s+(?:stella(?:\s+(?:con\s+)?m)?|(?:con\s+)?m\s+stella)$/, spec: 10 },
+  { keys: ["var:theta_m", "sym:theta"], rx: /^the?ta\s+(?:con\s+)?m$/, spec: 10 },
   { keys: ["var:eta_0", "sym:eta"], rx: /^eta\s+(?:con\s+)?zero$/, spec: 10 },
   { keys: ["var:eta_tau", "sym:eta"], rx: /^eta\s+(?:con\s+)?tau$/, spec: 10 },
   { keys: ["var:E_tot", "var:E"], rx: /^e\s+tot$/, spec: 10 },
@@ -562,6 +566,20 @@ function isSentenceStart(words, i) {
   return /[.?!:]$/.test((words[i - 1].raw || "").trim());
 }
 
+// Normalize explicit Italian spoken-letter / subscript phrasing ONLY for exact SPOKEN_MATH_GRAMMAR rules
+function normalizeSpokenMathSlice(s) {
+  return s
+    .replace(/\bcon\s+pedice\b/g, "con")
+    .replace(/\bpedice\s+([a-z0-9]+)\b/g, "con $1")
+    .replace(/\bcon\s+apice\s+t\b/g, "trasposto")
+    .replace(/\bapice\s+t\b/g, "trasposto")
+    .replace(/\b(?:al\s+)?peso\s+w\b/g, "w")
+    .replace(/\belle\b/g, "l")
+    .replace(/\benne\b/g, "n")
+    .replace(/\bemme\b/g, "m")
+    .replace(/\bcappa\b/g, "k");
+}
+
 // Parse exact timestamped spoken math events from MMS_FA words
 function extractSpokenMathEvents(words) {
   const events = []; // { keys: string[], start, end, specificity }
@@ -572,11 +590,12 @@ function extractSpokenMathEvents(words) {
   while (i < words.length) {
     let matched = null;
 
-    // 1. Try multi-word / compound grammar rules (longest first, up to 8 words)
-    const maxLen = Math.min(8, words.length - i);
+    // 1. Try multi-word / compound grammar rules (longest first, up to 9 words)
+    const maxLen = Math.min(9, words.length - i);
     for (let len = maxLen; len >= 1; len--) {
-      const slice = cleaned.slice(i, i + len).filter(Boolean).join(" ");
-      if (!slice) continue;
+      const rawJoined = cleaned.slice(i, i + len).filter(Boolean).join(" ");
+      if (!rawJoined) continue;
+      const slice = normalizeSpokenMathSlice(rawJoined);
       const rawSlice = words.slice(i, i + len).map((w) => (w.raw || "").trim()).join(" ");
       for (const rule of SPOKEN_MATH_GRAMMAR) {
         if (rule.rx.test(slice) && (!rule.rawTest || rule.rawTest(rawSlice))) {
@@ -1129,6 +1148,7 @@ function indexFormulaAtoms(slideCard, blocks) {
             else if (txt === "α2" && supOnly) added = addAtom(el, ["pow:alpha^2", "sym:alpha"], true, root);
             else if (txt === "L1") added = addAtom(el, "norm:L1", true, root);
             else if (txt === "L2") added = addAtom(el, "norm:L2", true, root);
+            else if (txt === "L∞") added = addAtom(el, "norm:Linf", true, root);
             else if (txt === "Rn") added = addAtom(el, ["set:R^n", "set:R"], true, root);
             else if (txt === "RK") added = addAtom(el, ["set:R^K", "set:R"], true, root);
             else if (txt === "Rl×n") added = addAtom(el, ["dim:lxn", "set:R"], true, root);
@@ -1584,8 +1604,13 @@ export class LiveSyncEngine {
           }
         }
       }
-      this.blocks.push({ el: bEl, showAt, untilAt, activeStart: showAt, activeEnd, isSpotlight: true });
+      const bObj = { el: bEl, showAt, untilAt, activeStart: showAt, activeEnd, isSpotlight: true };
+      if (hlWinMap.has(bEl)) {
+        bObj.activeWindows = [{ start: showAt, end: activeEnd }, ...hlWinMap.get(bEl)];
+      }
+      this.blocks.push(bObj);
     }
+    this.hlWinMap = hlWinMap;
 
     // Track nested show targets (e.g. #s1b inside #s1, #s3b inside #s3) so revealing them re-activates their card & atoms!
     const allShowEvents = [];
@@ -1706,6 +1731,29 @@ export class LiveSyncEngine {
         activeStart: Math.max(parentShow, minStart - 0.3),
         activeEnd: Math.min(totalDur, maxEnd + 0.3),
         activeWindows: wins,
+        isSpotlight: false
+      });
+    }
+
+    // Fine-grained math scoping for explicitly highlighted KaTeX \htmlId{f-...} sub-formulas!
+    // Allows a hero formula card (#s1) to light individual yellow atoms inside each highlighted sub-formula
+    // throughout the entire scene without stealing atoms from sibling formulas.
+    const hlFormulaIds = Array.from(slideCard.querySelectorAll(".katex [id], .katex-display [id]")).filter(
+      (el) => hlWinMap.has(el) && !showAtMap.has(el)
+    );
+    for (const el of hlFormulaIds) {
+      const parentShow = getShowAt(el);
+      const wins = hlWinMap.get(el);
+      const minStart = Math.min(...wins.map((w) => w.start));
+      const maxEnd = Math.max(...wins.map((w) => w.end));
+      mathBlocks.push({
+        el,
+        showAt: parentShow,
+        untilAt: totalDur,
+        activeStart: Math.max(parentShow, minStart - 0.3),
+        activeEnd: Math.min(totalDur, maxEnd + 0.3),
+        activeWindows: wins,
+        isFormulaTarget: true,
         isSpotlight: false
       });
     }
@@ -1895,9 +1943,29 @@ export class LiveSyncEngine {
         return ev.keys.some((k) => ks.has(k));
       };
 
+      // Also track all explicitly highlighted elements & their active windows so math routing stays locked
+      // to the currently highlighted card/sub-formula (never bleeds into dimmed boxes!)
+      const activeHlList = [];
+      for (const [hEl, wins] of hlWinMap.entries()) {
+        const card = hEl.closest(blockSelectors);
+        if (card) activeHlList.push({ el: hEl, card, wins });
+      }
+
       // Route each spoken math event ONLY to a block active at ev.start (never bleed into past rows/steps!)
       const eventsByBlock = new Map();
       for (const ev of mathEvents) {
+        // Check if an explicit highlight cue is active at ev.start; if so, prefer blocks inside that card
+        let activeCardAtEv = null;
+        let latestHlStart = -Infinity;
+        for (const h of activeHlList) {
+          for (const w of h.wins) {
+            if (ev.start >= w.start - 0.12 && ev.start <= w.end + 0.12 && w.start >= latestHlStart) {
+              latestHlStart = w.start;
+              activeCardAtEv = h.card;
+            }
+          }
+        }
+
         let bestBlock = null;
         let bestRank = -Infinity;
 
@@ -1905,6 +1973,11 @@ export class LiveSyncEngine {
           if (bAtoms.length === 0 || !blockHasEventKey(bEl, ev)) continue;
           const meta = blockMetaByEl.get(bEl) || { showAt: 0, untilAt: totalDur, activeStart: 0, activeEnd: totalDur };
           if (ev.end < meta.showAt - 0.35 || ev.start > meta.untilAt + 0.15) continue;
+
+          if (activeCardAtEv) {
+            const bCard = bEl.closest(blockSelectors);
+            if (bCard && bCard !== activeCardAtEv) continue;
+          }
 
           const inPrimary = Array.isArray(meta.activeWindows)
             ? meta.activeWindows.some((w) => ev.start >= w.start - 0.35 && ev.start <= w.end + 0.35)
@@ -1917,6 +1990,7 @@ export class LiveSyncEngine {
           const isSvg = bEl.classList.contains("svg-panel");
 
           let rank = 100;
+          if (meta.isFormulaTarget) rank += 45;
           if (isFineRow) rank += 35;
           if (isTitle) rank -= 15;
           if (isSvg) rank -= 10;
@@ -2001,7 +2075,22 @@ export class LiveSyncEngine {
 
     // 2. Word-by-word sequential clause highlighting (NEVER underline inside a dimmed/non-highlighted box!)
     const spotlightSel = ".box, .math-card, .proof-step, .svg-panel, .acad-table, .pill-strip, .props-grid, .metrics-row, .gate-card, .plot-card";
-    const explicitHl = this.stage.querySelector(".cue-highlight");
+    const visibleHls = Array.from(this.stage.querySelectorAll(".cue-highlight")).filter(
+      (el) => !el.classList.contains("cue-hidden") && !el.closest(".cue-hidden")
+    );
+    let explicitHl = visibleHls[0] || null;
+    if (visibleHls.length > 1 && this.hlWinMap) {
+      let latestStart = -Infinity;
+      for (const el of visibleHls) {
+        const wins = this.hlWinMap.get(el) || [];
+        for (const w of wins) {
+          if (t >= w.start - 0.05 && t <= w.end + 0.05 && w.start >= latestStart) {
+            latestStart = w.start;
+            explicitHl = el;
+          }
+        }
+      }
+    }
     const hlBlock = explicitHl ? explicitHl.closest(spotlightSel) : null;
     const hlIsFine = Boolean(
       explicitHl &&
@@ -2043,11 +2132,19 @@ export class LiveSyncEngine {
     }
 
     // 3. STRICT SINGLE-ATOM FORMULA GLOW (computed BEFORE Spotlight so active formula lights its card!)
+    // NEVER flash a yellow math atom inside a dimmed/non-highlighted box or a sibling <li>/<tr>/sub-formula!
+    const hlIsFormulaSub = Boolean(explicitHl && explicitHl.closest(".katex, .katex-display"));
     let winnerAtom = null;
     let winnerStart = -Infinity;
     for (const atom of this.atoms) {
       if (atom.windows.length === 0) continue;
-      if (atom.els[0].closest(".cue-hidden")) continue;
+      const firstEl = atom.els[0];
+      if (!firstEl || firstEl.closest(".cue-hidden")) continue;
+      if (hlBlock) {
+        const atomCard = firstEl.closest(spotlightSel);
+        if (atomCard && atomCard !== hlBlock) continue;
+        if ((hlIsFine || hlIsFormulaSub) && !explicitHl.contains(firstEl)) continue;
+      }
       for (const w of atom.windows) {
         if (t >= w.start && t <= w.end && w.start >= winnerStart) {
           winnerAtom = atom;

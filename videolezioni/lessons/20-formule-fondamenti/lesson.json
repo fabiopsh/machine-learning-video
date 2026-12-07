@@ -1,0 +1,1026 @@
+{
+  "lesson_id": "20-formule-fondamenti",
+  "chapter": 20,
+  "part": "Speciale · Atlante Ragionato delle Formule",
+  "title": "Atlante Formule I · Fondamenti, Lineari, Regolarizzazione e k-NN",
+  "source_tex": "note_migliorate/capitoli/01-matematica.tex",
+  "voice_config": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice_name": "Kore",
+    "style": "chiaro, didattico, calmo e preciso, stile lezione universitaria divulgativa"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "section": "Cap. 01 · Notazione, prodotto scalare e norme",
+      "title": "Dizionario dei simboli, prodotto scalare e norme",
+      "tts_text": "Apriamo l'atlante delle formule con il dizionario dei simboli, il prodotto scalare e le norme. [pause:0.7] La tipografia è semantica: x in corsivo è uno scalare, un singolo numero; a, b, x e w in grassetto sono vettori colonna di enne componenti; X maiuscola è una matrice. [pause:0.7] Nel prodotto scalare, a punto b equivale ad a trasposto per b: l'apice T gira la colonna a in una riga, per moltiplicare componente per componente e sommare con l'indice i da uno a enne. [pause:0.7] Geometricamente vale norma di a per norma di b per il coseno di teta: sul grafico a sinistra misura la proiezione di b su a, ed è limitato dalla disuguaglianza di Cauchy-Schwarz al prodotto delle due lunghezze. [pause:0.7] Il pedice della norma sceglie la geometria: elle due fa la radice della somma dei quadrati, cioè la diagonale euclidea; elle uno somma i valori assoluti lungo la griglia di Manhattan; elle infinito prende la coordinata massima. Dall'algebra segue lo sviluppo chiave: norma di a più b al quadrato uguale norma di a quadro più due a trasposto b più norma di b quadro. [pause:0.7] Esempio concreto: appartamento x uguale ottanta metri quadri e terzo piano, con pesi w uguale due virgola dieci. Il punteggio w trasposto x vale due per ottanta più dieci per tre uguale centonovanta; su un vettore tre virgola quattro, la norma elle due è cinque, elle uno è sette, elle infinito è quattro.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 01 · Algebra vettoriale di base</div>\n  <h2 class=\"slide-title\">Dizionario dei simboli, prodotto scalare e norme \\(L^1, L^2, L^\\infty\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-dot}{\\vv{a}\\cdot\\vv{b} = \\vv{a}\\T\\vv{b} = \\sum_{i=1}^{n} a_i b_i = \\norm{\\vv{a}}\\norm{\\vv{b}}\\cos\\theta}, \\qquad \\htmlId{f-cs}{\\abs{\\langle\\vv{a},\\vv{b}\\rangle} \\le \\norm{\\vv{a}}\\norm{\\vv{b}}}\\]\n    \\[\\htmlId{f-norms}{\\norm{\\x}_2=\\sqrt{\\sum_{i=1}^{n} x_i^2},\\;\\; \\norm{\\x}_1=\\sum_{i=1}^{n}\\abs{x_i},\\;\\; \\norm{\\x}_\\infty=\\max_i\\abs{x_i}}, \\qquad \\htmlId{f-sq}{\\norm{\\vv{a}+\\vv{b}}^2 = \\norm{\\vv{a}}^2 + 2\\vv{a}\\T\\vv{b} + \\norm{\\vv{b}}^2}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Prodotto scalare con angolo teta e confronto tra norme L1, L2 e L infinito\"><defs><marker id=\"s1-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#1F5A9E\"/></marker><marker id=\"s1-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#2E7D32\"/></marker><marker id=\"s1-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#C0392B\"/></marker><marker id=\"s1-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><line x1=\"218\" y1=\"12\" x2=\"218\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"110\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Prodotto scalare e proiezione</text><line x1=\"26\" y1=\"186\" x2=\"205\" y2=\"186\" class=\"svg-axis\" marker-end=\"url(#s1-ax)\"/><line x1=\"42\" y1=\"204\" x2=\"42\" y2=\"32\" class=\"svg-axis\" marker-end=\"url(#s1-ax)\"/><text x=\"206\" y=\"198\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan></text><text x=\"26\" y=\"38\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"75%\">2</tspan></text><g id=\"svg-dot\"><path d=\"M 80 178 A 40 40 0 0 0 69 156\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.6\"/><text x=\"84\" y=\"164\" fill=\"#B34B00\" font-size=\"12\" font-style=\"italic\" font-weight=\"700\">θ</text><line x1=\"142\" y1=\"74\" x2=\"160.3\" y2=\"161.1\" stroke=\"#D97706\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"42\" y1=\"186\" x2=\"160.3\" y2=\"161.1\" stroke=\"#D97706\" stroke-width=\"3.2\" opacity=\"0.55\"/><line x1=\"42\" y1=\"186\" x2=\"194\" y2=\"154\" stroke=\"#1F5A9E\" stroke-width=\"2.6\" marker-end=\"url(#s1-b)\"/><line x1=\"42\" y1=\"186\" x2=\"142\" y2=\"74\" stroke=\"#2E7D32\" stroke-width=\"2.6\" marker-end=\"url(#s1-g)\"/><text x=\"184\" y=\"146\" class=\"svg-blue\" font-size=\"12.5\" font-weight=\"700\">a</text><text x=\"134\" y=\"66\" class=\"svg-green\" font-size=\"12.5\" font-weight=\"700\">b</text><text x=\"106\" y=\"206\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"10.5\" font-weight=\"600\">proiezione ‖b‖ cos θ</text></g><circle cx=\"42\" cy=\"186\" r=\"2.8\" fill=\"#1A1A1A\"/><text x=\"320\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Norme su v = (3, 4)</text><line x1=\"254\" y1=\"154\" x2=\"350\" y2=\"154\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"254\" y1=\"122\" x2=\"350\" y2=\"122\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"254\" y1=\"90\" x2=\"350\" y2=\"90\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"254\" y1=\"58\" x2=\"350\" y2=\"58\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"286\" y1=\"58\" x2=\"286\" y2=\"186\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"318\" y1=\"58\" x2=\"318\" y2=\"186\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"350\" y1=\"58\" x2=\"350\" y2=\"186\" stroke=\"#E2DFD7\" stroke-width=\"0.9\"/><line x1=\"242\" y1=\"186\" x2=\"394\" y2=\"186\" class=\"svg-axis\" marker-end=\"url(#s1-ax)\"/><line x1=\"254\" y1=\"198\" x2=\"254\" y2=\"34\" class=\"svg-axis\" marker-end=\"url(#s1-ax)\"/><g id=\"svg-l1\"><polyline points=\"254,186 350,186 350,58\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"2.6\" stroke-dasharray=\"5 3\"/><text x=\"302\" y=\"204\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"11\" font-weight=\"700\">L¹ = 3 + 4 = 7</text></g><g id=\"svg-l2\"><line x1=\"254\" y1=\"186\" x2=\"347\" y2=\"62\" stroke=\"#1F5A9E\" stroke-width=\"2.8\" marker-end=\"url(#s1-b)\"/><text x=\"278\" y=\"114\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">L² = 5</text></g><g id=\"svg-linf\"><line x1=\"364\" y1=\"186\" x2=\"364\" y2=\"58\" stroke=\"#D97706\" stroke-width=\"2.2\"/><line x1=\"359\" y1=\"186\" x2=\"369\" y2=\"186\" stroke=\"#D97706\" stroke-width=\"1.8\"/><line x1=\"359\" y1=\"58\" x2=\"369\" y2=\"58\" stroke=\"#D97706\" stroke-width=\"1.8\"/><text x=\"373\" y=\"126\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">L∞=4</text></g><circle cx=\"254\" cy=\"186\" r=\"2.8\" fill=\"#1A1A1A\"/><circle cx=\"350\" cy=\"58\" r=\"3.6\" class=\"pt-pos\"/><text x=\"355\" y=\"50\" class=\"svg-tick\" font-weight=\"600\">(3, 4)</text></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, apici e pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Tipografia:</strong> \\(x\\) scalare, \\(\\x,\\w,\\vv{a}\\) vettori colonna in \\(\\R^n\\), \\(X\\) matrice.</li>\n          <li id=\"p3-2\"><strong>Apice \\(\\T\\) e pedice \\(i\\):</strong> \\(\\vv{a}\\T\\) trasforma colonna in riga; \\(i=1,\\dots,n\\) scorre le \\(n\\) feature.</li>\n          <li id=\"p3-3\"><strong>Pedici delle norme:</strong> \\(2\\) diagonale euclidea, \\(1\\) somma a griglia (Manhattan), \\(\\infty\\) coordinata massima.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Punteggio appartamento</div>\n        <p>Appartamento \\(\\x=(80\\,\\text{m}^2,\\;3^\\circ\\,\\text{piano})\\T\\), pesi \\(\\w=(2,\\;10)\\T\\):</p>\n        <p style=\"margin-top:4px;\">\\(\\w\\T\\x = 2\\cdot 80 + 10\\cdot 3 = 160+30 = \\mathbf{190}\\). Su \\(\\vv{v}=(3,4)\\T\\): \\(\\norm{\\vv{v}}_2=\\mathbf{5}\\), \\(\\norm{\\vv{v}}_1=\\mathbf{7}\\), \\(\\norm{\\vv{v}}_\\infty=\\mathbf{4}\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Apriamo l'atlante delle formule con"
+        },
+        {
+          "at": 5.74,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "La tipografia è semantica: x"
+        },
+        {
+          "at": 5.8,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "La tipografia è semantica: x in corsivo",
+          "duration": 12.32
+        },
+        {
+          "at": 18.14,
+          "action": "highlight",
+          "target": "#f-dot",
+          "anchor": "Nel prodotto scalare, a punto b equivale",
+          "duration": 16.92
+        },
+        {
+          "at": 35.02,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "sul grafico a sinistra misura la"
+        },
+        {
+          "at": 35.08,
+          "action": "highlight",
+          "target": "#svg-dot",
+          "anchor": "sul grafico a sinistra misura la proiezione",
+          "duration": 3.62
+        },
+        {
+          "at": 38.72,
+          "action": "highlight",
+          "target": "#f-cs",
+          "anchor": "ed è limitato dalla disuguaglianza di Cauchy-Schwarz",
+          "duration": 4.88
+        },
+        {
+          "at": 43.62,
+          "action": "highlight",
+          "target": "#f-norms",
+          "anchor": "Il pedice della norma sceglie la geometria",
+          "duration": 12.83
+        },
+        {
+          "at": 56.47,
+          "action": "highlight",
+          "target": "#f-sq",
+          "anchor": "Dall'algebra segue lo sviluppo chiave",
+          "duration": 9.31
+        },
+        {
+          "at": 65.74,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio concreto: appartamento x uguale"
+        },
+        {
+          "at": 65.8,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio concreto: appartamento x uguale",
+          "duration": 20.13
+        }
+      ],
+      "duration_sec": 86.08,
+      "audio_file": "audio/scene-01.wav",
+      "subtitle_file": "subtitles/scene-01.json"
+    },
+    {
+      "id": "scene-02",
+      "section": "Cap. 01 · Gradiente, derivata direzionale e punti stazionari",
+      "title": "Gradiente, derivata direzionale e punto stazionario",
+      "tts_text": "Passiamo al motore dell'ottimizzazione: il gradiente nabla f, la derivata direzionale e i punti stazionari. [pause:0.7] Il triangolo rovesciato nabla raccoglie in un vettore le enne derivate parziali di f rispetto a ogni coordinata x con i: il simbolo di derivata ricurva dice di derivare una sola variabile congelando le altre, pesando ciascun versore coordinato e con i. [pause:0.7] La derivata direzionale D con pedice u di f misura la pendenza lungo una direzione unitaria u, cioè con norma uno: vale nabla f scalare u, ovvero norma di nabla f per il coseno di teta. [pause:0.7] Sul grafico delle ellissi di livello tutto diventa visivo: a teta uguale zero, lungo la freccia rossa nabla f, la salita è massima; con il segno meno davanti, lungo la freccia verde meno nabla f, abbiamo la discesa più rapida verso il minimo; a novanta gradi, lungo la tangente arancione, il coseno è zero e la quota non cambia. [pause:0.7] Al centro troviamo il punto stazionario nabla f uguale zero in grassetto, il vettore con tutte le derivate nulle. Per gli errori quadratici useremo poi la regola della catena: derivata di f quadro uguale due f per derivata di f. [pause:0.7] Esempio concreto: sulla ciotola f di w uno e w due uguale w uno al quadrato più tre w due al quadrato, il gradiente è due w uno virgola sei w due. In due virgola uno vale quattro virgola sei in salita; scendendo lungo meno quattro virgola meno sei si punta al minimo nell'origine.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 01 · Calcolo differenziale multivariato</div>\n  <h2 class=\"slide-title\">Gradiente \\(\\nabla f\\), derivata direzionale \\(D_{\\vv{u}}f\\) e punto stazionario</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-grad}{\\nabla f = \\left(\\frac{\\partial f}{\\partial x_1},\\dots,\\frac{\\partial f}{\\partial x_n}\\right) = \\sum_{i=1}^{n}\\frac{\\partial f}{\\partial x_i}\\,\\vv{e}_i}, \\qquad \\htmlId{f-dir}{D_{\\vv{u}}f = \\nabla f\\cdot\\vv{u} = \\norm{\\nabla f}\\cos\\theta}\\]\n    \\[\\htmlId{f-stat}{\\nabla f = \\vv{0}\\;\\;\\text{(punto stazionario)}}, \\qquad \\htmlId{f-chain}{\\frac{\\partial f(w)^2}{\\partial w} = 2\\,f(w)\\,\\frac{\\partial f}{\\partial w}}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Curve di livello ellittiche di f(w1,w2)=w1^2+3w2^2 con gradiente, antigradiente, tangente e minimo\"><defs><marker id=\"s2-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#C0392B\"/></marker><marker id=\"s2-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#2E7D32\"/></marker><marker id=\"s2-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><text x=\"14\" y=\"20\" class=\"svg-caption\" font-weight=\"700\">Curve di livello: f(w<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan>, w<tspan baseline-shift=\"sub\" font-size=\"75%\">2</tspan>) = w<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan><tspan baseline-shift=\"super\" font-size=\"75%\">2</tspan> + 3w<tspan baseline-shift=\"sub\" font-size=\"75%\">2</tspan><tspan baseline-shift=\"super\" font-size=\"75%\">2</tspan></text><ellipse cx=\"195.0\" cy=\"122.0\" rx=\"36\" ry=\"20.8\" fill=\"none\" stroke=\"#B8B5AD\" stroke-width=\"1.0\"/><ellipse cx=\"195.0\" cy=\"122.0\" rx=\"72\" ry=\"41.6\" fill=\"none\" stroke=\"#A6A39B\" stroke-width=\"1.1\"/><ellipse cx=\"195.0\" cy=\"122.0\" rx=\"108\" ry=\"62.4\" fill=\"none\" stroke=\"#6E6E6E\" stroke-width=\"1.6\"/><ellipse cx=\"195.0\" cy=\"122.0\" rx=\"144\" ry=\"83.1\" fill=\"none\" stroke=\"#A6A39B\" stroke-width=\"1.1\"/><ellipse cx=\"195.0\" cy=\"122.0\" rx=\"176\" ry=\"96.0\" fill=\"none\" stroke=\"#C5C2BA\" stroke-width=\"0.9\"/><line x1=\"16\" y1=\"122.0\" x2=\"400\" y2=\"122.0\" class=\"svg-axis\" marker-end=\"url(#s2-ax)\"/><line x1=\"195.0\" y1=\"220\" x2=\"195.0\" y2=\"24\" class=\"svg-axis\" marker-end=\"url(#s2-ax)\"/><text x=\"403\" y=\"126.0\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan></text><text x=\"203.0\" y=\"30\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"75%\">2</tspan></text><g id=\"svg-tangent\"><line x1=\"234.7\" y1=\"52.8\" x2=\"320.7\" y2=\"111.4\" stroke=\"#D97706\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><polyline points=\"285.1,87.2 290.2,79.7 282.8,74.7\" fill=\"none\" stroke=\"#D97706\" stroke-width=\"1.3\"/><text x=\"324.7\" y=\"115.4\" fill=\"#B34B00\" font-size=\"10.5\" font-weight=\"600\">θ=π/2: D<tspan baseline-shift=\"sub\" font-size=\"75%\">u</tspan>f=0</text></g><g id=\"svg-uphill\"><line x1=\"277.7\" y1=\"82.1\" x2=\"303.6\" y2=\"44.1\" stroke=\"#C0392B\" stroke-width=\"2.8\" marker-end=\"url(#s2-r)\"/><text x=\"310.6\" y=\"49.1\" class=\"svg-red\" font-size=\"12.5\" font-weight=\"700\">∇f (salita)</text></g><g id=\"svg-downhill\"><line x1=\"277.7\" y1=\"82.1\" x2=\"251.8\" y2=\"120.1\" stroke=\"#2E7D32\" stroke-width=\"2.8\" marker-end=\"url(#s2-g)\"/><text x=\"243.8\" y=\"134.1\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"12\" font-weight=\"700\">−∇f (discesa)</text></g><circle cx=\"277.7\" cy=\"82.1\" r=\"3.6\" fill=\"#1A1A1A\"/><text x=\"286.7\" y=\"80.1\" class=\"svg-tick\" font-weight=\"700\">P=(2,1)</text><g id=\"svg-min\"><circle cx=\"195.0\" cy=\"122.0\" r=\"4.6\" class=\"pt-pos\"/><text x=\"127.0\" y=\"112.0\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">∇f = 0 (minimo)</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, versori e segno meno</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>\\(\\nabla\\) e \\(\\partial\\):</strong> \\(\\partial f/\\partial x_i\\) deriva rispetto a una sola variabile congelando le altre; \\(\\vv{e}_i\\) sono i versori degli assi.</li>\n          <li id=\"p3-2\"><strong>Direzione \\(\\vv{u}\\) e \\(\\theta\\):</strong> \\(\\norm{\\vv{u}}=1\\); il segno <strong>\\(-\\)</strong> in \\(-\\nabla f\\) inverte la salita massima in discesa massima.</li>\n          <li id=\"p3-3\"><strong>\\(\\vv{0}\\) grassetto:</strong> vettore di \\(n\\) zeri (tutte le pendenze nulle); la regola della catena gestisce gli errori al quadrato.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Ciotola di perdita in 2D</div>\n        <p>\\(f(w_1,w_2)=w_1^2+3w_2^2 \\implies \\nabla f=(2w_1,\\;6w_2)\\).</p>\n        <p style=\"margin-top:4px;\">In \\(P=(2,1)\\): \\(f=7\\), \\(\\nabla f=\\mathbf{(4,6)}\\) punta in salita; seguendo \\(-\\nabla f=(-4,-6)\\) si scende al minimo \\(\\nabla f=(0,0)\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Passiamo al motore dell'ottimizzazione: il"
+        },
+        {
+          "at": 7.4,
+          "action": "highlight",
+          "target": "#f-grad",
+          "anchor": "Il triangolo rovesciato nabla raccoglie",
+          "duration": 7.54
+        },
+        {
+          "at": 14.9,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "il simbolo di derivata ricurva dice"
+        },
+        {
+          "at": 14.96,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "il simbolo di derivata ricurva dice",
+          "duration": 8.06
+        },
+        {
+          "at": 23.04,
+          "action": "highlight",
+          "target": "#f-dir",
+          "anchor": "La derivata direzionale D con pedice",
+          "duration": 14.78
+        },
+        {
+          "at": 37.78,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Sul grafico delle ellissi di livello"
+        },
+        {
+          "at": 37.84,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Sul grafico delle ellissi di livello",
+          "duration": 3.24
+        },
+        {
+          "at": 41.1,
+          "action": "highlight",
+          "target": "#svg-uphill",
+          "anchor": "a teta uguale zero, lungo la freccia rossa",
+          "duration": 4.88
+        },
+        {
+          "at": 46,
+          "action": "highlight",
+          "target": "#svg-downhill",
+          "anchor": "con il segno meno davanti, lungo la freccia verde",
+          "duration": 6.44
+        },
+        {
+          "at": 52.46,
+          "action": "highlight",
+          "target": "#svg-tangent",
+          "anchor": "a novanta gradi, lungo la tangente arancione",
+          "duration": 5.88
+        },
+        {
+          "at": 58.36,
+          "action": "highlight",
+          "target": "#svg-min",
+          "anchor": "Al centro troviamo il punto stazionario",
+          "duration": 2.08
+        },
+        {
+          "at": 60.46,
+          "action": "highlight",
+          "target": "#f-stat",
+          "anchor": "nabla f uguale zero in grassetto",
+          "duration": 4.7
+        },
+        {
+          "at": 65.18,
+          "action": "highlight",
+          "target": "#f-chain",
+          "anchor": "Per gli errori quadratici useremo poi",
+          "duration": 7.2
+        },
+        {
+          "at": 72.34,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio concreto: sulla ciotola f di"
+        },
+        {
+          "at": 72.4,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio concreto: sulla ciotola f di",
+          "duration": 19.54
+        }
+      ],
+      "duration_sec": 92.09,
+      "audio_file": "audio/scene-02.wav",
+      "subtitle_file": "subtitles/scene-02.json"
+    },
+    {
+      "id": "scene-03",
+      "section": "Cap. 01 · Probabilità, varianza, covarianza e Gaussiana",
+      "title": "Valore atteso, varianza, covarianza e distribuzione Gaussiana",
+      "tts_text": "Completiamo i fondamenti del capitolo uno con media, varianza, covarianza e distribuzione Gaussiana. [pause:0.7] Attenzione alla notazione delle medie: Z soprassegnato, cioè E grande con pedice P di Z, è il valore atteso teorico, somma di z con i per la probabilità P di z con i; x soprassegnato è invece la media empirica sugli elle esempi del dataset, uno su elle per somma da p uguale uno a elle di x con p. [pause:0.7] La varianza misura la dispersione come media degli scarti al quadrato Z meno Z soprassegnato al quadrato. Grazie al Lemma della Varianza, basta calcolare il valore atteso di Z al quadrato meno la media al quadrato. [pause:0.7] Per due variabili x e y, la covarianza fa la media del prodotto dei due scarti x con p meno x soprassegnato per y con p meno y soprassegnato: è positiva quando le due grandezze crescono insieme. [pause:0.7] La curva Gaussiana unisce questi concetti: il segno meno nell'esponente di x meno mu al quadrato diviso due sigma al quadrato centra la campana in mu, mentre sigma ne controlla la larghezza, come nel confronto tra campana blu stretta e rossa larga. [pause:0.7] Verifica mentale: quattro letture termiche diciotto, venti, venti e ventidue gradi hanno media venti, scarti meno due, zero, zero, più due e varianza otto diviso quattro uguale due, confermata dal lemma quattrocentodue meno quattrocento uguale due. Tra ore di studio e voto d'esame, la covarianza è positiva.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 01 · Statistica descrittiva e probabilità</div>\n  <h2 class=\"slide-title\">Valore atteso, varianza, covarianza, Lemma e Gaussiana</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-exp}{\\bar Z = \\E_P[Z] = \\sum_i z_i P(z_i),\\;\\; \\bar x = \\frac{1}{l}\\sum_{p=1}^{l} x_p}, \\qquad \\htmlId{f-var}{\\Var[Z] = \\E[(Z-\\bar Z)^2] = \\E[Z^2] - \\bar Z^2}\\]\n    \\[\\htmlId{f-cov}{\\Cov[x,y] = \\frac{1}{l}\\sum_{p=1}^{l}(x_p-\\bar x)(y_p-\\bar y)}, \\qquad \\htmlId{f-gauss}{f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Campana Gaussiana con media mu, fascia piu o meno sigma e confronto bassa contro alta varianza\"><defs><marker id=\"s3-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker><marker id=\"s3-o\" viewBox=\"0 0 10 10\" refX=\"7\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#D97706\"/></marker></defs><text x=\"16\" y=\"20\" class=\"svg-caption\" font-weight=\"700\">Distribuzione Gaussiana: centro μ e dispersione σ</text><g id=\"svg-band\"><path d=\"M 172.0,186.0 L 172.0,103.5 L 174.5,98.0 L 177.1,92.6 L 179.6,87.2 L 182.1,82.1 L 184.7,77.1 L 187.2,72.4 L 189.7,68.0 L 192.3,64.0 L 194.8,60.5 L 197.3,57.3 L 199.9,54.8 L 202.4,52.7 L 204.9,51.2 L 207.5,50.3 L 210.0,50.0 L 212.5,50.3 L 215.1,51.2 L 217.6,52.7 L 220.1,54.8 L 222.7,57.3 L 225.2,60.5 L 227.7,64.0 L 230.3,68.0 L 232.8,72.4 L 235.3,77.1 L 237.9,82.1 L 240.4,87.2 L 242.9,92.6 L 245.5,98.0 L 248.0,103.5 L 248.0,186.0 Z\" fill=\"rgba(31,90,158,0.14)\" stroke=\"none\"/><line x1=\"172.0\" y1=\"186.0\" x2=\"172.0\" y2=\"103\" stroke=\"#D97706\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><line x1=\"248.0\" y1=\"186.0\" x2=\"248.0\" y2=\"103\" stroke=\"#D97706\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><line x1=\"175.0\" y1=\"150\" x2=\"245.0\" y2=\"150\" stroke=\"#D97706\" stroke-width=\"1.8\" marker-start=\"url(#s3-o)\" marker-end=\"url(#s3-o)\"/><text x=\"210.0\" y=\"143\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"10.5\" font-weight=\"700\">±σ (~68%)</text><text x=\"172.0\" y=\"202\" text-anchor=\"middle\" class=\"svg-tick\">μ−σ</text><text x=\"248.0\" y=\"202\" text-anchor=\"middle\" class=\"svg-tick\">μ+σ</text></g><line x1=\"22\" y1=\"186.0\" x2=\"402\" y2=\"186.0\" class=\"svg-axis\" marker-end=\"url(#s3-ax)\"/><text x=\"404\" y=\"190\" class=\"svg-math-sm\">x</text><g id=\"svg-mu\"><line x1=\"210.0\" y1=\"36\" x2=\"210.0\" y2=\"186.0\" stroke=\"#1F5A9E\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><text x=\"210.0\" y=\"204\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"12.5\" font-weight=\"700\">μ</text></g><g id=\"svg-narrow\"><path d=\"M 32.0,186.0 L 37.9,186.0 L 43.9,186.0 L 49.8,186.0 L 55.7,186.0 L 61.7,185.9 L 67.6,185.9 L 73.5,185.8 L 79.5,185.6 L 85.4,185.4 L 91.3,185.0 L 97.3,184.3 L 103.2,183.4 L 109.1,182.0 L 115.1,180.0 L 121.0,177.2 L 126.9,173.5 L 132.9,168.7 L 138.8,162.5 L 144.7,154.9 L 150.7,145.8 L 156.6,135.3 L 162.5,123.7 L 168.5,111.2 L 174.4,98.3 L 180.3,85.7 L 186.3,74.1 L 192.2,64.1 L 198.1,56.5 L 204.1,51.6 L 210.0,50.0 L 215.9,51.6 L 221.9,56.5 L 227.8,64.1 L 233.7,74.1 L 239.7,85.7 L 245.6,98.3 L 251.5,111.2 L 257.5,123.7 L 263.4,135.3 L 269.3,145.8 L 275.3,154.9 L 281.2,162.5 L 287.1,168.7 L 293.1,173.5 L 299.0,177.2 L 304.9,180.0 L 310.9,182.0 L 316.8,183.4 L 322.7,184.3 L 328.7,185.0 L 334.6,185.4 L 340.5,185.6 L 346.5,185.8 L 352.4,185.9 L 358.3,185.9 L 364.3,186.0 L 370.2,186.0 L 376.1,186.0 L 382.1,186.0 L 388.0,186.0\" class=\"svg-curve-blue\"/><text x=\"292\" y=\"64\" class=\"svg-blue\" font-size=\"11\" font-weight=\"700\">σ piccola (Var bassa)</text><line x1=\"288\" y1=\"62\" x2=\"246\" y2=\"86\" stroke=\"#1F5A9E\" stroke-width=\"1.1\"/></g><g id=\"svg-wide\"><path d=\"M 32.0,179.9 L 37.9,178.9 L 43.9,177.8 L 49.8,176.5 L 55.7,175.1 L 61.7,173.5 L 67.6,171.8 L 73.5,170.0 L 79.5,168.0 L 85.4,165.8 L 91.3,163.5 L 97.3,161.1 L 103.2,158.6 L 109.1,156.0 L 115.1,153.3 L 121.0,150.5 L 126.9,147.7 L 132.9,144.9 L 138.8,142.1 L 144.7,139.4 L 150.7,136.7 L 156.6,134.2 L 162.5,131.9 L 168.5,129.7 L 174.4,127.8 L 180.3,126.1 L 186.3,124.6 L 192.2,123.5 L 198.1,122.7 L 204.1,122.2 L 210.0,122.0 L 215.9,122.2 L 221.9,122.7 L 227.8,123.5 L 233.7,124.6 L 239.7,126.1 L 245.6,127.8 L 251.5,129.7 L 257.5,131.9 L 263.4,134.2 L 269.3,136.7 L 275.3,139.4 L 281.2,142.1 L 287.1,144.9 L 293.1,147.7 L 299.0,150.5 L 304.9,153.3 L 310.9,156.0 L 316.8,158.6 L 322.7,161.1 L 328.7,163.5 L 334.6,165.8 L 340.5,168.0 L 346.5,170.0 L 352.4,171.8 L 358.3,173.5 L 364.3,175.1 L 370.2,176.5 L 376.1,177.8 L 382.1,178.9 L 388.0,179.9\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\"/><text x=\"302\" y=\"132\" class=\"svg-red\" font-size=\"11\" font-weight=\"700\">σ grande (Var alta)</text><line x1=\"300\" y1=\"134\" x2=\"282\" y2=\"146\" stroke=\"#C0392B\" stroke-width=\"1.1\"/></g><text x=\"210\" y=\"222\" text-anchor=\"middle\" class=\"svg-caption\">Area totale = 1 · Varianza σ² governa la larghezza della campana</text></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, medie e parametri</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>\\(\\E_P[Z]\\) vs \\(\\bar x\\):</strong> media teorica sulla distribuzione \\(P\\) contro media empirica sugli \\(l\\) esempi (pedice \\(p=1..l\\)).</li>\n          <li id=\"p3-2\"><strong>Lemma della Varianza:</strong> \\(\\E[Z^2]-\\bar Z^2\\) semplifica i conti; \\(\\Cov[x,y]\\) guarda il segno concorde degli scarti.</li>\n          <li id=\"p3-3\"><strong>Gaussiana:</strong> \\(\\mu\\) centra il picco, \\(\\sigma\\) (deviazione standard) ne regola la larghezza, \\(1/(\\sigma\\sqrt{2\\pi})\\) mantiene area 1.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Sensore termico e studio</div>\n        <p>4 misure \\(\\{18,20,20,22\\}^{\\circ}\\text{C}\\): \\(\\bar x = \\mathbf{20}\\), scarti \\(\\{-2,0,0,+2\\}\\), \\(\\Var = \\frac{4+0+0+4}{4} = \\mathbf{2}\\) (Lemma: \\(402 - 20^2 = 2\\)).</p>\n        <p style=\"margin-top:4px;\">Ore di studio \\(x\\) e voto \\(y\\) crescono insieme \\(\\implies \\Cov[x,y] \\gt 0\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Completiamo i fondamenti del capitolo uno"
+        },
+        {
+          "at": 6.98,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Attenzione alla notazione delle medie"
+        },
+        {
+          "at": 7.04,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Attenzione alla notazione delle medie",
+          "duration": 2.26
+        },
+        {
+          "at": 9.32,
+          "action": "highlight",
+          "target": "#f-exp",
+          "anchor": "Z soprassegnato, cioè E grande con pedice",
+          "duration": 20.74
+        },
+        {
+          "at": 30.08,
+          "action": "highlight",
+          "target": "#f-var",
+          "anchor": "La varianza misura la dispersione come",
+          "duration": 13.68
+        },
+        {
+          "at": 43.78,
+          "action": "highlight",
+          "target": "#f-cov",
+          "anchor": "Per due variabili x e y, la covarianza",
+          "duration": 14.24
+        },
+        {
+          "at": 58.04,
+          "action": "highlight",
+          "target": "#f-gauss",
+          "anchor": "La curva Gaussiana unisce questi concetti",
+          "duration": 7.56
+        },
+        {
+          "at": 65.56,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "centra la campana in mu"
+        },
+        {
+          "at": 65.62,
+          "action": "highlight",
+          "target": "#svg-mu",
+          "anchor": "centra la campana in mu",
+          "duration": 2.06
+        },
+        {
+          "at": 67.7,
+          "action": "highlight",
+          "target": "#svg-band",
+          "anchor": "mentre sigma ne controlla la larghezza",
+          "duration": 2.42
+        },
+        {
+          "at": 70.14,
+          "action": "highlight",
+          "target": "#svg-narrow, #svg-wide",
+          "anchor": "come nel confronto tra campana blu stretta",
+          "duration": 3.78
+        },
+        {
+          "at": 73.88,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Verifica mentale: quattro letture termiche"
+        },
+        {
+          "at": 73.94,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Verifica mentale: quattro letture termiche",
+          "duration": 20.29
+        }
+      ],
+      "duration_sec": 94.38,
+      "audio_file": "audio/scene-03.wav",
+      "subtitle_file": "subtitles/scene-03.json"
+    },
+    {
+      "id": "scene-04",
+      "section": "Cap. 02–03 · Dataset, funzioni di perdita e bias induttivo",
+      "title": "Dataset, funzioni di perdita e spazio delle ipotesi",
+      "tts_text": "Entriamo nel Machine Learning con la matrice dataset X, le funzioni di perdita e il bias induttivo. [pause:0.7] Il dataset è la matrice X di dimensione elle per enne: il pedice p da uno a elle indica l'esempio, riga x con p trasposto, mentre il pedice i da uno a enne indica la feature, così x con p virgola i è una singola cella, affiancata dal vettore target d con p. [pause:0.7] L'errore empirico E di w è la media, uno su elle per somma da p uguale uno a elle, della perdita L maiuscola tra predizione h con w di x con p e target d con p. [pause:0.7] La perdita L cambia col compito: errore quadratico medio d con p meno predizione al quadrato per regressione; perdita zero uno per classificazione; norma al quadrato dal centroide per clustering; meno logaritmo naturale della probabilità per modelli probabilistici, dove il segno meno trasforma probabilità alta in costo basso. [pause:0.7] Sulla destra vedete perché serve un bias induttivo: con enne ingressi binari ci sono due alla enne configurazioni e ben due elevato a due alla enne funzioni booleane libere. Limitandoci a congiunzioni, ogni feature ha tre stati, vero, falso o ignorato, dando solo tre alla enne più uno ipotesi. [pause:0.7] Esempio reale: in un triage medico con quattro sintomi esistono sedici profili; le regole libere sono sessantacinquemilacinquecentotrentasei, impossibile generalizzare, mentre le congiunzioni scendono a ottantadue.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 02–03 · Formulazione del problema e Bias induttivo</div>\n  <h2 class=\"slide-title\">Dataset \\(X_{l\\times n}\\), funzioni di perdita e spazio delle ipotesi</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-emp}{E(\\w) = \\frac{1}{l}\\sum_{p=1}^{l} L\\big(h_\\w(\\x_p),\\,d_p\\big)}, \\qquad \\htmlId{f-losses}{L_{\\mathrm{MSE}}=(d_p-h_\\w(\\x_p))^2,\\;\\; L_{0/1}=\\mathbb{1}_{h\\ne d},\\;\\; L_{\\mathrm{cl}}=\\norm{\\x_p-h(\\x_p)}^2,\\;\\; L_{\\mathrm{NLL}}=-\\ln h(\\x_p)}\\]\n    \\[\\htmlId{f-hyp}{\\text{Funzioni booleane libere: }\\abs{H} = 2^{2^n} \\qquad\\text{vs}\\qquad \\text{Congiunzioni (bias induttivo): }\\abs{H_{\\mathrm{conj}}} = 3^n + 1}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Matrice dataset X con l righe e n colonne piu vettore target d, e confronto 65536 contro 82 ipotesi\"><line x1=\"242\" y1=\"12\" x2=\"242\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><g id=\"svg-matrix\"><text x=\"122\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Dataset supervisionato (X, d)</text><text x=\"108\" y=\"40\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11\" font-weight=\"700\">n colonne (feature i = 1..n)</text><rect x=\"34\" y=\"48\" width=\"148\" height=\"132\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#1A1A1A\" stroke-width=\"1.6\"/><rect x=\"36\" y=\"96\" width=\"144\" height=\"28\" fill=\"rgba(31,90,158,0.13)\" stroke=\"#1F5A9E\" stroke-width=\"1.2\"/><text x=\"108\" y=\"72\" text-anchor=\"middle\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">1,1</tspan>   x<tspan baseline-shift=\"sub\" font-size=\"72%\">1,2</tspan>   ···   x<tspan baseline-shift=\"sub\" font-size=\"72%\">1,n</tspan></text><text x=\"108\" y=\"114\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">p,1</tspan>  ···  x<tspan baseline-shift=\"sub\" font-size=\"72%\">p,i</tspan>  ···  x<tspan baseline-shift=\"sub\" font-size=\"72%\">p,n</tspan></text><text x=\"108\" y=\"144\" text-anchor=\"middle\" class=\"svg-tick\">⋮          ⋮          ⋮</text><text x=\"108\" y=\"168\" text-anchor=\"middle\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">l,1</tspan>   x<tspan baseline-shift=\"sub\" font-size=\"72%\">l,2</tspan>   ···   x<tspan baseline-shift=\"sub\" font-size=\"72%\">l,n</tspan></text><text x=\"18\" y=\"114\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\" transform=\"rotate(-90 18 114)\">l esempi (p=1..l)</text><text x=\"108\" y=\"198\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"700\">Matrice X (l × n)</text><rect x=\"196\" y=\"48\" width=\"34\" height=\"132\" rx=\"4\" fill=\"#FDF8EC\" stroke=\"#D97706\" stroke-width=\"1.6\"/><rect x=\"198\" y=\"96\" width=\"30\" height=\"28\" fill=\"rgba(217,119,6,0.22)\" stroke=\"#D97706\" stroke-width=\"1\"/><text x=\"213\" y=\"72\" text-anchor=\"middle\" class=\"svg-tick\">d<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"213\" y=\"114\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11.5\" font-weight=\"700\">d<tspan baseline-shift=\"sub\" font-size=\"72%\">p</tspan></text><text x=\"213\" y=\"144\" text-anchor=\"middle\" class=\"svg-tick\">⋮</text><text x=\"213\" y=\"168\" text-anchor=\"middle\" class=\"svg-tick\">d<tspan baseline-shift=\"sub\" font-size=\"72%\">l</tspan></text><text x=\"213\" y=\"198\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">d (l×1)</text><text x=\"122\" y=\"216\" text-anchor=\"middle\" class=\"svg-caption\">Riga p: esempio x<tspan baseline-shift=\"sub\" font-size=\"75%\">p</tspan><tspan baseline-shift=\"super\" font-size=\"75%\">T</tspan> → target d<tspan baseline-shift=\"sub\" font-size=\"75%\">p</tspan></text></g><g id=\"svg-bias\"><text x=\"331\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Spazio H per n = 4 binarie</text><line x1=\"258\" y1=\"184\" x2=\"404\" y2=\"184\" class=\"svg-axis\"/><rect x=\"272\" y=\"42\" width=\"48\" height=\"142\" rx=\"3\" fill=\"rgba(192,57,43,0.82)\" stroke=\"#C0392B\" stroke-width=\"1.4\"/><text x=\"296\" y=\"36\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"11.5\" font-weight=\"700\">65.536</text><text x=\"296\" y=\"199\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"10.5\" font-weight=\"700\">2^(2⁴)</text><text x=\"296\" y=\"213\" text-anchor=\"middle\" class=\"svg-caption\">Libere</text><rect x=\"342\" y=\"166\" width=\"48\" height=\"18\" rx=\"3\" fill=\"rgba(46,125,50,0.85)\" stroke=\"#2E7D32\" stroke-width=\"1.4\"/><text x=\"366\" y=\"159\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11.5\" font-weight=\"700\">82</text><text x=\"366\" y=\"199\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"10.5\" font-weight=\"700\">3⁴ + 1</text><text x=\"366\" y=\"213\" text-anchor=\"middle\" class=\"svg-caption\">Congiunzioni</text><text x=\"366\" y=\"112\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"10.5\" font-weight=\"700\">−99,87%</text><text x=\"366\" y=\"125\" text-anchor=\"middle\" class=\"svg-caption\">Bias induttivo</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, indici e cardinalità</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Indici di \\(X\\):</strong> \\(p=1,\\dots,l\\) scorre le righe (esempi \\(\\x_p\\T\\)); \\(i=1,\\dots,n\\) scorre le colonne (feature \\(x_{p,i}\\)).</li>\n          <li id=\"p3-2\"><strong>Loss \\(L\\):</strong> penalizza la discrepanza tra predizione \\(h_\\w(\\x_p)\\) e target \\(d_p\\); il \\(-\\) in \\(-\\ln h\\) trasforma probabilità alta in perdita bassa.</li>\n          <li id=\"p3-3\"><strong>Esplosione \\(\\abs{H}\\):</strong> \\(2^{2^n}\\) scelte libere sulle \\(2^n\\) righe; \\(3^n+1\\) stati (vero, falso, ignora) più insieme vuoto.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Triage medico binario (n = 4)</div>\n        <p>Con \\(n=4\\) sintomi binari esistono \\(2^4=16\\) possibili profili di paziente.</p>\n        <p style=\"margin-top:4px;\">Regole libere: \\(2^{16} = \\mathbf{65.536}\\) (memorizzazione pura). Restringendo a congiunzioni: \\(3^4+1 = \\mathbf{82}\\) ipotesi.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Entriamo nel Machine Learning con la"
+        },
+        {
+          "at": 7.68,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Il dataset è la matrice X"
+        },
+        {
+          "at": 7.74,
+          "action": "highlight",
+          "target": "#svg-matrix",
+          "anchor": "Il dataset è la matrice X di dimensione",
+          "duration": 3.84
+        },
+        {
+          "at": 11.54,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "il pedice p da uno a elle"
+        },
+        {
+          "at": 11.6,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "il pedice p da uno a elle indica",
+          "duration": 13.08
+        },
+        {
+          "at": 24.7,
+          "action": "highlight",
+          "target": "#svg-matrix",
+          "anchor": "affiancata dal vettore target d con p",
+          "duration": 2.96
+        },
+        {
+          "at": 27.68,
+          "action": "highlight",
+          "target": "#f-emp",
+          "anchor": "L'errore empirico E di w è la media",
+          "duration": 13.46
+        },
+        {
+          "at": 41.16,
+          "action": "highlight",
+          "target": "#f-losses",
+          "anchor": "La perdita L cambia col compito",
+          "duration": 22.12
+        },
+        {
+          "at": 63.3,
+          "action": "highlight",
+          "target": "#svg-bias",
+          "anchor": "Sulla destra vedete perché serve un bias",
+          "duration": 3.54
+        },
+        {
+          "at": 66.86,
+          "action": "highlight",
+          "target": "#f-hyp",
+          "anchor": "con enne ingressi binari ci sono due",
+          "duration": 17.92
+        },
+        {
+          "at": 84.74,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: in un triage medico"
+        },
+        {
+          "at": 84.8,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: in un triage medico",
+          "duration": 17
+        }
+      ],
+      "duration_sec": 101.95,
+      "audio_file": "audio/scene-04.wav",
+      "subtitle_file": "subtitles/scene-04.json"
+    },
+    {
+      "id": "scene-05",
+      "section": "Cap. 04 · Regressione lineare univariata LMS",
+      "title": "Regressione lineare univariata LMS e soluzione chiusa",
+      "tts_text": "Passiamo alla regressione lineare univariata e alla soluzione chiusa ai minimi quadrati, Least Mean Squares. [pause:0.7] Con un solo input scalare x adattiamo una retta h con w di x uguale w uno x più w zero: w uno è la pendenza, mentre il pedice zero di w zero indica l'intercetta sull'asse verticale. [pause:0.7] Minimizziamo l'errore E di w: somma per p da uno a elle del residuo d con p meno w uno x con p più w zero, tutto al quadrato. Nel grafico a sinistra i residui sono i segmenti verdi verticali: elevarli al quadrato elimina i segni opposti e punisce gli scarti grandi. [pause:0.7] Poiché E di w è convesso, azzeriamo le due derivate parziali. Derivando rispetto a w zero otteniamo w zero uguale d soprassegnato meno w uno x soprassegnato: la retta ottima passa sempre dal baricentro rosso delle medie. [pause:0.7] Sostituendo nella derivata rispetto a w uno e dividendo per elle col lemma della varianza, esce w uno uguale covarianza tra x e d diviso varianza di x: quanto x e d variano insieme normalizzato dalla dispersione di x. [pause:0.7] Verifica su tre appartamenti con rumore: cinquanta metri quadri a centocinque mila euro, ottanta a centocinquanta, centodieci a duecentoventicinque. Medie ottanta e centosessanta, varianza di x seicento, covarianza milleduecento: quindi w uno vale milleduecento diviso seicento uguale due mila euro al metro quadro, w zero uguale zero, con residui più cinque, meno dieci e più cinque.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 04 · Modelli lineari univariati</div>\n  <h2 class=\"slide-title\">Regressione lineare LMS e soluzione chiusa \\(w_1 = \\Cov[x,d]/\\Var[x]\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-lin}{h_\\w(x)=w_1 x + w_0}, \\qquad \\htmlId{f-lms}{E(\\w)=\\sum_{p=1}^{l}\\big(d_p-(w_1 x_p + w_0)\\big)^2}\\]\n    \\[\\htmlId{f-w0}{\\frac{\\partial E}{\\partial w_0}=0 \\implies w_0 = \\bar d - w_1\\bar x}, \\qquad \\htmlId{f-w1}{\\frac{\\partial E}{\\partial w_1}=0 \\implies w_1 = \\frac{\\sum_p x_p d_p - \\frac{1}{l}\\sum_p x_p\\sum_p d_p}{\\sum_p x_p^2 - \\frac{1}{l}(\\sum_p x_p)^2} = \\frac{\\Cov[x,d]}{\\Var[x]}}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Retta LMS sui tre appartamenti con residui verticali verdi e punto medio sulla retta\"><defs><marker id=\"s5-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><text x=\"16\" y=\"19\" class=\"svg-caption\" font-weight=\"700\">Retta ai minimi quadrati su 3 appartamenti</text><line x1=\"118.8\" y1=\"30\" x2=\"118.8\" y2=\"198\" stroke=\"#E5E2DA\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/><line x1=\"219.0\" y1=\"30\" x2=\"219.0\" y2=\"198\" stroke=\"#E5E2DA\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/><line x1=\"319.2\" y1=\"30\" x2=\"319.2\" y2=\"198\" stroke=\"#E5E2DA\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/><line x1=\"44\" y1=\"198\" x2=\"400\" y2=\"198\" class=\"svg-axis\" marker-end=\"url(#s5-ax)\"/><line x1=\"52\" y1=\"206\" x2=\"52\" y2=\"28\" class=\"svg-axis\" marker-end=\"url(#s5-ax)\"/><text x=\"406\" y=\"226\" text-anchor=\"end\" class=\"svg-tick\">Superficie x (m²)</text><text x=\"60\" y=\"36\" class=\"svg-tick\">Prezzo d (k€)</text><text x=\"118.8\" y=\"211\" text-anchor=\"middle\" class=\"svg-tick\">50</text><text x=\"219.0\" y=\"211\" text-anchor=\"middle\" class=\"svg-tick\">80</text><text x=\"319.2\" y=\"211\" text-anchor=\"middle\" class=\"svg-tick\">110</text><g id=\"svg-line\"><line x1=\"68.7\" y1=\"189.8\" x2=\"369.3\" y2=\"42.2\" stroke=\"#1F5A9E\" stroke-width=\"2.6\"/><text x=\"358\" y=\"42\" text-anchor=\"end\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">h(x) = 2x + 0</text></g><g id=\"svg-res\"><line x1=\"118.8\" y1=\"161.1\" x2=\"118.8\" y2=\"165.2\" stroke=\"#2E7D32\" stroke-width=\"3.0\"/><circle cx=\"118.8\" cy=\"161.1\" r=\"4.8\" class=\"pt-pos\"/><text x=\"128.8\" y=\"167.1\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">+5</text><text x=\"118.8\" y=\"152.1\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">(50, 105)</text><line x1=\"219.0\" y1=\"124.2\" x2=\"219.0\" y2=\"116.0\" stroke=\"#2E7D32\" stroke-width=\"3.0\"/><circle cx=\"219.0\" cy=\"124.2\" r=\"4.8\" class=\"pt-pos\"/><text x=\"229.0\" y=\"124.1\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">−10</text><text x=\"219.0\" y=\"140.2\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">(80, 150)</text><line x1=\"319.2\" y1=\"62.7\" x2=\"319.2\" y2=\"66.8\" stroke=\"#2E7D32\" stroke-width=\"3.0\"/><circle cx=\"319.2\" cy=\"62.7\" r=\"4.8\" class=\"pt-pos\"/><text x=\"329.2\" y=\"68.8\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">+5</text><text x=\"319.2\" y=\"53.7\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"600\">(110, 225)</text></g><g id=\"svg-mean\"><polygon points=\"219.0,110.0 225.0,116.0 219.0,122.0 213.0,116.0\" fill=\"#C0392B\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/><text x=\"207.0\" y=\"106.0\" text-anchor=\"end\" class=\"svg-red\" font-size=\"11\" font-weight=\"700\">Baricentro (x̄, d̄)=(80,160)</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, residui e baricentro</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Pesi \\(w_1, w_0\\):</strong> \\(w_1\\) è la pendenza (incremento di \\(d\\) per \\(+1\\) su \\(x\\)); \\(w_0\\) è l'intercetta a \\(x=0\\).</li>\n          <li id=\"p3-2\"><strong>Residuo \\(d_p-h_\\w(x_p)\\):</strong> distanza verticale sull'esempio \\(p\\); il quadrato evita cancellazioni tra segni opposti.</li>\n          <li id=\"p3-3\"><strong>Baricentro e rapporto:</strong> \\(w_0=\\bar d-w_1\\bar x\\) ancora la retta a \\((\\bar x,\\bar d)\\); \\(\\Cov/\\Var\\) scala il co-movimento.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · 3 appartamenti con piccolo rumore</div>\n        <p>Dati: \\((50,105),\\;(80,150),\\;(110,225)\\,\\text{k€}\\). Medie: \\(\\bar x=80,\\;\\bar d=160\\).</p>\n        <p style=\"margin-top:4px;\">\\(\\Var[x]=600,\\;\\Cov[x,d]=1200 \\implies w_1=\\frac{1200}{600}=\\mathbf{2}\\), \\(w_0=160-2\\cdot 80=\\mathbf{0}\\). Residui: \\(+5,-10,+5\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Passiamo alla regressione lineare univariata"
+        },
+        {
+          "at": 6.68,
+          "action": "highlight",
+          "target": "#f-lin",
+          "anchor": "Con un solo input scalare x adattiamo",
+          "duration": 7.08
+        },
+        {
+          "at": 13.72,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "w uno è la pendenza, mentre"
+        },
+        {
+          "at": 13.78,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "w uno è la pendenza, mentre il pedice",
+          "duration": 6.16
+        },
+        {
+          "at": 19.96,
+          "action": "highlight",
+          "target": "#f-lms",
+          "anchor": "Minimizziamo l'errore E di w",
+          "duration": 10.24
+        },
+        {
+          "at": 30.16,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel grafico a sinistra i residui"
+        },
+        {
+          "at": 30.22,
+          "action": "highlight",
+          "target": "#svg-res, #svg-line",
+          "anchor": "Nel grafico a sinistra i residui sono",
+          "duration": 8.08
+        },
+        {
+          "at": 38.32,
+          "action": "highlight",
+          "target": "#f-lms",
+          "anchor": "Poiché E di w è convesso, azzeriamo",
+          "duration": 4.24
+        },
+        {
+          "at": 42.58,
+          "action": "highlight",
+          "target": "#f-w0",
+          "anchor": "Derivando rispetto a w zero otteniamo",
+          "duration": 7.08
+        },
+        {
+          "at": 49.68,
+          "action": "highlight",
+          "target": "#svg-mean",
+          "anchor": "la retta ottima passa sempre dal baricentro",
+          "duration": 4.16
+        },
+        {
+          "at": 53.86,
+          "action": "highlight",
+          "target": "#f-w1",
+          "anchor": "Sostituendo nella derivata rispetto a w uno",
+          "duration": 15.02
+        },
+        {
+          "at": 68.84,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Verifica su tre appartamenti con rumore"
+        },
+        {
+          "at": 68.9,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Verifica su tre appartamenti con rumore",
+          "duration": 25.66
+        }
+      ],
+      "duration_sec": 94.71,
+      "audio_file": "audio/scene-05.wav",
+      "subtitle_file": "subtitles/scene-05.json"
+    },
+    {
+      "id": "scene-06",
+      "section": "Cap. 04 · Forma matriciale, equazioni normali e pseudoinversa",
+      "title": "Forma matriciale, bias assorbito, equazioni normali e pseudoinversa",
+      "tts_text": "Generalizziamo la regressione a enne feature in forma matriciale con equazioni normali e pseudoinversa. [pause:0.7] Il trucco del bias assorbito mette una colonna fittizia di uno, x con zero uguale uno, davanti a ogni riga x con p trasposto: così X ha dimensioni elle per enne più uno, w porta w zero in testa, e la predizione è somma per i da zero a enne di x con p virgola i per w con i. [pause:0.7] L'errore sull'intero dataset diventa la norma al quadrato di d meno X per w. Azzerando il gradiente meno due X trasposto per d meno X w otteniamo le equazioni normali: X trasposto X per w uguale X trasposto d. [pause:0.7] L'apice meno uno indica l'inversa della matrice quadrata X trasposto X, dando w uguale X trasposto X alla meno uno per X trasposto d, scritta X più per d con la pseudoinversa di Moore-Penrose. Se X trasposto X non è invertibile, la decomposizione SVD calcola sempre X più come V per Sigma più per U trasposto. [pause:0.7] Geometricamente, a destra, X w è la proiezione ortogonale di d sul piano delle colonne di X, e il residuo verde d meno X w è perpendicolare a quel piano. [pause:0.7] Esempio: casa di ottanta metri quadri al terzo piano diventa uno virgola ottanta virgola tre; con w uguale dieci virgola due virgola cinque, il prezzo stimato è dieci più centosessanta più quindici uguale centottantacinque mila euro.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 04 · Algebra lineare dei minimi quadrati</div>\n  <h2 class=\"slide-title\">Forma matriciale, bias \\(x_0=1\\), equazioni normali e pseudoinversa \\(X^+\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-x0}{\\x_p\\T = [1,\\,x_{p,1},\\dots,x_{p,n}]}, \\quad \\htmlId{f-pred}{h(\\x_p)=\\x_p\\T\\w=\\sum_{i=0}^{n} x_{p,i}w_i}, \\quad \\htmlId{f-matE}{E(\\w)=\\norm{\\dd - X\\w}^2}\\]\n    \\[\\htmlId{f-grad0}{\\nabla E(\\w)=-2X\\T(\\dd-X\\w)=\\vv{0}} \\implies \\htmlId{f-normeq}{(X\\T X)\\w = X\\T\\dd \\implies \\w=(X\\T X)^{-1}X\\T\\dd = X^+\\dd}, \\quad \\htmlId{f-svd}{X^+=V\\Sigma^+U\\T}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Dimensioni matriciali di X w uguale d cappuccio e proiezione ortogonale di d sullo spazio delle colonne\"><defs><marker id=\"s6-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#1F5A9E\"/></marker><marker id=\"s6-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#C0392B\"/></marker><marker id=\"s6-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#2E7D32\"/></marker></defs><line x1=\"224\" y1=\"12\" x2=\"224\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><g id=\"svg-dims\"><text x=\"112\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Bias assorbito (x₀ = 1) e dimensioni</text><rect x=\"14\" y=\"48\" width=\"90\" height=\"118\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"#1A1A1A\" stroke-width=\"1.6\"/><rect x=\"15\" y=\"49\" width=\"24\" height=\"116\" fill=\"rgba(217,119,6,0.20)\"/><line x1=\"39\" y1=\"48\" x2=\"39\" y2=\"166\" stroke=\"#D97706\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><text x=\"27\" y=\"76\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">1</text><text x=\"27\" y=\"109\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">1</text><text x=\"27\" y=\"146\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">1</text><text x=\"72\" y=\"76\" text-anchor=\"middle\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">1,1</tspan> · x<tspan baseline-shift=\"sub\" font-size=\"72%\">1,n</tspan></text><text x=\"72\" y=\"109\" text-anchor=\"middle\" class=\"svg-tick\">⋮     ⋮</text><text x=\"72\" y=\"146\" text-anchor=\"middle\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">l,1</tspan> · x<tspan baseline-shift=\"sub\" font-size=\"72%\">l,n</tspan></text><text x=\"59\" y=\"184\" text-anchor=\"middle\" class=\"svg-tick\" font-weight=\"700\">X : l × (n+1)</text><text x=\"114\" y=\"112\" text-anchor=\"middle\" class=\"svg-symbol\">·</text><rect x=\"124\" y=\"64\" width=\"32\" height=\"86\" rx=\"3\" fill=\"#EEF4FB\" stroke=\"#1F5A9E\" stroke-width=\"1.6\"/><rect x=\"125\" y=\"65\" width=\"30\" height=\"24\" fill=\"rgba(217,119,6,0.22)\"/><text x=\"140\" y=\"81\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">0</tspan></text><text x=\"140\" y=\"110\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"140\" y=\"128\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"10\">⋮</text><text x=\"140\" y=\"144\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">n</tspan></text><text x=\"140\" y=\"184\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"10.5\" font-weight=\"700\">w : (n+1)×1</text><text x=\"167\" y=\"112\" text-anchor=\"middle\" class=\"svg-symbol\">=</text><rect x=\"178\" y=\"48\" width=\"32\" height=\"118\" rx=\"3\" fill=\"#EEF7EE\" stroke=\"#2E7D32\" stroke-width=\"1.6\"/><text x=\"194\" y=\"80\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11\">ĥ<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"194\" y=\"112\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11\">⋮</text><text x=\"194\" y=\"148\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11\">ĥ<tspan baseline-shift=\"sub\" font-size=\"72%\">l</tspan></text><text x=\"194\" y=\"184\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"10.5\" font-weight=\"700\">Xw : l×1</text><text x=\"112\" y=\"210\" text-anchor=\"middle\" class=\"svg-caption\">Dimensioni interne (n+1) combaciano</text></g><g id=\"svg-proj\"><text x=\"322\" y=\"20\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Proiezione ortogonale su col(X)</text><polygon points=\"240,184 282,132 406,132 364,184\" fill=\"rgba(31,90,158,0.10)\" stroke=\"#1F5A9E\" stroke-width=\"1.5\"/><text x=\"358\" y=\"176\" text-anchor=\"end\" class=\"svg-blue\" font-size=\"11\" font-weight=\"700\">col(X)</text><line x1=\"272\" y1=\"168\" x2=\"350\" y2=\"66\" stroke=\"#C0392B\" stroke-width=\"2.5\" marker-end=\"url(#s6-r)\"/><text x=\"304\" y=\"96\" class=\"svg-red\" font-size=\"12.5\" font-weight=\"700\">d</text><line x1=\"272\" y1=\"168\" x2=\"349\" y2=\"152\" stroke=\"#1F5A9E\" stroke-width=\"2.6\" marker-end=\"url(#s6-b)\"/><text x=\"310\" y=\"176\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">Xw</text><line x1=\"352\" y1=\"152\" x2=\"352\" y2=\"66\" stroke=\"#2E7D32\" stroke-width=\"2.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#s6-g)\"/><polyline points=\"342,154 342,144 352,142\" fill=\"none\" stroke=\"#2E7D32\" stroke-width=\"1.4\"/><text x=\"360\" y=\"108\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">d − Xw</text><text x=\"360\" y=\"121\" class=\"svg-green\" font-size=\"10\">⊥ col(X)</text><circle cx=\"272\" cy=\"168\" r=\"2.8\" fill=\"#1A1A1A\"/><text x=\"322\" y=\"210\" text-anchor=\"middle\" class=\"svg-caption\">Xᵀ(d − Xw) = 0 ⇔ residuo minimo</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia dimensioni, apici e ortogonalità</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Bias assorbito \\(x_0=1\\):</strong> aggiunge una colonna di \\(1\\) a \\(X\\), così \\(w_0\\cdot 1\\) entra nella somma da \\(i=0\\) a \\(n\\).</li>\n          <li id=\"p3-2\"><strong>Apici \\(-1\\) e \\(+\\):</strong> \\((X\\T X)^{-1}\\) inverte una matrice \\((n+1)\\times(n+1)\\); \\(X^+\\) è la pseudoinversa di Moore-Penrose.</li>\n          <li id=\"p3-3\"><strong>SVD \\(V\\Sigma^+U\\T\\):</strong> \\(\\Sigma^+\\) inverte solo i valori singolari non nulli, salvando il calcolo se \\(X\\T X\\) è singolare.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Prezzo casa con 2 feature + bias</div>\n        <p>Area \\(x_1=80\\,\\text{m}^2\\), piano \\(x_2=3 \\implies \\x_p\\T=[1,\\;80,\\;3]\\) (con \\(x_0=1\\)).</p>\n        <p style=\"margin-top:4px;\">Con \\(\\w=(10,\\;2,\\;5)\\T\\): \\(h(\\x_p) = 10\\cdot 1 + 2\\cdot 80 + 5\\cdot 3 = \\mathbf{185}\\,\\text{k€}\\). Il residuo \\(\\dd-X\\w\\) è \\(\\perp \\mathrm{col}(X)\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Generalizziamo la regressione a enne feature"
+        },
+        {
+          "at": 7.3,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Il trucco del bias assorbito mette"
+        },
+        {
+          "at": 7.36,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "Il trucco del bias assorbito mette una",
+          "duration": 3.78
+        },
+        {
+          "at": 11.16,
+          "action": "highlight",
+          "target": "#f-x0",
+          "anchor": "x con zero uguale uno, davanti a ogni riga",
+          "duration": 4
+        },
+        {
+          "at": 15.12,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "così X ha dimensioni elle per enne"
+        },
+        {
+          "at": 15.18,
+          "action": "highlight",
+          "target": "#svg-dims",
+          "anchor": "così X ha dimensioni elle per enne più uno",
+          "duration": 5.44
+        },
+        {
+          "at": 20.64,
+          "action": "highlight",
+          "target": "#f-pred",
+          "anchor": "e la predizione è somma per i da zero",
+          "duration": 6.26
+        },
+        {
+          "at": 26.92,
+          "action": "highlight",
+          "target": "#f-matE",
+          "anchor": "L'errore sull'intero dataset diventa la norma",
+          "duration": 5.28
+        },
+        {
+          "at": 32.22,
+          "action": "highlight",
+          "target": "#f-grad0",
+          "anchor": "Azzerando il gradiente meno due X trasposto",
+          "duration": 3.94
+        },
+        {
+          "at": 36.18,
+          "action": "highlight",
+          "target": "#f-normeq",
+          "anchor": "otteniamo le equazioni normali: X trasposto",
+          "duration": 18.42
+        },
+        {
+          "at": 54.62,
+          "action": "highlight",
+          "target": "#f-svd",
+          "anchor": "Se X trasposto X non è invertibile",
+          "duration": 8.44
+        },
+        {
+          "at": 63.08,
+          "action": "highlight",
+          "target": "#svg-proj",
+          "anchor": "Geometricamente, a destra, X w è",
+          "duration": 11.22
+        },
+        {
+          "at": 74.26,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio: casa di ottanta metri quadri"
+        },
+        {
+          "at": 74.32,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio: casa di ottanta metri quadri",
+          "duration": 13.73
+        }
+      ],
+      "duration_sec": 88.2,
+      "audio_file": "audio/scene-06.wav",
+      "subtitle_file": "subtitles/scene-06.json"
+    },
+    {
+      "id": "scene-07",
+      "section": "Cap. 04 · Discesa del gradiente e regola Delta",
+      "title": "Discesa del gradiente e regola Delta (Batch vs SGD)",
+      "tts_text": "Quando i dataset sono enormi, invertire matrici non conviene: usiamo la discesa del gradiente iterativa. [pause:0.7] Fissiamo la direzione delta w uguale meno nabla E di w e aggiorniamo w nuovo uguale w più eta per delta w: il segno meno inverte la pendenza in discesa, mentre lo scalare positivo eta, il learning rate, decide quanto è lungo il passo. [pause:0.7] Derivando E di w rispetto al peso w con pedice j con la regola della catena, otteniamo meno due per la somma, da p uguale uno a elle, di delta con p per x con p virgola j, dove delta con p è l'errore con segno d con p meno x con p trasposto w. [pause:0.7] I due segni meno si elidono, generando la regola Delta positiva: in modalità Batch sommiamo due delta con p per x con p virgola j su tutti gli elle esempi; nella variante stocastica SGD il pedice p su delta con p w con j aggiorna subito dopo ogni singolo esempio, più rumoroso ma velocissimo. [pause:0.7] Sulla parabola a sinistra vedete il ruolo di eta: con eta moderato i passi verdi convergono al minimo w asterisco, con eta troppo grande i salti rossi rimbalzano e divergono. [pause:0.7] Esempio reale: su una casa di cinquanta metri quadri con errore delta con p uguale più venti mila euro, assorbendo il fattore due in eta uguale zero virgola zero zero zero uno, w uno cresce di zero virgola zero zero zero uno per venti per cinquanta, cioè più zero virgola uno.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 04 · Ottimizzazione iterativa</div>\n  <h2 class=\"slide-title\">Discesa del gradiente e regola Delta (Batch vs SGD)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-gd}{\\Delta\\w = -\\nabla E(\\w), \\qquad \\w_{\\mathit{new}} = \\w + \\eta\\,\\Delta\\w}, \\qquad \\htmlId{f-part}{\\frac{\\partial E(\\w)}{\\partial w_j} = -2\\sum_{p=1}^{l}\\delta_p\\,x_{p,j}\\;\\;\\text{con }\\;\\delta_p = d_p - \\x_p\\T\\w}\\]\n    \\[\\htmlId{f-batch}{\\text{Batch: }\\Delta w_j = 2\\sum_{p=1}^{l}\\delta_p\\,x_{p,j}} \\qquad\\text{vs}\\qquad \\htmlId{f-sgd}{\\text{SGD (stocastica): }\\Delta_p w_j = 2\\,\\delta_p\\,x_{p,j}}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Parabola errore E(w) con discesa convergente a eta moderato e divergenza a eta troppo grande\"><defs><marker id=\"s7-g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#2E7D32\"/></marker><marker id=\"s7-r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#C0392B\"/></marker><marker id=\"s7-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><text x=\"16\" y=\"19\" class=\"svg-caption\" font-weight=\"700\">Discesa del gradiente su E(w): effetto del learning rate η</text><line x1=\"26\" y1=\"202\" x2=\"400\" y2=\"202\" class=\"svg-axis\" marker-end=\"url(#s7-ax)\"/><line x1=\"42\" y1=\"210\" x2=\"42\" y2=\"28\" class=\"svg-axis\" marker-end=\"url(#s7-ax)\"/><text x=\"403\" y=\"206\" class=\"svg-math-sm\">w</text><text x=\"20\" y=\"38\" class=\"svg-math-sm\">E</text><g id=\"svg-parabola\"><path d=\"M 58.0,34.9 L 64.1,47.2 L 70.2,59.0 L 76.2,70.3 L 82.3,81.1 L 88.4,91.5 L 94.5,101.3 L 100.6,110.6 L 106.6,119.4 L 112.7,127.6 L 118.8,135.4 L 124.9,142.7 L 131.0,149.5 L 137.0,155.8 L 143.1,161.6 L 149.2,166.9 L 155.3,171.6 L 161.4,175.9 L 167.4,179.7 L 173.5,183.0 L 179.6,185.7 L 185.7,188.0 L 191.8,189.7 L 197.8,191.0 L 203.9,191.7 L 210.0,192.0 L 216.1,191.7 L 222.2,191.0 L 228.2,189.7 L 234.3,188.0 L 240.4,185.7 L 246.5,183.0 L 252.6,179.7 L 258.6,175.9 L 264.7,171.6 L 270.8,166.9 L 276.9,161.6 L 283.0,155.8 L 289.0,149.5 L 295.1,142.7 L 301.2,135.4 L 307.3,127.6 L 313.4,119.4 L 319.4,110.6 L 325.5,101.3 L 331.6,91.5 L 337.7,81.1 L 343.8,70.3 L 349.8,59.0 L 355.9,47.2 L 362.0,34.9\" class=\"svg-curve-blue\"/><line x1=\"309.0\" y1=\"129.8\" x2=\"357.0\" y2=\"48.8\" stroke=\"#D97706\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"341.0\" y=\"99.8\" fill=\"#B34B00\" font-size=\"10.5\" font-weight=\"700\">∂E/∂w &gt; 0</text><circle cx=\"210.0\" cy=\"192.0\" r=\"4.2\" class=\"pt-pos\"/><text x=\"210.0\" y=\"217\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">w* (minimo)</text></g><g id=\"svg-good\"><line x1=\"335.0\" y1=\"85.8\" x2=\"290.0\" y2=\"148.5\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#s7-g)\"/><line x1=\"290.0\" y1=\"148.5\" x2=\"252.0\" y2=\"180.0\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#s7-g)\"/><line x1=\"252.0\" y1=\"180.0\" x2=\"226.0\" y2=\"190.3\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#s7-g)\"/><line x1=\"226.0\" y1=\"190.3\" x2=\"212.0\" y2=\"192.0\" stroke=\"#2E7D32\" stroke-width=\"2.2\" marker-end=\"url(#s7-g)\"/><circle cx=\"335.0\" cy=\"85.8\" r=\"3.4\" fill=\"#2E7D32\"/><circle cx=\"290.0\" cy=\"148.5\" r=\"3.4\" fill=\"#2E7D32\"/><circle cx=\"252.0\" cy=\"180.0\" r=\"3.4\" fill=\"#2E7D32\"/><circle cx=\"226.0\" cy=\"190.3\" r=\"3.4\" fill=\"#2E7D32\"/><text x=\"318\" y=\"182\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">η moderato: converge</text></g><g id=\"svg-diverge\"><line x1=\"165.0\" y1=\"178.2\" x2=\"274.0\" y2=\"164.1\" stroke=\"#C0392B\" stroke-width=\"2.0\" stroke-dasharray=\"4 3\" marker-end=\"url(#s7-r)\"/><line x1=\"274.0\" y1=\"164.1\" x2=\"118.0\" y2=\"134.4\" stroke=\"#C0392B\" stroke-width=\"2.0\" stroke-dasharray=\"4 3\" marker-end=\"url(#s7-r)\"/><line x1=\"118.0\" y1=\"134.4\" x2=\"342.0\" y2=\"73.5\" stroke=\"#C0392B\" stroke-width=\"2.0\" stroke-dasharray=\"4 3\" marker-end=\"url(#s7-r)\"/><circle cx=\"165.0\" cy=\"178.2\" r=\"3.2\" fill=\"#C0392B\"/><circle cx=\"274.0\" cy=\"164.1\" r=\"3.2\" fill=\"#C0392B\"/><circle cx=\"118.0\" cy=\"134.4\" r=\"3.2\" fill=\"#C0392B\"/><circle cx=\"342.0\" cy=\"73.5\" r=\"3.2\" fill=\"#C0392B\"/><text x=\"116\" y=\"54\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"11\" font-weight=\"700\">η enorme: diverge!</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, segni e varianti</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>\\(\\eta \\gt 0\\) e segno \\(-\\):</strong> \\(\\eta\\) (learning rate) decide la lunghezza del passo; \\(-\\nabla E\\) scende opposto alla pendenza.</li>\n          <li id=\"p3-2\"><strong>Errore \\(\\delta_p = d_p - \\x_p\\T\\w\\):</strong> i due segni meno (catena e discesa) si elidono, rendendo \\(\\Delta w_j\\) concorde a \\(\\delta_p x_{p,j}\\).</li>\n          <li id=\"p3-3\"><strong>Batch vs SGD:</strong> Batch somma tutti gli \\(l\\) esempi; SGD (pedice \\(p\\) su \\(\\Delta_p\\)) aggiorna su un esempio alla volta.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Passo di correzione su 1 casa</div>\n        <p>Casa \\(x_1=50\\,\\text{m}^2\\): reale \\(120\\,\\text{k€}\\), stima \\(100\\,\\text{k€} \\implies \\delta_p = \\mathbf{+20}\\,\\text{k€}\\).</p>\n        <p style=\"margin-top:4px;\">Assorbendo il fattore \\(2\\) in \\(\\eta=0{,}0001\\): \\(\\Delta w_1 = 0{,}0001 \\cdot 20 \\cdot 50 = \\mathbf{+0{,}1}\\) (la stima sale verso il vero prezzo).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Quando i dataset sono enormi, invertire"
+        },
+        {
+          "at": 6.68,
+          "action": "highlight",
+          "target": "#f-gd",
+          "anchor": "Fissiamo la direzione delta w uguale meno",
+          "duration": 9.08
+        },
+        {
+          "at": 15.72,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "il segno meno inverte la pendenza"
+        },
+        {
+          "at": 15.78,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "il segno meno inverte la pendenza in discesa",
+          "duration": 8.14
+        },
+        {
+          "at": 23.94,
+          "action": "highlight",
+          "target": "#f-part",
+          "anchor": "Derivando E di w rispetto al peso",
+          "duration": 18.78
+        },
+        {
+          "at": 42.74,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "I due segni meno si elidono, generando",
+          "duration": 4.22
+        },
+        {
+          "at": 46.98,
+          "action": "highlight",
+          "target": "#f-batch",
+          "anchor": "in modalità Batch sommiamo due delta",
+          "duration": 5.96
+        },
+        {
+          "at": 52.96,
+          "action": "highlight",
+          "target": "#f-sgd",
+          "anchor": "nella variante stocastica SGD il pedice",
+          "duration": 9.84
+        },
+        {
+          "at": 62.76,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Sulla parabola a sinistra vedete il"
+        },
+        {
+          "at": 62.82,
+          "action": "highlight",
+          "target": "#svg-parabola",
+          "anchor": "Sulla parabola a sinistra vedete il ruolo",
+          "duration": 2.42
+        },
+        {
+          "at": 65.26,
+          "action": "highlight",
+          "target": "#svg-good",
+          "anchor": "con eta moderato i passi verdi convergono",
+          "duration": 4.04
+        },
+        {
+          "at": 69.32,
+          "action": "highlight",
+          "target": "#svg-diverge",
+          "anchor": "con eta troppo grande i salti rossi",
+          "duration": 3.88
+        },
+        {
+          "at": 73.16,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: su una casa di"
+        },
+        {
+          "at": 73.22,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: su una casa di",
+          "duration": 17
+        }
+      ],
+      "duration_sec": 90.37,
+      "audio_file": "audio/scene-07.wav",
+      "subtitle_file": "subtitles/scene-07.json"
+    },
+    {
+      "id": "scene-08",
+      "section": "Cap. 04 · Classificazione lineare LTU e Linear Basis Expansion",
+      "title": "Classificazione lineare LTU, iperpiano e Linear Basis Expansion",
+      "tts_text": "Passiamo alla classificazione lineare LTU, all'iperpiano separatore e alla Linear Basis Expansion. [pause:0.7] La Linear Threshold Unit predice h di x uguale segno di w trasposto x più w zero: più uno se positivo, meno uno se negativo. Il confine è l'iperpiano dove w trasposto x più w zero vale zero. [pause:0.7] A sinistra si vede la prova geometrica: presi due punti x con a e x con b sul confine, sottraendo le equazioni w zero si cancella e resta w trasposto per x con a meno x con b uguale zero, quindi w è sempre ortogonale al confine e punta verso la classe più uno. Con K maiuscolo classi, la strategia All versus All addestra K per K meno uno diviso due classificatori binari. [pause:0.7] E se i dati seguono una curva, come nel grafico a destra? Con la Linear Basis Expansion sostituiamo x con potenze x alla j fino al grado M maiuscolo, o in generale con basi non lineari fi con k di x sommate da k uguale zero a K maiuscolo. La curva è non lineare in x ma resta lineare nei pesi w, quindi riutilizziamo l'algebra lineare! [pause:0.7] Esempio reale: filtro antispam con x uno conteggio di gratis e x due numero di link; con w uguale due virgola uno e w zero uguale meno cinque, un'email due virgola due dà quattro più due meno cinque uguale più uno, quindi spam.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 04 · Classificazione lineare e basi non lineari</div>\n  <h2 class=\"slide-title\">Classificatore LTU, iperpiano \\(\\w\\T\\x+w_0=0\\) e Linear Basis Expansion</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-ltu}{h(\\x)=\\sign(\\w\\T\\x+w_0)}, \\qquad \\htmlId{f-ortho}{\\w\\T(\\x_a-\\x_b)=0}, \\qquad \\text{AVA: }\\frac{K(K-1)}{2}\\]\n    \\[\\htmlId{f-poly}{\\text{Polinomio: }h_\\w(x)=\\sum_{j=0}^{M} w_j\\,x^j}, \\qquad \\htmlId{f-lbe}{\\text{LBE generale: }h_\\w(\\x)=\\sum_{k=0}^{K} w_k\\,\\phi_k(\\x)}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A sinistra iperpiano separatore LTU con vettore normale w; a destra curva polinomiale Linear Basis Expansion\"><defs><marker id=\"s8-b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#1F5A9E\"/></marker><marker id=\"s8-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><line x1=\"214\" y1=\"12\" x2=\"214\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><g id=\"svg-ltu\"><text x=\"108\" y=\"19\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">LTU: iperpiano wᵀx + w₀ = 0</text><polygon points=\"62,196 178,34 202,34 202,196\" fill=\"rgba(31,90,158,0.08)\"/><polygon points=\"24,196 24,34 178,34 62,196\" fill=\"rgba(192,57,43,0.07)\"/><line x1=\"22\" y1=\"196\" x2=\"204\" y2=\"196\" class=\"svg-axis\" marker-end=\"url(#s8-ax)\"/><line x1=\"32\" y1=\"204\" x2=\"32\" y2=\"30\" class=\"svg-axis\" marker-end=\"url(#s8-ax)\"/><text x=\"202\" y=\"210\" text-anchor=\"end\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"20\" y=\"38\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">2</tspan></text><line x1=\"62\" y1=\"196\" x2=\"178\" y2=\"34\" stroke=\"#1A1A1A\" stroke-width=\"2.2\"/><circle cx=\"91\" cy=\"155.5\" r=\"3.0\" fill=\"#1A1A1A\"/><text x=\"72\" y=\"155\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">b</tspan></text><circle cx=\"149\" cy=\"74.5\" r=\"3.0\" fill=\"#1A1A1A\"/><text x=\"132\" y=\"72\" class=\"svg-tick\">x<tspan baseline-shift=\"sub\" font-size=\"72%\">a</tspan></text><line x1=\"120\" y1=\"115\" x2=\"164\" y2=\"146.5\" stroke=\"#1F5A9E\" stroke-width=\"2.8\" marker-end=\"url(#s8-b)\"/><text x=\"172\" y=\"152\" class=\"svg-blue\" font-size=\"12.5\" font-weight=\"700\">w</text><polyline points=\"127,105 136,112 129,122\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"1.3\"/><circle cx=\"154\" cy=\"176\" r=\"4\" class=\"pt-pos\"/><circle cx=\"182\" cy=\"110\" r=\"4\" class=\"pt-pos\"/><circle cx=\"188\" cy=\"168\" r=\"4\" class=\"pt-pos\"/><text x=\"184\" y=\"88\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"11.5\" font-weight=\"700\">+1</text><circle cx=\"58\" cy=\"86\" r=\"4\" class=\"pt-neg\"/><circle cx=\"88\" cy=\"64\" r=\"4\" class=\"pt-neg\"/><circle cx=\"52\" cy=\"136\" r=\"4\" class=\"pt-neg\"/><text x=\"58\" y=\"60\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"11.5\" font-weight=\"700\">−1</text><text x=\"110\" y=\"218\" text-anchor=\"middle\" class=\"svg-caption\">w ⊥ (x<tspan baseline-shift=\"sub\" font-size=\"72%\">a</tspan>−x<tspan baseline-shift=\"sub\" font-size=\"72%\">b</tspan>)</text></g><g id=\"svg-lbe\"><text x=\"318\" y=\"19\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">LBE: curva via φ<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan>(x) = x<tspan baseline-shift=\"super\" font-size=\"72%\">k</tspan></text><line x1=\"228\" y1=\"196\" x2=\"404\" y2=\"196\" class=\"svg-axis\" marker-end=\"url(#s8-ax)\"/><line x1=\"238\" y1=\"204\" x2=\"238\" y2=\"30\" class=\"svg-axis\" marker-end=\"url(#s8-ax)\"/><text x=\"403\" y=\"210\" text-anchor=\"end\" class=\"svg-tick\">x</text><text x=\"226\" y=\"38\" class=\"svg-tick\">h</text><line x1=\"242\" y1=\"176\" x2=\"394\" y2=\"54\" stroke=\"#999999\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"342\" y=\"150\" class=\"svg-caption\">retta (underfit)</text><path d=\"M 238.0,182.0 L 241.9,177.9 L 245.9,173.6 L 249.8,169.2 L 253.8,164.7 L 257.8,160.2 L 261.7,155.8 L 265.6,151.6 L 269.6,147.5 L 273.6,143.6 L 277.5,139.9 L 281.4,136.6 L 285.4,133.5 L 289.4,130.7 L 293.3,128.2 L 297.2,126.0 L 301.2,124.2 L 305.1,122.7 L 309.1,121.5 L 313.1,120.5 L 317.0,119.8 L 320.9,119.4 L 324.9,119.1 L 328.9,119.0 L 332.8,119.0 L 336.8,119.1 L 340.7,119.2 L 344.6,119.2 L 348.6,119.3 L 352.6,119.1 L 356.5,118.9 L 360.4,118.4 L 364.4,117.6 L 368.4,116.6 L 372.3,115.2 L 376.2,113.4 L 380.2,111.2 L 384.1,108.5 L 388.1,105.4 L 392.0,101.7 L 396.0,97.6\" class=\"svg-curve-orange\"/><circle cx=\"246\" cy=\"174\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"266\" cy=\"146\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"288\" cy=\"128\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"312\" cy=\"134\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"336\" cy=\"114\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"360\" cy=\"84\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"382\" cy=\"54\" r=\"3.6\" class=\"pt-pos\"/><circle cx=\"394\" cy=\"42\" r=\"3.6\" class=\"pt-pos\"/><text x=\"306\" y=\"70\" fill=\"#B34B00\" font-size=\"11\" font-weight=\"700\">Σ w<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan> φ<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan>(x)</text><text x=\"318\" y=\"218\" text-anchor=\"middle\" class=\"svg-caption\">Non lineare in x, lineare in w</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, ortogonalità e basi</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>\\(\\sign(\\cdot)\\) e \\(\\w\\perp\\) confine:</strong> l'iperpiano separa i segni \\(+1/-1\\); \\(\\w\\T(\\x_a-\\x_b)=0\\) prova che \\(\\w\\) è ortogonale al confine.</li>\n          <li id=\"p3-2\"><strong>Multiclasse AVA:</strong> con \\(K\\) classi servono \\(K(K-1)/2\\) classificatori binari (tutte le coppie).</li>\n          <li id=\"p3-3\"><strong>Basi \\(\\phi_k(\\x)\\) e grado \\(M\\):</strong> trasformano \\(\\x\\) in feature non lineari (es. \\(x^j\\)), lasciando \\(h_\\w\\) <strong>lineare in \\(\\w\\)</strong>.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Filtro antispam LTU</div>\n        <p>\\(x_1=\\) conteggio \"gratis\", \\(x_2=\\) numero di link; \\(\\w=(2,\\;1)\\T,\\;w_0=-5\\).</p>\n        <p style=\"margin-top:4px;\">Email \\(\\x=(2,2)\\T\\): \\(\\w\\T\\x+w_0 = 2\\cdot 2 + 1\\cdot 2 - 5 = \\mathbf{+1} \\gt 0 \\implies \\sign(+1)=+1\\) (<strong>spam</strong>).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Passiamo alla classificazione lineare LTU"
+        },
+        {
+          "at": 8.02,
+          "action": "highlight",
+          "target": "#f-ltu",
+          "anchor": "La Linear Threshold Unit predice h di x",
+          "duration": 15.86
+        },
+        {
+          "at": 23.84,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "A sinistra si vede la prova geometrica"
+        },
+        {
+          "at": 23.9,
+          "action": "highlight",
+          "target": "#svg-ltu",
+          "anchor": "A sinistra si vede la prova geometrica",
+          "duration": 5.44
+        },
+        {
+          "at": 29.36,
+          "action": "highlight",
+          "target": "#f-ortho",
+          "anchor": "sottraendo le equazioni w zero si cancella",
+          "duration": 13.32
+        },
+        {
+          "at": 42.64,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Con K maiuscolo classi, la strategia"
+        },
+        {
+          "at": 42.7,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "Con K maiuscolo classi, la strategia",
+          "duration": 8.76
+        },
+        {
+          "at": 51.48,
+          "action": "highlight",
+          "target": "#svg-lbe",
+          "anchor": "E se i dati seguono una curva, come",
+          "duration": 3.62
+        },
+        {
+          "at": 55.12,
+          "action": "highlight",
+          "target": "#f-poly",
+          "anchor": "Con la Linear Basis Expansion sostituiamo",
+          "duration": 7.02
+        },
+        {
+          "at": 62.16,
+          "action": "highlight",
+          "target": "#f-lbe",
+          "anchor": "o in generale con basi non lineari",
+          "duration": 14.12
+        },
+        {
+          "at": 76.24,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: filtro antispam con"
+        },
+        {
+          "at": 76.3,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: filtro antispam con",
+          "duration": 15.28
+        }
+      ],
+      "duration_sec": 91.73,
+      "audio_file": "audio/scene-08.wav",
+      "subtitle_file": "subtitles/scene-08.json"
+    },
+    {
+      "id": "scene-09",
+      "section": "Cap. 05 · Regolarizzazione Ridge, Weight Decay e Lasso",
+      "title": "Regolarizzazione di Tikhonov (Ridge), Weight Decay e Lasso",
+      "tts_text": "Per domare l'overfitting e i pesi enormi entrano in campo Tikhonov, cioè Ridge, il Weight Decay e il Lasso. [pause:0.7] Prima normalizziamo l'errore con E con pedice R M S: radice di uno su elle per la somma dei quadrati dei residui, così torna nell'unità di misura del target ed è indipendente da elle. [pause:0.7] Nella penalità Ridge aggiungiamo alla perdita lambda per la norma al quadrato di w, con iperparametro lambda maggiore o uguale a zero. La soluzione chiusa diventa X trasposto X più lambda I, tutto alla meno uno, per X trasposto d: sommare lambda lungo la diagonale tramite la matrice identità I rende la matrice sempre invertibile. [pause:0.7] Nella discesa del gradiente nasce il weight decay: sottraiamo due lambda w a ogni passo, accorciando i pesi. Sostituendo la norma elle due con la norma elle uno del Lasso, lambda per somma su j del valore assoluto di w con j, i due grafici a sinistra rivelano tutto: sul cerchio liscio di Ridge entrambi i pesi restano piccoli ma non nulli; sugli spigoli del rombo Lasso, la spinta costante lambda per segno di w azzera esattamente un peso! [pause:0.7] Esempio reale: stimando consumi elettrici da due termometri quasi gemelli, X trasposto X è quasi singolare con pesi instabili più cinquecento e meno quattrocentonovantotto; Ridge li stabilizza a uno e uno, mentre Lasso elimina il sensore ridondante lasciando due e zero.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 05 · Controllo della complessità</div>\n  <h2 class=\"slide-title\">Regolarizzazione di Tikhonov (Ridge), Weight Decay e Lasso (\\(L^1\\) vs \\(L^2\\))</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-rms}{E_{\\mathit{RMS}}=\\sqrt{\\frac{1}{l}\\sum_{p=1}^{l}(d_p-h_{\\w^*}(x_p))^2}}, \\quad \\htmlId{f-ridge}{\\mathrm{Loss}(\\w)=\\norm{\\dd-X\\w}^2 + \\lambda\\norm{\\w}^2}, \\quad \\htmlId{f-rsol}{\\w=(X\\T X+\\lambda I)^{-1}X\\T\\dd}\\]\n    \\[\\htmlId{f-wd}{\\w_{\\mathit{new}}=\\w+\\eta\\Delta\\w - 2\\lambda\\w}, \\qquad \\htmlId{f-lasso}{\\text{Lasso: }\\lambda\\sum_j\\abs{w_j}\\;\\;\\big(\\partial=\\lambda\\sign(w_j)\\;\\text{ vs Ridge }2\\lambda w_j\\big)}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Confronto geometrico tra vincolo circolare Ridge L2 e rombo Lasso L1 con azzeramento esatto di w1\"><defs><marker id=\"s9-ax\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 z\" fill=\"#6E6E6E\"/></marker></defs><line x1=\"208\" y1=\"12\" x2=\"208\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><g id=\"svg-l2\"><text x=\"104\" y=\"19\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"12\" font-weight=\"700\">Ridge (L²): cerchio liscio</text><line x1=\"22\" y1=\"134\" x2=\"194\" y2=\"134\" class=\"svg-axis\" marker-end=\"url(#s9-ax)\"/><line x1=\"96\" y1=\"204\" x2=\"96\" y2=\"30\" class=\"svg-axis\" marker-end=\"url(#s9-ax)\"/><text x=\"195\" y=\"146\" text-anchor=\"end\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"82\" y=\"38\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">2</tspan></text><circle cx=\"96\" cy=\"134\" r=\"44\" fill=\"rgba(31,90,158,0.16)\" stroke=\"#1F5A9E\" stroke-width=\"2.2\"/><g transform=\"rotate(-22 154 68)\"><ellipse cx=\"154\" cy=\"68\" rx=\"16\" ry=\"10\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.1\"/><ellipse cx=\"154\" cy=\"68\" rx=\"34\" ry=\"21\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.3\"/><ellipse cx=\"154\" cy=\"68\" rx=\"52\" ry=\"32\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.8\"/></g><circle cx=\"154\" cy=\"68\" r=\"3.4\" fill=\"#C0392B\"/><text x=\"160\" y=\"61\" class=\"svg-red\" font-size=\"10.5\" font-weight=\"700\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">OLS</tspan></text><circle cx=\"127\" cy=\"103\" r=\"4.5\" fill=\"#1F5A9E\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/><text x=\"104\" y=\"218\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"10.8\" font-weight=\"700\">w₁ ≠ 0, w₂ ≠ 0 (piccoli ma attivi)</text></g><g id=\"svg-l1\"><text x=\"314\" y=\"19\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"12\" font-weight=\"700\">Lasso (L¹): rombo con spigoli</text><line x1=\"226\" y1=\"134\" x2=\"404\" y2=\"134\" class=\"svg-axis\" marker-end=\"url(#s9-ax)\"/><line x1=\"304\" y1=\"204\" x2=\"304\" y2=\"30\" class=\"svg-axis\" marker-end=\"url(#s9-ax)\"/><text x=\"405\" y=\"146\" text-anchor=\"end\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">1</tspan></text><text x=\"290\" y=\"38\" class=\"svg-math-sm\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">2</tspan></text><polygon points=\"304,88 350,134 304,180 258,134\" fill=\"rgba(46,125,50,0.16)\" stroke=\"#2E7D32\" stroke-width=\"2.2\"/><g transform=\"rotate(-18 362 68)\"><ellipse cx=\"362\" cy=\"68\" rx=\"18\" ry=\"9\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.1\"/><ellipse cx=\"362\" cy=\"68\" rx=\"38\" ry=\"19\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.3\"/><ellipse cx=\"362\" cy=\"68\" rx=\"61\" ry=\"30\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"1.8\"/></g><circle cx=\"362\" cy=\"68\" r=\"3.4\" fill=\"#C0392B\"/><text x=\"368\" y=\"61\" class=\"svg-red\" font-size=\"10.5\" font-weight=\"700\">w<tspan baseline-shift=\"sub\" font-size=\"72%\">OLS</tspan></text><circle cx=\"304\" cy=\"88\" r=\"4.8\" fill=\"#2E7D32\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/><text x=\"256\" y=\"83\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"11\" font-weight=\"700\">w₁ = 0!</text><text x=\"314\" y=\"218\" text-anchor=\"middle\" class=\"svg-green\" font-size=\"10.8\" font-weight=\"700\">Sparsità esatta (selezione feature)</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, \\(\\lambda\\) e geometria</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>\\(E_{\\mathit{RMS}}\\) e \\(\\lambda \\ge 0\\):</strong> \\(E_{\\mathit{RMS}}\\) normalizza su \\(l\\) nella stessa unità di \\(d_p\\); \\(\\lambda\\) dosa la forza della penalità.</li>\n          <li id=\"p3-2\"><strong>\\(+\\lambda I\\) e Weight Decay:</strong> \\(\\lambda I\\) rende \\(X\\T X\\) sempre invertibile; \\(-2\\lambda\\w\\) riduce i pesi a ogni iterazione.</li>\n          <li id=\"p3-3\"><strong>\\(L^2\\) vs \\(L^1\\):</strong> Ridge spinge con \\(2\\lambda w_j\\) (si attenua vicino a 0); Lasso spinge con \\(\\lambda\\sign(w_j)\\) costante azzerando \\(w_j=0\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Due termometri collineari</div>\n        <p>Predire consumi da 2 termometri quasi identici rende \\(X\\T X\\) quasi singolare (pesi instabili \\(+500,\\;-498\\)).</p>\n        <p style=\"margin-top:4px;\">Ridge (\\(+\\lambda I\\)) li stabilizza (\\(+1,\\;+1\\)); Lasso (\\(L^1\\)) scarta il sensore ridondante (\\(+2,\\;\\mathbf{0}\\)) facendo <strong>feature selection</strong>.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Per domare l'overfitting e i pesi"
+        },
+        {
+          "at": 7.58,
+          "action": "highlight",
+          "target": "#f-rms",
+          "anchor": "Prima normalizziamo l'errore con E con pedice",
+          "duration": 7.44
+        },
+        {
+          "at": 14.98,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "così torna nell'unità di misura del target"
+        },
+        {
+          "at": 15.04,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "così torna nell'unità di misura del target",
+          "duration": 4.48
+        },
+        {
+          "at": 19.54,
+          "action": "highlight",
+          "target": "#f-ridge",
+          "anchor": "Nella penalità Ridge aggiungiamo alla perdita",
+          "duration": 9.1
+        },
+        {
+          "at": 28.66,
+          "action": "highlight",
+          "target": "#f-rsol",
+          "anchor": "La soluzione chiusa diventa X trasposto X",
+          "duration": 13.84
+        },
+        {
+          "at": 42.52,
+          "action": "highlight",
+          "target": "#f-wd",
+          "anchor": "Nella discesa del gradiente nasce il weight decay",
+          "duration": 7.06
+        },
+        {
+          "at": 49.6,
+          "action": "highlight",
+          "target": "#f-lasso",
+          "anchor": "Sostituendo la norma elle due con la norma",
+          "duration": 7.16
+        },
+        {
+          "at": 56.72,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "i due grafici a sinistra rivelano tutto"
+        },
+        {
+          "at": 56.78,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "i due grafici a sinistra rivelano tutto",
+          "duration": 2.28
+        },
+        {
+          "at": 59.08,
+          "action": "highlight",
+          "target": "#svg-l2",
+          "anchor": "sul cerchio liscio di Ridge entrambi",
+          "duration": 4.12
+        },
+        {
+          "at": 63.22,
+          "action": "highlight",
+          "target": "#svg-l1",
+          "anchor": "sugli spigoli del rombo Lasso, la spinta",
+          "duration": 6.98
+        },
+        {
+          "at": 70.16,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio reale: stimando consumi elettrici"
+        },
+        {
+          "at": 70.22,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio reale: stimando consumi elettrici",
+          "duration": 17.24
+        }
+      ],
+      "duration_sec": 87.61,
+      "audio_file": "audio/scene-09.wav",
+      "subtitle_file": "subtitles/scene-09.json"
+    },
+    {
+      "id": "scene-10",
+      "section": "Cap. 06 · k-NN, voto pesato, Bayes e maledizione della dimensionalità",
+      "title": "k-NN, voto pesato, Bayes ottimale e maledizione della dimensionalità",
+      "tts_text": "Chiudiamo l'episodio con K-NN, voto pesato, Bayes ottimale e maledizione della dimensionalità. [pause:0.7] Dato un punto query x, K-NN calcola la distanza euclidea da ogni esempio x con p: radice della somma per t da uno a enne di x con t meno x con p virgola t al quadrato, dove t scorre le enne coordinate. [pause:0.7] Nell'intorno N con pedice k di x dei k vicini più prossimi, la regressione fa la media uno su k dei target d con i; la classificazione multiclasse sceglie con arg max su v la classe più votata, usando l'indicatrice uno con pedice v virgola d con i che vale uno solo se d con i coincide con v. [pause:0.7] Nel voto pesato dividiamo ogni voto per la distanza al quadrato: sul grafico a sinistra, con tre rossi a distanza quattro e due blu a distanza uno, la maggioranza dice rosso, ma uno su d al quadrato fa vincere il blu per due contro zero virgola diciannove! Il limite teorico ottimo resta il classificatore di Bayes: arg max su v di P di v dato x. [pause:0.7] Attenzione alle alte dimensioni: per catturare una frazione r, il dieci percento del volume in enne dimensioni, il lato dell'ipercubo vale r elevato a uno su enne. In dieci dimensioni zero virgola uno alla un decimo fa circa zero virgola ottanta, cioè l'ottanta percento di ogni asse: per avere la densità di cento punti su una retta, in dieci dimensioni servirebbero cento alla decima, cioè dieci alla ventesima esempi!",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Episodio 1 · Cap. 06 · Apprendimento basato su istanze</div>\n  <h2 class=\"slide-title\">k-NN, voto pesato \\(1/d^2\\), Bayes ottimale e maledizione \\(r^{1/n}\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\" style=\"padding:10px 16px;\">\n    \\[\\htmlId{f-dist}{d(\\x,\\x_p)=\\sqrt{\\sum_{t=1}^{n}(x_t - x_{p,t})^2}}, \\quad \\htmlId{f-avg}{\\mathrm{avg}_k(\\x)=\\frac{1}{k}\\sum_{\\x_i\\in N_k(\\x)} d_i}, \\quad \\htmlId{f-vote}{\\arg\\max_v\\sum_{\\x_i\\in N_k(\\x)}\\mathbb{1}_{v,d_i}}\\]\n    \\[\\htmlId{f-wvote}{\\text{Pesato: }\\arg\\max_v\\sum_{\\x_i\\in N_k(\\x)}\\frac{\\mathbb{1}_{v,d_i}}{d(\\x,\\x_i)^2}}, \\quad \\htmlId{f-bayes}{\\text{Bayes: }\\arg\\max_v P(v\\mid\\x)}, \\quad \\htmlId{f-curse}{\\text{Lato}=r^{1/n}\\;\\;(0{,}1^{1/10}\\approx 0{,}80)}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\">\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A sinistra intorno k-NN con 3 vicini rossi lontani e 2 blu vicinissimi; a destra lato r elevato a 1 su n per la maledizione della dimensionalita\"><line x1=\"220\" y1=\"12\" x2=\"220\" y2=\"218\" stroke=\"#D5D2CA\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><g id=\"svg-knn\"><text x=\"110\" y=\"19\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">k-NN (k = 5): semplice vs 1/d²</text><circle cx=\"110\" cy=\"116\" r=\"68\" fill=\"rgba(31,90,158,0.06)\" stroke=\"#1F5A9E\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"172\" y=\"64\" class=\"svg-blue\" font-size=\"10.5\" font-weight=\"700\">N₅(x)</text><line x1=\"110\" y1=\"116\" x2=\"96\" y2=\"106\" stroke=\"#1F5A9E\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"116\" x2=\"124\" y2=\"126\" stroke=\"#1F5A9E\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"116\" x2=\"54\" y2=\"86\" stroke=\"#C0392B\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\"/><line x1=\"110\" y1=\"116\" x2=\"162\" y2=\"84\" stroke=\"#C0392B\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\"/><line x1=\"110\" y1=\"116\" x2=\"86\" y2=\"174\" stroke=\"#C0392B\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\"/><circle cx=\"96\" cy=\"106\" r=\"5\" class=\"pt-pos\"/><circle cx=\"124\" cy=\"126\" r=\"5\" class=\"pt-pos\"/><text x=\"132\" y=\"138\" class=\"svg-blue\" font-size=\"10\" font-weight=\"700\">d=1 (peso 1)</text><circle cx=\"54\" cy=\"86\" r=\"5\" fill=\"#C0392B\"/><circle cx=\"162\" cy=\"84\" r=\"5\" fill=\"#C0392B\"/><circle cx=\"86\" cy=\"174\" r=\"5\" fill=\"#C0392B\"/><text x=\"38\" y=\"76\" class=\"svg-red\" font-size=\"10\" font-weight=\"700\">d=4 (1/16)</text><circle cx=\"30\" cy=\"156\" r=\"3.6\" fill=\"#B8B5AD\"/><circle cx=\"192\" cy=\"152\" r=\"3.6\" fill=\"#B8B5AD\"/><polygon points=\"110,109 117,116 110,123 103,116\" fill=\"#D97706\" stroke=\"#1A1A1A\" stroke-width=\"1.2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"#B34B00\" font-size=\"11.5\" font-weight=\"700\">x</text><text x=\"110\" y=\"203\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"10.2\" font-weight=\"600\">Maggioranza: 3 R &gt; 2 B → Rosso</text><text x=\"110\" y=\"218\" text-anchor=\"middle\" class=\"svg-blue\" font-size=\"10.5\" font-weight=\"700\">Pesato 1/d²: 2,0 &gt; 0,19 → Blu!</text></g><g id=\"svg-curse\"><text x=\"320\" y=\"19\" text-anchor=\"middle\" class=\"svg-caption\" font-weight=\"700\">Lato r^(1/n) per r = 10% del volume</text><text x=\"320\" y=\"36\" text-anchor=\"middle\" class=\"svg-caption\">Frazione di ciascun asse da coprire:</text><text x=\"234\" y=\"69\" class=\"svg-tick\" font-weight=\"700\">n = 1</text><rect x=\"278\" y=\"54\" width=\"118\" height=\"20\" rx=\"3\" fill=\"#EFECE4\" stroke=\"#D5D2CA\" stroke-width=\"0.9\"/><rect x=\"278\" y=\"54\" width=\"11.8\" height=\"20\" rx=\"3\" fill=\"#1F5A9E\" opacity=\"0.86\"/><text x=\"293.8\" y=\"68\" text-anchor=\"start\" fill=\"#1A1A1A\" font-size=\"10.5\" font-weight=\"700\">10%</text><text x=\"234\" y=\"105\" class=\"svg-tick\" font-weight=\"700\">n = 2</text><rect x=\"278\" y=\"90\" width=\"118\" height=\"20\" rx=\"3\" fill=\"#EFECE4\" stroke=\"#D5D2CA\" stroke-width=\"0.9\"/><rect x=\"278\" y=\"90\" width=\"37.8\" height=\"20\" rx=\"3\" fill=\"#2E7D32\" opacity=\"0.86\"/><text x=\"319.8\" y=\"104\" text-anchor=\"start\" fill=\"#1A1A1A\" font-size=\"10.5\" font-weight=\"700\">32%</text><text x=\"234\" y=\"141\" class=\"svg-tick\" font-weight=\"700\">n = 5</text><rect x=\"278\" y=\"126\" width=\"118\" height=\"20\" rx=\"3\" fill=\"#EFECE4\" stroke=\"#D5D2CA\" stroke-width=\"0.9\"/><rect x=\"278\" y=\"126\" width=\"74.3\" height=\"20\" rx=\"3\" fill=\"#D97706\" opacity=\"0.86\"/><text x=\"356.3\" y=\"140\" text-anchor=\"start\" fill=\"#1A1A1A\" font-size=\"10.5\" font-weight=\"700\">63%</text><text x=\"234\" y=\"177\" class=\"svg-tick\" font-weight=\"700\">n = 10</text><rect x=\"278\" y=\"162\" width=\"118\" height=\"20\" rx=\"3\" fill=\"#EFECE4\" stroke=\"#D5D2CA\" stroke-width=\"0.9\"/><rect x=\"278\" y=\"162\" width=\"94.4\" height=\"20\" rx=\"3\" fill=\"#C0392B\" opacity=\"0.86\"/><text x=\"368.4\" y=\"176\" text-anchor=\"end\" fill=\"#FFFFFF\" font-size=\"10.5\" font-weight=\"700\">80%</text><text x=\"320\" y=\"214\" text-anchor=\"middle\" class=\"svg-red\" font-size=\"10.5\" font-weight=\"700\">In 10D il \"vicino\" copre l'80% del lato!</text></g></svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\" style=\"padding:10px 14px;\">\n        <div class=\"box-label\">Anatomia simboli, indici e volumi</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Indici \\(t\\) e \\(N_k(\\x)\\):</strong> \\(t=1,\\dots,n\\) scorre le coordinate nella distanza; \\(N_k(\\x)\\) raccoglie i \\(k\\) vicini più prossimi a \\(\\x\\).</li>\n          <li id=\"p3-2\"><strong>Indicatrice \\(\\mathbb{1}_{v,d_i}\\) e \\(1/d^2\\):</strong> vale \\(1\\) se \\(d_i=v\\), altrimenti \\(0\\); dividere per \\(d^2\\) premia i vicini stretti.</li>\n          <li id=\"p3-3\"><strong>Bayes e \\(r^{1/n}\\):</strong> \\(\\arg\\max_v P(v\\mid\\x)\\) è il limite teorico ottimo; \\(r^{1/n}\\) esplode verso \\(1\\) al crescere di \\(n\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"padding:10px 14px;font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale · Rischio clinico e 10 dimensioni</div>\n        <p>Paziente con 2 esami (\\(k=5\\)): 3 rossi a \\(d=4\\) (peso \\(3/16=0{,}19\\)) vs 2 blu a \\(d=1\\) (peso \\(2/1=\\mathbf{2{,}0}\\)): vince <strong>blu</strong>!</p>\n        <p style=\"margin-top:4px;\">Densità di \\(100\\) punti in 1D richiede \\(100^{10}=\\mathbf{10^{20}}\\) esempi in 10D.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "Chiudiamo l'episodio con K-NN, voto"
+        },
+        {
+          "at": 7.66,
+          "action": "highlight",
+          "target": "#f-dist",
+          "anchor": "Dato un punto query x, K-NN calcola",
+          "duration": 13.3
+        },
+        {
+          "at": 20.92,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "dove t scorre le enne coordinate"
+        },
+        {
+          "at": 20.98,
+          "action": "highlight",
+          "target": "#p3-1",
+          "anchor": "dove t scorre le enne coordinate. Nell'intorno",
+          "duration": 6.96
+        },
+        {
+          "at": 27.96,
+          "action": "highlight",
+          "target": "#f-avg",
+          "anchor": "la regressione fa la media uno su k",
+          "duration": 4.42
+        },
+        {
+          "at": 32.4,
+          "action": "highlight",
+          "target": "#f-vote",
+          "anchor": "la classificazione multiclasse sceglie con arg max",
+          "duration": 12.26
+        },
+        {
+          "at": 44.68,
+          "action": "highlight",
+          "target": "#f-wvote",
+          "anchor": "Nel voto pesato dividiamo ogni voto per",
+          "duration": 3.24
+        },
+        {
+          "at": 47.88,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "sul grafico a sinistra, con tre rossi"
+        },
+        {
+          "at": 47.94,
+          "action": "highlight",
+          "target": "#svg-knn",
+          "anchor": "sul grafico a sinistra, con tre rossi",
+          "duration": 11.58
+        },
+        {
+          "at": 59.54,
+          "action": "highlight",
+          "target": "#f-bayes",
+          "anchor": "Il limite teorico ottimo resta il classificatore",
+          "duration": 7.3
+        },
+        {
+          "at": 66.86,
+          "action": "highlight",
+          "target": "#svg-curse",
+          "anchor": "Attenzione alle alte dimensioni: per catturare",
+          "duration": 7.12
+        },
+        {
+          "at": 74,
+          "action": "highlight",
+          "target": "#f-curse",
+          "anchor": "il lato dell'ipercubo vale r elevato",
+          "duration": 8.64
+        },
+        {
+          "at": 82.66,
+          "action": "highlight",
+          "target": "#svg-curse",
+          "anchor": "cioè l'ottanta percento di ogni asse",
+          "duration": 2.18
+        },
+        {
+          "at": 84.8,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "per avere la densità di cento punti"
+        },
+        {
+          "at": 84.86,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "per avere la densità di cento punti",
+          "duration": 7.18
+        }
+      ],
+      "duration_sec": 92.19,
+      "audio_file": "audio/scene-10.wav",
+      "subtitle_file": "subtitles/scene-10.json"
+    }
+  ]
+}

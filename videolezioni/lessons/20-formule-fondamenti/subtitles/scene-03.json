@@ -1,0 +1,1327 @@
+{
+  "duration": 94.38,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 3.8,
+      "text": "Completiamo i fondamenti del capitolo uno con media, varianza,",
+      "words": [
+        {
+          "text": "Completiamo",
+          "start": 0.02,
+          "end": 0.64
+        },
+        {
+          "text": "i",
+          "start": 0.7,
+          "end": 0.74
+        },
+        {
+          "text": "fondamenti",
+          "start": 0.76,
+          "end": 1.28
+        },
+        {
+          "text": "del",
+          "start": 1.32,
+          "end": 1.44
+        },
+        {
+          "text": "capitolo",
+          "start": 1.5,
+          "end": 1.92
+        },
+        {
+          "text": "uno",
+          "start": 2.02,
+          "end": 2.2
+        },
+        {
+          "text": "con",
+          "start": 2.28,
+          "end": 2.48
+        },
+        {
+          "text": "media,",
+          "start": 2.68,
+          "end": 3.06
+        },
+        {
+          "text": "varianza,",
+          "start": 3.22,
+          "end": 3.8
+        }
+      ]
+    },
+    {
+      "start": 3.98,
+      "end": 6.361,
+      "text": "covarianza e distribuzione Gaussiana.",
+      "words": [
+        {
+          "text": "covarianza",
+          "start": 3.98,
+          "end": 4.68
+        },
+        {
+          "text": "e",
+          "start": 4.861,
+          "end": 4.901
+        },
+        {
+          "text": "distribuzione",
+          "start": 4.981,
+          "end": 5.701
+        },
+        {
+          "text": "Gaussiana.",
+          "start": 5.781,
+          "end": 6.361
+        }
+      ]
+    },
+    {
+      "start": 7.081,
+      "end": 12.881,
+      "text": "Attenzione alla notazione delle medie: Z soprassegnato, cioè E grande con pedice P di Z,",
+      "words": [
+        {
+          "text": "Attenzione",
+          "start": 7.081,
+          "end": 7.581
+        },
+        {
+          "text": "alla",
+          "start": 7.721,
+          "end": 7.861
+        },
+        {
+          "text": "notazione",
+          "start": 7.901,
+          "end": 8.341
+        },
+        {
+          "text": "delle",
+          "start": 8.381,
+          "end": 8.541
+        },
+        {
+          "text": "medie:",
+          "start": 8.581,
+          "end": 8.901
+        },
+        {
+          "text": "Z",
+          "start": 9.381,
+          "end": 9.421
+        },
+        {
+          "text": "soprassegnato,",
+          "start": 9.701,
+          "end": 10.581
+        },
+        {
+          "text": "cioè",
+          "start": 10.721,
+          "end": 10.921
+        },
+        {
+          "text": "E",
+          "start": 11.201,
+          "end": 11.241
+        },
+        {
+          "text": "grande",
+          "start": 11.301,
+          "end": 11.761
+        },
+        {
+          "text": "con",
+          "start": 11.861,
+          "end": 12.001
+        },
+        {
+          "text": "pedice",
+          "start": 12.041,
+          "end": 12.421
+        },
+        {
+          "text": "P",
+          "start": 12.521,
+          "end": 12.561
+        },
+        {
+          "text": "di",
+          "start": 12.641,
+          "end": 12.721
+        },
+        {
+          "text": "Z,",
+          "start": 12.841,
+          "end": 12.881
+        }
+      ]
+    },
+    {
+      "start": 13.701,
+      "end": 18.602,
+      "text": "è il valore atteso teorico, somma di z con i per la probabilità P di",
+      "words": [
+        {
+          "text": "è",
+          "start": 13.701,
+          "end": 13.741
+        },
+        {
+          "text": "il",
+          "start": 13.821,
+          "end": 13.901
+        },
+        {
+          "text": "valore",
+          "start": 13.961,
+          "end": 14.282
+        },
+        {
+          "text": "atteso",
+          "start": 14.322,
+          "end": 14.662
+        },
+        {
+          "text": "teorico,",
+          "start": 14.762,
+          "end": 15.322
+        },
+        {
+          "text": "somma",
+          "start": 15.762,
+          "end": 16.082
+        },
+        {
+          "text": "di",
+          "start": 16.142,
+          "end": 16.202
+        },
+        {
+          "text": "z",
+          "start": 16.282,
+          "end": 16.322
+        },
+        {
+          "text": "con",
+          "start": 16.542,
+          "end": 16.702
+        },
+        {
+          "text": "i",
+          "start": 16.742,
+          "end": 16.782
+        },
+        {
+          "text": "per",
+          "start": 17.002,
+          "end": 17.122
+        },
+        {
+          "text": "la",
+          "start": 17.182,
+          "end": 17.242
+        },
+        {
+          "text": "probabilità",
+          "start": 17.282,
+          "end": 17.842
+        },
+        {
+          "text": "P",
+          "start": 18.202,
+          "end": 18.242
+        },
+        {
+          "text": "di",
+          "start": 18.522,
+          "end": 18.602
+        }
+      ]
+    },
+    {
+      "start": 18.682,
+      "end": 24.583,
+      "text": "z con i; x soprassegnato è invece la media empirica sugli elle esempi del dataset,",
+      "words": [
+        {
+          "text": "z",
+          "start": 18.682,
+          "end": 18.722
+        },
+        {
+          "text": "con",
+          "start": 18.942,
+          "end": 19.082
+        },
+        {
+          "text": "i;",
+          "start": 19.122,
+          "end": 19.162
+        },
+        {
+          "text": "x",
+          "start": 20.122,
+          "end": 20.162
+        },
+        {
+          "text": "soprassegnato",
+          "start": 20.362,
+          "end": 21.022
+        },
+        {
+          "text": "è",
+          "start": 21.042,
+          "end": 21.082
+        },
+        {
+          "text": "invece",
+          "start": 21.082,
+          "end": 21.382
+        },
+        {
+          "text": "la",
+          "start": 21.422,
+          "end": 21.482
+        },
+        {
+          "text": "media",
+          "start": 21.522,
+          "end": 21.742
+        },
+        {
+          "text": "empirica",
+          "start": 21.802,
+          "end": 22.342
+        },
+        {
+          "text": "sugli",
+          "start": 22.522,
+          "end": 22.802
+        },
+        {
+          "text": "elle",
+          "start": 22.862,
+          "end": 23.162
+        },
+        {
+          "text": "esempi",
+          "start": 23.362,
+          "end": 23.783
+        },
+        {
+          "text": "del",
+          "start": 23.843,
+          "end": 23.983
+        },
+        {
+          "text": "dataset,",
+          "start": 24.023,
+          "end": 24.583
+        }
+      ]
+    },
+    {
+      "start": 25.123,
+      "end": 29.183,
+      "text": "uno su elle per somma da p uguale uno a elle di x con p.",
+      "words": [
+        {
+          "text": "uno",
+          "start": 25.123,
+          "end": 25.343
+        },
+        {
+          "text": "su",
+          "start": 25.443,
+          "end": 25.523
+        },
+        {
+          "text": "elle",
+          "start": 25.643,
+          "end": 25.903
+        },
+        {
+          "text": "per",
+          "start": 26.003,
+          "end": 26.143
+        },
+        {
+          "text": "somma",
+          "start": 26.263,
+          "end": 26.603
+        },
+        {
+          "text": "da",
+          "start": 26.803,
+          "end": 26.863
+        },
+        {
+          "text": "p",
+          "start": 27.023,
+          "end": 27.063
+        },
+        {
+          "text": "uguale",
+          "start": 27.263,
+          "end": 27.523
+        },
+        {
+          "text": "uno",
+          "start": 27.663,
+          "end": 27.823
+        },
+        {
+          "text": "a",
+          "start": 28.043,
+          "end": 28.083
+        },
+        {
+          "text": "elle",
+          "start": 28.183,
+          "end": 28.443
+        },
+        {
+          "text": "di",
+          "start": 28.603,
+          "end": 28.663
+        },
+        {
+          "text": "x",
+          "start": 28.783,
+          "end": 28.823
+        },
+        {
+          "text": "con",
+          "start": 28.923,
+          "end": 29.083
+        },
+        {
+          "text": "p.",
+          "start": 29.143,
+          "end": 29.183
+        }
+      ]
+    },
+    {
+      "start": 30.143,
+      "end": 36.004,
+      "text": "La varianza misura la dispersione come media degli scarti al quadrato Z meno Z soprassegnato",
+      "words": [
+        {
+          "text": "La",
+          "start": 30.143,
+          "end": 30.203
+        },
+        {
+          "text": "varianza",
+          "start": 30.263,
+          "end": 30.743
+        },
+        {
+          "text": "misura",
+          "start": 30.903,
+          "end": 31.223
+        },
+        {
+          "text": "la",
+          "start": 31.283,
+          "end": 31.323
+        },
+        {
+          "text": "dispersione",
+          "start": 31.403,
+          "end": 32.143
+        },
+        {
+          "text": "come",
+          "start": 32.203,
+          "end": 32.403
+        },
+        {
+          "text": "media",
+          "start": 32.503,
+          "end": 32.763
+        },
+        {
+          "text": "degli",
+          "start": 32.803,
+          "end": 33.023
+        },
+        {
+          "text": "scarti",
+          "start": 33.064,
+          "end": 33.384
+        },
+        {
+          "text": "al",
+          "start": 33.424,
+          "end": 33.504
+        },
+        {
+          "text": "quadrato",
+          "start": 33.544,
+          "end": 34.024
+        },
+        {
+          "text": "Z",
+          "start": 34.424,
+          "end": 34.464
+        },
+        {
+          "text": "meno",
+          "start": 34.824,
+          "end": 35.004
+        },
+        {
+          "text": "Z",
+          "start": 35.124,
+          "end": 35.164
+        },
+        {
+          "text": "soprassegnato",
+          "start": 35.384,
+          "end": 36.004
+        }
+      ]
+    },
+    {
+      "start": 36.024,
+      "end": 36.584,
+      "text": "al quadrato.",
+      "words": [
+        {
+          "text": "al",
+          "start": 36.024,
+          "end": 36.104
+        },
+        {
+          "text": "quadrato.",
+          "start": 36.144,
+          "end": 36.584
+        }
+      ]
+    },
+    {
+      "start": 37.304,
+      "end": 41.784,
+      "text": "Grazie al Lemma della Varianza, basta calcolare il valore atteso di Z al quadrato meno",
+      "words": [
+        {
+          "text": "Grazie",
+          "start": 37.304,
+          "end": 37.604
+        },
+        {
+          "text": "al",
+          "start": 37.644,
+          "end": 37.704
+        },
+        {
+          "text": "Lemma",
+          "start": 37.724,
+          "end": 37.924
+        },
+        {
+          "text": "della",
+          "start": 37.964,
+          "end": 38.124
+        },
+        {
+          "text": "Varianza,",
+          "start": 38.144,
+          "end": 38.624
+        },
+        {
+          "text": "basta",
+          "start": 38.864,
+          "end": 39.144
+        },
+        {
+          "text": "calcolare",
+          "start": 39.184,
+          "end": 39.604
+        },
+        {
+          "text": "il",
+          "start": 39.624,
+          "end": 39.684
+        },
+        {
+          "text": "valore",
+          "start": 39.704,
+          "end": 39.964
+        },
+        {
+          "text": "atteso",
+          "start": 40.004,
+          "end": 40.384
+        },
+        {
+          "text": "di",
+          "start": 40.424,
+          "end": 40.504
+        },
+        {
+          "text": "Z",
+          "start": 40.564,
+          "end": 40.604
+        },
+        {
+          "text": "al",
+          "start": 40.804,
+          "end": 40.864
+        },
+        {
+          "text": "quadrato",
+          "start": 40.904,
+          "end": 41.344
+        },
+        {
+          "text": "meno",
+          "start": 41.464,
+          "end": 41.784
+        }
+      ]
+    },
+    {
+      "start": 41.964,
+      "end": 43.145,
+      "text": "la media al quadrato.",
+      "words": [
+        {
+          "text": "la",
+          "start": 41.964,
+          "end": 42.024
+        },
+        {
+          "text": "media",
+          "start": 42.084,
+          "end": 42.384
+        },
+        {
+          "text": "al",
+          "start": 42.525,
+          "end": 42.625
+        },
+        {
+          "text": "quadrato.",
+          "start": 42.665,
+          "end": 43.145
+        }
+      ]
+    },
+    {
+      "start": 43.845,
+      "end": 48.065,
+      "text": "Per due variabili x e y, la covarianza fa la media del prodotto dei due",
+      "words": [
+        {
+          "text": "Per",
+          "start": 43.845,
+          "end": 43.965
+        },
+        {
+          "text": "due",
+          "start": 44.025,
+          "end": 44.145
+        },
+        {
+          "text": "variabili",
+          "start": 44.185,
+          "end": 44.665
+        },
+        {
+          "text": "x",
+          "start": 44.925,
+          "end": 44.965
+        },
+        {
+          "text": "e",
+          "start": 45.185,
+          "end": 45.225
+        },
+        {
+          "text": "y,",
+          "start": 45.545,
+          "end": 45.585
+        },
+        {
+          "text": "la",
+          "start": 45.965,
+          "end": 46.025
+        },
+        {
+          "text": "covarianza",
+          "start": 46.105,
+          "end": 46.665
+        },
+        {
+          "text": "fa",
+          "start": 46.725,
+          "end": 46.805
+        },
+        {
+          "text": "la",
+          "start": 46.845,
+          "end": 46.905
+        },
+        {
+          "text": "media",
+          "start": 46.945,
+          "end": 47.185
+        },
+        {
+          "text": "del",
+          "start": 47.225,
+          "end": 47.345
+        },
+        {
+          "text": "prodotto",
+          "start": 47.365,
+          "end": 47.765
+        },
+        {
+          "text": "dei",
+          "start": 47.805,
+          "end": 47.925
+        },
+        {
+          "text": "due",
+          "start": 47.945,
+          "end": 48.065
+        }
+      ]
+    },
+    {
+      "start": 48.105,
+      "end": 54.106,
+      "text": "scarti x con p meno x soprassegnato per y con p meno y soprassegnato:",
+      "words": [
+        {
+          "text": "scarti",
+          "start": 48.105,
+          "end": 48.585
+        },
+        {
+          "text": "x",
+          "start": 49.125,
+          "end": 49.165
+        },
+        {
+          "text": "con",
+          "start": 49.265,
+          "end": 49.425
+        },
+        {
+          "text": "p",
+          "start": 49.505,
+          "end": 49.545
+        },
+        {
+          "text": "meno",
+          "start": 49.865,
+          "end": 50.045
+        },
+        {
+          "text": "x",
+          "start": 50.205,
+          "end": 50.245
+        },
+        {
+          "text": "soprassegnato",
+          "start": 50.425,
+          "end": 51.205
+        },
+        {
+          "text": "per",
+          "start": 51.345,
+          "end": 51.505
+        },
+        {
+          "text": "y",
+          "start": 51.945,
+          "end": 51.985
+        },
+        {
+          "text": "con",
+          "start": 52.186,
+          "end": 52.326
+        },
+        {
+          "text": "p",
+          "start": 52.386,
+          "end": 52.426
+        },
+        {
+          "text": "meno",
+          "start": 52.666,
+          "end": 52.826
+        },
+        {
+          "text": "y",
+          "start": 53.106,
+          "end": 53.146
+        },
+        {
+          "text": "soprassegnato:",
+          "start": 53.326,
+          "end": 54.106
+        }
+      ]
+    },
+    {
+      "start": 54.706,
+      "end": 57.346,
+      "text": "è positiva quando le due grandezze crescono insieme.",
+      "words": [
+        {
+          "text": "è",
+          "start": 54.706,
+          "end": 54.746
+        },
+        {
+          "text": "positiva",
+          "start": 54.826,
+          "end": 55.306
+        },
+        {
+          "text": "quando",
+          "start": 55.446,
+          "end": 55.706
+        },
+        {
+          "text": "le",
+          "start": 55.746,
+          "end": 55.826
+        },
+        {
+          "text": "due",
+          "start": 55.846,
+          "end": 55.966
+        },
+        {
+          "text": "grandezze",
+          "start": 56.006,
+          "end": 56.466
+        },
+        {
+          "text": "crescono",
+          "start": 56.546,
+          "end": 56.886
+        },
+        {
+          "text": "insieme.",
+          "start": 56.926,
+          "end": 57.346
+        }
+      ]
+    },
+    {
+      "start": 58.086,
+      "end": 63.027,
+      "text": "La curva Gaussiana unisce questi concetti: il segno meno nell'esponente di x meno mu al",
+      "words": [
+        {
+          "text": "La",
+          "start": 58.086,
+          "end": 58.166
+        },
+        {
+          "text": "curva",
+          "start": 58.206,
+          "end": 58.446
+        },
+        {
+          "text": "Gaussiana",
+          "start": 58.506,
+          "end": 58.946
+        },
+        {
+          "text": "unisce",
+          "start": 59.006,
+          "end": 59.246
+        },
+        {
+          "text": "questi",
+          "start": 59.286,
+          "end": 59.506
+        },
+        {
+          "text": "concetti:",
+          "start": 59.546,
+          "end": 60.066
+        },
+        {
+          "text": "il",
+          "start": 60.366,
+          "end": 60.446
+        },
+        {
+          "text": "segno",
+          "start": 60.486,
+          "end": 60.706
+        },
+        {
+          "text": "meno",
+          "start": 60.766,
+          "end": 60.986
+        },
+        {
+          "text": "nell'esponente",
+          "start": 61.046,
+          "end": 61.687
+        },
+        {
+          "text": "di",
+          "start": 61.727,
+          "end": 61.807
+        },
+        {
+          "text": "x",
+          "start": 62.127,
+          "end": 62.167
+        },
+        {
+          "text": "meno",
+          "start": 62.507,
+          "end": 62.707
+        },
+        {
+          "text": "mu",
+          "start": 62.767,
+          "end": 62.847
+        },
+        {
+          "text": "al",
+          "start": 62.947,
+          "end": 63.027
+        }
+      ]
+    },
+    {
+      "start": 63.067,
+      "end": 67.187,
+      "text": "quadrato diviso due sigma al quadrato centra la campana in mu,",
+      "words": [
+        {
+          "text": "quadrato",
+          "start": 63.067,
+          "end": 63.547
+        },
+        {
+          "text": "diviso",
+          "start": 63.587,
+          "end": 63.967
+        },
+        {
+          "text": "due",
+          "start": 64.207,
+          "end": 64.407
+        },
+        {
+          "text": "sigma",
+          "start": 64.507,
+          "end": 64.767
+        },
+        {
+          "text": "al",
+          "start": 64.787,
+          "end": 64.847
+        },
+        {
+          "text": "quadrato",
+          "start": 64.887,
+          "end": 65.327
+        },
+        {
+          "text": "centra",
+          "start": 65.687,
+          "end": 65.987
+        },
+        {
+          "text": "la",
+          "start": 66.067,
+          "end": 66.107
+        },
+        {
+          "text": "campana",
+          "start": 66.147,
+          "end": 66.607
+        },
+        {
+          "text": "in",
+          "start": 66.807,
+          "end": 66.927
+        },
+        {
+          "text": "mu,",
+          "start": 67.087,
+          "end": 67.187
+        }
+      ]
+    },
+    {
+      "start": 67.767,
+      "end": 72.968,
+      "text": "mentre sigma ne controlla la larghezza, come nel confronto tra campana blu stretta e rossa",
+      "words": [
+        {
+          "text": "mentre",
+          "start": 67.767,
+          "end": 68.047
+        },
+        {
+          "text": "sigma",
+          "start": 68.187,
+          "end": 68.547
+        },
+        {
+          "text": "ne",
+          "start": 68.687,
+          "end": 68.747
+        },
+        {
+          "text": "controlla",
+          "start": 68.807,
+          "end": 69.187
+        },
+        {
+          "text": "la",
+          "start": 69.247,
+          "end": 69.307
+        },
+        {
+          "text": "larghezza,",
+          "start": 69.347,
+          "end": 69.827
+        },
+        {
+          "text": "come",
+          "start": 70.207,
+          "end": 70.407
+        },
+        {
+          "text": "nel",
+          "start": 70.447,
+          "end": 70.567
+        },
+        {
+          "text": "confronto",
+          "start": 70.607,
+          "end": 71.068
+        },
+        {
+          "text": "tra",
+          "start": 71.128,
+          "end": 71.248
+        },
+        {
+          "text": "campana",
+          "start": 71.328,
+          "end": 71.708
+        },
+        {
+          "text": "blu",
+          "start": 71.808,
+          "end": 71.928
+        },
+        {
+          "text": "stretta",
+          "start": 72.028,
+          "end": 72.468
+        },
+        {
+          "text": "e",
+          "start": 72.628,
+          "end": 72.668
+        },
+        {
+          "text": "rossa",
+          "start": 72.728,
+          "end": 72.968
+        }
+      ]
+    },
+    {
+      "start": 73.028,
+      "end": 73.328,
+      "text": "larga.",
+      "words": [
+        {
+          "text": "larga.",
+          "start": 73.028,
+          "end": 73.328
+        }
+      ]
+    },
+    {
+      "start": 74.008,
+      "end": 80.489,
+      "text": "Verifica mentale: quattro letture termiche diciotto, venti, venti e ventidue gradi hanno media venti,",
+      "words": [
+        {
+          "text": "Verifica",
+          "start": 74.008,
+          "end": 74.368
+        },
+        {
+          "text": "mentale:",
+          "start": 74.408,
+          "end": 74.848
+        },
+        {
+          "text": "quattro",
+          "start": 75.288,
+          "end": 75.628
+        },
+        {
+          "text": "letture",
+          "start": 75.688,
+          "end": 76.008
+        },
+        {
+          "text": "termiche",
+          "start": 76.068,
+          "end": 76.508
+        },
+        {
+          "text": "diciotto,",
+          "start": 76.728,
+          "end": 77.228
+        },
+        {
+          "text": "venti,",
+          "start": 77.428,
+          "end": 77.788
+        },
+        {
+          "text": "venti",
+          "start": 78.028,
+          "end": 78.328
+        },
+        {
+          "text": "e",
+          "start": 78.388,
+          "end": 78.42800000000001
+        },
+        {
+          "text": "ventidue",
+          "start": 78.488,
+          "end": 78.848
+        },
+        {
+          "text": "gradi",
+          "start": 78.888,
+          "end": 79.208
+        },
+        {
+          "text": "hanno",
+          "start": 79.528,
+          "end": 79.728
+        },
+        {
+          "text": "media",
+          "start": 79.768,
+          "end": 79.988
+        },
+        {
+          "text": "venti,",
+          "start": 80.148,
+          "end": 80.489
+        }
+      ]
+    },
+    {
+      "start": 80.929,
+      "end": 86.369,
+      "text": "scarti meno due, zero, zero, più due e varianza otto diviso quattro uguale due,",
+      "words": [
+        {
+          "text": "scarti",
+          "start": 80.929,
+          "end": 81.289
+        },
+        {
+          "text": "meno",
+          "start": 81.349,
+          "end": 81.509
+        },
+        {
+          "text": "due,",
+          "start": 81.569,
+          "end": 81.749
+        },
+        {
+          "text": "zero,",
+          "start": 82.109,
+          "end": 82.369
+        },
+        {
+          "text": "zero,",
+          "start": 82.649,
+          "end": 82.909
+        },
+        {
+          "text": "più",
+          "start": 83.069,
+          "end": 83.169
+        },
+        {
+          "text": "due",
+          "start": 83.229,
+          "end": 83.409
+        },
+        {
+          "text": "e",
+          "start": 83.829,
+          "end": 83.869
+        },
+        {
+          "text": "varianza",
+          "start": 83.929,
+          "end": 84.449
+        },
+        {
+          "text": "otto",
+          "start": 84.729,
+          "end": 84.989
+        },
+        {
+          "text": "diviso",
+          "start": 85.029,
+          "end": 85.309
+        },
+        {
+          "text": "quattro",
+          "start": 85.369,
+          "end": 85.729
+        },
+        {
+          "text": "uguale",
+          "start": 85.869,
+          "end": 86.149
+        },
+        {
+          "text": "due,",
+          "start": 86.189,
+          "end": 86.369
+        }
+      ]
+    },
+    {
+      "start": 86.789,
+      "end": 90.49,
+      "text": "confermata dal lemma quattrocentodue meno quattrocento uguale due.",
+      "words": [
+        {
+          "text": "confermata",
+          "start": 86.789,
+          "end": 87.309
+        },
+        {
+          "text": "dal",
+          "start": 87.349,
+          "end": 87.469
+        },
+        {
+          "text": "lemma",
+          "start": 87.509,
+          "end": 87.789
+        },
+        {
+          "text": "quattrocentodue",
+          "start": 87.989,
+          "end": 88.829
+        },
+        {
+          "text": "meno",
+          "start": 88.989,
+          "end": 89.149
+        },
+        {
+          "text": "quattrocento",
+          "start": 89.189,
+          "end": 89.85
+        },
+        {
+          "text": "uguale",
+          "start": 89.99,
+          "end": 90.27
+        },
+        {
+          "text": "due.",
+          "start": 90.33,
+          "end": 90.49
+        }
+      ]
+    },
+    {
+      "start": 91.17,
+      "end": 94.13,
+      "text": "Tra ore di studio e voto d'esame, la covarianza è positiva.",
+      "words": [
+        {
+          "text": "Tra",
+          "start": 91.17,
+          "end": 91.27
+        },
+        {
+          "text": "ore",
+          "start": 91.33,
+          "end": 91.45
+        },
+        {
+          "text": "di",
+          "start": 91.49,
+          "end": 91.57
+        },
+        {
+          "text": "studio",
+          "start": 91.63,
+          "end": 91.95
+        },
+        {
+          "text": "e",
+          "start": 92.09,
+          "end": 92.13000000000001
+        },
+        {
+          "text": "voto",
+          "start": 92.17,
+          "end": 92.37
+        },
+        {
+          "text": "d'esame,",
+          "start": 92.41,
+          "end": 92.79
+        },
+        {
+          "text": "la",
+          "start": 92.97,
+          "end": 93.03
+        },
+        {
+          "text": "covarianza",
+          "start": 93.09,
+          "end": 93.61
+        },
+        {
+          "text": "è",
+          "start": 93.65,
+          "end": 93.69000000000001
+        },
+        {
+          "text": "positiva.",
+          "start": 93.71,
+          "end": 94.13
+        }
+      ]
+    }
+  ]
+}

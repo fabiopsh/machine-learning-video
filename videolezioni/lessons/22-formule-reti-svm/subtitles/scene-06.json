@@ -1,0 +1,1140 @@
+{
+  "duration": 78.72,
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 5.041,
+      "text": "Il capitolo dodici raccoglie le sei formule pratiche che trasformano la backpropagation in un addestramento",
+      "words": [
+        {
+          "text": "Il",
+          "start": 0.08,
+          "end": 0.18
+        },
+        {
+          "text": "capitolo",
+          "start": 0.22,
+          "end": 0.66
+        },
+        {
+          "text": "dodici",
+          "start": 0.7,
+          "end": 1.04
+        },
+        {
+          "text": "raccoglie",
+          "start": 1.12,
+          "end": 1.46
+        },
+        {
+          "text": "le",
+          "start": 1.5,
+          "end": 1.56
+        },
+        {
+          "text": "sei",
+          "start": 1.601,
+          "end": 1.721
+        },
+        {
+          "text": "formule",
+          "start": 1.761,
+          "end": 2.141
+        },
+        {
+          "text": "pratiche",
+          "start": 2.181,
+          "end": 2.581
+        },
+        {
+          "text": "che",
+          "start": 2.621,
+          "end": 2.701
+        },
+        {
+          "text": "trasformano",
+          "start": 2.741,
+          "end": 3.281
+        },
+        {
+          "text": "la",
+          "start": 3.321,
+          "end": 3.401
+        },
+        {
+          "text": "backpropagation",
+          "start": 3.441,
+          "end": 4.201
+        },
+        {
+          "text": "in",
+          "start": 4.261,
+          "end": 4.321
+        },
+        {
+          "text": "un",
+          "start": 4.361,
+          "end": 4.421
+        },
+        {
+          "text": "addestramento",
+          "start": 4.461,
+          "end": 5.041
+        }
+      ]
+    },
+    {
+      "start": 5.081,
+      "end": 5.962,
+      "text": "davvero efficace.",
+      "words": [
+        {
+          "text": "davvero",
+          "start": 5.081,
+          "end": 5.361
+        },
+        {
+          "text": "efficace.",
+          "start": 5.401,
+          "end": 5.962
+        }
+      ]
+    },
+    {
+      "start": 6.642,
+      "end": 11.983,
+      "text": "Uno, inizializzazione di Glorot: pesi casuali uniformi tra meno uno e più uno su radice",
+      "words": [
+        {
+          "text": "Uno,",
+          "start": 6.642,
+          "end": 6.842
+        },
+        {
+          "text": "inizializzazione",
+          "start": 7.162,
+          "end": 7.962
+        },
+        {
+          "text": "di",
+          "start": 8.002,
+          "end": 8.062
+        },
+        {
+          "text": "Glorot:",
+          "start": 8.102,
+          "end": 8.422
+        },
+        {
+          "text": "pesi",
+          "start": 8.882,
+          "end": 9.102
+        },
+        {
+          "text": "casuali",
+          "start": 9.142,
+          "end": 9.482
+        },
+        {
+          "text": "uniformi",
+          "start": 9.523,
+          "end": 9.983
+        },
+        {
+          "text": "tra",
+          "start": 10.063,
+          "end": 10.183
+        },
+        {
+          "text": "meno",
+          "start": 10.303,
+          "end": 10.503
+        },
+        {
+          "text": "uno",
+          "start": 10.603,
+          "end": 10.763
+        },
+        {
+          "text": "e",
+          "start": 10.923,
+          "end": 10.963
+        },
+        {
+          "text": "più",
+          "start": 11.083,
+          "end": 11.183
+        },
+        {
+          "text": "uno",
+          "start": 11.283,
+          "end": 11.463
+        },
+        {
+          "text": "su",
+          "start": 11.543,
+          "end": 11.603
+        },
+        {
+          "text": "radice",
+          "start": 11.683,
+          "end": 11.983
+        }
+      ]
+    },
+    {
+      "start": 12.023,
+      "end": 15.284,
+      "text": "del fan-in, per rompere la simmetria evitando saturazione.",
+      "words": [
+        {
+          "text": "del",
+          "start": 12.023,
+          "end": 12.143
+        },
+        {
+          "text": "fan-in,",
+          "start": 12.223,
+          "end": 12.603
+        },
+        {
+          "text": "per",
+          "start": 13.043,
+          "end": 13.163
+        },
+        {
+          "text": "rompere",
+          "start": 13.223,
+          "end": 13.524
+        },
+        {
+          "text": "la",
+          "start": 13.564,
+          "end": 13.624
+        },
+        {
+          "text": "simmetria",
+          "start": 13.684,
+          "end": 14.124
+        },
+        {
+          "text": "evitando",
+          "start": 14.184,
+          "end": 14.544
+        },
+        {
+          "text": "saturazione.",
+          "start": 14.604,
+          "end": 15.284
+        }
+      ]
+    },
+    {
+      "start": 15.924,
+      "end": 21.065,
+      "text": "Due, Momentum: delta w nuovo è meno eta per il gradiente di E più alfa",
+      "words": [
+        {
+          "text": "Due,",
+          "start": 15.924,
+          "end": 16.124
+        },
+        {
+          "text": "Momentum:",
+          "start": 16.304,
+          "end": 16.824
+        },
+        {
+          "text": "delta",
+          "start": 17.425,
+          "end": 17.685
+        },
+        {
+          "text": "w",
+          "start": 17.725,
+          "end": 17.765
+        },
+        {
+          "text": "nuovo",
+          "start": 18.125,
+          "end": 18.445
+        },
+        {
+          "text": "è",
+          "start": 18.605,
+          "end": 18.645
+        },
+        {
+          "text": "meno",
+          "start": 18.825,
+          "end": 19.005
+        },
+        {
+          "text": "eta",
+          "start": 19.105,
+          "end": 19.285
+        },
+        {
+          "text": "per",
+          "start": 19.325,
+          "end": 19.425
+        },
+        {
+          "text": "il",
+          "start": 19.465,
+          "end": 19.545
+        },
+        {
+          "text": "gradiente",
+          "start": 19.585,
+          "end": 20.025
+        },
+        {
+          "text": "di",
+          "start": 20.085,
+          "end": 20.145
+        },
+        {
+          "text": "E",
+          "start": 20.225,
+          "end": 20.265
+        },
+        {
+          "text": "più",
+          "start": 20.505,
+          "end": 20.645
+        },
+        {
+          "text": "alfa",
+          "start": 20.785,
+          "end": 21.065
+        }
+      ]
+    },
+    {
+      "start": 21.125,
+      "end": 22.306,
+      "text": "per delta w vecchio.",
+      "words": [
+        {
+          "text": "per",
+          "start": 21.125,
+          "end": 21.245
+        },
+        {
+          "text": "delta",
+          "start": 21.305,
+          "end": 21.546
+        },
+        {
+          "text": "w",
+          "start": 21.566,
+          "end": 21.606
+        },
+        {
+          "text": "vecchio.",
+          "start": 21.946,
+          "end": 22.306
+        }
+      ]
+    },
+    {
+      "start": 22.986,
+      "end": 26.747,
+      "text": "Nella valle stretta a sinistra, la discesa pura rimbalza a zig-zag,",
+      "words": [
+        {
+          "text": "Nella",
+          "start": 22.986,
+          "end": 23.166
+        },
+        {
+          "text": "valle",
+          "start": 23.186,
+          "end": 23.406
+        },
+        {
+          "text": "stretta",
+          "start": 23.446,
+          "end": 23.786
+        },
+        {
+          "text": "a",
+          "start": 23.806,
+          "end": 23.846
+        },
+        {
+          "text": "sinistra,",
+          "start": 23.886,
+          "end": 24.406
+        },
+        {
+          "text": "la",
+          "start": 24.746,
+          "end": 24.826
+        },
+        {
+          "text": "discesa",
+          "start": 24.846,
+          "end": 25.206
+        },
+        {
+          "text": "pura",
+          "start": 25.246,
+          "end": 25.487
+        },
+        {
+          "text": "rimbalza",
+          "start": 25.547,
+          "end": 26.027
+        },
+        {
+          "text": "a",
+          "start": 26.087,
+          "end": 26.127
+        },
+        {
+          "text": "zig-zag,",
+          "start": 26.187,
+          "end": 26.747
+        }
+      ]
+    },
+    {
+      "start": 27.147,
+      "end": 29.568,
+      "text": "mentre l'inerzia alfa fila dritta al minimo!",
+      "words": [
+        {
+          "text": "mentre",
+          "start": 27.147,
+          "end": 27.447
+        },
+        {
+          "text": "l'inerzia",
+          "start": 27.487,
+          "end": 27.987
+        },
+        {
+          "text": "alfa",
+          "start": 28.067,
+          "end": 28.387
+        },
+        {
+          "text": "fila",
+          "start": 28.567,
+          "end": 28.767
+        },
+        {
+          "text": "dritta",
+          "start": 28.827,
+          "end": 29.087
+        },
+        {
+          "text": "al",
+          "start": 29.107,
+          "end": 29.187
+        },
+        {
+          "text": "minimo!",
+          "start": 29.247,
+          "end": 29.568
+        }
+      ]
+    },
+    {
+      "start": 30.268,
+      "end": 32.668,
+      "text": "Tre, decay lineare del learning rate:",
+      "words": [
+        {
+          "text": "Tre,",
+          "start": 30.268,
+          "end": 30.388
+        },
+        {
+          "text": "decay",
+          "start": 30.828,
+          "end": 31.188
+        },
+        {
+          "text": "lineare",
+          "start": 31.248,
+          "end": 31.668
+        },
+        {
+          "text": "del",
+          "start": 31.728,
+          "end": 31.828
+        },
+        {
+          "text": "learning",
+          "start": 31.868,
+          "end": 32.208
+        },
+        {
+          "text": "rate:",
+          "start": 32.288,
+          "end": 32.668
+        }
+      ]
+    },
+    {
+      "start": 33.289,
+      "end": 37.39,
+      "text": "eta al passo s scende da eta zero a eta tau al passo tau per",
+      "words": [
+        {
+          "text": "eta",
+          "start": 33.289,
+          "end": 33.449
+        },
+        {
+          "text": "al",
+          "start": 33.509,
+          "end": 33.589
+        },
+        {
+          "text": "passo",
+          "start": 33.629,
+          "end": 33.929
+        },
+        {
+          "text": "s",
+          "start": 34.229,
+          "end": 34.269
+        },
+        {
+          "text": "scende",
+          "start": 34.389,
+          "end": 34.729
+        },
+        {
+          "text": "da",
+          "start": 34.789,
+          "end": 34.849
+        },
+        {
+          "text": "eta",
+          "start": 34.949,
+          "end": 35.109
+        },
+        {
+          "text": "zero",
+          "start": 35.209,
+          "end": 35.529
+        },
+        {
+          "text": "a",
+          "start": 35.669,
+          "end": 35.709
+        },
+        {
+          "text": "eta",
+          "start": 35.809,
+          "end": 35.949
+        },
+        {
+          "text": "tau",
+          "start": 36.029,
+          "end": 36.249
+        },
+        {
+          "text": "al",
+          "start": 36.309,
+          "end": 36.389
+        },
+        {
+          "text": "passo",
+          "start": 36.429,
+          "end": 36.689
+        },
+        {
+          "text": "tau",
+          "start": 36.749,
+          "end": 36.989
+        },
+        {
+          "text": "per",
+          "start": 37.27,
+          "end": 37.39
+        }
+      ]
+    },
+    {
+      "start": 37.45,
+      "end": 38.77,
+      "text": "domare il rumore dei mini-batch.",
+      "words": [
+        {
+          "text": "domare",
+          "start": 37.45,
+          "end": 37.75
+        },
+        {
+          "text": "il",
+          "start": 37.77,
+          "end": 37.81
+        },
+        {
+          "text": "rumore",
+          "start": 37.83,
+          "end": 38.13
+        },
+        {
+          "text": "dei",
+          "start": 38.17,
+          "end": 38.27
+        },
+        {
+          "text": "mini-batch.",
+          "start": 38.29,
+          "end": 38.77
+        }
+      ]
+    },
+    {
+      "start": 39.71,
+      "end": 45.812,
+      "text": "Quattro, weight decay disaccoppiato: w con t u nuovo aggiunge delta w e toglie lambda",
+      "words": [
+        {
+          "text": "Quattro,",
+          "start": 39.71,
+          "end": 40.11
+        },
+        {
+          "text": "weight",
+          "start": 40.51,
+          "end": 40.73
+        },
+        {
+          "text": "decay",
+          "start": 40.73,
+          "end": 41.01
+        },
+        {
+          "text": "disaccoppiato:",
+          "start": 41.07,
+          "end": 41.851
+        },
+        {
+          "text": "w",
+          "start": 42.311,
+          "end": 42.351
+        },
+        {
+          "text": "con",
+          "start": 42.751,
+          "end": 42.911
+        },
+        {
+          "text": "t",
+          "start": 42.971,
+          "end": 43.011
+        },
+        {
+          "text": "u",
+          "start": 43.131,
+          "end": 43.171
+        },
+        {
+          "text": "nuovo",
+          "start": 43.331,
+          "end": 43.671
+        },
+        {
+          "text": "aggiunge",
+          "start": 43.731,
+          "end": 44.191
+        },
+        {
+          "text": "delta",
+          "start": 44.331,
+          "end": 44.591
+        },
+        {
+          "text": "w",
+          "start": 44.631,
+          "end": 44.671
+        },
+        {
+          "text": "e",
+          "start": 45.152,
+          "end": 45.192
+        },
+        {
+          "text": "toglie",
+          "start": 45.232,
+          "end": 45.472
+        },
+        {
+          "text": "lambda",
+          "start": 45.532,
+          "end": 45.812
+        }
+      ]
+    },
+    {
+      "start": 45.872,
+      "end": 51.033,
+      "text": "per w con t u, tenendo lambda indipendente da eta e alfa per frenare l'overfitting.",
+      "words": [
+        {
+          "text": "per",
+          "start": 45.872,
+          "end": 45.972
+        },
+        {
+          "text": "w",
+          "start": 46.012,
+          "end": 46.052
+        },
+        {
+          "text": "con",
+          "start": 46.392,
+          "end": 46.532
+        },
+        {
+          "text": "t",
+          "start": 46.592,
+          "end": 46.632
+        },
+        {
+          "text": "u,",
+          "start": 46.752,
+          "end": 46.792
+        },
+        {
+          "text": "tenendo",
+          "start": 47.172,
+          "end": 47.532
+        },
+        {
+          "text": "lambda",
+          "start": 47.612,
+          "end": 47.912
+        },
+        {
+          "text": "indipendente",
+          "start": 47.972,
+          "end": 48.652
+        },
+        {
+          "text": "da",
+          "start": 48.712,
+          "end": 48.792
+        },
+        {
+          "text": "eta",
+          "start": 48.912,
+          "end": 49.113
+        },
+        {
+          "text": "e",
+          "start": 49.253,
+          "end": 49.293
+        },
+        {
+          "text": "alfa",
+          "start": 49.373,
+          "end": 49.653
+        },
+        {
+          "text": "per",
+          "start": 49.713,
+          "end": 49.813
+        },
+        {
+          "text": "frenare",
+          "start": 49.853,
+          "end": 50.253
+        },
+        {
+          "text": "l'overfitting.",
+          "start": 50.293,
+          "end": 51.033
+        }
+      ]
+    },
+    {
+      "start": 51.813,
+      "end": 54.194,
+      "text": "Cinque e sei, Softmax e Cross-Entropy:",
+      "words": [
+        {
+          "text": "Cinque",
+          "start": 51.813,
+          "end": 52.093
+        },
+        {
+          "text": "e",
+          "start": 52.113,
+          "end": 52.153
+        },
+        {
+          "text": "sei,",
+          "start": 52.233,
+          "end": 52.473
+        },
+        {
+          "text": "Softmax",
+          "start": 52.773,
+          "end": 53.274
+        },
+        {
+          "text": "e",
+          "start": 53.454,
+          "end": 53.494
+        },
+        {
+          "text": "Cross-Entropy:",
+          "start": 53.534,
+          "end": 54.194
+        }
+      ]
+    },
+    {
+      "start": 54.774,
+      "end": 59.015,
+      "text": "la Softmax converte i logit net con k in probabilità che sommano a uno,",
+      "words": [
+        {
+          "text": "la",
+          "start": 54.774,
+          "end": 54.854
+        },
+        {
+          "text": "Softmax",
+          "start": 54.914,
+          "end": 55.394
+        },
+        {
+          "text": "converte",
+          "start": 55.654,
+          "end": 56.034
+        },
+        {
+          "text": "i",
+          "start": 56.094,
+          "end": 56.134
+        },
+        {
+          "text": "logit",
+          "start": 56.134,
+          "end": 56.474
+        },
+        {
+          "text": "net",
+          "start": 56.594,
+          "end": 56.814
+        },
+        {
+          "text": "con",
+          "start": 56.914,
+          "end": 57.055
+        },
+        {
+          "text": "k",
+          "start": 57.135,
+          "end": 57.175
+        },
+        {
+          "text": "in",
+          "start": 57.515,
+          "end": 57.575
+        },
+        {
+          "text": "probabilità",
+          "start": 57.595,
+          "end": 58.135
+        },
+        {
+          "text": "che",
+          "start": 58.195,
+          "end": 58.275
+        },
+        {
+          "text": "sommano",
+          "start": 58.335,
+          "end": 58.655
+        },
+        {
+          "text": "a",
+          "start": 58.715,
+          "end": 58.755
+        },
+        {
+          "text": "uno,",
+          "start": 58.835,
+          "end": 59.015
+        }
+      ]
+    },
+    {
+      "start": 59.555,
+      "end": 62.696,
+      "text": "e la Cross-Entropy punisce col logaritmo gli errori troppo sicuri.",
+      "words": [
+        {
+          "text": "e",
+          "start": 59.555,
+          "end": 59.595
+        },
+        {
+          "text": "la",
+          "start": 59.635,
+          "end": 59.695
+        },
+        {
+          "text": "Cross-Entropy",
+          "start": 59.735,
+          "end": 60.355
+        },
+        {
+          "text": "punisce",
+          "start": 60.415,
+          "end": 60.835
+        },
+        {
+          "text": "col",
+          "start": 60.895,
+          "end": 60.996
+        },
+        {
+          "text": "logaritmo",
+          "start": 61.036,
+          "end": 61.516
+        },
+        {
+          "text": "gli",
+          "start": 61.556,
+          "end": 61.656
+        },
+        {
+          "text": "errori",
+          "start": 61.676,
+          "end": 61.956
+        },
+        {
+          "text": "troppo",
+          "start": 62.016,
+          "end": 62.256
+        },
+        {
+          "text": "sicuri.",
+          "start": 62.316,
+          "end": 62.696
+        }
+      ]
+    },
+    {
+      "start": 63.296,
+      "end": 69.598,
+      "text": "Esempio immagini gatto, cane, auto: logit due, uno, zero diventano sessantasette,",
+      "words": [
+        {
+          "text": "Esempio",
+          "start": 63.296,
+          "end": 63.716
+        },
+        {
+          "text": "immagini",
+          "start": 63.936,
+          "end": 64.356
+        },
+        {
+          "text": "gatto,",
+          "start": 64.456,
+          "end": 64.856
+        },
+        {
+          "text": "cane,",
+          "start": 65.017,
+          "end": 65.317
+        },
+        {
+          "text": "auto:",
+          "start": 65.637,
+          "end": 65.917
+        },
+        {
+          "text": "logit",
+          "start": 66.377,
+          "end": 66.757
+        },
+        {
+          "text": "due,",
+          "start": 66.917,
+          "end": 67.177
+        },
+        {
+          "text": "uno,",
+          "start": 67.477,
+          "end": 67.697
+        },
+        {
+          "text": "zero",
+          "start": 67.937,
+          "end": 68.257
+        },
+        {
+          "text": "diventano",
+          "start": 68.317,
+          "end": 68.737
+        },
+        {
+          "text": "sessantasette,",
+          "start": 68.838,
+          "end": 69.598
+        }
+      ]
+    },
+    {
+      "start": 69.758,
+      "end": 71.418,
+      "text": "ventiquattro e nove per cento.",
+      "words": [
+        {
+          "text": "ventiquattro",
+          "start": 69.758,
+          "end": 70.398
+        },
+        {
+          "text": "e",
+          "start": 70.538,
+          "end": 70.578
+        },
+        {
+          "text": "nove",
+          "start": 70.638,
+          "end": 70.838
+        },
+        {
+          "text": "per",
+          "start": 70.878,
+          "end": 70.998
+        },
+        {
+          "text": "cento.",
+          "start": 71.058,
+          "end": 71.418
+        }
+      ]
+    },
+    {
+      "start": 71.838,
+      "end": 76.559,
+      "text": "Se la classe vera è auto, la Cross-Entropy vale meno logaritmo di zero virgola zero",
+      "words": [
+        {
+          "text": "Se",
+          "start": 71.838,
+          "end": 71.918
+        },
+        {
+          "text": "la",
+          "start": 71.978,
+          "end": 72.018
+        },
+        {
+          "text": "classe",
+          "start": 72.058,
+          "end": 72.358
+        },
+        {
+          "text": "vera",
+          "start": 72.398,
+          "end": 72.578
+        },
+        {
+          "text": "è",
+          "start": 72.678,
+          "end": 72.718
+        },
+        {
+          "text": "auto,",
+          "start": 72.839,
+          "end": 73.139
+        },
+        {
+          "text": "la",
+          "start": 73.539,
+          "end": 73.599
+        },
+        {
+          "text": "Cross-Entropy",
+          "start": 73.639,
+          "end": 74.219
+        },
+        {
+          "text": "vale",
+          "start": 74.259,
+          "end": 74.479
+        },
+        {
+          "text": "meno",
+          "start": 74.599,
+          "end": 74.819
+        },
+        {
+          "text": "logaritmo",
+          "start": 74.859,
+          "end": 75.399
+        },
+        {
+          "text": "di",
+          "start": 75.459,
+          "end": 75.519
+        },
+        {
+          "text": "zero",
+          "start": 75.639,
+          "end": 75.859
+        },
+        {
+          "text": "virgola",
+          "start": 75.919,
+          "end": 76.279
+        },
+        {
+          "text": "zero",
+          "start": 76.379,
+          "end": 76.559
+        }
+      ]
+    },
+    {
+      "start": 76.619,
+      "end": 78.48,
+      "text": "nove, ben due virgola quarantuno!",
+      "words": [
+        {
+          "text": "nove,",
+          "start": 76.619,
+          "end": 76.9
+        },
+        {
+          "text": "ben",
+          "start": 77.2,
+          "end": 77.36
+        },
+        {
+          "text": "due",
+          "start": 77.36,
+          "end": 77.54
+        },
+        {
+          "text": "virgola",
+          "start": 77.58,
+          "end": 77.9
+        },
+        {
+          "text": "quarantuno!",
+          "start": 77.94,
+          "end": 78.48
+        }
+      ]
+    }
+  ]
+}

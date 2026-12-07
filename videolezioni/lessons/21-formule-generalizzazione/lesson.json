@@ -1,0 +1,856 @@
+{
+  "lesson_id": "21-formule-generalizzazione",
+  "chapter": 21,
+  "part": "Speciale · Atlante Ragionato delle Formule",
+  "title": "Atlante Formule II · SLT, Bias-Varianza, Ensemble e Validazione",
+  "source_tex": "note_migliorate/capitoli/07-slt.tex",
+  "voice_config": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice_name": "Kore",
+    "style": "chiaro, didattico, calmo e preciso, stile lezione universitaria divulgativa"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "section": "Cap. 07 · Statistical Learning Theory",
+      "title": "Rischio vero R, rischio empirico R emp e target rumoroso",
+      "tts_text": "Apriamo questo atlante con il rischio vero R e il rischio empirico R emp, fondamenta della Statistical Learning Theory. [pause:0.7] Il target osservato d è la funzione vera sconosciuta f di x più rumore casuale, dove x in grassetto è il vettore degli ingressi. [pause:0.6] Idealmente minimizzeremmo il rischio vero R: l'integrale della loss L tra d e h di x, pesato da d P di x e d. Quel simbolo di integrale somma nel continuo su tutti i dati possibili, secondo la distribuzione sconosciuta P di x e d. [pause:0.7] Nel grafico a sinistra la nube blu continua rappresenta proprio questa distribuzione P su cui vive R. [pause:0.7] In pratica possediamo però solo un campione finito chiamato T R, di l esempi discreti. Minimizziamo allora il rischio empirico R emp di h su T R: uno diviso l, per la sommatoria con indice p da uno a l, dello scarto al quadrato tra d con p e h di x con p. Qui il pedice p identifica il singolo esempio del training set, e i segmenti rossi nel grafico sono gli scarti mediati dal principio di Empirical Risk Minimization. [pause:0.7] Esempio clinico: uno score ospedaliero addestrato su l uguale a cinquecento pazienti passati che commette venti errori ha R emp pari a venti diviso cinquecento, cioè quattro per cento. Il rischio vero R su tutti i pazienti futuri resta però ignoto: tutta la teoria seguente misura quanto R emp si avvicini a R.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 07 · Statistical Learning Theory</div>\n  <h2 class=\"slide-title\">Rischio vero \\(R\\), rischio empirico \\(\\Remp\\) e target rumoroso</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-target}{d = f(\\x) + \\text{rumore}} \\qquad \\htmlId{f-r}{R = \\int L\\big(d,\\, h(\\x)\\big)\\,dP(\\x,d)} \\qquad \\htmlId{f-remp}{\\Remp(h, TR) = \\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h(\\x_p)\\big)^2}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Integrale continuo su \\(P(\\x,d)\\) vs somma discreta sui \\(l\\) punti di \\(TR\\)</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Nube continua della distribuzione P(x,d) rispetto ai l punti discreti del training set\">\n        <rect x=\"36\" y=\"14\" width=\"366\" height=\"184\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n        <line x1=\"36\" y1=\"198\" x2=\"402\" y2=\"198\" class=\"svg-axis\"/>\n        <line x1=\"36\" y1=\"198\" x2=\"36\" y2=\"14\" class=\"svg-axis\"/>\n        <text x=\"398\" y=\"216\" text-anchor=\"end\" class=\"svg-math-sm\">x</text>\n        <text x=\"24\" y=\"24\" text-anchor=\"middle\" class=\"svg-math-sm\">d</text>\n        <g id=\"svg-cloud\">\n          <path d=\"M 52,158 C 125,134 195,94 272,72 C 324,58 360,50 388,46 L 388,108 C 355,114 316,124 270,138 C 195,160 124,186 52,190 Z\" fill=\"rgba(31, 90, 158, 0.14)\" stroke=\"rgba(31, 90, 158, 0.35)\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n          <path d=\"M 52,174 C 125,160 195,127 272,105 C 324,90 360,82 388,77\" fill=\"none\" stroke=\"#1E7E4C\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n          <text x=\"382\" y=\"36\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:600;\">Nube P(x,d) → integrale R</text>\n          <text x=\"384\" y=\"96\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#1E7E4C;\">f(x) vera</text>\n        </g>\n        <g id=\"svg-hyp\">\n          <path d=\"M 52,166 C 140,148 235,116 388,68\" class=\"svg-curve-red\"/>\n          <text x=\"88\" y=\"142\" class=\"svg-caption\" style=\"fill:#C0392B;font-weight:600;\">ipotesi h(x)</text>\n        </g>\n        <g id=\"svg-dots\">\n          <line x1=\"82\" y1=\"145\" x2=\"82\" y2=\"160\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <line x1=\"134\" y1=\"168\" x2=\"134\" y2=\"148\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <line x1=\"186\" y1=\"112\" x2=\"186\" y2=\"134\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <line x1=\"236\" y1=\"135\" x2=\"236\" y2=\"118\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <line x1=\"288\" y1=\"82\" x2=\"288\" y2=\"101\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <line x1=\"342\" y1=\"104\" x2=\"342\" y2=\"83\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <circle cx=\"82\" cy=\"145\" r=\"4.3\" class=\"pt-pos\"/>\n          <circle cx=\"134\" cy=\"168\" r=\"4.3\" class=\"pt-pos\"/>\n          <circle cx=\"186\" cy=\"112\" r=\"4.3\" class=\"pt-pos\"/>\n          <circle cx=\"236\" cy=\"135\" r=\"4.3\" class=\"pt-pos\"/>\n          <circle cx=\"288\" cy=\"82\" r=\"4.3\" class=\"pt-pos\"/>\n          <circle cx=\"342\" cy=\"104\" r=\"4.3\" class=\"pt-pos\"/>\n          <text x=\"218\" y=\"218\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">l punti (xₚ, dₚ) in TR → scarti (dₚ − h(xₚ))² → somma R_emp</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(d = f(\\x) + \\text{rumore}\\): target osservato = legge vera ignota \\(f(\\x)\\) più errore casuale.</li>\n          <li id=\"p3-2\">\\(\\int \\cdots dP(\\x,d)\\): integrale su <strong>tutti</strong> i dati possibili pesati dalla distribuzione \\(P(\\x,d)\\).</li>\n          <li id=\"p3-3\">\\(L(d, h(\\x))\\): funzione di <em>loss</em> che penalizza lo scarto tra target \\(d\\) e predizione \\(h(\\x)\\).</li>\n          <li id=\"p3-4\">\\(p=1,\\dots,l\\) in \\(TR\\): indice \\(p\\) del pattern nel training set finito di \\(l\\) esempi (principio ERM).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Score clinico ospedaliero:</strong> su \\(l = 500\\) pazienti passati (\\(TR\\)) sbaglia \\(20\\) casi \\(\\implies \\Remp = 20/500 = 4\\%\\). Il rischio vero \\(R\\) su tutti i futuri pazienti della popolazione \\(P(\\x,d)\\) rimane sconosciuto.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 1.42,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "il rischio vero R e il rischio"
+        },
+        {
+          "at": 8.44,
+          "action": "highlight",
+          "target": "#f-target",
+          "anchor": "Il target osservato d è la",
+          "duration": 9.38
+        },
+        {
+          "at": 17.84,
+          "action": "highlight",
+          "target": "#f-r",
+          "anchor": "Idealmente minimizzeremmo il rischio vero R",
+          "duration": 17.86
+        },
+        {
+          "at": 35.66,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nel grafico a sinistra la nube"
+        },
+        {
+          "at": 35.72,
+          "action": "highlight",
+          "target": "#svg-cloud",
+          "anchor": "Nel grafico a sinistra la nube",
+          "duration": 6.36
+        },
+        {
+          "at": 42.1,
+          "action": "highlight",
+          "target": "#svg-dots",
+          "anchor": "In pratica possediamo però solo un",
+          "duration": 6.32
+        },
+        {
+          "at": 48.44,
+          "action": "highlight",
+          "target": "#f-remp",
+          "anchor": "Minimizziamo allora il rischio empirico R",
+          "duration": 14.08
+        },
+        {
+          "at": 62.48,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Qui il pedice p identifica il"
+        },
+        {
+          "at": 62.54,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "Qui il pedice p identifica il",
+          "duration": 3.78
+        },
+        {
+          "at": 66.34,
+          "action": "highlight",
+          "target": "#svg-dots",
+          "anchor": "e i segmenti rossi nel grafico",
+          "duration": 6.96
+        },
+        {
+          "at": 73.26,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio clinico: uno score ospedaliero"
+        },
+        {
+          "at": 73.32,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio clinico: uno score ospedaliero",
+          "duration": 19.19
+        }
+      ],
+      "audio_file": "audio/scene-01.wav",
+      "subtitle_file": "subtitles/scene-01.json",
+      "duration_sec": 92.66
+    },
+    {
+      "id": "scene-02",
+      "section": "Cap. 07 · Statistical Learning Theory",
+      "title": "VC-dimension, dicotomie 2 alla m e iperpiani in R alla n",
+      "tts_text": "Come misurare la complessità di uno spazio di ipotesi H che contiene infinite funzioni? Con la VC-dimension. [pause:0.6] Scelti m punti, con m diverso dalla taglia l del dataset, due classi producono due alla m possibili dicotomie, cioè etichettature in più uno o meno uno. Lo spazio H frammenta l'insieme se le realizza tutte con errore zero. [pause:0.7] Dire che la VC-dimension di H vale p significa che H frammenta almeno un insieme di p punti, ma nessun insieme di p più uno punti: nota bene questa asimmetria. [pause:0.7] Per gli iperpiani separatori LTU in R alla n, cioè segno di w trasposto per x più w con zero, dove la T in apice è il trasposto del vettore dei pesi w e w con zero è il bias, vale il teorema: la VC-dimension è esattamente n più uno. [pause:0.7] Guarda la dimostrazione in R al quadrato, dove VC vale tre. A sinistra, tre punti non allineati hanno due alla terza, cioè otto, dicotomie tutte separabili da una retta. A destra, quattro punti in quadrilatero con etichette XOR sulle diagonali incrociano i segmenti della stessa classe: essendo ogni semipiano convesso, nessuna retta li separa. [pause:0.7] Ricorda i casi notevoli: cerchio centrato nell'origine VC uno; soglie o intervalli VC due; invece segno di seno di alfa x e uno nearest neighbor hanno VC infinita. [pause:0.7] In pratica, un classificatore lineare su due esami del sangue in R al quadrato frammenta tre pazienti non allineati, ma mai quattro a XOR.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 07 · Capacità di H infinito</div>\n  <h2 class=\"slide-title\">VC-dimension, dicotomie \\(2^m\\) e iperpiani in \\(\\R^n\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-dic}{2^m\\text{ dicotomie}} \\quad\\Longrightarrow\\quad \\htmlId{f-vc}{\\VC(H) = p} \\qquad \\htmlId{f-ltu}{\\text{LTU in }\\R^n:\\; h(\\x)=\\sign(\\w\\T\\x+w_0) \\implies \\VC(H)=n+1}\\]\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Dimostrazione in \\(\\R^2\\): \\(3\\) punti separabili (\\(\\VC\\ge 3\\)) vs \\(4\\) punti XOR (\\(\\VC\\lt 4\\))</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Confronto geometrico tra 3 punti non allineati separabili e 4 punti XOR non separabili da una retta\">\n        <rect x=\"8\" y=\"8\" width=\"198\" height=\"176\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n        <rect x=\"214\" y=\"8\" width=\"198\" height=\"176\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n        <g id=\"svg-3pts\">\n          <text x=\"107\" y=\"26\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1E7E4C;font-weight:700;\">3 punti non allineati · 2³ = 8 OK</text>\n          <polygon points=\"56,142 158,142 107,56\" fill=\"rgba(30, 126, 76, 0.07)\" stroke=\"#B5B0A8\" stroke-dasharray=\"3 3\"/>\n          <line x1=\"36\" y1=\"96\" x2=\"178\" y2=\"96\" class=\"svg-curve-ink\"/>\n          <circle cx=\"56\" cy=\"142\" r=\"6.5\" class=\"pt-pos\"/>\n          <circle cx=\"158\" cy=\"142\" r=\"6.5\" class=\"pt-pos\"/>\n          <circle cx=\"107\" cy=\"56\" r=\"6.5\" class=\"pt-neg\"/>\n          <text x=\"56\" y=\"160\" text-anchor=\"middle\" class=\"svg-tick\">+1</text>\n          <text x=\"158\" y=\"160\" text-anchor=\"middle\" class=\"svg-tick\">+1</text>\n          <text x=\"107\" y=\"44\" text-anchor=\"middle\" class=\"svg-tick\">−1</text>\n          <text x=\"107\" y=\"175\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1E7E4C;\">retta wᵀx + w₀ = 0 isola ogni vertice</text>\n        </g>\n        <g id=\"svg-4pts\">\n          <text x=\"313\" y=\"26\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#C0392B;font-weight:700;\">4 punti (XOR) · nessuna retta!</text>\n          <line x1=\"258\" y1=\"146\" x2=\"368\" y2=\"58\" stroke=\"#1F5A9E\" stroke-width=\"1.9\"/>\n          <line x1=\"368\" y1=\"146\" x2=\"258\" y2=\"58\" stroke=\"#C0392B\" stroke-width=\"1.9\"/>\n          <path d=\"M 232,108 Q 290,104 313,78 T 394,98\" fill=\"none\" stroke=\"#7A7873\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/>\n          <circle cx=\"258\" cy=\"146\" r=\"6.5\" class=\"pt-pos\"/>\n          <circle cx=\"368\" cy=\"58\" r=\"6.5\" class=\"pt-pos\"/>\n          <circle cx=\"368\" cy=\"146\" r=\"6.5\" class=\"pt-neg\"/>\n          <circle cx=\"258\" cy=\"58\" r=\"6.5\" class=\"pt-neg\"/>\n          <circle cx=\"313\" cy=\"102\" r=\"3.8\" fill=\"#1A1A1A\"/>\n          <text x=\"313\" y=\"175\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#C0392B;\">diagonali incrociate (semipiani convessi)</text>\n        </g>\n        <g id=\"svg-special\">\n          <rect x=\"8\" y=\"192\" width=\"404\" height=\"30\" fill=\"#F5F3EE\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <text x=\"210\" y=\"211\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">Cerchio origine: VC=1  ·  Soglia/Intervallo: VC=2  ·  sign(sin(αx)), 1-NN: VC=∞</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; casi notevoli</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(m\\) e \\(2^m\\): punti testati (\\(m\\neq l\\)); \\(2^m\\) sono tutte le etichettature binarie in \\(\\{-1,+1\\}\\).</li>\n          <li id=\"p3-2\">\\(\\VC(H)=p\\): frammenta <em>almeno un</em> insieme di \\(p\\) punti, ma <em>nessuno</em> di \\(p+1\\) (asimmetria!).</li>\n          <li id=\"p3-3\">\\(\\sign(\\w\\T\\x+w_0)\\): trasposto \\(\\T\\), pesi \\(\\w\\in\\R^n\\), bias \\(w_0 \\implies \\VC = n+1\\) (\\(\\R^2\\Rightarrow 3\\)).</li>\n          <li id=\"p3-4\"><strong>Casi limite</strong>: cerchio origine (\\(1\\)), soglie/intervalli (\\(2\\)), \\(\\sign(\\sin(\\alpha x))\\) e 1-NN (\\(\\infty\\)).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Classificatore lineare su 2 esami del sangue</strong> (\\(\\R^2\\), \\(\\VC=3\\)): una retta può separare tutte le \\(2^3=8\\) diagnosi su 3 pazienti non allineati, ma mai 4 pazienti in configurazione XOR.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0.16,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "misurare la complessità di uno spazio"
+        },
+        {
+          "at": 8.12,
+          "action": "highlight",
+          "target": "#f-dic",
+          "anchor": "Scelti m punti, con m diverso",
+          "duration": 16.44
+        },
+        {
+          "at": 24.58,
+          "action": "highlight",
+          "target": "#f-vc",
+          "anchor": "Dire che la VC-dimension di H",
+          "duration": 11.92
+        },
+        {
+          "at": 36.52,
+          "action": "highlight",
+          "target": "#f-ltu",
+          "anchor": "Per gli iperpiani separatori LTU in",
+          "duration": 18.82
+        },
+        {
+          "at": 55.3,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Guarda la dimostrazione in R al"
+        },
+        {
+          "at": 55.36,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Guarda la dimostrazione in R al",
+          "duration": 4.22
+        },
+        {
+          "at": 59.6,
+          "action": "highlight",
+          "target": "#svg-3pts",
+          "anchor": "A sinistra, tre punti non allineati",
+          "duration": 7.36
+        },
+        {
+          "at": 66.98,
+          "action": "highlight",
+          "target": "#svg-4pts",
+          "anchor": "A destra, quattro punti in quadrilatero",
+          "duration": 11.44
+        },
+        {
+          "at": 78.38,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Ricorda i casi notevoli: cerchio"
+        },
+        {
+          "at": 78.44,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "Ricorda i casi notevoli: cerchio",
+          "duration": 14.08
+        },
+        {
+          "at": 92.48,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "In pratica, un classificatore lineare su"
+        },
+        {
+          "at": 92.54,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "In pratica, un classificatore lineare su",
+          "duration": 9.71
+        }
+      ],
+      "audio_file": "audio/scene-02.wav",
+      "subtitle_file": "subtitles/scene-02.json",
+      "duration_sec": 102.4
+    },
+    {
+      "id": "scene-03",
+      "section": "Cap. 07 · Statistical Learning Theory",
+      "title": "VC-bound, VC-confidence epsilon e principio SRM",
+      "tts_text": "Ecco il risultato centrale della Statistical Learning Theory: il VC-bound, che limita il rischio vero tramite la VC-confidence epsilon. [pause:0.7] Con probabilità almeno uno meno delta, per ogni h in H vale che R di h è minore o uguale a R emp di h più epsilon, funzione di VC, del numero di esempi l e della confidenza delta. [pause:0.7] Dentro la radice quadrata di epsilon abbiamo l al denominatore; al numeratore la VC-dimension moltiplica il logaritmo naturale di due l diviso VC più uno, meno il logaritmo naturale di delta quarti. Con delta piccolo, quel meno logaritmo è positivo e alza la penalità. [pause:0.7] Il motore del bound è il rapporto VC diviso l: nel grafico a sinistra la curva blu del rischio empirico scende, la curva rossa epsilon sale e la somma viola disegna una curva a U, il rischio garantito. [pause:0.7] La Structural Risk Minimization costruisce spazi annidati H con uno contenuto in H con due fino a H con n, con VC crescente controllata dal grado polinomiale M o dal vincolo norma di w minore di c, e sceglie lo spazio ottimo H asterisco al minimo della curva a U. [pause:0.7] Con i numeri: presi l uguale a cento esempi e delta zero virgola zero cinque, cioè novantacinque per cento di confidenza, un grado due con VC tre paga epsilon circa zero virgola quarantacinque; un grado venti con VC ventuno spinge epsilon a zero virgola ottantacinque, quasi il doppio di penalità.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 07 · Controllo della complessità</div>\n  <h2 class=\"slide-title\">VC-bound e Structural Risk Minimization (SRM)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-bound}{R[h] \\le \\Remp[h] + \\eps(\\VC, l, \\delta)\\;\\text{(prob.}\\ge 1-\\delta\\text{)}} \\qquad \\htmlId{f-eps}{\\eps(\\VC, l, \\delta)=\\sqrt{\\frac{\\VC\\big(\\ln\\frac{2l}{\\VC}+1\\big)-\\ln\\frac{\\delta}{4}}{l}}}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">Struttura annidata SRM: \\(\\htmlId{f-srm}{H_1\\subseteq H_2\\subseteq\\dots\\subseteq H_n}\\), con \\(\\VC(H_1)\\le\\dots\\le\\VC(H_n)\\) (controllo via grado \\(M\\) o \\(\\norm{\\w}\\lt c\\)).</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Rischio garantito (curva a U) e scelta ottima \\(H^*\\) della SRM</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Curva a U del VC-bound come somma del rischio empirico decrescente e della VC-confidence crescente\">\n        <rect x=\"42\" y=\"16\" width=\"358\" height=\"176\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n        <line x1=\"42\" y1=\"192\" x2=\"400\" y2=\"192\" class=\"svg-axis\"/>\n        <line x1=\"42\" y1=\"192\" x2=\"42\" y2=\"16\" class=\"svg-axis\"/>\n        <text x=\"220\" y=\"216\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">Complessità VC(Hₖ) · H₁ ⊆ H₂ ⊆ … ⊆ Hₙ</text>\n        <text x=\"16\" y=\"104\" text-anchor=\"middle\" transform=\"rotate(-90 16 104)\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">Errore</text>\n        <g id=\"svg-remp\">\n          <path d=\"M 56,42 C 95,112 150,152 220,172 C 285,184 345,188 386,189\" class=\"svg-curve-blue\"/>\n          <text x=\"378\" y=\"181\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:600;\">R_emp[h]</text>\n        </g>\n        <g id=\"svg-eps\">\n          <path d=\"M 56,184 C 125,176 205,152 280,112 C 330,84 362,56 386,32\" class=\"svg-curve-red\"/>\n          <text x=\"355\" y=\"42\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#C0392B;font-weight:600;\">ε(VC, l, δ)</text>\n        </g>\n        <g id=\"svg-total\">\n          <path d=\"M 56,34 C 95,98 142,126 196,128 C 254,129 320,86 386,26\" fill=\"none\" stroke=\"#6D3B9E\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n          <line x1=\"196\" y1=\"192\" x2=\"196\" y2=\"128\" stroke=\"#6D3B9E\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/>\n          <circle cx=\"196\" cy=\"128\" r=\"5\" fill=\"#6D3B9E\"/>\n          <text x=\"196\" y=\"114\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#6D3B9E;font-weight:700;\">Ottimo SRM (H*)</text>\n          <text x=\"258\" y=\"62\" class=\"svg-caption\" style=\"fill:#6D3B9E;font-weight:600;\">Bound = R_emp + ε</text>\n          <text x=\"104\" y=\"178\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#63625E;\">Underfitting</text>\n          <text x=\"316\" y=\"158\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#63625E;\">Overfitting</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; ruoli</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(\\delta\\) e \\(1-\\delta\\): rischio di fallimento del bound (es. \\(\\delta=0{,}05 \\implies\\) confidenza \\(95\\%\\)).</li>\n          <li id=\"p3-2\">\\(\\eps(\\VC,l,\\delta)\\): penalità di complessità; cresce con \\(\\VC/l\\) e si calcola <em>prima</em> del training.</li>\n          <li id=\"p3-3\">\\(H_1\\subseteq\\dots\\subseteq H_n\\): gerarchia annidata su cui la SRM cerca il minimo \\(H^*\\) del bound.</li>\n          <li id=\"p3-4\"><strong>Manopole pratiche</strong>: grado polinomiale \\(M\\), unità nascoste, oppure vincolo \\(\\norm{\\w}\\lt c\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Con \\(l=100\\) esempi e \\(\\delta=0{,}05\\) (95%):</strong> un polinomio di grado \\(M=2\\) (\\(\\VC=3\\)) paga \\(\\eps \\approx 0{,}45\\); salire a grado \\(M=20\\) (\\(\\VC=21\\)) spinge \\(\\eps \\approx 0{,}85\\), penalizzando l'overfitting.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 1.1,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "centrale della Statistical Learning Theory"
+        },
+        {
+          "at": 9.6,
+          "action": "highlight",
+          "target": "#f-bound",
+          "anchor": "Con probabilità almeno uno meno delta",
+          "duration": 15.08
+        },
+        {
+          "at": 24.7,
+          "action": "highlight",
+          "target": "#f-eps",
+          "anchor": "Dentro la radice quadrata di epsilon",
+          "duration": 23.18
+        },
+        {
+          "at": 47.84,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "nel grafico a sinistra la curva"
+        },
+        {
+          "at": 47.9,
+          "action": "highlight",
+          "target": "#svg-remp",
+          "anchor": "nel grafico a sinistra la curva",
+          "duration": 3.42
+        },
+        {
+          "at": 51.34,
+          "action": "highlight",
+          "target": "#svg-eps",
+          "anchor": "la curva rossa epsilon sale",
+          "duration": 1.78
+        },
+        {
+          "at": 53.14,
+          "action": "highlight",
+          "target": "#svg-total",
+          "anchor": "e la somma viola disegna una",
+          "duration": 4.46
+        },
+        {
+          "at": 57.62,
+          "action": "highlight",
+          "target": "#f-srm",
+          "anchor": "La Structural Risk Minimization costruisce spazi",
+          "duration": 8.92
+        },
+        {
+          "at": 66.5,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "controllata dal grado polinomiale M o"
+        },
+        {
+          "at": 66.56,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "controllata dal grado polinomiale M o",
+          "duration": 5.6
+        },
+        {
+          "at": 72.18,
+          "action": "highlight",
+          "target": "#svg-total",
+          "anchor": "e sceglie lo spazio ottimo H",
+          "duration": 4.62
+        },
+        {
+          "at": 76.76,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Con i numeri: presi l uguale"
+        },
+        {
+          "at": 76.82,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Con i numeri: presi l uguale",
+          "duration": 18.76
+        }
+      ],
+      "audio_file": "audio/scene-03.wav",
+      "subtitle_file": "subtitles/scene-03.json",
+      "duration_sec": 95.73
+    },
+    {
+      "id": "scene-04",
+      "section": "Cap. 08 · Bias, varianza ed ensemble",
+      "title": "Decomposizione Bias-Varianza-Rumore e regolarizzazione lambda",
+      "tts_text": "Nel capitolo otto guardiamo la generalizzazione con la decomposizione Bias-Varianza-Rumore. [pause:0.7] In un punto x, il valore atteso rispetto a P di d meno h di x al quadrato media su due fonti casuali: l'estrazione del training set che genera h, e il rumore sul nuovo target d. [pause:0.6] Chiamiamo h soprassegnato di x il valore atteso rispetto a P di h di x, cioè la predizione media su infiniti dataset. [pause:0.7] L'errore atteso si spezza in tre termini: la varianza di h, media dello scarto quadratico tra ogni h e h soprassegnato; il bias al quadrato, cioè h soprassegnato meno la funzione vera f al quadrato, errore sistematico di rigidità; e sigma al quadrato, varianza del rumore irriducibile tra d e f. [pause:0.7] Nei quattro bersagli a sinistra il centro rosso è f e ogni puntino blu un dataset: alto bias e bassa varianza è underfitting, basso bias e alta varianza è overfitting. Nella curva a U accanto, al crescere della complessità il bias quadro cala e la varianza sale sopra il pavimento sigma quadro. [pause:0.7] Con la loss di Tikhonov, somma degli scarti quadratici più lambda per la norma quadra dei pesi w, un lambda alto blocca i pesi alzando il bias, mentre un lambda basso scatena la varianza. [pause:0.7] Per una casa da ottanta metri quadrati dal prezzo vero di duecentomila euro, su cinque campioni una retta rigida predice sempre centosettantamila euro, con alto bias; un polinomio di grado nove oscilla fra centoquarantamila e duecentosessantamila euro, con varianza enorme.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 08 · Bias, varianza e regolarizzazione</div>\n  <h2 class=\"slide-title\">Decomposizione Bias–Varianza–Rumore e trade-off con \\(\\lambda\\)</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-err}{\\E_P\\big[(d-h(\\x))^2\\big]} = \\htmlId{f-var}{\\underbrace{\\E_P\\big[(h(\\x)-\\bar h(\\x))^2\\big]}_{\\Var[h(\\x)]}} + \\htmlId{f-bias}{\\underbrace{\\big(\\bar h(\\x)-f(\\x)\\big)^2}_{\\Bias[h(\\x)]^2}} + \\htmlId{f-noise}{\\underbrace{\\E_P\\big[(d-f(\\x))^2\\big]}_{\\sigma^2}}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">Media sui dataset: \\(\\htmlId{f-hbar}{\\bar h(\\x)=\\E_P[h(\\x)]}\\) &nbsp;·&nbsp; Tikhonov: \\(\\htmlId{f-tik}{\\mathrm{Loss}(\\w)=\\sum_p(d_p-h(\\x_p))^2+\\lambda\\norm{\\w}^2}\\)</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Bersagli Bias×Varianza (sinistra) e curva a U al variare di \\(\\lambda\\) (destra)</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Quattro bersagli bias varianza a sinistra e curva a U bias quadro, varianza e rumore a destra\">\n        <g id=\"svg-targets\">\n          <rect x=\"6\" y=\"6\" width=\"198\" height=\"218\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <g id=\"svg-dart-ll\" transform=\"translate(56,56)\">\n            <circle r=\"32\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"20\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"8\" fill=\"rgba(192,57,43,0.22)\" stroke=\"#C0392B\"/>\n            <circle cx=\"-2\" cy=\"1\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"3\" cy=\"-2\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"1\" cy=\"3\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"-3\" cy=\"-3\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"0\" cy=\"-1\" r=\"2.6\" class=\"pt-pos\"/>\n            <text x=\"0\" y=\"44\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9.3px;fill:#1E7E4C;font-weight:600;\">Bias↓ Var↓</text>\n          </g>\n          <g id=\"svg-dart-lh\" transform=\"translate(152,56)\">\n            <circle r=\"32\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"20\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"8\" fill=\"rgba(192,57,43,0.22)\" stroke=\"#C0392B\"/>\n            <circle cx=\"-16\" cy=\"-12\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"15\" cy=\"-10\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"-12\" cy=\"16\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"16\" cy=\"14\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"2\" cy=\"-18\" r=\"2.6\" class=\"pt-pos\"/>\n            <text x=\"0\" y=\"44\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9.3px;fill:#C0392B;font-weight:600;\">Bias↓ Var↑ (Overfit)</text>\n          </g>\n          <g id=\"svg-dart-hl\" transform=\"translate(56,162)\">\n            <circle r=\"32\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"20\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"8\" fill=\"rgba(192,57,43,0.22)\" stroke=\"#C0392B\"/>\n            <circle cx=\"14\" cy=\"-14\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"18\" cy=\"-11\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"12\" cy=\"-10\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"16\" cy=\"-17\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"15\" cy=\"-13\" r=\"2.6\" class=\"pt-pos\"/>\n            <text x=\"0\" y=\"44\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9.3px;fill:#1F5A9E;font-weight:600;\">Bias↑ Var↓ (Underfit)</text>\n          </g>\n          <g id=\"svg-dart-hh\" transform=\"translate(152,162)\">\n            <circle r=\"32\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"20\" fill=\"none\" stroke=\"#CFCBC4\"/><circle r=\"8\" fill=\"rgba(192,57,43,0.22)\" stroke=\"#C0392B\"/>\n            <circle cx=\"8\" cy=\"-22\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"22\" cy=\"-6\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"6\" cy=\"2\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"20\" cy=\"-20\" r=\"2.6\" class=\"pt-pos\"/><circle cx=\"14\" cy=\"-12\" r=\"2.6\" class=\"pt-pos\"/>\n            <text x=\"0\" y=\"44\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9.3px;fill:#63625E;\">Bias↑ Var↑</text>\n          </g>\n        </g>\n        <g id=\"svg-ucurve\">\n          <rect x=\"214\" y=\"6\" width=\"200\" height=\"218\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <line x1=\"236\" y1=\"194\" x2=\"404\" y2=\"194\" class=\"svg-axis\"/>\n          <line x1=\"236\" y1=\"194\" x2=\"236\" y2=\"20\" class=\"svg-axis\"/>\n          <text x=\"320\" y=\"214\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:10px;\">Complessità (λ ↓)</text>\n          <line x1=\"236\" y1=\"170\" x2=\"402\" y2=\"170\" stroke=\"#7A7873\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/>\n          <text x=\"398\" y=\"166\" text-anchor=\"end\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#63625E;\">σ² (rumore)</text>\n          <path d=\"M 244,44 C 266,118 300,158 398,186\" class=\"svg-curve-blue\"/>\n          <text x=\"252\" y=\"66\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#1F5A9E;font-weight:600;\">Bias²</text>\n          <path d=\"M 244,186 C 304,182 350,148 398,48\" class=\"svg-curve-red\"/>\n          <text x=\"388\" y=\"74\" text-anchor=\"end\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#C0392B;font-weight:600;\">Var</text>\n          <path d=\"M 244,32 C 274,98 302,120 326,120 C 354,120 378,86 398,32\" fill=\"none\" stroke=\"#6D3B9E\" stroke-width=\"2.6\"/>\n          <circle cx=\"324\" cy=\"120\" r=\"4.3\" fill=\"#6D3B9E\"/>\n          <text x=\"324\" y=\"108\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#6D3B9E;font-weight:700;\">Ottimo</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; ruoli</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(\\E_P[\\cdot]\\) e \\(\\bar h(\\x)\\): media sui possibili training set da \\(P\\) e sul rumore del nuovo dato \\(d\\).</li>\n          <li id=\"p3-2\">\\(\\Bias[h]^2=(\\bar h-f)^2\\): scarto sistematico della predizione media dalla legge vera \\(f(\\x)\\).</li>\n          <li id=\"p3-3\">\\(\\Var[h]\\) e \\(\\sigma^2\\): dispersione tra dataset (eccessiva flessibilità) più rumore irriducibile \\(\\sigma^2\\).</li>\n          <li id=\"p3-4\">\\(\\lambda\\norm{\\w}^2\\): penalità Tikhonov — \\(\\lambda\\) alto \\(\\Rightarrow\\) alto bias; \\(\\lambda\\) basso \\(\\Rightarrow\\) alta varianza.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Prezzo casa \\(80\\text{ m}^2\\) su 5 campioni</strong> (vero \\(200\\text{ k€}\\)): una retta rigida predice sempre \\(\\approx 170\\text{ k€}\\) (alto bias); un polinomio grado 9 oscilla fra \\(140\\) e \\(260\\text{ k€}\\) (basso bias, alta varianza).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0.98,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "guardiamo la generalizzazione con la decomposizione"
+        },
+        {
+          "at": 6.52,
+          "action": "highlight",
+          "target": "#f-err",
+          "anchor": "In un punto x, il valore",
+          "duration": 12.94
+        },
+        {
+          "at": 19.48,
+          "action": "highlight",
+          "target": "#f-hbar",
+          "anchor": "Chiamiamo h soprassegnato di x",
+          "duration": 8.54
+        },
+        {
+          "at": 28.04,
+          "action": "highlight",
+          "target": "#f-err",
+          "anchor": "L'errore atteso si spezza in tre",
+          "duration": 2.82
+        },
+        {
+          "at": 30.88,
+          "action": "highlight",
+          "target": "#f-var",
+          "anchor": "la varianza di h, media dello",
+          "duration": 5.62
+        },
+        {
+          "at": 36.52,
+          "action": "highlight",
+          "target": "#f-bias",
+          "anchor": "il bias al quadrato, cioè h",
+          "duration": 8.1
+        },
+        {
+          "at": 44.64,
+          "action": "highlight",
+          "target": "#f-noise",
+          "anchor": "e sigma al quadrato, varianza del",
+          "duration": 5.88
+        },
+        {
+          "at": 50.48,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nei quattro bersagli a sinistra"
+        },
+        {
+          "at": 50.54,
+          "action": "highlight",
+          "target": "#svg-targets",
+          "anchor": "Nei quattro bersagli a sinistra",
+          "duration": 5.68
+        },
+        {
+          "at": 56.24,
+          "action": "highlight",
+          "target": "#svg-dart-hl",
+          "anchor": "alto bias e bassa varianza è",
+          "duration": 3.08
+        },
+        {
+          "at": 59.34,
+          "action": "highlight",
+          "target": "#svg-dart-lh",
+          "anchor": "basso bias e alta varianza è",
+          "duration": 3.22
+        },
+        {
+          "at": 62.58,
+          "action": "highlight",
+          "target": "#svg-ucurve",
+          "anchor": "Nella curva a U accanto, al",
+          "duration": 8.7
+        },
+        {
+          "at": 71.3,
+          "action": "highlight",
+          "target": "#f-tik",
+          "anchor": "Con la loss di Tikhonov, somma",
+          "duration": 6.52
+        },
+        {
+          "at": 77.78,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "un lambda alto blocca i pesi"
+        },
+        {
+          "at": 77.84,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "un lambda alto blocca i pesi",
+          "duration": 6
+        },
+        {
+          "at": 83.8,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Per una casa da ottanta metri"
+        },
+        {
+          "at": 83.86,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Per una casa da ottanta metri",
+          "duration": 17.3
+        }
+      ],
+      "audio_file": "audio/scene-04.wav",
+      "subtitle_file": "subtitles/scene-04.json",
+      "duration_sec": 101.31
+    },
+    {
+      "id": "scene-05",
+      "section": "Cap. 08 · Bias, varianza ed ensemble",
+      "title": "Dimostrazione algebrica Bias-Varianza e Comitato di Jensen",
+      "tts_text": "Dimostriamo in cinque passi la decomposizione Bias-Varianza e colleghiamola al teorema del comitato di Jensen. [pause:0.7] Passo uno: sviluppiamo d meno h al quadrato per linearità, ottenendo valore atteso di h quadro più valore atteso di d quadro meno due volte valore atteso di d per h. [pause:0.6] Passo due: il nuovo target d è indipendente dal training set di h, con rumore a media zero, quindi il termine misto è meno due f di x per h soprassegnato di x. [pause:0.7] Passi tre e quattro: applichiamo il lemma della varianza, valore atteso di Z quadro uguale a varianza più media quadra, sia a h sia a d. Passo cinque: raccogliendo h soprassegnato quadro meno due f h soprassegnato più f quadro esce il bias quadro, lasciando varianza più bias quadro più sigma quadro. [pause:0.7] Da qui nasce il comitato a media semplice o di x: uno diviso K per la sommatoria con i da uno a K di h con i di x. Per la disuguaglianza di Jensen, su loss convessa la loss della media è minore o uguale alla media delle loss. [pause:0.7] Nella parabola convessa a sinistra la corda rossa tra h con uno e h con due sta sopra la curva: il punto medio rosso è sopra il punto verde. [pause:0.7] Con tre modelli meteo su ventiquattro gradi veri che predicono ventidue, ventotto e venticinque, gli errori quadratici sono quattro, sedici e uno con media sette; il comitato media a venticinque e fa errore uno, minore o uguale a sette.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 08 · Dimostrazione &amp; Ensemble</div>\n  <h2 class=\"slide-title\">Dimostrazione algebrica Bias–Varianza e Teorema del Comitato</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-step1}{\\E_P[(d-h)^2] = \\E_P[h^2] + \\E_P[d^2] - 2\\,\\E_P[dh]} \\;\\xrightarrow{\\,\\htmlId{f-indep}{\\E_P[dh]=f\\bar h}\\,}\\; \\htmlId{f-collect}{\\Var[h] + (\\bar h - f)^2 + \\sigma^2}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">Comitato a media: \\(\\htmlId{f-ens}{o(\\x)=\\frac{1}{K}\\sum_{i=1}^{K} h_i(\\x)}\\) &nbsp;\\(\\implies\\)&nbsp; Jensen (loss convessa): \\(\\htmlId{f-jensen}{\\mathrm{loss}\\big(\\E_i[h_i]\\big) \\le \\E_i\\big[\\mathrm{loss}(h_i)\\big]}\\)</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Geometria di Jensen sulla parabola convessa \\(L(h)=(d-h)^2\\)</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Parabola convessa della loss quadratica con corda tra due modelli sopra il valore della loss alla media\">\n        <rect x=\"36\" y=\"12\" width=\"368\" height=\"184\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n        <line x1=\"36\" y1=\"196\" x2=\"404\" y2=\"196\" class=\"svg-axis\"/>\n        <line x1=\"36\" y1=\"196\" x2=\"36\" y2=\"12\" class=\"svg-axis\"/>\n        <text x=\"398\" y=\"214\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">predizione h</text>\n        <text x=\"16\" y=\"104\" text-anchor=\"middle\" transform=\"rotate(-90 16 104)\" class=\"svg-caption\" style=\"fill:#1A1A1A;\">Loss (d − h)²</text>\n        <g id=\"svg-parabola\">\n          <path d=\"M 62,28 Q 210,336 358,28\" class=\"svg-curve-blue\"/>\n          <line x1=\"210\" y1=\"182\" x2=\"210\" y2=\"196\" stroke=\"#6E6E6E\" stroke-dasharray=\"3 2\"/>\n          <circle cx=\"210\" cy=\"182\" r=\"3.8\" fill=\"#1A1A1A\"/>\n          <text x=\"210\" y=\"213\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">d = 24°</text>\n        </g>\n        <g id=\"svg-models\">\n          <line x1=\"116\" y1=\"119\" x2=\"328\" y2=\"78\" stroke=\"#C0392B\" stroke-width=\"2\"/>\n          <circle cx=\"116\" cy=\"119\" r=\"5\" class=\"pt-pos\"/>\n          <circle cx=\"328\" cy=\"78\" r=\"5\" class=\"pt-pos\"/>\n          <line x1=\"116\" y1=\"119\" x2=\"116\" y2=\"196\" stroke=\"#999999\" stroke-dasharray=\"3 3\"/>\n          <line x1=\"328\" y1=\"78\" x2=\"328\" y2=\"196\" stroke=\"#999999\" stroke-dasharray=\"3 3\"/>\n          <text x=\"108\" y=\"112\" text-anchor=\"end\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:600;\">h₁</text>\n          <text x=\"338\" y=\"75\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:600;\">h₂</text>\n          <text x=\"116\" y=\"212\" text-anchor=\"middle\" class=\"svg-tick\">h₁</text>\n          <text x=\"328\" y=\"212\" text-anchor=\"middle\" class=\"svg-tick\">h₂</text>\n        </g>\n        <g id=\"svg-jensen\">\n          <line x1=\"222\" y1=\"98.5\" x2=\"222\" y2=\"181\" stroke=\"#1E7E4C\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/>\n          <circle cx=\"222\" cy=\"98.5\" r=\"5.2\" fill=\"#C0392B\"/>\n          <circle cx=\"222\" cy=\"181\" r=\"5.2\" fill=\"#1E7E4C\"/>\n          <text x=\"232\" y=\"96\" class=\"svg-caption\" style=\"fill:#C0392B;font-weight:700;\">Eᵢ[loss(hᵢ)] (corda)</text>\n          <text x=\"232\" y=\"174\" class=\"svg-caption\" style=\"fill:#1E7E4C;font-weight:700;\">loss(Eᵢ[hᵢ]) (comitato)</text>\n          <text x=\"232\" y=\"142\" class=\"svg-caption\" style=\"fill:#1E7E4C;\">guadagno Jensen ↓</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia dimostrazione &amp; simboli</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>Passi 1–2</strong>: sviluppo quadrato + indipendenza di \\(d\\) da \\(h \\implies \\E_P[dh] = f(\\x)\\bar h(\\x)\\).</li>\n          <li id=\"p3-2\"><strong>Passi 3–5</strong>: lemma varianza su \\(h\\) e \\(d\\) (\\(\\E[Z^2]=\\Var[Z]+\\E[Z]^2\\)), poi raccolta di \\((\\bar h - f)^2\\).</li>\n          <li id=\"p3-3\">\\(o(\\x)=\\frac{1}{K}\\sum_{i=1}^K h_i(\\x)\\): media di \\(K\\) modelli indicizzati da \\(i\\); abbatte la varianza (bagging).</li>\n          <li id=\"p3-4\"><strong>Jensen</strong>: per loss convessa la corda sta sempre sopra la curva \\(\\implies\\) comitato \\(\\le\\) media errori.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>3 modelli meteo</strong> (vero \\(24^\\circ\\)): predicono \\(22^\\circ, 28^\\circ, 25^\\circ\\). Errori quadratici singoli: \\(4, 16, 1\\) (media \\(7\\)). Comitato: media \\(25^\\circ \\implies\\) errore \\((24-25)^2 = 1 \\le 7\\)!</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 0.6,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "in cinque passi la decomposizione Bias-Varianza"
+        },
+        {
+          "at": 6.6,
+          "action": "highlight",
+          "target": "#f-step1",
+          "anchor": "Passo uno: sviluppiamo d meno",
+          "duration": 11.96
+        },
+        {
+          "at": 18.58,
+          "action": "highlight",
+          "target": "#f-indep",
+          "anchor": "Passo due: il nuovo target",
+          "duration": 12.02
+        },
+        {
+          "at": 30.56,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Passi tre e quattro: applichiamo"
+        },
+        {
+          "at": 30.62,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "Passi tre e quattro: applichiamo",
+          "duration": 9.66
+        },
+        {
+          "at": 40.3,
+          "action": "highlight",
+          "target": "#f-collect",
+          "anchor": "Passo cinque: raccogliendo h soprassegnato",
+          "duration": 12.44
+        },
+        {
+          "at": 52.76,
+          "action": "highlight",
+          "target": "#f-ens",
+          "anchor": "Da qui nasce il comitato a",
+          "duration": 8.8
+        },
+        {
+          "at": 61.58,
+          "action": "highlight",
+          "target": "#f-jensen",
+          "anchor": "Per la disuguaglianza di Jensen",
+          "duration": 6.64
+        },
+        {
+          "at": 68.18,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nella parabola convessa a sinistra"
+        },
+        {
+          "at": 68.24,
+          "action": "highlight",
+          "target": "#svg-parabola",
+          "anchor": "Nella parabola convessa a sinistra",
+          "duration": 2.32
+        },
+        {
+          "at": 70.58,
+          "action": "highlight",
+          "target": "#svg-models",
+          "anchor": "la corda rossa tra h con",
+          "duration": 4.14
+        },
+        {
+          "at": 74.74,
+          "action": "highlight",
+          "target": "#svg-jensen",
+          "anchor": "il punto medio rosso è sopra",
+          "duration": 2.82
+        },
+        {
+          "at": 77.52,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Con tre modelli meteo su ventiquattro"
+        },
+        {
+          "at": 77.58,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Con tre modelli meteo su ventiquattro",
+          "duration": 13.92
+        }
+      ],
+      "audio_file": "audio/scene-05.wav",
+      "subtitle_file": "subtitles/scene-05.json",
+      "duration_sec": 91.65
+    },
+    {
+      "id": "scene-06",
+      "section": "Cap. 09 · Validazione",
+      "title": "Notazione formale, Hold-out TR-VL-TS e costo Grid Search",
+      "tts_text": "Nel capitolo nove formalizziamo la validazione empirica con la sua notazione precisa, lo schema hold-out e il costo della grid search. [pause:0.7] Chiamiamo z con i la coppia x con i, d con i, e D con r un generico insieme di r elementi. Il rischio empirico R emp di h su D con r vale uno diviso r per la sommatoria con i da uno a r di L di z con i e h: è un surrogato generale di R, calcolabile su training, validation o test. [pause:0.7] Nell'hold-out dividiamo i dati in tre insiemi disgiunti, visibili in alto a sinistra: training T R, validation V L e test T S. Per l'm-esima configurazione di iperparametri theta con m, l'ipotesi ottima h asterisco di theta con m su D T R è l'argomento minimo di R emp nello spazio H con pedice theta con m: l'asterisco indica il vincitore sul training. [pause:0.7] La model selection sceglie poi theta asterisco con m come argomento minimo del rischio empirico sul validation D V L; il test set T S resta separato fino all'assessment finale. [pause:0.7] La griglia in basso prova tutte le coppie di iperparametri come lambda ed eta: il costo della grid search è il numero di valori elevato al numero di iperparametri. [pause:0.7] Con mille record clienti divisi in cinquecento T R, duecentocinquanta V L e duecentocinquanta T S, ottimizzare tre iperparametri con cinque valori ciascuno addestra cinque alla terza, cioè centoventicinque modelli su T R, classificati poi su V L.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 09 · Validazione &amp; Model Selection</div>\n  <h2 class=\"slide-title\">Notazione formale, Hold-out (TR/VL/TS) e costo Grid Search</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-data}{z_i=(\\x_i,d_i),\\; D_r=\\{z_1,\\dots,z_r\\}} \\qquad \\htmlId{f-rempr}{\\Remp(h, D_r)=\\frac{1}{r}\\sum_{i=1}^{r} L(z_i, h)}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">\\(\\htmlId{f-hstar}{h^*_{\\theta_m}(D_{TR})=\\arg\\min_{h\\in H_{\\theta_m}}\\Remp(h,D_{TR})}\\) · \\(\\htmlId{f-tstar}{\\theta^*_m=\\arg\\min_{\\theta_m}\\Remp(h^*_{\\theta_m},D_{VL})}\\) · Costo: \\(\\htmlId{f-grid}{(\\#\\text{valori})^{\\#\\text{iperparametri}}}\\)</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Pipeline Hold-out (50% / 25% / 25%) e Griglia 2D degli iperparametri</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Pipeline hold-out TR VL TS in alto e griglia bidimensionale degli iperparametri theta m in basso\">\n        <g id=\"svg-holdout\">\n          <text x=\"156\" y=\"18\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;fill:#1F5A9E;\">Design set (TR + VL)</text>\n          <path d=\"M 16,25 L 16,21 L 296,21 L 296,25\" fill=\"none\" stroke=\"#1F5A9E\" stroke-width=\"1.2\"/>\n          <rect x=\"16\" y=\"29\" width=\"188\" height=\"32\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" stroke-width=\"1.5\" rx=\"3\"/>\n          <text x=\"110\" y=\"49\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:700;\">D_TR · 50% (Training)</text>\n          <rect x=\"208\" y=\"29\" width=\"94\" height=\"32\" fill=\"rgba(217, 130, 43, 0.18)\" stroke=\"#D9822B\" stroke-width=\"1.5\" rx=\"3\"/>\n          <text x=\"255\" y=\"49\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#B35C00;font-weight:700;\">D_VL · 25%</text>\n          <rect x=\"306\" y=\"29\" width=\"98\" height=\"32\" fill=\"#232323\" stroke=\"#1A1A1A\" stroke-width=\"1.5\" rx=\"3\"/>\n          <text x=\"355\" y=\"49\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#FFFFFF;font-weight:700;\">D_TS · 25%</text>\n          <rect x=\"38\" y=\"76\" width=\"112\" height=\"26\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"4\"/>\n          <text x=\"94\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">Addestra h* sulle θₘ</text>\n          <rect x=\"176\" y=\"76\" width=\"108\" height=\"26\" fill=\"#FFFFFF\" stroke=\"#D9822B\" rx=\"4\"/>\n          <text x=\"230\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">Scegli θ*ₘ su VL</text>\n          <rect x=\"308\" y=\"76\" width=\"96\" height=\"26\" fill=\"#FFFFFF\" stroke=\"#1A1A1A\" rx=\"4\"/>\n          <text x=\"356\" y=\"93\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">Stima R su TS</text>\n          <line x1=\"150\" y1=\"89\" x2=\"174\" y2=\"89\" stroke=\"#6E6E6E\" stroke-width=\"1.5\"/>\n          <line x1=\"284\" y1=\"89\" x2=\"306\" y2=\"89\" stroke=\"#6E6E6E\" stroke-width=\"1.5\"/>\n        </g>\n        <g id=\"svg-grid\">\n          <rect x=\"16\" y=\"114\" width=\"388\" height=\"108\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <text x=\"210\" y=\"130\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1A1A1A;font-weight:600;\">Grid Search 2D: combinazioni θₘ = (λ, η) valutate su D_VL</text>\n          <text x=\"42\" y=\"158\" class=\"svg-tick\">η₁</text><text x=\"42\" y=\"182\" class=\"svg-tick\">η₂</text><text x=\"42\" y=\"206\" class=\"svg-tick\">η₃</text>\n          <text x=\"102\" y=\"219\" text-anchor=\"middle\" class=\"svg-tick\">λ₁</text><text x=\"166\" y=\"219\" text-anchor=\"middle\" class=\"svg-tick\">λ₂</text><text x=\"230\" y=\"219\" text-anchor=\"middle\" class=\"svg-tick\">λ₃</text><text x=\"294\" y=\"219\" text-anchor=\"middle\" class=\"svg-tick\">λ₄</text>\n          <line x1=\"74\" y1=\"154\" x2=\"318\" y2=\"154\" stroke=\"#E5E2DC\"/><line x1=\"74\" y1=\"178\" x2=\"318\" y2=\"178\" stroke=\"#E5E2DC\"/><line x1=\"74\" y1=\"202\" x2=\"318\" y2=\"202\" stroke=\"#E5E2DC\"/>\n          <line x1=\"102\" y1=\"140\" x2=\"102\" y2=\"208\" stroke=\"#E5E2DC\"/><line x1=\"166\" y1=\"140\" x2=\"166\" y2=\"208\" stroke=\"#E5E2DC\"/><line x1=\"230\" y1=\"140\" x2=\"230\" y2=\"208\" stroke=\"#E5E2DC\"/><line x1=\"294\" y1=\"140\" x2=\"294\" y2=\"208\" stroke=\"#E5E2DC\"/>\n          <circle cx=\"102\" cy=\"154\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"166\" cy=\"154\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"230\" cy=\"154\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"294\" cy=\"154\" r=\"4\" fill=\"#9A9791\"/>\n          <circle cx=\"102\" cy=\"178\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"166\" cy=\"178\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"230\" cy=\"178\" r=\"7\" fill=\"rgba(30, 126, 76, 0.2)\" stroke=\"#1E7E4C\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"178\" r=\"3.5\" fill=\"#1E7E4C\"/><circle cx=\"294\" cy=\"178\" r=\"4\" fill=\"#9A9791\"/>\n          <circle cx=\"102\" cy=\"202\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"166\" cy=\"202\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"230\" cy=\"202\" r=\"4\" fill=\"#9A9791\"/><circle cx=\"294\" cy=\"202\" r=\"4\" fill=\"#9A9791\"/>\n          <text x=\"356\" y=\"174\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1E7E4C;font-weight:700;\">θ*ₘ (min VL)</text>\n          <text x=\"356\" y=\"190\" text-anchor=\"middle\" class=\"svg-tick\">(#val)^(#iperp)</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(z_i=(\\x_i,d_i)\\) e \\(D_r\\): coppia input-target \\(i\\)-esima e generico sottoinsieme di \\(r\\) elementi.</li>\n          <li id=\"p3-2\">\\(\\theta_m\\) e \\(h^*_{\\theta_m}(D_{TR})\\): \\(m\\)-esima configurazione; l'asterisco \\(*\\) indica l'ottimo \\(\\arg\\min\\) su \\(TR\\).</li>\n          <li id=\"p3-3\">\\(\\theta^*_m\\) su \\(D_{VL}\\): selezione del miglior iperparametro sul validation; \\(D_{TS}\\) resta cieco per l'assessment.</li>\n          <li id=\"p3-4\">\\((\\#\\text{valori})^{\\#\\text{iperparametri}}\\): costo combinatorio del prodotto cartesiano nella grid search.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>1000 record clienti</strong> (\\(500\\) TR / \\(250\\) VL / \\(250\\) TS): ottimizzando 3 iperparametri con 5 valori ciascuno si addestrano \\(5^3 = 125\\) modelli su TR, si sceglie \\(\\theta^*_m\\) su VL e si valuta una volta su TS.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 1,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "formalizziamo la validazione empirica con"
+        },
+        {
+          "at": 8.66,
+          "action": "highlight",
+          "target": "#f-data",
+          "anchor": "Chiamiamo z con i la coppia",
+          "duration": 8.86
+        },
+        {
+          "at": 17.54,
+          "action": "highlight",
+          "target": "#f-rempr",
+          "anchor": "Il rischio empirico R emp di",
+          "duration": 18.84
+        },
+        {
+          "at": 36.34,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nell'hold-out dividiamo i dati in"
+        },
+        {
+          "at": 36.4,
+          "action": "highlight",
+          "target": "#svg-holdout",
+          "anchor": "Nell'hold-out dividiamo i dati in",
+          "duration": 10.82
+        },
+        {
+          "at": 47.24,
+          "action": "highlight",
+          "target": "#f-hstar",
+          "anchor": "Per l'm-esima configurazione di iperparametri",
+          "duration": 14.56
+        },
+        {
+          "at": 61.76,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "l'asterisco indica il vincitore sul training"
+        },
+        {
+          "at": 61.82,
+          "action": "highlight",
+          "target": "#p3-2",
+          "anchor": "l'asterisco indica il vincitore sul training",
+          "duration": 3.12
+        },
+        {
+          "at": 64.96,
+          "action": "highlight",
+          "target": "#f-tstar",
+          "anchor": "La model selection sceglie poi theta",
+          "duration": 8.3
+        },
+        {
+          "at": 73.28,
+          "action": "highlight",
+          "target": "#p3-3",
+          "anchor": "il test set T S resta",
+          "duration": 4.42
+        },
+        {
+          "at": 77.72,
+          "action": "highlight",
+          "target": "#svg-grid",
+          "anchor": "La griglia in basso prova tutte",
+          "duration": 4.86
+        },
+        {
+          "at": 82.6,
+          "action": "highlight",
+          "target": "#f-grid",
+          "anchor": "il costo della grid search è",
+          "duration": 5.32
+        },
+        {
+          "at": 87.88,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Con mille record clienti divisi"
+        },
+        {
+          "at": 87.94,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Con mille record clienti divisi",
+          "duration": 17.47
+        }
+      ],
+      "audio_file": "audio/scene-06.wav",
+      "subtitle_file": "subtitles/scene-06.json",
+      "duration_sec": 105.56
+    },
+    {
+      "id": "scene-07",
+      "section": "Cap. 09 · Validazione",
+      "title": "K-fold CV, Leave-One-Out e Double (Nested) K-fold CV",
+      "tts_text": "Quando i dati scarseggiano, l'hold-out spreca esempi e dipende dalla fortuna dello split: usiamo la K-fold Cross-Validation. [pause:0.7] Dividiamo D con l in K fold disgiunti da D con uno a D con K. Per ciascun k definiamo D barrato con k uguale a D con l meno D con k: la barra sopra la D indica il complementare, cioè tutti gli esempi tranne il k-esimo fold. [pause:0.7] A ogni iterazione addestriamo da zero l'ipotesi ottima h asterisco di theta con m su D barrato con k, e valutiamo il rischio empirico sul fold escluso D con k: uno diviso la cardinalità di D con k per la sommatoria della loss su tutti gli z con i in D con k. [pause:0.7] Aggreghiamo i K fold con la media uno diviso K per la sommatoria con k da uno a K dei rischi stimati, ottenendo media e deviazione standard. Se K vale l, ciascun fold ha un solo punto ed è la Leave-One-Out. [pause:0.7] Per fare selezione e stima insieme guarda la Double, o Nested, K-fold CV a sinistra: un ciclo esterno su K fold ruota D con k come test per l'assessment, mentre dentro il solo D barrato con k gira una K primo fold CV interna per la selection di theta asterisco, senza leakage. [pause:0.7] Su una malattia rara con l uguale a cento pazienti, la cinque fold CV usa cinque volte ottanta pazienti in training e venti in validazione, dando una stima robusta con media più o meno deviazione standard.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 09 · Ricampionamento &amp; Schemi Combinati</div>\n  <h2 class=\"slide-title\">\\(K\\)-fold CV, Leave-One-Out (\\(K=l\\)) e Double (Nested) CV</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-dbar}{\\bar D_k = D_l \\setminus D_k} \\qquad \\htmlId{f-fold}{\\Remp\\big(h^*_{\\theta_m}(\\bar D_k),\\, D_k\\big) = \\frac{1}{\\abs{D_k}}\\sum_{z_i\\in D_k} L\\big(z_i,\\, h^*_{\\theta_m}(\\bar D_k)\\big)}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">Aggregazione: \\(\\htmlId{f-agg}{\\frac{1}{K}\\sum_{k=1}^{K} R\\big(h^*_{\\theta_m}(\\bar D_k)\\big)}\\) &nbsp;·&nbsp; LOO: \\(\\htmlId{f-loo}{K = l}\\) &nbsp;·&nbsp; Double CV: esterno \\(K\\) (test) \\(\\times\\) interno \\(K'\\) (selezione su \\(\\bar D_k\\))</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">4-fold esterna (assessment su \\(D_k\\)) + CV interna \\(K'=3\\) su \\(\\bar D_k\\)</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Diagramma della 4-fold cross-validation esterna con ciclo interno di K primo fold per la selezione degli iperparametri\">\n        <g id=\"svg-kfold\">\n          <text x=\"16\" y=\"18\" class=\"svg-caption\" style=\"fill:#1A1A1A;font-weight:700;\">Ciclo esterno (K = 4): Dₖ ruota come test</text>\n          <rect x=\"16\" y=\"24\" width=\"72\" height=\"18\" fill=\"#232323\" rx=\"2\"/><text x=\"52\" y=\"36\" text-anchor=\"middle\" class=\"svg-tick\" style=\"fill:#FFFFFF;font-weight:600;\">D₁ (TS)</text>\n          <rect x=\"92\" y=\"24\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"128\" y=\"36\" text-anchor=\"middle\" class=\"svg-tick\">D₂</text>\n          <rect x=\"168\" y=\"24\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"204\" y=\"36\" text-anchor=\"middle\" class=\"svg-tick\">D₃</text>\n          <rect x=\"244\" y=\"24\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"280\" y=\"36\" text-anchor=\"middle\" class=\"svg-tick\">D₄</text>\n          <text x=\"326\" y=\"36\" class=\"svg-tick\">k = 1</text>\n          <rect x=\"16\" y=\"46\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"52\" y=\"58\" text-anchor=\"middle\" class=\"svg-tick\">D₁</text>\n          <rect x=\"92\" y=\"46\" width=\"72\" height=\"18\" fill=\"#232323\" rx=\"2\"/><text x=\"128\" y=\"58\" text-anchor=\"middle\" class=\"svg-tick\" style=\"fill:#FFFFFF;font-weight:600;\">D₂ (TS)</text>\n          <rect x=\"168\" y=\"46\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"204\" y=\"58\" text-anchor=\"middle\" class=\"svg-tick\">D₃</text>\n          <rect x=\"244\" y=\"46\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"280\" y=\"58\" text-anchor=\"middle\" class=\"svg-tick\">D₄</text>\n          <text x=\"326\" y=\"58\" class=\"svg-tick\" style=\"fill:#1F5A9E;font-weight:600;\">k = 2 → D̄₂</text>\n          <rect x=\"16\" y=\"68\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"52\" y=\"80\" text-anchor=\"middle\" class=\"svg-tick\">D₁</text>\n          <rect x=\"92\" y=\"68\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"128\" y=\"80\" text-anchor=\"middle\" class=\"svg-tick\">D₂</text>\n          <rect x=\"168\" y=\"68\" width=\"72\" height=\"18\" fill=\"#232323\" rx=\"2\"/><text x=\"204\" y=\"80\" text-anchor=\"middle\" class=\"svg-tick\" style=\"fill:#FFFFFF;font-weight:600;\">D₃ (TS)</text>\n          <rect x=\"244\" y=\"68\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"280\" y=\"80\" text-anchor=\"middle\" class=\"svg-tick\">D₄</text>\n          <text x=\"326\" y=\"80\" class=\"svg-tick\">k = 3</text>\n          <rect x=\"16\" y=\"90\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"52\" y=\"102\" text-anchor=\"middle\" class=\"svg-tick\">D₁</text>\n          <rect x=\"92\" y=\"90\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"128\" y=\"102\" text-anchor=\"middle\" class=\"svg-tick\">D₂</text>\n          <rect x=\"168\" y=\"90\" width=\"72\" height=\"18\" fill=\"rgba(31, 90, 158, 0.16)\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"204\" y=\"102\" text-anchor=\"middle\" class=\"svg-tick\">D₃</text>\n          <rect x=\"244\" y=\"90\" width=\"72\" height=\"18\" fill=\"#232323\" rx=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" class=\"svg-tick\" style=\"fill:#FFFFFF;font-weight:600;\">D₄ (TS)</text>\n          <text x=\"326\" y=\"102\" class=\"svg-tick\">k = 4</text>\n        </g>\n        <g id=\"svg-nested\">\n          <line x1=\"204\" y1=\"109\" x2=\"204\" y2=\"124\" stroke=\"#D9822B\" stroke-width=\"1.8\"/>\n          <rect x=\"16\" y=\"126\" width=\"388\" height=\"96\" fill=\"#FFFBF5\" stroke=\"#D9822B\" stroke-width=\"1.4\" stroke-dasharray=\"5 3\" rx=\"4\"/>\n          <text x=\"28\" y=\"143\" class=\"svg-caption\" style=\"fill:#B35C00;font-weight:700;\">Double CV · Ciclo interno (K' = 3) sul solo D̄ₖ per scegliere θ*</text>\n          <rect x=\"28\" y=\"150\" width=\"68\" height=\"17\" fill=\"rgba(217, 130, 43, 0.28)\" stroke=\"#D9822B\" rx=\"2\"/><text x=\"62\" y=\"162\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">VL</text>\n          <rect x=\"100\" y=\"150\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"134\" y=\"162\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"172\" y=\"150\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"206\" y=\"162\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"28\" y=\"172\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"62\" y=\"184\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"100\" y=\"172\" width=\"68\" height=\"17\" fill=\"rgba(217, 130, 43, 0.28)\" stroke=\"#D9822B\" rx=\"2\"/><text x=\"134\" y=\"184\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">VL</text>\n          <rect x=\"172\" y=\"172\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"206\" y=\"184\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"28\" y=\"194\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"62\" y=\"206\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"100\" y=\"194\" width=\"68\" height=\"17\" fill=\"#FFFFFF\" stroke=\"#1F5A9E\" rx=\"2\"/><text x=\"134\" y=\"206\" text-anchor=\"middle\" class=\"svg-tick\">TR</text>\n          <rect x=\"172\" y=\"194\" width=\"68\" height=\"17\" fill=\"rgba(217, 130, 43, 0.28)\" stroke=\"#D9822B\" rx=\"2\"/><text x=\"206\" y=\"206\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">VL</text>\n          <text x=\"254\" y=\"170\" class=\"svg-tick\" style=\"fill:#1A1A1A;font-weight:600;\">1. Trova θ* su D̄ₖ</text>\n          <text x=\"254\" y=\"188\" class=\"svg-tick\" style=\"fill:#1A1A1A;\">2. Riaddestra su D̄ₖ</text>\n          <text x=\"254\" y=\"206\" class=\"svg-tick\" style=\"fill:#1E7E4C;font-weight:600;\">3. Valuta su Dₖ (TS)</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia simboli &amp; pedici</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\">\\(\\bar D_k = D_l \\setminus D_k\\): la barra indica il <strong>complementare</strong> (tutti i dati escluso il fold \\(k\\)).</li>\n          <li id=\"p3-2\">\\(\\frac{1}{\\abs{D_k}}\\sum_{z_i\\in D_k}\\): media della loss sui soli \\(\\abs{D_k}\\) esempi esclusi; ogni fold riparte da zero.</li>\n          <li id=\"p3-3\">\\(\\frac{1}{K}\\sum_{k=1}^K\\) e \\(K=l\\): media \\(\\pm\\) dev. std. sui \\(K\\) fold; con \\(K=l\\) si ha la Leave-One-Out (LOO).</li>\n          <li id=\"p3-4\"><strong>Double (Nested) CV</strong>: \\(K\\) esterno (assessment) \\(\\times\\) \\(K'\\) interno (selection) senza leakage dal test.</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Malattia rara (\\(l=100\\) pazienti):</strong> una 5-fold CV usa 5 volte \\(80\\) pazienti in \\(\\bar D_k\\) e \\(20\\) in \\(D_k\\), stimando il rischio come <strong>media \\(\\pm\\) deviazione standard</strong> senza sprecare un singolo split.</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 1.56,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "l'hold-out spreca esempi e dipende"
+        },
+        {
+          "at": 8.12,
+          "action": "highlight",
+          "target": "#f-dbar",
+          "anchor": "Dividiamo D con l in K",
+          "duration": 16.6
+        },
+        {
+          "at": 24.74,
+          "action": "highlight",
+          "target": "#f-fold",
+          "anchor": "A ogni iterazione addestriamo da zero",
+          "duration": 17.08
+        },
+        {
+          "at": 41.84,
+          "action": "highlight",
+          "target": "#f-agg",
+          "anchor": "Aggreghiamo i K fold con la",
+          "duration": 10.2
+        },
+        {
+          "at": 52.06,
+          "action": "highlight",
+          "target": "#f-loo",
+          "anchor": "Se K vale l, ciascun fold",
+          "duration": 4.32
+        },
+        {
+          "at": 56.34,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Per fare selezione e stima insieme"
+        },
+        {
+          "at": 56.4,
+          "action": "highlight",
+          "target": "#s2",
+          "anchor": "Per fare selezione e stima insieme",
+          "duration": 5.3
+        },
+        {
+          "at": 61.72,
+          "action": "highlight",
+          "target": "#svg-kfold",
+          "anchor": "un ciclo esterno su K fold",
+          "duration": 4.54
+        },
+        {
+          "at": 66.28,
+          "action": "highlight",
+          "target": "#svg-nested",
+          "anchor": "mentre dentro il solo D barrato",
+          "duration": 4.62
+        },
+        {
+          "at": 70.86,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "per la selection di theta asterisco"
+        },
+        {
+          "at": 70.92,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "per la selection di theta asterisco",
+          "duration": 3.62
+        },
+        {
+          "at": 74.5,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Su una malattia rara con l"
+        },
+        {
+          "at": 74.56,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Su una malattia rara con l",
+          "duration": 10.61
+        }
+      ],
+      "audio_file": "audio/scene-07.wav",
+      "subtitle_file": "subtitles/scene-07.json",
+      "duration_sec": 85.32
+    },
+    {
+      "id": "scene-08",
+      "section": "Cap. 09 · Validazione",
+      "title": "Metriche di classificazione (ROC/AUC) e regressione (MSE, r)",
+      "tts_text": "Chiudiamo l'atlante con le metriche per valutare classificazione binaria e regressione continua. [pause:0.6] Nella matrice di confusione a sinistra contiamo T P veri positivi, T N veri negativi, F P falsi positivi o falsi allarmi e F N falsi negativi, i positivi mancati. [pause:0.7] L'accuratezza è T P più T N sul totale; la sensibilità, detta anche True Positive Rate, è T P diviso T P più F N; la specificità è T N diviso F P più T N, pari a uno meno il False Positive Rate; infine la precisione è T P diviso T P più F P. [pause:0.7] Variando la soglia otteniamo la curva ROC accanto, con True Positive Rate contro False Positive Rate: la diagonale tratteggiata è il caso con AUC zero virgola cinque, l'angolo in alto a sinistra è il modello ideale con AUC uno. [pause:0.7] Nella regressione il residuo è e con i uguale a d con i meno o con i: M S E è la media degli e con i al quadrato; R M S, o S, è la sua radice; M A E media il valore assoluto di e con i. La correlazione r è radice di uno meno S quadro su S con d quadro, dove S con d quadro è la varianza del target attorno alla media d soprassegnato. [pause:0.7] Esempio clinico: su cento pazienti con cinque malati, predire sempre sano dà novantacinque per cento di accuratezza ma zero per cento di sensibilità: ecco perché servono sensibilità, precisione e AUC.",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">Cap. 09 · Misure d'errore</div>\n  <h2 class=\"slide-title\">Metriche di classificazione (ROC/AUC) e regressione (MSE, \\(r\\))</h2>\n  <div id=\"s1\" class=\"math-card math-card-accent cue-hidden\">\n    \\[\\htmlId{f-acc}{\\text{Acc}=\\frac{TP+TN}{\\text{tot}}} \\quad \\htmlId{f-sens}{\\text{Sens}(TPR)=\\frac{TP}{TP+FN}} \\quad \\htmlId{f-spec}{\\text{Spec}=\\frac{TN}{FP+TN}=1-FPR} \\quad \\htmlId{f-prec}{\\text{Prec}=\\frac{TP}{TP+FP}}\\]\n    <p class=\"math-note\" style=\"text-align:center;\">\\(e_i=d_i-o_i\\): \\(\\htmlId{f-mse}{\\text{MSE}=\\mathrm{mean}[e_i^2]},\\;\\htmlId{f-rms}{\\text{RMS}=S=\\sqrt{\\text{MSE}}}\\) · \\(\\htmlId{f-mae}{\\text{MAE}=\\mathrm{mean}[\\abs{e_i}]}\\) · \\(\\htmlId{f-corr}{r=\\sqrt{1-S^2/S_d^2}\\;\\text{ con }\\;S_d^2=\\mathrm{mean}[(d_i-\\bar d)^2]}\\)</p>\n  </div>\n  <div class=\"grid-2\" style=\"align-items:start;\">\n    <div id=\"s2\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;\">\n      <div class=\"plot-title\">Matrice di confusione \\(2\\times 2\\) (sinistra) e Curve ROC / AUC (destra)</div>\n      <svg viewBox=\"0 0 420 230\" class=\"diagram-svg\" aria-label=\"Matrice di confusione due per due a sinistra e curva ROC con AUC a destra\">\n        <g id=\"svg-cm\">\n          <rect x=\"6\" y=\"8\" width=\"198\" height=\"214\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <text x=\"105\" y=\"26\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1A1A1A;font-weight:700;\">Matrice di confusione</text>\n          <text x=\"122\" y=\"46\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-weight:600;\">Predetto</text>\n          <text x=\"92\" y=\"62\" text-anchor=\"middle\" class=\"svg-tick\">Pos (+)</text>\n          <text x=\"156\" y=\"62\" text-anchor=\"middle\" class=\"svg-tick\">Neg (−)</text>\n          <text x=\"24\" y=\"122\" text-anchor=\"middle\" transform=\"rotate(-90 24 122)\" class=\"svg-tick\" style=\"font-weight:600;\">Reale</text>\n          <text x=\"46\" y=\"98\" text-anchor=\"middle\" class=\"svg-tick\">+</text>\n          <text x=\"46\" y=\"152\" text-anchor=\"middle\" class=\"svg-tick\">−</text>\n          <rect x=\"60\" y=\"68\" width=\"64\" height=\"52\" fill=\"rgba(30, 126, 76, 0.16)\" stroke=\"#1E7E4C\" rx=\"3\"/>\n          <text x=\"92\" y=\"93\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1E7E4C;font-weight:700;\">TP</text>\n          <text x=\"92\" y=\"109\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9px;\">veri pos.</text>\n          <rect x=\"126\" y=\"68\" width=\"64\" height=\"52\" fill=\"rgba(192, 57, 43, 0.14)\" stroke=\"#C0392B\" rx=\"3\"/>\n          <text x=\"158\" y=\"93\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#C0392B;font-weight:700;\">FN</text>\n          <text x=\"158\" y=\"109\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9px;\">mancati</text>\n          <rect x=\"60\" y=\"122\" width=\"64\" height=\"52\" fill=\"rgba(217, 130, 43, 0.16)\" stroke=\"#D9822B\" rx=\"3\"/>\n          <text x=\"92\" y=\"147\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#B35C00;font-weight:700;\">FP</text>\n          <text x=\"92\" y=\"163\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9px;\">falsi allarmi</text>\n          <rect x=\"126\" y=\"122\" width=\"64\" height=\"52\" fill=\"rgba(31, 90, 158, 0.14)\" stroke=\"#1F5A9E\" rx=\"3\"/>\n          <text x=\"158\" y=\"147\" text-anchor=\"middle\" class=\"svg-caption\" style=\"fill:#1F5A9E;font-weight:700;\">TN</text>\n          <text x=\"158\" y=\"163\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:9px;\">veri neg.</text>\n          <text x=\"105\" y=\"202\" text-anchor=\"middle\" class=\"svg-tick\" style=\"fill:#63625E;\">FPR = FP / (FP + TN) = 1 − Spec</text>\n        </g>\n        <g id=\"svg-roc\">\n          <rect x=\"214\" y=\"8\" width=\"200\" height=\"214\" fill=\"#FFFFFF\" stroke=\"#D6D3CE\" rx=\"4\"/>\n          <line x1=\"244\" y1=\"192\" x2=\"396\" y2=\"192\" class=\"svg-axis\"/>\n          <line x1=\"244\" y1=\"192\" x2=\"244\" y2=\"34\" class=\"svg-axis\"/>\n          <text x=\"320\" y=\"212\" text-anchor=\"middle\" class=\"svg-tick\" style=\"font-size:10px;\">FPR (1 − Specificità)</text>\n          <text x=\"226\" y=\"114\" text-anchor=\"middle\" transform=\"rotate(-90 226 114)\" class=\"svg-tick\" style=\"font-size:10px;\">TPR (Sensibilità)</text>\n          <line x1=\"244\" y1=\"192\" x2=\"396\" y2=\"34\" stroke=\"#8A8781\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/>\n          <text x=\"344\" y=\"138\" class=\"svg-tick\" style=\"font-size:9.3px;fill:#63625E;\">Casuale (AUC=0.5)</text>\n          <path d=\"M 244,192 C 262,124 304,68 396,34\" class=\"svg-curve-blue\"/>\n          <text x=\"322\" y=\"96\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#1F5A9E;font-weight:600;\">Buono</text>\n          <path d=\"M 244,192 C 246,82 268,42 396,34\" class=\"svg-curve-red\"/>\n          <text x=\"276\" y=\"60\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#C0392B;font-weight:600;\">Migliore</text>\n          <circle cx=\"244\" cy=\"34\" r=\"4.3\" fill=\"#1E7E4C\"/>\n          <text x=\"252\" y=\"30\" class=\"svg-tick\" style=\"font-size:9.5px;fill:#1E7E4C;font-weight:700;\">Ideale (AUC=1)</text>\n        </g>\n      </svg>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:8px;\">\n      <div id=\"s3\" class=\"box box-def cue-hidden\">\n        <div class=\"box-label\">Anatomia metriche &amp; simboli</div>\n        <ul class=\"algo-list\" style=\"font-size:0.84rem;\">\n          <li id=\"p3-1\"><strong>TP, TN, FP, FN</strong>: veri positivi/negativi vs falsi allarmi (FP) e casi mancati (FN).</li>\n          <li id=\"p3-2\"><strong>Sensibilità vs Precisione</strong>: \\(\\text{Sens}\\) divide per i positivi <em>reali</em>; \\(\\text{Prec}\\) per i <em>predetti</em>.</li>\n          <li id=\"p3-3\"><strong>ROC e AUC</strong>: \\(TPR\\) vs \\(FPR\\) al variare della soglia (\\(\\mathrm{AUC}=1\\) ideale, \\(0{,}5\\) casuale).</li>\n          <li id=\"p3-4\"><strong>Regressione</strong>: \\(e_i=d_i-o_i\\); \\(S=\\text{RMS}\\) (stessa unità), \\(\\text{MAE}\\) robusto, \\(r\\) normalizza su \\(S_d^2\\).</li>\n        </ul>\n      </div>\n      <div id=\"s4\" class=\"box box-idea cue-hidden\" style=\"font-size:0.84rem;\">\n        <div class=\"box-label\">Esempio reale con numeri</div>\n        <p><strong>Screening oncologico su 100 pazienti (5 malati):</strong> predire \"tutti sani\" dà \\(TP=0, FN=5, TN=95\\) \\(\\implies\\) Accuratezza \\(=95\\%\\), ma Sensibilità \\(=0/5=0\\%\\)! Servono \\(TPR\\), Precisione e \\(\\mathrm{AUC}\\).</p>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "cues": [
+        {
+          "at": 1.08,
+          "action": "show",
+          "target": "#s1",
+          "anchor": "metriche per valutare classificazione binaria"
+        },
+        {
+          "at": 5.38,
+          "action": "show",
+          "target": "#s2",
+          "anchor": "Nella matrice di confusione a"
+        },
+        {
+          "at": 5.44,
+          "action": "highlight",
+          "target": "#svg-cm",
+          "anchor": "Nella matrice di confusione a",
+          "duration": 12.46
+        },
+        {
+          "at": 17.92,
+          "action": "highlight",
+          "target": "#f-acc",
+          "anchor": "L'accuratezza è T P più",
+          "duration": 3.32
+        },
+        {
+          "at": 21.26,
+          "action": "highlight",
+          "target": "#f-sens",
+          "anchor": "la sensibilità, detta anche True",
+          "duration": 5.84
+        },
+        {
+          "at": 27.12,
+          "action": "highlight",
+          "target": "#f-spec",
+          "anchor": "la specificità è T N diviso",
+          "duration": 6.9
+        },
+        {
+          "at": 34.04,
+          "action": "highlight",
+          "target": "#f-prec",
+          "anchor": "infine la precisione è T P",
+          "duration": 4.26
+        },
+        {
+          "at": 38.32,
+          "action": "highlight",
+          "target": "#svg-roc",
+          "anchor": "Variando la soglia otteniamo la curva",
+          "duration": 14.72
+        },
+        {
+          "at": 53,
+          "action": "show",
+          "target": "#s3",
+          "anchor": "Nella regressione il residuo è"
+        },
+        {
+          "at": 53.06,
+          "action": "highlight",
+          "target": "#p3-4",
+          "anchor": "Nella regressione il residuo è",
+          "duration": 5.24
+        },
+        {
+          "at": 58.32,
+          "action": "highlight",
+          "target": "#f-mse",
+          "anchor": "M S E è la media",
+          "duration": 3
+        },
+        {
+          "at": 61.34,
+          "action": "highlight",
+          "target": "#f-rms",
+          "anchor": "R M S, o S, è",
+          "duration": 2.84
+        },
+        {
+          "at": 64.2,
+          "action": "highlight",
+          "target": "#f-mae",
+          "anchor": "M A E media il valore",
+          "duration": 2.68
+        },
+        {
+          "at": 66.9,
+          "action": "highlight",
+          "target": "#f-corr",
+          "anchor": "La correlazione r è radice di",
+          "duration": 10.42
+        },
+        {
+          "at": 77.28,
+          "action": "show",
+          "target": "#s4",
+          "anchor": "Esempio clinico: su cento pazienti"
+        },
+        {
+          "at": 77.34,
+          "action": "highlight",
+          "target": "#s4",
+          "anchor": "Esempio clinico: su cento pazienti",
+          "duration": 12.76
+        }
+      ],
+      "audio_file": "audio/scene-08.wav",
+      "subtitle_file": "subtitles/scene-08.json",
+      "duration_sec": 90.25
+    }
+  ]
+}

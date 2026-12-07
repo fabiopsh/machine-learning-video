@@ -1,0 +1,1397 @@
+{
+  "duration": 92.19,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 6.901,
+      "text": "Chiudiamo l'episodio con K-NN, voto pesato, Bayes ottimale e maledizione della dimensionalità.",
+      "words": [
+        {
+          "text": "Chiudiamo",
+          "start": 0.02,
+          "end": 0.46
+        },
+        {
+          "text": "l'episodio",
+          "start": 0.52,
+          "end": 1.14
+        },
+        {
+          "text": "con",
+          "start": 1.2,
+          "end": 1.36
+        },
+        {
+          "text": "K-NN,",
+          "start": 1.44,
+          "end": 2.561
+        },
+        {
+          "text": "voto",
+          "start": 2.981,
+          "end": 3.201
+        },
+        {
+          "text": "pesato,",
+          "start": 3.241,
+          "end": 3.721
+        },
+        {
+          "text": "Bayes",
+          "start": 4.021,
+          "end": 4.421
+        },
+        {
+          "text": "ottimale",
+          "start": 4.541,
+          "end": 5.041
+        },
+        {
+          "text": "e",
+          "start": 5.181,
+          "end": 5.221
+        },
+        {
+          "text": "maledizione",
+          "start": 5.301,
+          "end": 5.901
+        },
+        {
+          "text": "della",
+          "start": 5.941,
+          "end": 6.121
+        },
+        {
+          "text": "dimensionalità.",
+          "start": 6.181,
+          "end": 6.901
+        }
+      ]
+    },
+    {
+      "start": 7.722,
+      "end": 13.143,
+      "text": "Dato un punto query x, K-NN calcola la distanza euclidea da ogni esempio x con",
+      "words": [
+        {
+          "text": "Dato",
+          "start": 7.722,
+          "end": 7.902
+        },
+        {
+          "text": "un",
+          "start": 7.942,
+          "end": 8.002
+        },
+        {
+          "text": "punto",
+          "start": 8.042,
+          "end": 8.302
+        },
+        {
+          "text": "query",
+          "start": 8.362,
+          "end": 8.622
+        },
+        {
+          "text": "x,",
+          "start": 8.902,
+          "end": 8.942
+        },
+        {
+          "text": "K-NN",
+          "start": 9.362,
+          "end": 10.082
+        },
+        {
+          "text": "calcola",
+          "start": 10.222,
+          "end": 10.602
+        },
+        {
+          "text": "la",
+          "start": 10.662,
+          "end": 10.722
+        },
+        {
+          "text": "distanza",
+          "start": 10.762,
+          "end": 11.142
+        },
+        {
+          "text": "euclidea",
+          "start": 11.182,
+          "end": 11.643
+        },
+        {
+          "text": "da",
+          "start": 11.783,
+          "end": 11.863
+        },
+        {
+          "text": "ogni",
+          "start": 11.923,
+          "end": 12.083
+        },
+        {
+          "text": "esempio",
+          "start": 12.123,
+          "end": 12.523
+        },
+        {
+          "text": "x",
+          "start": 12.803,
+          "end": 12.843
+        },
+        {
+          "text": "con",
+          "start": 12.983,
+          "end": 13.143
+        }
+      ]
+    },
+    {
+      "start": 13.203,
+      "end": 18.184,
+      "text": "p: radice della somma per t da uno a enne di x con t meno",
+      "words": [
+        {
+          "text": "p:",
+          "start": 13.203,
+          "end": 13.243
+        },
+        {
+          "text": "radice",
+          "start": 13.903,
+          "end": 14.303
+        },
+        {
+          "text": "della",
+          "start": 14.343,
+          "end": 14.503
+        },
+        {
+          "text": "somma",
+          "start": 14.583,
+          "end": 14.923
+        },
+        {
+          "text": "per",
+          "start": 15.023,
+          "end": 15.183
+        },
+        {
+          "text": "t",
+          "start": 15.323,
+          "end": 15.363
+        },
+        {
+          "text": "da",
+          "start": 15.643,
+          "end": 15.703
+        },
+        {
+          "text": "uno",
+          "start": 15.823,
+          "end": 15.983
+        },
+        {
+          "text": "a",
+          "start": 16.023,
+          "end": 16.063
+        },
+        {
+          "text": "enne",
+          "start": 16.123,
+          "end": 16.364
+        },
+        {
+          "text": "di",
+          "start": 16.624,
+          "end": 16.704
+        },
+        {
+          "text": "x",
+          "start": 17.084,
+          "end": 17.124
+        },
+        {
+          "text": "con",
+          "start": 17.244,
+          "end": 17.404
+        },
+        {
+          "text": "t",
+          "start": 17.484,
+          "end": 17.524
+        },
+        {
+          "text": "meno",
+          "start": 17.904,
+          "end": 18.184
+        }
+      ]
+    },
+    {
+      "start": 18.464,
+      "end": 23.085,
+      "text": "x con p virgola t al quadrato, dove t scorre le enne coordinate.",
+      "words": [
+        {
+          "text": "x",
+          "start": 18.464,
+          "end": 18.504
+        },
+        {
+          "text": "con",
+          "start": 18.604,
+          "end": 18.744
+        },
+        {
+          "text": "p",
+          "start": 18.804,
+          "end": 18.844
+        },
+        {
+          "text": "virgola",
+          "start": 19.124,
+          "end": 19.504
+        },
+        {
+          "text": "t",
+          "start": 19.624,
+          "end": 19.664
+        },
+        {
+          "text": "al",
+          "start": 20.024,
+          "end": 20.144
+        },
+        {
+          "text": "quadrato,",
+          "start": 20.184,
+          "end": 20.664
+        },
+        {
+          "text": "dove",
+          "start": 21.045,
+          "end": 21.205
+        },
+        {
+          "text": "t",
+          "start": 21.265,
+          "end": 21.305
+        },
+        {
+          "text": "scorre",
+          "start": 21.465,
+          "end": 21.805
+        },
+        {
+          "text": "le",
+          "start": 21.865,
+          "end": 21.945
+        },
+        {
+          "text": "enne",
+          "start": 22.125,
+          "end": 22.365
+        },
+        {
+          "text": "coordinate.",
+          "start": 22.465,
+          "end": 23.085
+        }
+      ]
+    },
+    {
+      "start": 23.785,
+      "end": 27.706,
+      "text": "Nell'intorno N con pedice k di x dei k vicini più prossimi,",
+      "words": [
+        {
+          "text": "Nell'intorno",
+          "start": 23.785,
+          "end": 24.285
+        },
+        {
+          "text": "N",
+          "start": 24.605,
+          "end": 24.645
+        },
+        {
+          "text": "con",
+          "start": 24.745,
+          "end": 24.885
+        },
+        {
+          "text": "pedice",
+          "start": 24.945,
+          "end": 25.285
+        },
+        {
+          "text": "k",
+          "start": 25.345,
+          "end": 25.385
+        },
+        {
+          "text": "di",
+          "start": 25.706,
+          "end": 25.766
+        },
+        {
+          "text": "x",
+          "start": 25.946,
+          "end": 25.986
+        },
+        {
+          "text": "dei",
+          "start": 26.326,
+          "end": 26.446
+        },
+        {
+          "text": "k",
+          "start": 26.486,
+          "end": 26.526
+        },
+        {
+          "text": "vicini",
+          "start": 26.766,
+          "end": 27.066
+        },
+        {
+          "text": "più",
+          "start": 27.106,
+          "end": 27.206
+        },
+        {
+          "text": "prossimi,",
+          "start": 27.266,
+          "end": 27.706
+        }
+      ]
+    },
+    {
+      "start": 28.026,
+      "end": 31.847,
+      "text": "la regressione fa la media uno su k dei target d con i;",
+      "words": [
+        {
+          "text": "la",
+          "start": 28.026,
+          "end": 28.086
+        },
+        {
+          "text": "regressione",
+          "start": 28.146,
+          "end": 28.726
+        },
+        {
+          "text": "fa",
+          "start": 28.766,
+          "end": 28.846
+        },
+        {
+          "text": "la",
+          "start": 28.906,
+          "end": 28.946
+        },
+        {
+          "text": "media",
+          "start": 28.986,
+          "end": 29.246
+        },
+        {
+          "text": "uno",
+          "start": 29.446,
+          "end": 29.646
+        },
+        {
+          "text": "su",
+          "start": 29.726,
+          "end": 29.806
+        },
+        {
+          "text": "k",
+          "start": 29.906,
+          "end": 29.946
+        },
+        {
+          "text": "dei",
+          "start": 30.447,
+          "end": 30.587
+        },
+        {
+          "text": "target",
+          "start": 30.627,
+          "end": 31.067
+        },
+        {
+          "text": "d",
+          "start": 31.287,
+          "end": 31.327
+        },
+        {
+          "text": "con",
+          "start": 31.567,
+          "end": 31.747
+        },
+        {
+          "text": "i;",
+          "start": 31.807,
+          "end": 31.847
+        }
+      ]
+    },
+    {
+      "start": 32.467,
+      "end": 37.088,
+      "text": "la classificazione multiclasse sceglie con arg max su v la classe più votata,",
+      "words": [
+        {
+          "text": "la",
+          "start": 32.467,
+          "end": 32.527
+        },
+        {
+          "text": "classificazione",
+          "start": 32.567,
+          "end": 33.247
+        },
+        {
+          "text": "multiclasse",
+          "start": 33.287,
+          "end": 33.827
+        },
+        {
+          "text": "sceglie",
+          "start": 33.907,
+          "end": 34.207
+        },
+        {
+          "text": "con",
+          "start": 34.287,
+          "end": 34.447
+        },
+        {
+          "text": "arg",
+          "start": 34.667,
+          "end": 34.888
+        },
+        {
+          "text": "max",
+          "start": 35.008,
+          "end": 35.228
+        },
+        {
+          "text": "su",
+          "start": 35.508,
+          "end": 35.588
+        },
+        {
+          "text": "v",
+          "start": 35.708,
+          "end": 35.748
+        },
+        {
+          "text": "la",
+          "start": 36.028,
+          "end": 36.108
+        },
+        {
+          "text": "classe",
+          "start": 36.148,
+          "end": 36.468
+        },
+        {
+          "text": "più",
+          "start": 36.548,
+          "end": 36.628
+        },
+        {
+          "text": "votata,",
+          "start": 36.708,
+          "end": 37.088
+        }
+      ]
+    },
+    {
+      "start": 37.128,
+      "end": 42.309,
+      "text": "usando l'indicatrice uno con pedice v virgola d con i che vale uno solo se",
+      "words": [
+        {
+          "text": "usando",
+          "start": 37.128,
+          "end": 37.408
+        },
+        {
+          "text": "l'indicatrice",
+          "start": 37.448,
+          "end": 38.128
+        },
+        {
+          "text": "uno",
+          "start": 38.588,
+          "end": 38.808
+        },
+        {
+          "text": "con",
+          "start": 38.868,
+          "end": 39.008
+        },
+        {
+          "text": "pedice",
+          "start": 39.068,
+          "end": 39.489
+        },
+        {
+          "text": "v",
+          "start": 39.669,
+          "end": 39.709
+        },
+        {
+          "text": "virgola",
+          "start": 39.949,
+          "end": 40.309
+        },
+        {
+          "text": "d",
+          "start": 40.409,
+          "end": 40.449
+        },
+        {
+          "text": "con",
+          "start": 40.629,
+          "end": 40.809
+        },
+        {
+          "text": "i",
+          "start": 40.849,
+          "end": 40.889
+        },
+        {
+          "text": "che",
+          "start": 41.049,
+          "end": 41.129
+        },
+        {
+          "text": "vale",
+          "start": 41.189,
+          "end": 41.389
+        },
+        {
+          "text": "uno",
+          "start": 41.589,
+          "end": 41.789
+        },
+        {
+          "text": "solo",
+          "start": 41.909,
+          "end": 42.129
+        },
+        {
+          "text": "se",
+          "start": 42.209,
+          "end": 42.309
+        }
+      ]
+    },
+    {
+      "start": 42.449,
+      "end": 43.889,
+      "text": "d con i coincide con v.",
+      "words": [
+        {
+          "text": "d",
+          "start": 42.449,
+          "end": 42.489
+        },
+        {
+          "text": "con",
+          "start": 42.669,
+          "end": 42.829
+        },
+        {
+          "text": "i",
+          "start": 42.869,
+          "end": 42.909
+        },
+        {
+          "text": "coincide",
+          "start": 43.049,
+          "end": 43.569
+        },
+        {
+          "text": "con",
+          "start": 43.649,
+          "end": 43.789
+        },
+        {
+          "text": "v.",
+          "start": 43.849,
+          "end": 43.889
+        }
+      ]
+    },
+    {
+      "start": 44.75,
+      "end": 47.51,
+      "text": "Nel voto pesato dividiamo ogni voto per la distanza al quadrato:",
+      "words": [
+        {
+          "text": "Nel",
+          "start": 44.75,
+          "end": 44.89
+        },
+        {
+          "text": "voto",
+          "start": 44.91,
+          "end": 45.09
+        },
+        {
+          "text": "pesato",
+          "start": 45.13,
+          "end": 45.51
+        },
+        {
+          "text": "dividiamo",
+          "start": 45.55,
+          "end": 45.93
+        },
+        {
+          "text": "ogni",
+          "start": 45.97,
+          "end": 46.11
+        },
+        {
+          "text": "voto",
+          "start": 46.15,
+          "end": 46.35
+        },
+        {
+          "text": "per",
+          "start": 46.39,
+          "end": 46.51
+        },
+        {
+          "text": "la",
+          "start": 46.53,
+          "end": 46.59
+        },
+        {
+          "text": "distanza",
+          "start": 46.63,
+          "end": 46.95
+        },
+        {
+          "text": "al",
+          "start": 46.99,
+          "end": 47.05
+        },
+        {
+          "text": "quadrato:",
+          "start": 47.07,
+          "end": 47.51
+        }
+      ]
+    },
+    {
+      "start": 48.01,
+      "end": 51.691,
+      "text": "sul grafico a sinistra, con tre rossi a distanza quattro e due blu a distanza",
+      "words": [
+        {
+          "text": "sul",
+          "start": 48.01,
+          "end": 48.13
+        },
+        {
+          "text": "grafico",
+          "start": 48.15,
+          "end": 48.47
+        },
+        {
+          "text": "a",
+          "start": 48.51,
+          "end": 48.55
+        },
+        {
+          "text": "sinistra,",
+          "start": 48.551,
+          "end": 48.951
+        },
+        {
+          "text": "con",
+          "start": 49.011,
+          "end": 49.131
+        },
+        {
+          "text": "tre",
+          "start": 49.171,
+          "end": 49.311
+        },
+        {
+          "text": "rossi",
+          "start": 49.351,
+          "end": 49.631
+        },
+        {
+          "text": "a",
+          "start": 49.671,
+          "end": 49.711
+        },
+        {
+          "text": "distanza",
+          "start": 49.731,
+          "end": 50.091
+        },
+        {
+          "text": "quattro",
+          "start": 50.151,
+          "end": 50.551
+        },
+        {
+          "text": "e",
+          "start": 50.611,
+          "end": 50.651
+        },
+        {
+          "text": "due",
+          "start": 50.731,
+          "end": 50.911
+        },
+        {
+          "text": "blu",
+          "start": 50.971,
+          "end": 51.091
+        },
+        {
+          "text": "a",
+          "start": 51.211,
+          "end": 51.251
+        },
+        {
+          "text": "distanza",
+          "start": 51.291,
+          "end": 51.691
+        }
+      ]
+    },
+    {
+      "start": 51.791,
+      "end": 56.232,
+      "text": "uno, la maggioranza dice rosso, ma uno su d al quadrato fa vincere il blu",
+      "words": [
+        {
+          "text": "uno,",
+          "start": 51.791,
+          "end": 51.931
+        },
+        {
+          "text": "la",
+          "start": 52.311,
+          "end": 52.371
+        },
+        {
+          "text": "maggioranza",
+          "start": 52.411,
+          "end": 52.931
+        },
+        {
+          "text": "dice",
+          "start": 52.971,
+          "end": 53.192
+        },
+        {
+          "text": "rosso,",
+          "start": 53.232,
+          "end": 53.512
+        },
+        {
+          "text": "ma",
+          "start": 53.572,
+          "end": 53.652
+        },
+        {
+          "text": "uno",
+          "start": 53.932,
+          "end": 54.172
+        },
+        {
+          "text": "su",
+          "start": 54.272,
+          "end": 54.352
+        },
+        {
+          "text": "d",
+          "start": 54.452,
+          "end": 54.492
+        },
+        {
+          "text": "al",
+          "start": 54.592,
+          "end": 54.672
+        },
+        {
+          "text": "quadrato",
+          "start": 54.712,
+          "end": 55.152
+        },
+        {
+          "text": "fa",
+          "start": 55.472,
+          "end": 55.552
+        },
+        {
+          "text": "vincere",
+          "start": 55.612,
+          "end": 55.952
+        },
+        {
+          "text": "il",
+          "start": 55.992,
+          "end": 56.072
+        },
+        {
+          "text": "blu",
+          "start": 56.092,
+          "end": 56.232
+        }
+      ]
+    },
+    {
+      "start": 56.372,
+      "end": 58.693,
+      "text": "per due contro zero virgola diciannove!",
+      "words": [
+        {
+          "text": "per",
+          "start": 56.372,
+          "end": 56.532
+        },
+        {
+          "text": "due",
+          "start": 56.652,
+          "end": 56.892
+        },
+        {
+          "text": "contro",
+          "start": 57.012,
+          "end": 57.412
+        },
+        {
+          "text": "zero",
+          "start": 57.592,
+          "end": 57.793
+        },
+        {
+          "text": "virgola",
+          "start": 57.833,
+          "end": 58.133
+        },
+        {
+          "text": "diciannove!",
+          "start": 58.173,
+          "end": 58.693
+        }
+      ]
+    },
+    {
+      "start": 59.613,
+      "end": 62.694,
+      "text": "Il limite teorico ottimo resta il classificatore di Bayes:",
+      "words": [
+        {
+          "text": "Il",
+          "start": 59.613,
+          "end": 59.693
+        },
+        {
+          "text": "limite",
+          "start": 59.733,
+          "end": 60.013
+        },
+        {
+          "text": "teorico",
+          "start": 60.073,
+          "end": 60.493
+        },
+        {
+          "text": "ottimo",
+          "start": 60.593,
+          "end": 60.933
+        },
+        {
+          "text": "resta",
+          "start": 61.113,
+          "end": 61.393
+        },
+        {
+          "text": "il",
+          "start": 61.393,
+          "end": 61.433
+        },
+        {
+          "text": "classificatore",
+          "start": 61.453,
+          "end": 62.113
+        },
+        {
+          "text": "di",
+          "start": 62.153,
+          "end": 62.213
+        },
+        {
+          "text": "Bayes:",
+          "start": 62.273,
+          "end": 62.694
+        }
+      ]
+    },
+    {
+      "start": 63.194,
+      "end": 66.09400000000001,
+      "text": "arg max su v di P di v dato x.",
+      "words": [
+        {
+          "text": "arg",
+          "start": 63.194,
+          "end": 63.394
+        },
+        {
+          "text": "max",
+          "start": 63.494,
+          "end": 63.694
+        },
+        {
+          "text": "su",
+          "start": 63.934,
+          "end": 64.014
+        },
+        {
+          "text": "v",
+          "start": 64.134,
+          "end": 64.174
+        },
+        {
+          "text": "di",
+          "start": 64.494,
+          "end": 64.594
+        },
+        {
+          "text": "P",
+          "start": 64.714,
+          "end": 64.754
+        },
+        {
+          "text": "di",
+          "start": 65.034,
+          "end": 65.114
+        },
+        {
+          "text": "v",
+          "start": 65.214,
+          "end": 65.254
+        },
+        {
+          "text": "dato",
+          "start": 65.514,
+          "end": 65.774
+        },
+        {
+          "text": "x.",
+          "start": 66.054,
+          "end": 66.09400000000001
+        }
+      ]
+    },
+    {
+      "start": 66.934,
+      "end": 70.61500000000001,
+      "text": "Attenzione alle alte dimensioni: per catturare una frazione r,",
+      "words": [
+        {
+          "text": "Attenzione",
+          "start": 66.934,
+          "end": 67.575
+        },
+        {
+          "text": "alle",
+          "start": 67.755,
+          "end": 67.915
+        },
+        {
+          "text": "alte",
+          "start": 67.975,
+          "end": 68.155
+        },
+        {
+          "text": "dimensioni:",
+          "start": 68.195,
+          "end": 68.715
+        },
+        {
+          "text": "per",
+          "start": 69.195,
+          "end": 69.295
+        },
+        {
+          "text": "catturare",
+          "start": 69.335,
+          "end": 69.715
+        },
+        {
+          "text": "una",
+          "start": 69.755,
+          "end": 69.855
+        },
+        {
+          "text": "frazione",
+          "start": 69.875,
+          "end": 70.275
+        },
+        {
+          "text": "r,",
+          "start": 70.575,
+          "end": 70.61500000000001
+        }
+      ]
+    },
+    {
+      "start": 70.855,
+      "end": 76.37700000000001,
+      "text": "il dieci percento del volume in enne dimensioni, il lato dell'ipercubo vale r elevato a",
+      "words": [
+        {
+          "text": "il",
+          "start": 70.855,
+          "end": 70.935
+        },
+        {
+          "text": "dieci",
+          "start": 70.955,
+          "end": 71.155
+        },
+        {
+          "text": "percento",
+          "start": 71.195,
+          "end": 71.736
+        },
+        {
+          "text": "del",
+          "start": 71.816,
+          "end": 71.936
+        },
+        {
+          "text": "volume",
+          "start": 71.976,
+          "end": 72.256
+        },
+        {
+          "text": "in",
+          "start": 72.416,
+          "end": 72.496
+        },
+        {
+          "text": "enne",
+          "start": 72.716,
+          "end": 72.976
+        },
+        {
+          "text": "dimensioni,",
+          "start": 73.036,
+          "end": 73.656
+        },
+        {
+          "text": "il",
+          "start": 74.056,
+          "end": 74.116
+        },
+        {
+          "text": "lato",
+          "start": 74.156,
+          "end": 74.356
+        },
+        {
+          "text": "dell'ipercubo",
+          "start": 74.396,
+          "end": 75.036
+        },
+        {
+          "text": "vale",
+          "start": 75.096,
+          "end": 75.316
+        },
+        {
+          "text": "r",
+          "start": 75.676,
+          "end": 75.71600000000001
+        },
+        {
+          "text": "elevato",
+          "start": 75.796,
+          "end": 76.257
+        },
+        {
+          "text": "a",
+          "start": 76.337,
+          "end": 76.37700000000001
+        }
+      ]
+    },
+    {
+      "start": 76.577,
+      "end": 77.457,
+      "text": "uno su enne.",
+      "words": [
+        {
+          "text": "uno",
+          "start": 76.577,
+          "end": 76.817
+        },
+        {
+          "text": "su",
+          "start": 76.997,
+          "end": 77.097
+        },
+        {
+          "text": "enne.",
+          "start": 77.217,
+          "end": 77.457
+        }
+      ]
+    },
+    {
+      "start": 78.097,
+      "end": 82.638,
+      "text": "In dieci dimensioni zero virgola uno alla un decimo fa circa zero virgola ottanta,",
+      "words": [
+        {
+          "text": "In",
+          "start": 78.097,
+          "end": 78.157
+        },
+        {
+          "text": "dieci",
+          "start": 78.177,
+          "end": 78.397
+        },
+        {
+          "text": "dimensioni",
+          "start": 78.457,
+          "end": 79.057
+        },
+        {
+          "text": "zero",
+          "start": 79.257,
+          "end": 79.477
+        },
+        {
+          "text": "virgola",
+          "start": 79.517,
+          "end": 79.857
+        },
+        {
+          "text": "uno",
+          "start": 79.957,
+          "end": 80.117
+        },
+        {
+          "text": "alla",
+          "start": 80.237,
+          "end": 80.437
+        },
+        {
+          "text": "un",
+          "start": 80.597,
+          "end": 80.677
+        },
+        {
+          "text": "decimo",
+          "start": 80.737,
+          "end": 81.138
+        },
+        {
+          "text": "fa",
+          "start": 81.198,
+          "end": 81.278
+        },
+        {
+          "text": "circa",
+          "start": 81.338,
+          "end": 81.598
+        },
+        {
+          "text": "zero",
+          "start": 81.698,
+          "end": 81.858
+        },
+        {
+          "text": "virgola",
+          "start": 81.898,
+          "end": 82.158
+        },
+        {
+          "text": "ottanta,",
+          "start": 82.218,
+          "end": 82.638
+        }
+      ]
+    },
+    {
+      "start": 82.698,
+      "end": 86.819,
+      "text": "cioè l'ottanta percento di ogni asse: per avere la densità di cento punti su una",
+      "words": [
+        {
+          "text": "cioè",
+          "start": 82.698,
+          "end": 82.838
+        },
+        {
+          "text": "l'ottanta",
+          "start": 82.918,
+          "end": 83.318
+        },
+        {
+          "text": "percento",
+          "start": 83.378,
+          "end": 83.778
+        },
+        {
+          "text": "di",
+          "start": 83.818,
+          "end": 83.878
+        },
+        {
+          "text": "ogni",
+          "start": 83.938,
+          "end": 84.098
+        },
+        {
+          "text": "asse:",
+          "start": 84.198,
+          "end": 84.438
+        },
+        {
+          "text": "per",
+          "start": 84.938,
+          "end": 85.038
+        },
+        {
+          "text": "avere",
+          "start": 85.078,
+          "end": 85.278
+        },
+        {
+          "text": "la",
+          "start": 85.338,
+          "end": 85.398
+        },
+        {
+          "text": "densità",
+          "start": 85.439,
+          "end": 85.779
+        },
+        {
+          "text": "di",
+          "start": 85.859,
+          "end": 85.919
+        },
+        {
+          "text": "cento",
+          "start": 85.979,
+          "end": 86.239
+        },
+        {
+          "text": "punti",
+          "start": 86.279,
+          "end": 86.579
+        },
+        {
+          "text": "su",
+          "start": 86.619,
+          "end": 86.679
+        },
+        {
+          "text": "una",
+          "start": 86.719,
+          "end": 86.819
+        }
+      ]
+    },
+    {
+      "start": 86.859,
+      "end": 91.94,
+      "text": "retta, in dieci dimensioni servirebbero cento alla decima, cioè dieci alla ventesima esempi!",
+      "words": [
+        {
+          "text": "retta,",
+          "start": 86.859,
+          "end": 87.179
+        },
+        {
+          "text": "in",
+          "start": 87.499,
+          "end": 87.599
+        },
+        {
+          "text": "dieci",
+          "start": 87.659,
+          "end": 87.959
+        },
+        {
+          "text": "dimensioni",
+          "start": 87.999,
+          "end": 88.499
+        },
+        {
+          "text": "servirebbero",
+          "start": 88.539,
+          "end": 89.059
+        },
+        {
+          "text": "cento",
+          "start": 89.139,
+          "end": 89.379
+        },
+        {
+          "text": "alla",
+          "start": 89.419,
+          "end": 89.539
+        },
+        {
+          "text": "decima,",
+          "start": 89.599,
+          "end": 89.959
+        },
+        {
+          "text": "cioè",
+          "start": 90.18,
+          "end": 90.32
+        },
+        {
+          "text": "dieci",
+          "start": 90.4,
+          "end": 90.64
+        },
+        {
+          "text": "alla",
+          "start": 90.66,
+          "end": 90.78
+        },
+        {
+          "text": "ventesima",
+          "start": 90.84,
+          "end": 91.38
+        },
+        {
+          "text": "esempi!",
+          "start": 91.52,
+          "end": 91.94
+        }
+      ]
+    }
+  ]
+}

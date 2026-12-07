@@ -1,0 +1,1413 @@
+{
+  "duration": 85.32,
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 4.901,
+      "text": "Quando i dati scarseggiano, l'hold-out spreca esempi e dipende dalla fortuna dello split:",
+      "words": [
+        {
+          "text": "Quando",
+          "start": 0.08,
+          "end": 0.32
+        },
+        {
+          "text": "i",
+          "start": 0.36,
+          "end": 0.4
+        },
+        {
+          "text": "dati",
+          "start": 0.42,
+          "end": 0.62
+        },
+        {
+          "text": "scarseggiano,",
+          "start": 0.7,
+          "end": 1.44
+        },
+        {
+          "text": "l'hold-out",
+          "start": 1.68,
+          "end": 2.22
+        },
+        {
+          "text": "spreca",
+          "start": 2.36,
+          "end": 2.74
+        },
+        {
+          "text": "esempi",
+          "start": 2.78,
+          "end": 3.2
+        },
+        {
+          "text": "e",
+          "start": 3.24,
+          "end": 3.2800000000000002
+        },
+        {
+          "text": "dipende",
+          "start": 3.34,
+          "end": 3.68
+        },
+        {
+          "text": "dalla",
+          "start": 3.74,
+          "end": 3.92
+        },
+        {
+          "text": "fortuna",
+          "start": 3.96,
+          "end": 4.301
+        },
+        {
+          "text": "dello",
+          "start": 4.341,
+          "end": 4.521
+        },
+        {
+          "text": "split:",
+          "start": 4.561,
+          "end": 4.901
+        }
+      ]
+    },
+    {
+      "start": 5.541,
+      "end": 7.481,
+      "text": "usiamo la K-fold Cross-Validation.",
+      "words": [
+        {
+          "text": "usiamo",
+          "start": 5.541,
+          "end": 5.821
+        },
+        {
+          "text": "la",
+          "start": 5.881,
+          "end": 5.941
+        },
+        {
+          "text": "K-fold",
+          "start": 6.041,
+          "end": 6.501
+        },
+        {
+          "text": "Cross-Validation.",
+          "start": 6.561,
+          "end": 7.481
+        }
+      ]
+    },
+    {
+      "start": 8.181,
+      "end": 12.701,
+      "text": "Dividiamo D con l in K fold disgiunti da D con uno a D con",
+      "words": [
+        {
+          "text": "Dividiamo",
+          "start": 8.181,
+          "end": 8.641
+        },
+        {
+          "text": "D",
+          "start": 8.761,
+          "end": 8.801
+        },
+        {
+          "text": "con",
+          "start": 8.961,
+          "end": 9.141
+        },
+        {
+          "text": "l",
+          "start": 9.341,
+          "end": 9.381
+        },
+        {
+          "text": "in",
+          "start": 9.621,
+          "end": 9.721
+        },
+        {
+          "text": "K",
+          "start": 9.821,
+          "end": 9.861
+        },
+        {
+          "text": "fold",
+          "start": 10.181,
+          "end": 10.441
+        },
+        {
+          "text": "disgiunti",
+          "start": 10.561,
+          "end": 11.181
+        },
+        {
+          "text": "da",
+          "start": 11.461,
+          "end": 11.521
+        },
+        {
+          "text": "D",
+          "start": 11.601,
+          "end": 11.641
+        },
+        {
+          "text": "con",
+          "start": 11.721,
+          "end": 11.861
+        },
+        {
+          "text": "uno",
+          "start": 11.941,
+          "end": 12.101
+        },
+        {
+          "text": "a",
+          "start": 12.281,
+          "end": 12.321
+        },
+        {
+          "text": "D",
+          "start": 12.401,
+          "end": 12.441
+        },
+        {
+          "text": "con",
+          "start": 12.561,
+          "end": 12.701
+        }
+      ]
+    },
+    {
+      "start": 12.762,
+      "end": 12.802,
+      "text": "K.",
+      "words": [
+        {
+          "text": "K.",
+          "start": 12.762,
+          "end": 12.802
+        }
+      ]
+    },
+    {
+      "start": 13.682,
+      "end": 17.922,
+      "text": "Per ciascun k definiamo D barrato con k uguale a D con l meno D",
+      "words": [
+        {
+          "text": "Per",
+          "start": 13.682,
+          "end": 13.782
+        },
+        {
+          "text": "ciascun",
+          "start": 13.822,
+          "end": 14.142
+        },
+        {
+          "text": "k",
+          "start": 14.202,
+          "end": 14.242
+        },
+        {
+          "text": "definiamo",
+          "start": 14.522,
+          "end": 14.982
+        },
+        {
+          "text": "D",
+          "start": 15.082,
+          "end": 15.122
+        },
+        {
+          "text": "barrato",
+          "start": 15.262,
+          "end": 15.602
+        },
+        {
+          "text": "con",
+          "start": 15.662,
+          "end": 15.802
+        },
+        {
+          "text": "k",
+          "start": 15.862,
+          "end": 15.902
+        },
+        {
+          "text": "uguale",
+          "start": 16.342,
+          "end": 16.682
+        },
+        {
+          "text": "a",
+          "start": 16.722,
+          "end": 16.762
+        },
+        {
+          "text": "D",
+          "start": 16.862,
+          "end": 16.902
+        },
+        {
+          "text": "con",
+          "start": 17.042,
+          "end": 17.202
+        },
+        {
+          "text": "l",
+          "start": 17.342,
+          "end": 17.382
+        },
+        {
+          "text": "meno",
+          "start": 17.662,
+          "end": 17.842
+        },
+        {
+          "text": "D",
+          "start": 17.882,
+          "end": 17.922
+        }
+      ]
+    },
+    {
+      "start": 18.022,
+      "end": 21.403,
+      "text": "con k: la barra sopra la D indica il complementare,",
+      "words": [
+        {
+          "text": "con",
+          "start": 18.022,
+          "end": 18.162
+        },
+        {
+          "text": "k:",
+          "start": 18.222,
+          "end": 18.262
+        },
+        {
+          "text": "la",
+          "start": 19.122,
+          "end": 19.202
+        },
+        {
+          "text": "barra",
+          "start": 19.242,
+          "end": 19.422
+        },
+        {
+          "text": "sopra",
+          "start": 19.482,
+          "end": 19.682
+        },
+        {
+          "text": "la",
+          "start": 19.722,
+          "end": 19.802
+        },
+        {
+          "text": "D",
+          "start": 19.862,
+          "end": 19.902
+        },
+        {
+          "text": "indica",
+          "start": 20.162,
+          "end": 20.462
+        },
+        {
+          "text": "il",
+          "start": 20.502,
+          "end": 20.562
+        },
+        {
+          "text": "complementare,",
+          "start": 20.602,
+          "end": 21.403
+        }
+      ]
+    },
+    {
+      "start": 21.583,
+      "end": 23.883,
+      "text": "cioè tutti gli esempi tranne il k-esimo fold.",
+      "words": [
+        {
+          "text": "cioè",
+          "start": 21.583,
+          "end": 21.723
+        },
+        {
+          "text": "tutti",
+          "start": 21.863,
+          "end": 22.123
+        },
+        {
+          "text": "gli",
+          "start": 22.143,
+          "end": 22.243
+        },
+        {
+          "text": "esempi",
+          "start": 22.263,
+          "end": 22.603
+        },
+        {
+          "text": "tranne",
+          "start": 22.663,
+          "end": 22.903
+        },
+        {
+          "text": "il",
+          "start": 22.943,
+          "end": 23.003
+        },
+        {
+          "text": "k-esimo",
+          "start": 23.043,
+          "end": 23.543
+        },
+        {
+          "text": "fold.",
+          "start": 23.603,
+          "end": 23.883
+        }
+      ]
+    },
+    {
+      "start": 24.803,
+      "end": 29.864,
+      "text": "A ogni iterazione addestriamo da zero l'ipotesi ottima h asterisco di theta con m su",
+      "words": [
+        {
+          "text": "A",
+          "start": 24.803,
+          "end": 24.843
+        },
+        {
+          "text": "ogni",
+          "start": 24.903,
+          "end": 25.043
+        },
+        {
+          "text": "iterazione",
+          "start": 25.063,
+          "end": 25.523
+        },
+        {
+          "text": "addestriamo",
+          "start": 25.563,
+          "end": 26.043
+        },
+        {
+          "text": "da",
+          "start": 26.143,
+          "end": 26.223
+        },
+        {
+          "text": "zero",
+          "start": 26.383,
+          "end": 26.683
+        },
+        {
+          "text": "l'ipotesi",
+          "start": 26.883,
+          "end": 27.383
+        },
+        {
+          "text": "ottima",
+          "start": 27.483,
+          "end": 27.843
+        },
+        {
+          "text": "h",
+          "start": 28.163,
+          "end": 28.203
+        },
+        {
+          "text": "asterisco",
+          "start": 28.223,
+          "end": 28.763
+        },
+        {
+          "text": "di",
+          "start": 28.803,
+          "end": 28.883
+        },
+        {
+          "text": "theta",
+          "start": 28.903,
+          "end": 29.103
+        },
+        {
+          "text": "con",
+          "start": 29.143,
+          "end": 29.263
+        },
+        {
+          "text": "m",
+          "start": 29.463,
+          "end": 29.503
+        },
+        {
+          "text": "su",
+          "start": 29.783,
+          "end": 29.864
+        }
+      ]
+    },
+    {
+      "start": 29.984,
+      "end": 30.724,
+      "text": "D barrato con k,",
+      "words": [
+        {
+          "text": "D",
+          "start": 29.984,
+          "end": 30.024
+        },
+        {
+          "text": "barrato",
+          "start": 30.144,
+          "end": 30.464
+        },
+        {
+          "text": "con",
+          "start": 30.504,
+          "end": 30.644
+        },
+        {
+          "text": "k,",
+          "start": 30.684,
+          "end": 30.724
+        }
+      ]
+    },
+    {
+      "start": 31.524,
+      "end": 34.724,
+      "text": "e valutiamo il rischio empirico sul fold escluso D con k:",
+      "words": [
+        {
+          "text": "e",
+          "start": 31.524,
+          "end": 31.564
+        },
+        {
+          "text": "valutiamo",
+          "start": 31.624,
+          "end": 32.044
+        },
+        {
+          "text": "il",
+          "start": 32.084,
+          "end": 32.144
+        },
+        {
+          "text": "rischio",
+          "start": 32.204,
+          "end": 32.504
+        },
+        {
+          "text": "empirico",
+          "start": 32.564,
+          "end": 33.064
+        },
+        {
+          "text": "sul",
+          "start": 33.144,
+          "end": 33.284
+        },
+        {
+          "text": "fold",
+          "start": 33.364,
+          "end": 33.604
+        },
+        {
+          "text": "escluso",
+          "start": 33.664,
+          "end": 34.124
+        },
+        {
+          "text": "D",
+          "start": 34.304,
+          "end": 34.344
+        },
+        {
+          "text": "con",
+          "start": 34.464,
+          "end": 34.624
+        },
+        {
+          "text": "k:",
+          "start": 34.684,
+          "end": 34.724
+        }
+      ]
+    },
+    {
+      "start": 35.644,
+      "end": 39.625,
+      "text": "uno diviso la cardinalità di D con k per la sommatoria della loss su tutti",
+      "words": [
+        {
+          "text": "uno",
+          "start": 35.644,
+          "end": 35.804
+        },
+        {
+          "text": "diviso",
+          "start": 35.844,
+          "end": 36.124
+        },
+        {
+          "text": "la",
+          "start": 36.184,
+          "end": 36.244
+        },
+        {
+          "text": "cardinalità",
+          "start": 36.284,
+          "end": 36.844
+        },
+        {
+          "text": "di",
+          "start": 36.904,
+          "end": 36.984
+        },
+        {
+          "text": "D",
+          "start": 37.024,
+          "end": 37.064
+        },
+        {
+          "text": "con",
+          "start": 37.164,
+          "end": 37.304
+        },
+        {
+          "text": "k",
+          "start": 37.364,
+          "end": 37.404
+        },
+        {
+          "text": "per",
+          "start": 37.684,
+          "end": 37.824
+        },
+        {
+          "text": "la",
+          "start": 37.844,
+          "end": 37.904
+        },
+        {
+          "text": "sommatoria",
+          "start": 37.964,
+          "end": 38.505
+        },
+        {
+          "text": "della",
+          "start": 38.545,
+          "end": 38.725
+        },
+        {
+          "text": "loss",
+          "start": 38.765,
+          "end": 39.045
+        },
+        {
+          "text": "su",
+          "start": 39.205,
+          "end": 39.285
+        },
+        {
+          "text": "tutti",
+          "start": 39.385,
+          "end": 39.625
+        }
+      ]
+    },
+    {
+      "start": 39.665,
+      "end": 41.005,
+      "text": "gli z con i in D con k.",
+      "words": [
+        {
+          "text": "gli",
+          "start": 39.665,
+          "end": 39.805
+        },
+        {
+          "text": "z",
+          "start": 39.865,
+          "end": 39.905
+        },
+        {
+          "text": "con",
+          "start": 40.105,
+          "end": 40.245
+        },
+        {
+          "text": "i",
+          "start": 40.285,
+          "end": 40.325
+        },
+        {
+          "text": "in",
+          "start": 40.485,
+          "end": 40.585
+        },
+        {
+          "text": "D",
+          "start": 40.625,
+          "end": 40.665
+        },
+        {
+          "text": "con",
+          "start": 40.785,
+          "end": 40.925
+        },
+        {
+          "text": "k.",
+          "start": 40.965,
+          "end": 41.005
+        }
+      ]
+    },
+    {
+      "start": 41.905,
+      "end": 46.305,
+      "text": "Aggreghiamo i K fold con la media uno diviso K per la sommatoria con k",
+      "words": [
+        {
+          "text": "Aggreghiamo",
+          "start": 41.905,
+          "end": 42.405
+        },
+        {
+          "text": "i",
+          "start": 42.465,
+          "end": 42.505
+        },
+        {
+          "text": "K",
+          "start": 42.525,
+          "end": 42.565
+        },
+        {
+          "text": "fold",
+          "start": 42.825,
+          "end": 43.085
+        },
+        {
+          "text": "con",
+          "start": 43.245,
+          "end": 43.385
+        },
+        {
+          "text": "la",
+          "start": 43.425,
+          "end": 43.485
+        },
+        {
+          "text": "media",
+          "start": 43.545,
+          "end": 43.825
+        },
+        {
+          "text": "uno",
+          "start": 44.285,
+          "end": 44.425
+        },
+        {
+          "text": "diviso",
+          "start": 44.465,
+          "end": 44.745
+        },
+        {
+          "text": "K",
+          "start": 44.805,
+          "end": 44.845
+        },
+        {
+          "text": "per",
+          "start": 45.245,
+          "end": 45.365
+        },
+        {
+          "text": "la",
+          "start": 45.405,
+          "end": 45.465
+        },
+        {
+          "text": "sommatoria",
+          "start": 45.525,
+          "end": 46.005
+        },
+        {
+          "text": "con",
+          "start": 46.065,
+          "end": 46.205
+        },
+        {
+          "text": "k",
+          "start": 46.265,
+          "end": 46.305
+        }
+      ]
+    },
+    {
+      "start": 46.545,
+      "end": 47.206,
+      "text": "da uno a K",
+      "words": [
+        {
+          "text": "da",
+          "start": 46.545,
+          "end": 46.605
+        },
+        {
+          "text": "uno",
+          "start": 46.705,
+          "end": 46.865
+        },
+        {
+          "text": "a",
+          "start": 47.026,
+          "end": 47.066
+        },
+        {
+          "text": "K",
+          "start": 47.166,
+          "end": 47.206
+        }
+      ]
+    },
+    {
+      "start": 47.906,
+      "end": 51.466,
+      "text": "dei rischi stimati, ottenendo media e deviazione standard.",
+      "words": [
+        {
+          "text": "dei",
+          "start": 47.906,
+          "end": 48.066
+        },
+        {
+          "text": "rischi",
+          "start": 48.126,
+          "end": 48.386
+        },
+        {
+          "text": "stimati,",
+          "start": 48.446,
+          "end": 48.906
+        },
+        {
+          "text": "ottenendo",
+          "start": 49.366,
+          "end": 49.826
+        },
+        {
+          "text": "media",
+          "start": 49.886,
+          "end": 50.186
+        },
+        {
+          "text": "e",
+          "start": 50.326,
+          "end": 50.366
+        },
+        {
+          "text": "deviazione",
+          "start": 50.426,
+          "end": 50.926
+        },
+        {
+          "text": "standard.",
+          "start": 50.986,
+          "end": 51.466
+        }
+      ]
+    },
+    {
+      "start": 52.126,
+      "end": 55.767,
+      "text": "Se K vale l, ciascun fold ha un solo punto ed è la Leave-One-Out.",
+      "words": [
+        {
+          "text": "Se",
+          "start": 52.126,
+          "end": 52.186
+        },
+        {
+          "text": "K",
+          "start": 52.286,
+          "end": 52.326
+        },
+        {
+          "text": "vale",
+          "start": 52.566,
+          "end": 52.826
+        },
+        {
+          "text": "l,",
+          "start": 52.946,
+          "end": 52.986
+        },
+        {
+          "text": "ciascun",
+          "start": 53.146,
+          "end": 53.486
+        },
+        {
+          "text": "fold",
+          "start": 53.526,
+          "end": 53.786
+        },
+        {
+          "text": "ha",
+          "start": 53.906,
+          "end": 53.966
+        },
+        {
+          "text": "un",
+          "start": 54.046,
+          "end": 54.126
+        },
+        {
+          "text": "solo",
+          "start": 54.186,
+          "end": 54.366
+        },
+        {
+          "text": "punto",
+          "start": 54.406,
+          "end": 54.746
+        },
+        {
+          "text": "ed",
+          "start": 54.886,
+          "end": 54.966
+        },
+        {
+          "text": "è",
+          "start": 54.986,
+          "end": 55.026
+        },
+        {
+          "text": "la",
+          "start": 55.086,
+          "end": 55.146
+        },
+        {
+          "text": "Leave-One-Out.",
+          "start": 55.186,
+          "end": 55.767
+        }
+      ]
+    },
+    {
+      "start": 56.467,
+      "end": 59.067,
+      "text": "Per fare selezione e stima insieme guarda la Double,",
+      "words": [
+        {
+          "text": "Per",
+          "start": 56.467,
+          "end": 56.587
+        },
+        {
+          "text": "fare",
+          "start": 56.647,
+          "end": 56.827
+        },
+        {
+          "text": "selezione",
+          "start": 56.867,
+          "end": 57.327
+        },
+        {
+          "text": "e",
+          "start": 57.367,
+          "end": 57.407
+        },
+        {
+          "text": "stima",
+          "start": 57.407,
+          "end": 57.627
+        },
+        {
+          "text": "insieme",
+          "start": 57.667,
+          "end": 58.107
+        },
+        {
+          "text": "guarda",
+          "start": 58.267,
+          "end": 58.547
+        },
+        {
+          "text": "la",
+          "start": 58.627,
+          "end": 58.687
+        },
+        {
+          "text": "Double,",
+          "start": 58.747,
+          "end": 59.067
+        }
+      ]
+    },
+    {
+      "start": 59.187,
+      "end": 61.187,
+      "text": "o Nested, K-fold CV a sinistra:",
+      "words": [
+        {
+          "text": "o",
+          "start": 59.187,
+          "end": 59.227
+        },
+        {
+          "text": "Nested,",
+          "start": 59.307,
+          "end": 59.647
+        },
+        {
+          "text": "K-fold",
+          "start": 59.727,
+          "end": 60.107
+        },
+        {
+          "text": "CV",
+          "start": 60.167,
+          "end": 60.347
+        },
+        {
+          "text": "a",
+          "start": 60.587,
+          "end": 60.627
+        },
+        {
+          "text": "sinistra:",
+          "start": 60.707,
+          "end": 61.187
+        }
+      ]
+    },
+    {
+      "start": 61.787,
+      "end": 65.848,
+      "text": "un ciclo esterno su K fold ruota D con k come test per l'assessment,",
+      "words": [
+        {
+          "text": "un",
+          "start": 61.787,
+          "end": 61.867
+        },
+        {
+          "text": "ciclo",
+          "start": 61.907,
+          "end": 62.167
+        },
+        {
+          "text": "esterno",
+          "start": 62.207,
+          "end": 62.527
+        },
+        {
+          "text": "su",
+          "start": 62.567,
+          "end": 62.627
+        },
+        {
+          "text": "K",
+          "start": 62.707,
+          "end": 62.747
+        },
+        {
+          "text": "fold",
+          "start": 62.967,
+          "end": 63.247
+        },
+        {
+          "text": "ruota",
+          "start": 63.467,
+          "end": 63.747
+        },
+        {
+          "text": "D",
+          "start": 63.787,
+          "end": 63.827
+        },
+        {
+          "text": "con",
+          "start": 63.927,
+          "end": 64.067
+        },
+        {
+          "text": "k",
+          "start": 64.108,
+          "end": 64.14800000000001
+        },
+        {
+          "text": "come",
+          "start": 64.448,
+          "end": 64.608
+        },
+        {
+          "text": "test",
+          "start": 64.668,
+          "end": 64.928
+        },
+        {
+          "text": "per",
+          "start": 65.028,
+          "end": 65.148
+        },
+        {
+          "text": "l'assessment,",
+          "start": 65.188,
+          "end": 65.848
+        }
+      ]
+    },
+    {
+      "start": 66.348,
+      "end": 70.828,
+      "text": "mentre dentro il solo D barrato con k gira una K primo fold CV interna",
+      "words": [
+        {
+          "text": "mentre",
+          "start": 66.348,
+          "end": 66.608
+        },
+        {
+          "text": "dentro",
+          "start": 66.728,
+          "end": 67.088
+        },
+        {
+          "text": "il",
+          "start": 67.248,
+          "end": 67.348
+        },
+        {
+          "text": "solo",
+          "start": 67.408,
+          "end": 67.608
+        },
+        {
+          "text": "D",
+          "start": 67.648,
+          "end": 67.688
+        },
+        {
+          "text": "barrato",
+          "start": 67.808,
+          "end": 68.128
+        },
+        {
+          "text": "con",
+          "start": 68.168,
+          "end": 68.308
+        },
+        {
+          "text": "k",
+          "start": 68.368,
+          "end": 68.408
+        },
+        {
+          "text": "gira",
+          "start": 68.808,
+          "end": 68.988
+        },
+        {
+          "text": "una",
+          "start": 69.028,
+          "end": 69.148
+        },
+        {
+          "text": "K",
+          "start": 69.268,
+          "end": 69.308
+        },
+        {
+          "text": "primo",
+          "start": 69.428,
+          "end": 69.768
+        },
+        {
+          "text": "fold",
+          "start": 69.848,
+          "end": 70.028
+        },
+        {
+          "text": "CV",
+          "start": 70.068,
+          "end": 70.248
+        },
+        {
+          "text": "interna",
+          "start": 70.348,
+          "end": 70.828
+        }
+      ]
+    },
+    {
+      "start": 70.988,
+      "end": 73.589,
+      "text": "per la selection di theta asterisco, senza leakage.",
+      "words": [
+        {
+          "text": "per",
+          "start": 70.988,
+          "end": 71.128
+        },
+        {
+          "text": "la",
+          "start": 71.168,
+          "end": 71.228
+        },
+        {
+          "text": "selection",
+          "start": 71.268,
+          "end": 71.768
+        },
+        {
+          "text": "di",
+          "start": 71.788,
+          "end": 71.868
+        },
+        {
+          "text": "theta",
+          "start": 71.908,
+          "end": 72.088
+        },
+        {
+          "text": "asterisco,",
+          "start": 72.108,
+          "end": 72.628
+        },
+        {
+          "text": "senza",
+          "start": 72.789,
+          "end": 73.069
+        },
+        {
+          "text": "leakage.",
+          "start": 73.129,
+          "end": 73.589
+        }
+      ]
+    },
+    {
+      "start": 74.629,
+      "end": 77.109,
+      "text": "Su una malattia rara con l uguale a cento pazienti,",
+      "words": [
+        {
+          "text": "Su",
+          "start": 74.629,
+          "end": 74.689
+        },
+        {
+          "text": "una",
+          "start": 74.729,
+          "end": 74.829
+        },
+        {
+          "text": "malattia",
+          "start": 74.889,
+          "end": 75.229
+        },
+        {
+          "text": "rara",
+          "start": 75.289,
+          "end": 75.549
+        },
+        {
+          "text": "con",
+          "start": 75.609,
+          "end": 75.769
+        },
+        {
+          "text": "l",
+          "start": 75.909,
+          "end": 75.94900000000001
+        },
+        {
+          "text": "uguale",
+          "start": 76.029,
+          "end": 76.289
+        },
+        {
+          "text": "a",
+          "start": 76.309,
+          "end": 76.349
+        },
+        {
+          "text": "cento",
+          "start": 76.369,
+          "end": 76.589
+        },
+        {
+          "text": "pazienti,",
+          "start": 76.629,
+          "end": 77.109
+        }
+      ]
+    },
+    {
+      "start": 77.169,
+      "end": 81.63,
+      "text": "la cinque fold CV usa cinque volte ottanta pazienti in training e venti in validazione,",
+      "words": [
+        {
+          "text": "la",
+          "start": 77.169,
+          "end": 77.229
+        },
+        {
+          "text": "cinque",
+          "start": 77.289,
+          "end": 77.549
+        },
+        {
+          "text": "fold",
+          "start": 77.589,
+          "end": 77.749
+        },
+        {
+          "text": "CV",
+          "start": 77.789,
+          "end": 77.949
+        },
+        {
+          "text": "usa",
+          "start": 78.169,
+          "end": 78.349
+        },
+        {
+          "text": "cinque",
+          "start": 78.449,
+          "end": 78.749
+        },
+        {
+          "text": "volte",
+          "start": 78.809,
+          "end": 79.029
+        },
+        {
+          "text": "ottanta",
+          "start": 79.069,
+          "end": 79.349
+        },
+        {
+          "text": "pazienti",
+          "start": 79.389,
+          "end": 79.789
+        },
+        {
+          "text": "in",
+          "start": 79.829,
+          "end": 79.889
+        },
+        {
+          "text": "training",
+          "start": 79.929,
+          "end": 80.349
+        },
+        {
+          "text": "e",
+          "start": 80.529,
+          "end": 80.569
+        },
+        {
+          "text": "venti",
+          "start": 80.629,
+          "end": 80.849
+        },
+        {
+          "text": "in",
+          "start": 80.869,
+          "end": 80.929
+        },
+        {
+          "text": "validazione,",
+          "start": 80.969,
+          "end": 81.63
+        }
+      ]
+    },
+    {
+      "start": 81.99,
+      "end": 85.07,
+      "text": "dando una stima robusta con media più o meno deviazione standard.",
+      "words": [
+        {
+          "text": "dando",
+          "start": 81.99,
+          "end": 82.21
+        },
+        {
+          "text": "una",
+          "start": 82.23,
+          "end": 82.33
+        },
+        {
+          "text": "stima",
+          "start": 82.37,
+          "end": 82.59
+        },
+        {
+          "text": "robusta",
+          "start": 82.63,
+          "end": 83.03
+        },
+        {
+          "text": "con",
+          "start": 83.09,
+          "end": 83.23
+        },
+        {
+          "text": "media",
+          "start": 83.29,
+          "end": 83.57
+        },
+        {
+          "text": "più",
+          "start": 83.65,
+          "end": 83.73
+        },
+        {
+          "text": "o",
+          "start": 83.77,
+          "end": 83.81
+        },
+        {
+          "text": "meno",
+          "start": 83.87,
+          "end": 84.09
+        },
+        {
+          "text": "deviazione",
+          "start": 84.13,
+          "end": 84.59
+        },
+        {
+          "text": "standard.",
+          "start": 84.65,
+          "end": 85.07
+        }
+      ]
+    }
+  ]
+}

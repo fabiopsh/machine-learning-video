@@ -125,7 +125,7 @@ export function initGlobalSearch({
     <div class="gsearch-dialog" role="dialog" aria-modal="true" aria-label="Ricerca globale nel corso">
       <div class="gsearch-head">
         <svg class="gsearch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input id="gsearch-input" class="gsearch-input" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca formule, teoremi, concetti o parole in tutte le 20 lezioni…" aria-label="Cerca in tutte le lezioni" />
+        <input id="gsearch-input" class="gsearch-input" type="search" autocomplete="off" spellcheck="false" placeholder="Cerca formule, teoremi, concetti o parole in tutte le lezioni…" aria-label="Cerca in tutte le lezioni" />
         <button id="gsearch-close" class="gsearch-esc-btn" type="button" title="Chiudi (Esc)"><kbd>Esc</kbd></button>
       </div>
       <div id="gsearch-results" class="gsearch-results" role="listbox"></div>
