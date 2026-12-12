@@ -1263,6 +1263,11 @@ td.cue-highlight {
   min-height: 0;
 }
 
+.reveal-all-active .visual-stack.visual-stack-phases {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
 .reveal-all-active .visual-stack > .stack-panel {
   grid-area: auto;
   padding: 5px 6px !important;

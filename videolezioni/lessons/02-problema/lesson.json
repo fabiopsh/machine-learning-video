@@ -255,55 +255,142 @@
       "section": "2.2.3 – 2.2.4 Modello, No Free Lunch e ricerca in H",
       "title": "Spazio H, 4 paradigmi, No Free Lunch e algoritmo come ricerca locale",
       "tts_text": "Il terzo ingrediente è il modello, che definisce la classe di funzioni implementabili, cioè lo spazio delle ipotesi H. Fissiamo la terminologia: l'esempio di training è la coppia x virgola f di x più rumore; f è la funzione target sconosciuta; h è un'ipotesi proposta espressa in un dato linguaggio; H è l'insieme di tutte le ipotesi producibili, ad esempio h di x e w al variare di w. [pause:0.7] Le rappresentazioni possibili sono molto diverse: nei modelli lineari H è continuo e ogni w è un'ipotesi come segno di w trasposto x più w zero oppure due x più centocinquanta; nelle regole simboliche H è discreto, come se x uno è zero e x due è uno allora uno altrimenti zero; i modelli probabilistici stimano la densità congiunta p di x e d; il K-nearest neighbors memorizza i dati e media i vicini; le reti neurali approssimano relazioni non lineari complesse. [pause:0.7] In tabella vedi i quattro grandi paradigmi: simbolici a regole con H discreto — congiunzioni, alberi, grammatiche induttive, evolutivi, ILP; sub-simbolici con H continuo — regressione lineare, analisi discriminante lineare, LTU, reti neurali, metodi kernel e SVM; probabilistici generativi — modelli parametrici, Naïve Bayes, reti bayesiane, Markov, HMM; e instance-based come il K-nearest neighbors. [pause:0.8] Vale il celebre teorema No Free Lunch: non esiste un metodo universalmente migliore su tutti i problemi senza conoscenza a priori; ogni guadagno su certi problemi si paga su altri. Per questo servono più modelli e criteri critici per confrontarli: differiscono per flessibilità e strumenti di controllo della complessità. Da qui nasce il filo conduttore del corso: modelli flessibili più principi per controllarne la complessità, da cui dipende la generalizzazione. [pause:0.8] Il quarto ingrediente è l'algoritmo di apprendimento, che esegue una ricerca euristica nello spazio H — spesso locale, come nel disegno a destra — dall'ipotesi iniziale verso l'ipotesi h stella compatibile con i dati a errore minimo, adattando i parametri liberi del modello. Nelle diverse discipline si chiama inferenza in statistica, abduzione o induzione in logica, adattamento in biologia, ottimizzazione in matematica, training nelle reti neurali. Poiché H può non contenere tutto e la ricerca non può essere esaustiva, servono assunzioni: è il ruolo del bias induttivo.",
-      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.2.3 – 2.2.4 · Modello e algoritmo di apprendimento</div>\n  <h2 class=\"slide-title\">Paradigmi di \\(H\\), No Free Lunch e ricerca nello spazio delle ipotesi</h2>\n  <div class=\"split-visual\">\n    <div class=\"formula-col\">\n      <table id=\"s1\" class=\"acad-table cue-hidden\" style=\"font-size:0.76rem;\">\n        <thead><tr><th>Paradigma</th><th>Esempi</th></tr></thead>\n        <tbody>\n          <tr id=\"tr6-1\"><td><strong>Simbolici</strong> (\\(H\\) discr.)</td><td>Congiunzioni, alberi, ILP, evolutivi</td></tr>\n          <tr id=\"tr6-2\"><td><strong>Sub-simbolici</strong> (\\(H\\) cont.)</td><td>Lineari, LTU, reti neurali, SVM</td></tr>\n          <tr id=\"tr6-3\"><td><strong>Probabilistici</strong></td><td>Naïve Bayes, reti bayesiane, HMM</td></tr>\n          <tr id=\"tr6-4\"><td><strong>Instance-based</strong></td><td>K-nearest neighbors</td></tr>\n        </tbody>\n      </table>\n      <div id=\"s2\" class=\"box box-theorem cue-hidden\" style=\"padding:8px 11px;\">\n        <div class=\"box-label\">No Free Lunch &amp; filo conduttore</div>\n        <p style=\"font-size:0.81rem;\">Nessun metodo è universalmente migliore senza conoscenza a priori → servono <strong>modelli flessibili</strong> + <strong>controllo della complessità</strong>.</p>\n      </div>\n    </div>\n    <div id=\"s3\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;padding:8px 10px;\">\n      <div class=\"plot-title\">Apprendimento = ricerca locale nello spazio \\(H\\)</div>\n      <svg viewBox=\"0 0 320 186\" class=\"diagram-svg\" aria-label=\"Ricerca locale nello spazio delle ipotesi H fino a h star\">\n        <defs>\n          <marker id=\"arr-rh\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto-start-reverse\">\n            <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1A1A1A\"/>\n          </marker>\n        </defs>\n        <path d=\"M 38,144 Q 140,166 266,146 Q 308,94 268,36 Q 152,12 52,42 Q 12,92 38,144 Z\" fill=\"#EFEFEF\" stroke=\"#1A1A1A\" stroke-width=\"1.5\"/>\n        <ellipse cx=\"228\" cy=\"88\" rx=\"44\" ry=\"30\" fill=\"rgba(192,57,43,0.10)\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n        <text x=\"64\" y=\"58\" class=\"svg-math-sm\" style=\"font-weight:600;\">H</text>\n        <text x=\"228\" y=\"48\" text-anchor=\"middle\" class=\"svg-caption svg-red\" style=\"font-size:10px;font-weight:600;\">compatibili con TR</text>\n        <line x1=\"60\" y1=\"120\" x2=\"94\" y2=\"96\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n        <line x1=\"96\" y1=\"96\" x2=\"128\" y2=\"112\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n        <line x1=\"130\" y1=\"112\" x2=\"164\" y2=\"86\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n        <line x1=\"166\" y1=\"86\" x2=\"196\" y2=\"96\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n        <line x1=\"198\" y1=\"96\" x2=\"222\" y2=\"87\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n        <circle cx=\"60\" cy=\"120\" r=\"3.4\" fill=\"#1A1A1A\"/>\n        <circle cx=\"225\" cy=\"86\" r=\"4.2\" fill=\"#C0392B\"/>\n        <text x=\"60\" y=\"136\" text-anchor=\"middle\" class=\"svg-caption\" style=\"font-size:10px;\">iniziale</text>\n        <text x=\"237\" y=\"90\" class=\"svg-math-sm svg-red\" style=\"font-weight:600;\">h*</text>\n        <text x=\"160\" y=\"177\" text-anchor=\"middle\" class=\"svg-caption\" style=\"font-size:9.8px;\">inferenza · induzione · adattamento · ottimizzazione</text>\n      </svg>\n    </div>\n  </div>\n</div>\n",
+      "slide_html": "\n<div class=\"slide-card\">\n  <div class=\"slide-kicker\">2.2.3 – 2.2.4 · Modello e algoritmo di apprendimento</div>\n  <h2 class=\"slide-title\">Spazio delle ipotesi \\(H\\), paradigmi, No Free Lunch e ricerca in \\(H\\)</h2>\n  <div class=\"visual-stack visual-stack-phases\">\n    <div id=\"phase-1\" class=\"grid-2 stack-panel cue-hidden\" style=\"align-items: stretch;\">\n      <div id=\"p1-term\" class=\"box box-def cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Modello &amp; terminologia dello spazio \\(H\\)</div>\n        <ul class=\"clean-list\" style=\"font-size:0.84rem; gap:7px;\">\n          <li id=\"t-ex\"><strong>Esempio di training</strong>: coppia \\(\\langle \\x,\\, f(\\x) + \\varepsilon \\rangle\\) (input e target rumoroso).</li>\n          <li id=\"t-f\"><strong>Funzione target \\(f\\)</strong>: legge sconosciuta da approssimare.</li>\n          <li id=\"t-h\"><strong>Ipotesi \\(h\\)</strong>: funzione proposta, espressa in un dato linguaggio.</li>\n          <li id=\"t-H\"><strong>Spazio delle ipotesi \\(H\\)</strong>: insieme di tutte le ipotesi producibili, es. \\(h(\\x, \\w)\\) al variare di \\(\\w\\).</li>\n        </ul>\n      </div>\n      <div id=\"p1-rep\" class=\"box box-primary cue-hidden\" style=\"padding:10px 13px;\">\n        <div class=\"box-label\">Rappresentazioni possibili di \\(H\\)</div>\n        <ul class=\"clean-list\" style=\"font-size:0.83rem; gap:6px;\">\n          <li id=\"r-lin\"><strong>Modelli lineari</strong> (\\(H\\) continuo): ogni \\(\\w\\) è un'ipotesi, es. \\(\\mathrm{sgn}(\\w\\T\\x + w_0)\\) o \\(2x + 150\\).</li>\n          <li id=\"r-sym\"><strong>Regole simboliche</strong> (\\(H\\) discreto): <em>se</em> \\(x_1 = 0 \\land x_2 = 1\\) <em>allora</em> \\(1\\), <em>altrimenti</em> \\(0\\).</li>\n          <li id=\"r-prob\"><strong>Probabilistici</strong>: stimano la densità congiunta \\(p(\\x, d)\\).</li>\n          <li id=\"r-knn\"><strong>\\(k\\)-NN</strong>: memorizza i dati e media i vicini.</li>\n          <li id=\"r-nn\"><strong>Reti neurali</strong>: approssimano relazioni non lineari complesse.</li>\n        </ul>\n      </div>\n    </div>\n    <div id=\"phase-2\" class=\"split-visual stack-panel cue-hidden\">\n      <div class=\"formula-col\">\n        <table id=\"s1\" class=\"acad-table cue-hidden\" style=\"font-size:0.76rem;\">\n          <thead><tr><th>Paradigma</th><th>Esempi</th></tr></thead>\n          <tbody>\n            <tr id=\"tr6-1\"><td><strong>Simbolici</strong> (\\(H\\) discr.)</td><td>Congiunzioni, alberi, grammatiche, evolutivi, ILP</td></tr>\n            <tr id=\"tr6-2\"><td><strong>Sub-simbolici</strong> (\\(H\\) cont.)</td><td>Lineari, LDA, LTU, reti neurali, kernel, SVM</td></tr>\n            <tr id=\"tr6-3\"><td><strong>Probabilistici</strong></td><td>Parametrici, Naïve Bayes, reti bayesiane, Markov, HMM</td></tr>\n            <tr id=\"tr6-4\"><td><strong>Instance-based</strong></td><td>K-nearest neighbors</td></tr>\n          </tbody>\n        </table>\n        <div id=\"s2\" class=\"box box-theorem cue-hidden\" style=\"padding:8px 11px;\">\n          <div class=\"box-label\">No Free Lunch &amp; filo conduttore</div>\n          <p style=\"font-size:0.81rem;\">Nessun metodo è universalmente migliore senza conoscenza a priori → servono <strong>modelli flessibili</strong> + <strong>controllo della complessità</strong>.</p>\n        </div>\n      </div>\n      <div id=\"s3\" class=\"svg-panel cue-hidden\" style=\"flex-direction:column;gap:4px;padding:8px 10px;\">\n        <div class=\"plot-title\">Apprendimento = ricerca locale nello spazio \\(H\\)</div>\n        <svg viewBox=\"0 0 320 186\" class=\"diagram-svg\" aria-label=\"Ricerca locale nello spazio delle ipotesi H fino a h star\">\n          <defs>\n            <marker id=\"arr-rh\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto-start-reverse\">\n              <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1A1A1A\"/>\n            </marker>\n          </defs>\n          <path d=\"M 38,144 Q 140,166 266,146 Q 308,94 268,36 Q 152,12 52,42 Q 12,92 38,144 Z\" fill=\"#EFEFEF\" stroke=\"#1A1A1A\" stroke-width=\"1.5\"/>\n          <ellipse cx=\"228\" cy=\"88\" rx=\"44\" ry=\"30\" fill=\"rgba(192,57,43,0.10)\" stroke=\"#C0392B\" stroke-width=\"1.5\"/>\n          <text x=\"64\" y=\"58\" class=\"svg-math-sm\" style=\"font-weight:600;\">H</text>\n          <text x=\"228\" y=\"48\" text-anchor=\"middle\" class=\"svg-caption svg-red\" style=\"font-size:10px;font-weight:600;\">compatibili con TR</text>\n          <line x1=\"60\" y1=\"120\" x2=\"94\" y2=\"96\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n          <line x1=\"96\" y1=\"96\" x2=\"128\" y2=\"112\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n          <line x1=\"130\" y1=\"112\" x2=\"164\" y2=\"86\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n          <line x1=\"166\" y1=\"86\" x2=\"196\" y2=\"96\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n          <line x1=\"198\" y1=\"96\" x2=\"222\" y2=\"87\" class=\"svg-edge\" marker-end=\"url(#arr-rh)\"/>\n          <circle cx=\"60\" cy=\"120\" r=\"3.4\" fill=\"#1A1A1A\"/>\n          <circle cx=\"225\" cy=\"86\" r=\"4.2\" fill=\"#C0392B\"/>\n          <text x=\"60\" y=\"136\" text-anchor=\"middle\" class=\"svg-caption\" style=\"font-size:10px;\">iniziale</text>\n          <text x=\"237\" y=\"90\" class=\"svg-math-sm svg-red\" style=\"font-weight:600;\">h*</text>\n          <text x=\"160\" y=\"177\" text-anchor=\"middle\" class=\"svg-caption\" style=\"font-size:9.8px;\">inferenza · induzione · adattamento · ottimizzazione</text>\n        </svg>\n      </div>\n    </div>\n  </div>\n</div>\n",
       "cues": [
         {
-          "at": 4.34,
+          "at": 0.5,
+          "until": 62.6,
+          "action": "show",
+          "target": "#phase-1",
+          "anchor": "Il terzo ingrediente è il modello"
+        },
+        {
+          "at": 0.5,
+          "until": 62.6,
+          "action": "show",
+          "target": "#p1-term",
+          "anchor": "Fissiamo la terminologia"
+        },
+        {
+          "at": 9.05,
+          "action": "highlight",
+          "target": "#t-ex",
+          "duration": 4.55
+        },
+        {
+          "at": 14.0,
+          "action": "highlight",
+          "target": "#t-f",
+          "duration": 2.35
+        },
+        {
+          "at": 16.75,
+          "action": "highlight",
+          "target": "#t-h",
+          "duration": 3.4
+        },
+        {
+          "at": 20.65,
+          "action": "highlight",
+          "target": "#t-H",
+          "duration": 7.1
+        },
+        {
+          "at": 28.45,
+          "until": 62.6,
+          "action": "show",
+          "target": "#p1-rep",
+          "anchor": "Le rappresentazioni possibili sono molto diverse"
+        },
+        {
+          "at": 31.6,
+          "action": "highlight",
+          "target": "#r-lin",
+          "duration": 10.8
+        },
+        {
+          "at": 42.7,
+          "action": "highlight",
+          "target": "#r-sym",
+          "duration": 7.0
+        },
+        {
+          "at": 50.1,
+          "action": "highlight",
+          "target": "#r-prob",
+          "duration": 3.9
+        },
+        {
+          "at": 54.45,
+          "action": "highlight",
+          "target": "#r-knn",
+          "duration": 3.65
+        },
+        {
+          "at": 58.5,
+          "action": "highlight",
+          "target": "#r-nn",
+          "duration": 3.6
+        },
+        {
+          "at": 62.6,
+          "action": "show",
+          "target": "#phase-2",
+          "anchor": "In tabella vedi i quattro grandi paradigmi"
+        },
+        {
+          "at": 62.6,
           "action": "show",
           "target": "#s1",
-          "anchor": "quattro grandi paradigmi"
+          "anchor": "In tabella vedi i quattro grandi paradigmi"
         },
         {
           "at": 65.4,
           "action": "highlight",
           "target": "#tr6-1",
-          "duration": 12.1
+          "duration": 6.3
         },
         {
-          "at": 77.6,
+          "at": 72.2,
           "action": "highlight",
           "target": "#tr6-2",
-          "duration": 3.86
+          "duration": 8.8
         },
         {
-          "at": 81.56,
+          "at": 81.55,
           "action": "highlight",
           "target": "#tr6-3",
-          "duration": 4.84
+          "duration": 6.5
         },
         {
-          "at": 86.5,
+          "at": 88.55,
           "action": "highlight",
           "target": "#tr6-4",
-          "duration": 6.34
+          "duration": 3.1
         },
         {
-          "at": 92.99,
+          "at": 92.35,
           "action": "show",
           "target": "#s2",
           "anchor": "teorema No Free Lunch"
         },
         {
-          "at": 93.09,
+          "at": 92.4,
           "action": "highlight",
           "target": "#s2",
-          "duration": 31.11
+          "duration": 27.25
         },
         {
-          "at": 124.4,
+          "at": 120.2,
           "action": "show",
           "target": "#s3",
-          "anchor": "ricerca euristica nello spazio H"
+          "anchor": "Il quarto ingrediente è l'algoritmo di apprendimento"
+        },
+        {
+          "at": 120.25,
+          "action": "highlight",
+          "target": "#s3",
+          "duration": 37.95
         }
       ],
       "id": "scene-06",
