@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\input{preambolo.tex}
+\input{dati/valori.tex}
+\input{versione.tex}
+% include un capitolo solo se il file esiste
+\newcommand{\capitolo}[1]{\IfFileExists{capitoli/#1.tex}{\input{capitoli/#1.tex}}{}}
+\hypersetup{pdftitle={Machine Learning --- Note mirate per l'esame}, pdfauthor={Fabio Piscitelli}}
+
+\begin{document}
+
+% ------------------------------------------------------------------ frontespizio
+\begin{titlepage}
+\sffamily
+\vspace*{3.5cm}
+{\color{grigio}\large Corso di Machine Learning (654AA) --- Università di Pisa\par}
+\vspace{0.6cm}
+{\Huge\bfseries Machine Learning\par}
+\vspace{0.3cm}
+{\LARGE Note mirate per l'esame scritto\par}
+\vspace{0.6cm}
+{\color{inchiostro}\rule{\linewidth}{0.8pt}\par}
+\vspace{0.6cm}
+{\large Fabio Piscitelli\par}
+\vspace{0.2cm}
+{\normalsize Percorso lineare sulle 12 simulazioni d'esame e sulla demo del corso (Prof.\ Alessio Micheli)\par}
+\vfill
+{\normalsize\color{grigio}Versione \versione\ --- \today\par}
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+\capitolo{00-notazione-mappa}
+
+\mainmatter
+
+\part{Fondamenti, modelli lineari e K-NN}
+\capitolo{01-fondamenti}
+\capitolo{02-lineari-regolarizzazione}
+\capitolo{03-knn}
+
+\part{Generalizzazione: teoria, bias-varianza e validazione}
+\capitolo{04-slt}
+\capitolo{05-bias-varianza-ensemble}
+\capitolo{06-validazione}
+
+\part{Reti neurali e addestramento}
+\capitolo{07-neurone-perceptron}
+\capitolo{08-mlp-backprop}
+\capitolo{09-addestramento-nn}
+
+\part{Support Vector Machines e metodi kernel}
+\capitolo{10-svm}
+
+\part{Modelli avanzati}
+\capitolo{11-cnn-deep-random}
+\capitolo{12-non-supervisionato}
+\capitolo{13-rnn-grafi}
+
+\end{document}

@@ -1,0 +1,377 @@
+\chapter[SVM, Kernel e SVR]{Support Vector Machines, Kernel e SVR}
+\label{cap:svm}
+\input{dati/svm_lineare.tex}
+\input{dati/svm_soft.tex}
+
+\begin{inbreve}
+Le Support Vector Machines (SVM) realizzano il secondo approccio alla SRM: massimizzano il margine di separazione. Il
+capitolo copre i problemi \emph{primale} e \emph{duale} hard-margin, il teorema del margine di Vapnik, il
+\emph{soft-margin} ($\xi_i$ e $C$), il \emph{Kernel Trick} con la condizione di Mercer, la \emph{Support Vector
+Regression} ($\eps$-insensitive) e la visione critica su convessità e iperparametri.
+\emph{Simulazioni coperte: Demo (primale hard-margin), T02 Q3, T05 Q3, T06 Q4, T08 Q3, T11 Q3, T12 Q4.}
+\end{inbreve}
+
+\begin{attenzione}[Notazione d'esame]
+In questo capitolo il bias è indicato con $b$ (anziché $w_0$) e i pattern del training set sono $N$ (equivalente a $l$)
+con indice $i=1,\dots,N$, secondo la notazione classica di Haykin usata nelle simulazioni d'esame sulle SVM.
+\end{attenzione}
+
+\section[SVM Hard-Margin: Primale e Duale]{SVM Hard-Margin: Primale e Duale \simrif{Demo, T02 Q3}}
+\label{sec:svm-hard}
+
+Dato un training set linearmente separabile $\{(\x_i, d_i)\}_{i=1}^{N}$ con $d_i\in\{-1,+1\}$, si cerca l'iperpiano
+$g(\x) = \w\T\x + b = 0$ che massimizza il \termine{margine di separazione} $\rho$ (il doppio della distanza tra
+l'iperpiano e il punto più vicino). Sfruttando la libertà di scala si impone la \textbf{rappresentazione canonica}
+(margini a $\pm 1$):
+\[
+d_i(\w\T\x_i + b) \ge 1 \qquad \forall i = 1,\dots,N.
+\]
+I punti che soddisfano il vincolo con l'\textbf{uguaglianza} $d_i(\w\T\x_i + b) = 1$ (cioè giacciono esattamente sui
+due iperpiani di margine $\w\T\x+b=\pm 1$) sono i \termine{Support Vector (SV)}.
+
+\textbf{Calcolo del margine.} Dalla formula della distanza con segno (\rif{sec:geometria-iperpiano}), la distanza di un
+support vector positivo ($g(\x^{(s)})=+1$) dall'iperpiano è $1/\norm{\w}$. Poiché essa è metà del margine, vale:
+\[
+\rho = \frac{2}{\norm{\w}} \qquad\Longrightarrow\qquad \text{massimizzare }\rho \;\Longleftrightarrow\; \text{minimizzare }\frac{1}{2}\w\T\w.
+\]
+
+\begin{definizione}[Problema Primale Hard-Margin \simrif{Demo}]
+Trovare $\w$ e $b$ che minimizzano
+\begin{equation}\label{eq:svm-primale}
+\boxed{\;\min_{\w,b}\;\Psi(\w) = \frac{1}{2}\,\w\T\w \qquad\text{soggetto a}\qquad d_i(\w\T\x_i + b) \ge 1 \quad \forall i=1,\dots,N.\;}
+\end{equation}
+\end{definizione}
+
+È un problema di \textbf{programmazione quadratica (QP) convessa} con vincoli lineari e minimo globale unico
+(\figrif{fig:svm-margine}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scatola, width=7.2cm, height=6.0cm, xmin=-0.2, xmax=4.6, ymin=-0.2, ymax=4.4, xtick=\empty, ytick=\empty,
+  xlabel={$x_1$}, ylabel={$x_2$}, domain=-0.2:4.6, samples=2]
+\addplot[thick, inchiostro] {(-\svmb - \svmwA*x)/\svmwB} node[pos=0.25, below, sloped, font=\scriptsize] {$\w\T\x+b=0$};
+\addplot[thin, inchiostro, densely dashed] {(1-\svmb - \svmwA*x)/\svmwB} node[pos=0.22, above right, font=\scriptsize] {$+1$};
+\addplot[thin, inchiostro, densely dashed] {(-1-\svmb - \svmwA*x)/\svmwB} node[pos=0.28, below left, font=\scriptsize] {$-1$};
+\addplot[only marks, mark=*, mark size=1.7pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/svmh_punti.dat};
+\addplot[only marks, mark=o, mark size=1.9pt, rosso, thick] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{-1:-1}] {dati/svmh_punti.dat};
+\addplot[only marks, mark=o, mark size=4.1pt, inchiostro] table {dati/svmh_sv.dat};
+% Freccia margine rho = 2/||w|| tra -1 e +1 lungo w / ||w||^2 a partire da un punto su -1
+\pgfmathsetmacro{\wnormsq}{\svmwA*\svmwA+\svmwB*\svmwB}
+\pgfmathsetmacro{\xm}{2.65}
+\pgfmathsetmacro{\ym}{(-1-\svmb-\svmwA*\xm)/\svmwB}
+\pgfmathsetmacro{\dx}{2*\svmwA/\wnormsq}
+\pgfmathsetmacro{\dy}{2*\svmwB/\wnormsq}
+\draw[<->, very thick, verde] (axis cs:\xm,\ym) -- (axis cs:{\xm+\dx},{\ym+\dy});
+\node[font=\footnotesize, verde, fill=white, inner sep=1pt, anchor=west] at (axis cs:{\xm+\dx*0.5+0.12},{\ym+\dy*0.5+0.25}) {$\rho = \frac{2}{\norm{\w}}$};
+\draw[->, very thick, inchiostro] (axis cs:1.3,2.85) -- (axis cs:{1.3+0.42*\svmwA},{2.85+0.42*\svmwB}) node[below right, font=\small, inner sep=1pt] {$\w$};
+\end{axis}
+\end{tikzpicture}
+\caption{SVM Hard-Margin: iperpiano ottimo $\w\T\x+b=0$, margini tratteggiati $\pm 1$, larghezza del margine
+$\rho=2/\norm{\w}$ e Support Vector cerchiati.}
+\label{fig:svm-margine}
+\end{figure}
+
+\subsection{Problema Duale, Support Vector e funzione di decisione \simrif{T02 Q3}}
+
+Introducendo i moltiplicatori di Lagrange $\alpha_i\ge 0$, la Lagrangiana è
+$J(\w,b,\balpha) = \frac12\w\T\w - \sum_{i=1}^N \alpha_i[d_i(\w\T\x_i+b)-1]$. Imponendo le condizioni di ottimalità
+$\partial J/\partial\w = \vv{0}$ e $\partial J/\partial b = 0$ si ricava:
+\[
+\w = \sum_{i=1}^{N} \alpha_i d_i \x_i, \qquad \sum_{i=1}^{N} \alpha_i d_i = 0.
+\]
+Sostituendo queste due relazioni nella Lagrangiana si elimina $(\w,b)$ e si ottiene il \textbf{problema duale}.
+
+\begin{definizione}[Problema Duale Hard-Margin \simrif{T02 Q3}]
+Trovare i moltiplicatori $\balpha = (\alpha_1,\dots,\alpha_N)$ che \textbf{massimizzano}:
+\begin{equation}\label{eq:svm-duale}
+\boxed{\;
+\max_{\balpha}\;Q(\balpha) = \sum_{i=1}^{N}\alpha_i - \frac{1}{2}\sum_{i=1}^{N}\sum_{j=1}^{N}\alpha_i\alpha_j\,d_i d_j\,\x_i\T\x_j
+\;\;\text{s.t.}\;\;
+\sum_{i=1}^{N}\alpha_i d_i = 0,\;\; \alpha_i \ge 0 \;\forall i.
+\;}
+\end{equation}
+\end{definizione}
+
+\textbf{Support Vector (condizioni di complementarità KKT).} All'ottimo vale:
+\[
+\alpha_i\big[d_i(\w\T\x_i + b) - 1\big] = 0 \qquad \forall i=1,\dots,N.
+\]
+Ne segue che i \textbf{Support Vector} sono esattamente i pattern di training con \textbf{$\alpha_i > 0$}: giacciono
+sugli iperpiani di margine $d_i(\w\T\x_i+b)=1$ e determinano da soli la soluzione
+($\w_o = \sum_{i\in SV} \alpha_{o,i} d_i \x_i$). Tutti gli altri pattern hanno $\alpha_i = 0$ e non influenzano
+l'iperpiano.
+
+\textbf{Funzione di decisione.} Sostituendo $\w_o$, la classificazione usa solo prodotti scalari con i support vector:
+\begin{equation}\label{eq:svm-decision}
+\boxed{\;h(\x) = \sign\!\left(\sum_{i=1}^{N}\alpha_{o,i}\,d_i\,\x_i\T\x + b_o\right), \qquad b_o = d_s - \sum_{i=1}^{N}\alpha_{o,i}\,d_i\,\x_i\T\x_s,\;}
+\end{equation}
+dove $\x_s$ è un qualsiasi support vector (per $d_s=+1$, $b_o = 1 - \w_o\T\x_s$).
+
+\section[Margine e capacità in alta dimensione]{Margine e capacità in spazi ad alta dimensione \simrif{T12 Q4}}
+\label{sec:svm-vapnik}
+
+Per iperpiani generici senza vincoli in uno spazio delle feature di dimensione $m_0$, la VC-dimension vale $m_0+1$ ed
+esploderebbe per $m_0\to\infty$. Tuttavia, restringendosi agli iperpiani canonici con margine $\rho = 2/\norm{\w}$,
+vale il risultato fondamentale di Vapnik:
+
+\begin{teorema}[Bound di Vapnik sulla VC-dimension con margine]
+Se i dati sono racchiusi in una sfera di diametro $D$ (raggio $R_s = D/2$), la VC-dimension della classe degli
+iperpiani canonici con margine $\rho = 2/\norm{\w}$ in uno spazio di dimensione $m_0$ soddisfa:
+\begin{equation}\label{eq:vapnik-margine}
+\boxed{\;\VC(H) \;\le\; \min\!\left(\left\lceil\frac{D^2}{\rho^2}\right\rceil,\; m_0\right) + 1 \;=\; \min\!\big(R_s^2\,\norm{\w}^2,\; m_0\big) + 1.\;}
+\end{equation}
+\end{teorema}
+
+\begin{attenzione}[Domanda Vero/Falso --- T12 Q4]
+L'affermazione \emph{``in una SVM, mappare gli input in uno spazio delle feature di dimensione altissima o infinita
+porta necessariamente a grave overfitting per la curse of dimensionality''} è \textbf{FALSA}. Per il teorema di
+Vapnik \eqref{eq:vapnik-margine}, quando si \textbf{massimizza il margine $\rho$} (minimizzando $\frac12\norm{\w}^2$),
+la capacità effettiva è limitata da $D^2/\rho^2 + 1$, \textbf{indipendentemente dalla dimensione $m_0$ dello spazio
+delle feature} (anche $m_0=\infty$ come nel kernel RBF), purché il margine resti ampio e gli iperparametri $C$ e del
+kernel siano regolati bene.
+\end{attenzione}
+
+\section[SVM Soft-Margin: variabili slack e iperparametro C]{SVM Soft-Margin: variabili slack $\xi_i$ e iperparametro $C$ \simrif{T05 Q3}}
+\label{sec:svm-soft}
+
+Quando i dati non sono linearmente separabili (o contengono rumore/outlier), si rilassano i vincoli introducendo le
+\termine{variabili slack} $\xi_i \ge 0$.
+
+\begin{definizione}[Problema Primale Soft-Margin \simrif{T05 Q3}]
+Trovare $\w$, $b$ e $\bxi = (\xi_1,\dots,\xi_N)$ che minimizzano:
+\begin{equation}\label{eq:svm-soft-primale}
+\boxed{\;
+\min_{\w,b,\bxi}\;\Psi(\w,\bxi) = \frac{1}{2}\,\w\T\w + C\sum_{i=1}^{N}\xi_i
+\quad\text{soggetto a}\quad
+d_i(\w\T\x_i + b) \ge 1 - \xi_i,\quad \xi_i \ge 0 \;\;\forall i.
+\;}
+\end{equation}
+\end{definizione}
+
+\textbf{Significato geometrico di $\xi_i$} (\figrif{fig:soft-margin}):
+\begin{itemize}
+  \item \textbf{$\xi_i = 0$}: punto classificato correttamente, \textbf{fuori o sul bordo} del margine.
+  \item \textbf{$0 < \xi_i < 1$}: punto \textbf{dentro il margine} (viola il margine), ma ancora dal \textbf{lato
+        corretto} dell'iperpiano separatore (con $\xi_i = 1$ sta esattamente sul confine $g(\x_i)=0$).
+  \item \textbf{$\xi_i > 1$}: punto \textbf{classificato male} (dal lato sbagliato dell'iperpiano).
+\end{itemize}
+
+\textbf{Ruolo dell'iperparametro $C > 0$}: governa il compromesso tra massimizzare il margine ($\frac12\norm{\w}^2$) e
+penalizzare le violazioni/errori sul training ($\sum_i \xi_i$).
+\begin{itemize}
+  \item \textbf{$C$ piccolo}: margine ampio, tollera molte violazioni $\implies$ regolarizzazione forte (rischio di
+        \textbf{underfitting}).
+  \item \textbf{$C$ grande}: penalizza duramente gli errori, avvicinandosi all'hard-margin $\implies$ margine stretto
+        (rischio di \textbf{overfitting} su dati rumorosi).
+\end{itemize}
+Nel \textbf{problema duale} del soft-margin cambia solo un vincolo: $\alpha_i\ge 0$ diventa il vincolo a scatola
+$0 \le \alpha_i \le C$ (i support vector sul bordo hanno $0<\alpha_i<C$ e $\xi_i=0$; quelli dentro/errati hanno
+$\alpha_i=C$).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scatola, width=7.2cm, height=5.8cm, xmin=-0.6, xmax=4.8, ymin=-0.4, ymax=4.6, xtick=\empty, ytick=\empty,
+  xlabel={$x_1$}, ylabel={$x_2$}, domain=-0.6:4.8, samples=2]
+\addplot[thick, inchiostro] {(-\svmsb - \svmswA*x)/\svmswB} node[pos=0.06, above right, font=\scriptsize] {$0$};
+\addplot[thin, inchiostro, densely dashed] {(1-\svmsb - \svmswA*x)/\svmswB} node[pos=0.14, above right, font=\scriptsize] {$+1$};
+\addplot[thin, inchiostro, densely dashed] {(-1-\svmsb - \svmswA*x)/\svmswB} node[pos=0.18, below left, font=\scriptsize] {$-1$};
+\addplot[only marks, mark=*, mark size=1.7pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/svms_punti.dat};
+\addplot[only marks, mark=o, mark size=1.9pt, rosso, thick] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{-1:-1}] {dati/svms_punti.dat};
+\addplot[quiver={u=\thisrow{c}*\thisrow{xi}*\svmswA/(\svmswA^2+\svmswB^2), v=\thisrow{c}*\thisrow{xi}*\svmswB/(\svmswA^2+\svmswB^2)},
+  -{Stealth[length=1.5mm]}, arancio, thick, restrict expr to domain={\thisrow{xi}}{0.02:100}] table[x=x, y=y] {dati/svms_punti.dat};
+\node[font=\scriptsize, blu, fill=white, inner sep=1pt] at (axis cs:3.85,4.28) {$\xi_i=0$ (ok)};
+\node[font=\scriptsize, arancio!85!black, fill=white, inner sep=1pt] at (axis cs:3.65,1.15) {$0<\xi_i<1$};
+\node[font=\scriptsize, rosso, fill=white, inner sep=1pt] at (axis cs:0.42,3.45) {$\xi_i>1$ (errore)};
+\end{axis}
+\end{tikzpicture}
+\caption{SVM Soft-Margin: i punti fuori dal margine hanno $\xi_i=0$; le frecce arancioni indicano le violazioni
+$\xi_i>0$ (dentro il margine se $0<\xi_i<1$, dal lato errato se $\xi_i>1$).}
+\label{fig:soft-margin}
+\end{figure}
+
+\section[Kernel Trick e Teorema di Mercer]{Kernel Trick e Teorema di Mercer \simrif{T08 Q3}}
+\label{sec:kernel}
+
+Per separare dati non lineari si mappa l'input $\x\in\R^n$ in uno spazio delle feature ad alta dimensione tramite
+$\bphi(\x)$ (\figrif{fig:phi}). Poiché sia il problema duale \eqref{eq:svm-duale} sia la funzione di decisione
+dipendono dai dati \textbf{solo attraverso prodotti scalari} $\bphi(\x_i)\T\bphi(\x_j)$, il \termine{Kernel Trick}
+sostituisce la mappa esplicita con una funzione calcolata direttamente nello spazio di input:
+\begin{equation}\label{eq:kernel-trick}
+\boxed{\;k(\x_i, \x_j) = \bphi(\x_i)\T\bphi(\x_j),\;}
+\end{equation}
+evitando del tutto di calcolare o memorizzare vettori $\bphi(\x)$ di dimensione altissima o infinita.
+
+\begin{esempio}[Mappa 2D $\to$ 3D senza calcolo esplicito]
+Con $\bphi(x_1,x_2)=(x_1^2,\;\sqrt{2}\,x_1 x_2,\;x_2^2)\T$, due classi separate da un'ellisse in $\R^2$ diventano
+separabili da un piano in $\R^3$ (\figrif{fig:phi}), e vale $\bphi(\x)\T\bphi(\y) = (\x\T\y)^2 = k(\x,\y)$.
+\end{esempio}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scatola, width=4.8cm, height=4.8cm, xmin=-1.7, xmax=1.7, ymin=-1.7, ymax=1.7, xtick=\empty, ytick=\empty,
+  xlabel={$x_1$}, ylabel={$x_2$}, title={\small spazio di input}]
+\addplot[only marks, mark=*, mark size=1.2pt, rosso] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/phi_2d.dat};
+\addplot[only marks, mark=x, mark size=1.6pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{0:0}] {dati/phi_2d.dat};
+\addplot[thick, inchiostro, domain=0:360, samples=80] ({0.96*cos(x)}, {0.96*0.7*sin(x)});
+\end{axis}
+\end{tikzpicture}\hspace{0.4cm}
+\begin{tikzpicture}
+\begin{axis}[width=6.0cm, height=5.2cm, view={120}{18}, xlabel={$z_1$}, ylabel={$z_2$}, zlabel={$z_3$}, ticks=none,
+  title={\small spazio delle feature $\bphi(\x)$}, label style={font=\small}, xmin=0, xmax=2.6, ymin=-3.6, ymax=3.6, zmin=0, zmax=2.6]
+\addplot3[surf, opacity=0.25, fill=grigio, draw=grigio, domain=0:0.92, y domain=-3.6:3.6, samples=2, samples y=2] (x, y, {(0.92-x)*0.49});
+\addplot3[only marks, mark=*, mark size=1.2pt, rosso] table[x=z1, y=z2, z=z3, restrict expr to domain={\thisrow{c}}{1:1}] {dati/phi_3d.dat};
+\addplot3[only marks, mark=x, mark size=1.6pt, blu] table[x=z1, y=z2, z=z3, restrict expr to domain={\thisrow{c}}{0:0}] {dati/phi_3d.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Con $\bphi(\x)=(x_1^2,\sqrt{2}x_1x_2,x_2^2)\T$ (kernel $(\x\T\y)^2$), un confine ellittico in $\R^2$ diventa
+un piano separatore in $\R^3$.}
+\label{fig:phi}
+\end{figure}
+
+\begin{teorema}[Condizione di validità --- Teorema di Mercer]
+Una funzione $k(\x,\x')$ corrisponde a un prodotto interno in uno spazio di Hilbert se e solo se è \textbf{simmetrica}
+e, per ogni insieme finito di punti $\{\x_1,\dots,\x_N\}$, la \termine{matrice di Gram (o matrice kernel)}
+$K_{ij} = k(\x_i,\x_j)$ è \textbf{semidefinita positiva (PSD)}:
+\[
+\vv{c}\T K\,\vv{c} \ge 0 \qquad \forall \vv{c}\in\R^N.
+\]
+\end{teorema}
+
+\textbf{Principali kernel validi e funzione di decisione SVM kernelizzata:}
+\begin{itemize}
+  \item \textbf{Kernel Polinomiale}: $k(\x,\x') = (\x\T\x' + c)^p$, con $c\ge 0$ e grado $p\in\mathbb{N}$.
+  \item \textbf{Kernel Gaussiano RBF} (spazio delle feature di dimensione infinita):
+        \[
+        k(\x,\x') = \exp\!\left(-\frac{\norm{\x - \x'}^2}{2\sigma^2}\right) = \exp\!\big(-\gamma\norm{\x-\x'}^2\big), \qquad \gamma = \frac{1}{2\sigma^2}.
+        \]
+  \item \textbf{Funzione di decisione kernelizzata}:
+        \begin{equation}\label{eq:svm-kernel-dec}
+        \boxed{\;h(\x) = \sign\!\left(\sum_{i=1}^{N}\alpha_{o,i}\,d_i\,k(\x_i,\x) + b_o\right).\;}
+        \end{equation}
+\end{itemize}
+
+\section[Support Vector Regression (SVR)]{Support Vector Regression (SVR) \simrif{T11 Q3}}
+\label{sec:svr}
+
+Per estendere le SVM alla regressione ($d_i\in\R$) preservando la sparsità dei support vector si usa la \termine{loss
+$\eps$-insensitive} (\figrif{fig:eps}):
+\begin{equation}\label{eq:eps-loss}
+\boxed{\;L_\eps(d, y) = \begin{cases} 0 & \text{se }\abs{d - y} \le \eps\\ \abs{d - y} - \eps & \text{se }\abs{d - y} > \eps.\end{cases}\;}
+\end{equation}
+In funzione dell'errore $e = d - y$, la loss è piatta a $0$ in $[-\eps, +\eps]$ e cresce linearmente con pendenza $\pm 1$
+fuori dall'intervallo (una V a fondo piatto).
+
+\begin{definizione}[Problema Primale SVR \simrif{T11 Q3}]
+Introducendo due insiemi di variabili slack non negative --- $\xi_i$ per gli errori sopra il tubo e $\xi'_i$ per quelli
+sotto il tubo --- si minimizza:
+\begin{equation}\label{eq:svr-primale}
+\boxed{\;
+\min_{\w,b,\bxi,\bxi'}\;\Psi(\w,\bxi,\bxi') = \frac{1}{2}\,\w\T\w + C\sum_{i=1}^{N}(\xi_i + \xi'_i)
+\;}
+\end{equation}
+soggetto ai vincoli (per ogni $i = 1,\dots,N$):
+\[
+d_i - \big(\w\T\bphi(\x_i) + b\big) \le \eps + \xi_i, \qquad
+\big(\w\T\bphi(\x_i) + b\big) - d_i \le \eps + \xi'_i, \qquad
+\xi_i \ge 0,\quad \xi'_i \ge 0.
+\]
+\end{definizione}
+
+\begin{itemize}
+  \item \textbf{Tubo $\eps$ (\ingl{$\eps$-tube})}: fascia di semi-ampiezza $\eps$ attorno alla curva di regressione; i
+        punti strettamente dentro il tubo producono \textbf{loss nulla}.
+  \item \textbf{Support Vector nella SVR}: sono solo i punti che cadono \textbf{sul bordo o fuori dal tubo $\eps$};
+        hanno moltiplicatori duali non nulli e determinano da soli la funzione di regressione (preservando la
+        \textbf{sparsità}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=5.6cm, height=4.0cm, xmin=-2.3, xmax=2.4, ymin=0, ymax=1.7, xtick={-0.75,0.75},
+  xticklabels={$-\eps$,$+\eps$}, ytick=\empty, xlabel={$d-y$}, ylabel={$L_\eps(d,y)$}]
+\addplot[very thick, blu] coordinates {(-2.15,1.4) (-0.75,0) (0.75,0) (2.15,1.4)};
+\fill[rosso] (axis cs:-0.75,0) circle (1.8pt);
+\fill[rosso] (axis cs:0.75,0) circle (1.8pt);
+\node[font=\scriptsize, verde] at (axis cs:0,0.22) {$0$ loss};
+\node[font=\scriptsize, blu, anchor=west] at (axis cs:1.55,0.52) {slope $+1$};
+\end{axis}
+\end{tikzpicture}\hspace{0.5cm}
+\begin{tikzpicture}
+\begin{axis}[stile, width=6.8cm, height=4.0cm, domain=0:6.3, samples=100, xmin=0, xmax=6.4, ymin=-1.9, ymax=1.9,
+  xtick=\empty, ytick=\empty, xlabel={$x$}, ylabel={$d$}]
+\addplot[name path=su, thin, densely dashed] {sin(deg(x))+0.45};
+\addplot[name path=giu, thin, densely dashed] {sin(deg(x))-0.45};
+\addplot[grigiochiaro] fill between[of=su and giu];
+\addplot[thick, inchiostro] {sin(deg(x))};
+\addplot[only marks, mark=*, mark size=1.4pt, blu] coordinates {(0.5,0.6) (1.2,0.8) (2.1,0.95) (3.0,0.0) (3.6,-0.3) (4.4,-1.1) (5.3,-0.75) (6.0,-0.4)};
+\addplot[only marks, mark=*, mark size=1.6pt, rosso] coordinates {(1.6,1.75) (4.0,-1.6) (2.6,-0.2)};
+\draw[<->, rosso] (axis cs:1.6,1.75) -- (axis cs:1.6,1.45) node[midway, right, font=\scriptsize] {$\xi_i$};
+\draw[<->, rosso] (axis cs:4.0,-1.6) -- (axis cs:4.0,-1.207) node[midway, right, font=\scriptsize] {$\xi'_i$};
+\draw[<->, rosso] (axis cs:2.6,-0.2) -- (axis cs:2.6,0.0655) node[midway, left, font=\scriptsize] {$\xi'_i$};
+\end{axis}
+\end{tikzpicture}
+\caption{A sinistra: loss $\eps$-insensitive (piatta a $0$ in $[-\eps,+\eps]$, lineare fuori). A destra: il tubo $\eps$
+attorno alla curva stimata; solo i punti sul bordo o fuori (rosso) hanno slack $\xi_i,\xi'_i$ non nulle (SV).}
+\label{fig:eps}
+\end{figure}
+
+\section[Visione critica: convessità e iperparametri]{Visione critica: convessità e iperparametri \simrif{T06 Q4}}
+\label{sec:svm-critica}
+
+Le SVM risolvono un problema di programmazione quadratica convessa, ma questo \textbf{non le rende immuni
+all'overfitting}.
+\begin{itemize}
+  \item \textbf{Ottimalità dell'allenamento $\neq$ generalizzazione}: la convessità garantisce l'ottimo globale della
+        \emph{funzione obiettivo sul training}, non una buona generalizzazione su dati nuovi.
+  \item \textbf{Ruolo critico di $C$}: un $C$ troppo alto costringe la SVM a seguire rumorosità e outlier (overfitting);
+        un $C$ troppo basso porta a underfitting.
+  \item \textbf{Ruolo critico dei parametri del kernel}: con un kernel RBF, un $\gamma$ molto grande ($\sigma$
+        piccolissimo) crea ``picchi'' stretti attorno a ogni esempio di training $\implies$ quasi tutti i punti
+        diventano Support Vector, la $\VC$-dimension esplode e il modello \textbf{va in grave overfitting}
+        (memorizzazione simile al 1-NN); un $\gamma$ piccolissimo rende il modello quasi lineare (\textbf{underfitting}).
+        Analogamente accade per il grado $p$ del kernel polinomiale.
+  \item \textbf{Selezione congiunta obbligatoria}: come mostra la \figrif{fig:svm-C-gamma}, il valore ottimo di $C$
+        dipende dal valore di $\gamma$; è quindi indispensabile una \textbf{model selection rigorosa} (es.\ grid search
+        congiunta su $(C,\gamma)$ tramite CV).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=8.2cm, height=3.9cm, xmode=log, xmin=0.01, xmax=1000, ymin=0, ymax=0.34, xlabel={$C$},
+  ylabel={errore di test}, ytick={0,0.1,0.2,0.3}, yticklabels={$0$,$0{,}1$,$0{,}2$,$0{,}3$},
+  legend pos=outer north east]
+\addplot[thick, rosso, mark=o, mark size=1.1pt] table[x=C, y=g5] {dati/svm_C_gamma.dat}; \addlegendentry{$\gamma=5$}
+\addplot[thick, arancio, mark=o, mark size=1.1pt] table[x=C, y=g1] {dati/svm_C_gamma.dat}; \addlegendentry{$\gamma=1$}
+\addplot[thick, verde, mark=o, mark size=1.1pt] table[x=C, y=g05] {dati/svm_C_gamma.dat}; \addlegendentry{$\gamma=0{,}5$}
+\addplot[thick, blu, mark=o, mark size=1.1pt] table[x=C, y=g01] {dati/svm_C_gamma.dat}; \addlegendentry{$\gamma=0{,}1$}
+\end{axis}
+\end{tikzpicture}
+\caption{Errore di test di una SVM con kernel RBF al variare di $C$ e $\gamma$: i due iperparametri interagiscono
+fortemente e vanno scelti insieme con validazione.}
+\label{fig:svm-C-gamma}
+\end{figure}
+
+\begin{attenzione}[Domanda Vero/Falso --- T06 Q4]
+L'affermazione \emph{``poiché le SVM risolvono un problema quadratico convesso con minimo globale unico, sono immuni
+all'overfitting e la scelta degli iperparametri non è critica''} è \textbf{FALSA}. La convessità garantisce solo
+l'ottimo globale dell'obiettivo di training; $C$ e i parametri del kernel ($\gamma/\sigma$, $p$) governano la
+complessità effettiva e possono causare grave overfitting o underfitting senza model selection rigorosa.
+\end{attenzione}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{Demo}: problema primale SVM hard-margin in forma matematica (\rif{sec:svm-hard}).
+  \item \textbf{T02 Q3}: problema duale hard-margin, definizione di SV tramite $\alpha_i$ e funzione di decisione (\rif{sec:svm-hard}).
+  \item \textbf{T05 Q3}: problema primale soft-margin, disegno e significato di $\xi_i$ e ruolo di $C$ (\rif{sec:svm-soft}).
+  \item \textbf{T06 Q4} (V/F): convessità QP implica immunità all'overfitting e iperparametri non critici? \emph{Falso} (\rif{sec:svm-critica}).
+  \item \textbf{T08 Q3}: Kernel Trick, condizione di Mercer/Gram PSD, kernel Polinomiale e RBF, decisione kernelizzata (\rif{sec:kernel}).
+  \item \textbf{T11 Q3}: loss $\eps$-insensitive e grafico, primale SVR, tubo $\eps$ e Support Vector (\rif{sec:svr}).
+  \item \textbf{T12 Q4} (V/F): spazio delle feature ad alta/infinita dimensione porta necessariamente a overfitting?
+        \emph{Falso}, motivato con il bound di Vapnik (\rif{sec:svm-vapnik}).
+\end{itemize}
+\end{domande}

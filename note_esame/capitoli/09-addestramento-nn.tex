@@ -1,0 +1,225 @@
+\chapter[Addestramento delle reti neurali]{Addestramento pratico delle reti neurali}
+\label{cap:addestramento}
+
+\begin{inbreve}
+La backpropagation fornisce il gradiente, ma per addestrare bene un MLP servono quattro scelte operative:
+inizializzazione corretta dei pesi (\emph{symmetry breaking}), modalità di aggiornamento (\emph{Batch, SGD,
+Mini-batch}), stabilizzazione della discesa (\emph{Momentum} e scaling $1/l$) e regolarizzazione (\emph{Early
+Stopping} e \emph{Weight Decay}).
+\emph{Simulazioni coperte: T03 Q4, T06 Q2, T08 Q2, T12 Q2.}
+\end{inbreve}
+
+\section[Inizializzazione dei pesi]{Inizializzazione dei pesi: la trappola dello zero \simrif{T03 Q4}}
+\label{sec:init}
+
+La superficie della loss di un MLP è \textbf{non convessa} e il punto di partenza $\w(0)$ è critico.
+
+\begin{idea}[Inizializzazione corretta: casuale e piccola]
+I pesi di un MLP vanno inizializzati a \textbf{valori casuali piccoli centrati attorno allo zero} (ad esempio in un
+piccolo intervallo uniforme $[-a, +a]$, oppure scalati con il \ingl{fan-in} come Glorot/Xavier $[-1/\sqrt{\text{fan-in}},
++1/\sqrt{\text{fan-in}}]$):
+\begin{itemize}
+  \item \textbf{casuali} per \textbf{rompere la simmetria} (\ingl{symmetry breaking}) tra le unità dello stesso strato;
+  \item \textbf{piccoli} per mantenere le attivazioni sigmoidali nella zona quasi lineare non satura, dove le derivate
+        sono grandi (e mantenere bassa la complessità iniziale della rete).
+\end{itemize}
+\end{idea}
+
+\subsection{Cosa succede inizializzando tutti i pesi a zero}
+
+Se tutti i pesi di un MLP sono posti a $0$ (o a qualunque costante identica):
+\begin{enumerate}
+  \item ogni unità nascosta di uno strato calcola esattamente lo stesso $\net_j$, la stessa attivazione $o_j$ e riceve
+        esattamente lo stesso errore retropropagato $\delta_j$ e lo stesso aggiornamento $\Delta w_{ji}$;
+  \item la \textbf{simmetria non si rompe mai}: tutte le unità nascoste restano permanentemente identiche per tutto
+        l'addestramento, facendo collassare la capacità effettiva dello strato a quella di una \textbf{singola
+        unità};
+  \item inoltre, per attivazioni come $\tanh$ o ReLU (e per i $\delta_j = f'_j\sum_k\delta_k w_{kj}$ con $w_{kj}=0$), i
+        gradienti possono addirittura annullarsi identicamente a zero fin dal primo passo.
+\end{enumerate}
+
+\begin{attenzione}[Domanda Vero/Falso --- T03 Q4]
+L'affermazione \emph{``inizializzare tutti i pesi di un MLP a zero è un buon punto di partenza neutro''} è
+\textbf{FALSA}. Rompere la simmetria è indispensabile: pesi a zero mantengono tutte le unità nascoste identiche (e
+annullano i gradienti verso lo strato nascosto). Occorrono pesi \textbf{casuali e piccoli}.
+\end{attenzione}
+
+\section[Batch, SGD e Mini-batch]{Modalità di addestramento: Batch, SGD e Mini-batch \simrif{T12 Q2}}
+\label{sec:modalita}
+
+Le tre varianti della discesa del gradiente differiscono per il numero di esempi usati prima di ogni aggiornamento dei
+pesi (\figrif{fig:modalita} e Tabella~\ref{tab:modalita}):
+
+\begin{itemize}
+  \item \textbf{Batch Gradient Descent} (calcola $\nabla E$ sull'\textbf{intero} $TR$ di $l$ esempi prima di $1$
+        aggiornamento):
+        \begin{itemize}
+          \item \emph{Pro}: direzione esatta del gradiente, convergenza liscia e stabile, criteri d'arresto ben definiti.
+          \item \emph{Contro}: lento e costoso in memoria su dataset grandi; può restare bloccato in minimi locali poco
+                profondi; non sfrutta la ridondanza presente nei dati.
+        \end{itemize}
+  \item \textbf{On-line / Stochastic Gradient Descent (SGD)} (aggiorna i pesi dopo \textbf{ogni singolo} esempio $p$,
+        mescolando l'ordine a ogni epoca):
+        \begin{itemize}
+          \item \emph{Pro}: progressi iniziali molto rapidi su dataset grandi/ridondanti; il rumore stocastico aiuta a
+                \textbf{fuggire da minimi locali poco profondi e punti di sella}; adatto a dati in \ingl{streaming}.
+          \item \emph{Contro}: aggiornamenti rumorosi e oscillanti (richiede un learning rate $\eta$ decrescente per
+                convergere); sfrutta male la vettorizzazione hardware (GPU sottoutilizzate).
+        \end{itemize}
+  \item \textbf{Mini-batch Gradient Descent} (aggiorna dopo un piccolo sottoinsieme di $B$ esempi, tipicamente
+        $B=32\text{--}256$, con \ingl{shuffling} a ogni epoca):
+        \begin{itemize}
+          \item \emph{Pro}: miglior compromesso pratico --- \textbf{varianza del gradiente minore} rispetto a SGD,
+                mantiene abbastanza stocasticità per evitare cattivi minimi, e \textbf{sfrutta efficacemente il
+                parallelismo vettoriale delle GPU}.
+          \item \emph{Contro}: introduce un iperparametro aggiuntivo (la \ingl{batch size} $B$) e richiede uno
+                shuffling accurato degli esempi.
+        \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.82]
+\foreach \c in {0.45,0.9,1.35,1.8,2.2} \draw[grigio] (0,0) ellipse ({1.45*\c} and {0.72*\c});
+\fill[inchiostro] (0,0) circle (1.6pt);
+\draw[->, very thick, blu] (-3.0,1.2) .. controls (-1.9,0.6) and (-0.85,0.18) .. (-0.06,0.02);
+\draw[->, thick, rosso] (-3.0,1.2) -- (-2.5,0.55) -- (-2.2,0.95) -- (-1.6,0.32) -- (-1.4,0.7) -- (-0.85,0.14) -- (-0.7,0.42) -- (-0.2,-0.1) -- (-0.05,0.08);
+\node[font=\footnotesize, blu] at (-1.1,1.3) {batch};
+\node[font=\footnotesize, rosso] at (-2.3,-0.35) {on-line (SGD)};
+\end{tikzpicture}\hspace{0.55cm}
+\begin{tikzpicture}[x=0.82cm, y=0.9cm]
+\foreach \m in {1,...,4} {
+  \draw[fill=grigiochiaro] (\m*2.0-2.0,0) rectangle ++(2.0,0.68) node[midway, font=\footnotesize] {$B_\m$};
+  \draw[->, rosso, thick] (\m*2.0,0.72) -- ++(0,0.48) node[above, font=\scriptsize] {update};
+}
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] (0,-0.12) -- (8.0,-0.12) node[midway, below=4pt, font=\footnotesize] {un'epoca: tutti gli $l$ esempi (mescolati)};
+\end{tikzpicture}
+\caption{A sinistra: traiettoria liscia del Batch contro andamento rumoroso a zig-zag dell'on-line (SGD). A destra:
+un'epoca suddivisa in mini-batch di taglia $B$ con un aggiornamento dopo ciascun blocco.}
+\label{fig:modalita}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Confronto tra Batch, On-line (SGD) e Mini-batch.}
+\label{tab:modalita}
+\begin{tabularx}{0.96\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Aspetto & Batch & On-line (SGD) & Mini-batch \\
+\midrule
+Aggiornamento & Ogni $l$ esempi ($1$ epoca) & Ogni $1$ esempio & Ogni $B$ esempi ($32\text{--}256$) \\
+Gradiente & Esatto, stabile & Molto rumoroso (zig-zag) & Varianza moderata \\
+Minimi locali & Rischio di blocco & Rumore aiuta a fuggire & Buon compromesso \\
+Hardware / scala & Lento/pesante per $l$ grande & Scarso uso GPU; ottimo streaming & Ottima parallelizzazione GPU \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section[Momentum e scaling 1/l]{Momentum e scaling $1/l$ del learning rate \simrif{T06 Q2}}
+\label{sec:momentum}
+
+\subsection{Discesa del gradiente con Momentum}
+
+Il \termine{Momentum} aggiunge un termine di inerzia (media mobile esponenziale degli aggiornamenti passati) alla
+discesa del gradiente:
+\begin{equation}\label{eq:momentum}
+\boxed{\;\Delta\w_{\mathrm{new}} = -\eta\,\nabla E(\w) + \alpha\,\Delta\w_{\mathrm{old}}, \qquad \w_{\mathrm{new}} = \w + \Delta\w_{\mathrm{new}},\;}
+\end{equation}
+dove $\eta > 0$ è il learning rate e $\alpha \in [0, 1)$ è il coefficiente di momentum (tipicamente $0{,}5 \le \alpha
+\le 0{,}9$).
+
+\textbf{Effetto sulla traiettoria di ottimizzazione} (\figrif{fig:momentum}):
+\begin{itemize}
+  \item \textbf{Valli strette (oscillazioni)}: le componenti del gradiente con segno alterno tra le pareti ripide si
+        cancellano a vicenda, \textbf{smorzando le oscillazioni}.
+  \item \textbf{Direzioni coerenti e plateau piatti}: le componenti con lo stesso segno si sommano e \textbf{accelerano
+        la convergenza} (fino a un fattore $\approx \frac{1}{1-\alpha}$).
+  \item \textbf{Minimi locali e selle}: l'inerzia accumulata può aiutare a \textbf{superare piccoli minimi locali o
+        punti di sella}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\foreach \c in {0.4,0.8,1.2,1.6,2.0} \draw[grigio] (0,0) ellipse ({2.6*\c} and {0.40*\c});
+\fill (0,0) circle (1.6pt);
+\draw[->, thick, inchiostro] (-4.4,0.52) -- (-4.0,-0.48) -- (-3.45,0.4) -- (-2.95,-0.34) -- (-2.4,0.28) -- (-1.9,-0.22) -- (-1.35,0.16) -- (-0.85,-0.09);
+\draw[->, very thick, rosso] (-4.4,0.52) .. controls (-3.6,-0.18) and (-2.3,-0.04) .. (-0.12,0.0);
+\node[font=\footnotesize] at (-2.7,-1.05) {senza momentum: oscillazioni tra le pareti};
+\node[font=\footnotesize, rosso, fill=white, inner sep=1pt] at (-1.9,0.95) {con momentum};
+\end{tikzpicture}
+\caption{Effetto del momentum in una valle stretta: smorza lo zig-zag trasversale e accelera lungo la direzione
+coerente verso il minimo.}
+\label{fig:momentum}
+\end{figure}
+
+\subsection{Perché scalare $\eta$ per $1/l$ in batch LMS}
+
+In modalità batch l'errore totale è una somma su tutti gli $l$ esempi, $E_{\mathrm{tot}} = \sum_{p=1}^{l} E_p$, per cui
+la norma del gradiente $\nabla E_{\mathrm{tot}}$ \textbf{cresce linearmente con $l$}. Dividere il learning rate per $l$
+(usando $\eta' = \eta / l$, del tutto equivalente a minimizzare l'errore medio $\frac{1}{l}\sum_p E_p$) rende
+l'ampiezza effettiva del passo \textbf{indipendente dalla taglia $l$ del dataset}, evitando \ingl{overshooting} e
+divergenza quando $l$ è grande.
+
+\section[Early Stopping e Weight Decay]{Regolarizzazione nelle reti: Early Stopping e Weight Decay \simrif{T08 Q2}}
+\label{sec:reg-reti}
+
+\subsection{Early Stopping (regolarizzazione implicita)}
+
+Durante l'addestramento di un MLP si monitorano a ogni epoca sia l'errore su $TR$ sia quello su un \textbf{Validation
+Set ($VL$)} dedicato (\figrif{fig:early-stopping}):
+\begin{itemize}
+  \item L'\textbf{errore di training ($TR$)} decresce monotonicamente verso valori molto bassi.
+  \item L'\textbf{errore di validazione ($VL$)} inizialmente cala insieme a $TR$, raggiunge un \textbf{minimo}
+        all'epoca $t^*$, e poi \textbf{ricomincia a salire} (inizio dell'overfitting / \ingl{overtraining}).
+\end{itemize}
+
+\begin{idea}[Perché l'Early Stopping regolarizza]
+Partendo da pesi piccoli e casuali, le unità lavorano nella zona quasi lineare (bassa complessità / VC-dimension
+piccola). Col procedere delle epoche i pesi crescono e le sigmoidi saturano, aumentando la capacità effettiva della
+rete. Fermare l'addestramento (o ripristinare i pesi salvati) all'epoca ottima $t^*$ limita la crescita dei pesi da
+$\vv{0}$ e agisce come \textbf{regolarizzazione implicita}. \uline{È obbligatorio usare il Validation Set ($VL$), mai
+il Test Set ($TS$).}
+\end{idea}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=8.2cm, height=4.6cm, domain=0:100, samples=160, xmin=0, xmax=104, ymin=0, ymax=1.08,
+  xtick={34}, xticklabels={\color{verde}\textbf{$t^*$ (Stop)}}, ytick=\empty,
+  xlabel={epoche}, xlabel style={at={(1,0)}, anchor=north east}, ylabel={errore}, legend pos=north east]
+\addplot[thick, blu] {0.06+0.88*exp(-x/18)}; \addlegendentry{training ($TR$)}
+\addplot[very thick, rosso] {0.24+0.72*exp(-x/14)+0.0042*max(0,x-32)}; \addlegendentry{validazione ($VL$)}
+% Minimo attorno a x=34: y = 0.24 + 0.72*exp(-34/14) + 0.0084 ~ 0.312
+\draw[densely dashed, verde, thick] (axis cs:34,0) -- (axis cs:34,0.85);
+\fill[verde] (axis cs:34,0.312) circle (2.4pt);
+\node[font=\footnotesize, grigio] at (axis cs:80,0.36) {overfitting};
+\end{axis}
+\end{tikzpicture}
+\caption{Early Stopping: l'errore su $TR$ scende sempre, mentre l'errore su $VL$ raggiunge il minimo in $t^*$ e poi
+risale; si salvano i pesi all'epoca $t^*$.}
+\label{fig:early-stopping}
+\end{figure}
+
+\subsection{Weight Decay e legame con la regolarizzazione $L_2$}
+
+Aggiungendo alla loss della rete una penalità $L_2$ (Tikhonov, \rif{sec:ridge}) su tutti i pesi:
+\[
+\mathrm{Loss}(\w) = E_{\mathrm{data}}(\w) + \lambda\norm{\w}^2 = \sum_{p=1}^{l}\big(d_p - o(\x_p)\big)^2 + \lambda\sum_i w_i^2,
+\]
+il passo di discesa lungo il gradiente negativo produce esattamente la regola di \termine{Weight Decay}:
+\begin{equation}\label{eq:wd-nn}
+\boxed{\;\w_{\mathrm{new}} = \w + \eta\,\Delta\w_{\mathrm{data}} - 2\lambda\,\w = (1 - 2\lambda)\,\w + \eta\,\Delta\w_{\mathrm{data}}\;}
+\end{equation}
+(dove $\lambda$ nella regola assorbe $\eta$ come nelle slide del corso). A ogni passo ogni peso decade di una frazione
+proporzionale al proprio valore: i pesi superflui o eccessivi vengono spinti verso zero, producendo funzioni di
+decisione più lisce e controllando l'overfitting.
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T03 Q4} (V/F): inizializzare tutti i pesi di un MLP a zero è una buona scelta neutra? \emph{Falso} (\rif{sec:init}).
+  \item \textbf{T06 Q2}: equazione del Momentum, effetto su valli strette/plateau e scaling $1/l$ di $\eta$ in batch LMS (\rif{sec:momentum}).
+  \item \textbf{T08 Q2}: Early Stopping con grafico $TR$/$VL$ vs epoche; equazione di Weight Decay e legame con $L_2$ (\rif{sec:reg-reti}).
+  \item \textbf{T12 Q2}: confronto per punti tra Batch, On-line (SGD) e Mini-batch (pro e contro) (\rif{sec:modalita}).
+\end{itemize}
+\end{domande}

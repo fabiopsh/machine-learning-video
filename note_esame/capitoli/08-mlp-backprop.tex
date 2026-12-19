@@ -1,0 +1,186 @@
+\chapter{Multi-Layer Perceptron e Backpropagation}
+\label{cap:mlp}
+
+\begin{inbreve}
+Combinando unità non lineari in strati si ottiene il Multi-Layer Perceptron (MLP). Il capitolo presenta l'equazione
+completa dell'MLP a uno strato nascosto, dimostra perché le attivazioni nascoste devono essere non lineari, enuncia il
+\emph{Teorema di Approssimazione Universale} con i suoi limiti pratici e deriva passo per passo le equazioni della
+\emph{Backpropagation}.
+\emph{Simulazioni coperte: T04 Q1, T05 Q4, T09 Q1.}
+\end{inbreve}
+
+\section[Architettura ed equazione dell'MLP]{Architettura ed equazione dell'MLP \simrif{T09 Q1}}
+\label{sec:mlp-eq}
+
+Un \termine{Multi-Layer Perceptron (MLP)} è una rete feedforward completamente connessa composta da uno strato di input
+(che carica $\x=(x_1,\dots,x_n)\T$), uno o più strati nascosti e uno strato di uscita (\figrif{fig:due-viste}).
+
+Per un MLP con \textbf{1 strato nascosto} ($n$ input, $H$ unità nascoste con attivazione non lineare $f_h$, e $1$ unità
+di uscita con attivazione $f_o$, es.\ lineare per regressione o sigmoide per classificazione), l'\textbf{equazione
+matematica completa} è:
+\begin{equation}\label{eq:mlp-completa}
+\boxed{\;o(\x) = f_o\!\left(w_{o,0} + \sum_{j=1}^{H} w_{o,j}\,f_h\!\left(w_{j,0} + \sum_{i=1}^{n} w_{j,i}\,x_i\right)\right).\;}
+\end{equation}
+In forma vettoriale compatta (con input e uscite nascoste aumentati con la componente $1$ per i bias):
+$o(\x) = f_o\big(\w_{\mathrm{out}}\T f_h(W_{\mathrm{hid}}\x)\big)$. Ogni unità nascosta funge da \textbf{funzione di
+base adattiva} $\phi_j(\x,\w) = f_h(w_{j,0}+\sum_i w_{j,i}x_i)$ appresa dai dati.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.1cm, y=0.88cm]
+\foreach \i/\y in {1/2,2/1,3/0} \node[neur] (i\i) at (0,\y) {$x_\i$};
+\foreach \j/\y in {1/2.4,2/1.45,3/0.5,4/-0.45} \node[neurp] (j\j) at (2.2,\y) {};
+\foreach \k/\y in {1/1.55,2/0.4} \node[neurp] (k\k) at (4.4,\y) {};
+\foreach \i in {1,2,3} \foreach \j in {1,2,3,4} \draw[->, grigio] (i\i) -- (j\j);
+\foreach \j in {1,2,3,4} \foreach \k in {1,2} \draw[->, grigio] (j\j) -- (k\k);
+\draw[->, thick] (i1) -- (j1) node[midway, above, font=\scriptsize, black] {$w_{ji}$};
+\draw[->, thick] (j1) -- (k1) node[midway, above, font=\scriptsize, black] {$w_{kj}$};
+\foreach \k in {1,2} \draw[->] (k\k) -- ++(0.85,0) node[right, font=\footnotesize] {$o_\k$};
+\node[font=\footnotesize, align=center] at (0,-1.45) {input\\($i=1\dots n$)};
+\node[font=\footnotesize, align=center] at (2.2,-1.45) {nascosto\\($j=1\dots H$)};
+\node[font=\footnotesize, align=center] at (4.4,-1.45) {uscita\\($k$)};
+\node[font=\small, anchor=west] at (6.0,1.0)
+  {$o_k(\x) = f_k\!\Big(\sum_j w_{kj}\,\underbrace{f_j\big(\textstyle\sum_i w_{ji}x_i\big)}_{o_j}\Big)$};
+\end{tikzpicture}
+\caption{MLP a uno strato nascosto: vista come rete di unità interconnesse (sinistra) e come composizione di funzioni
+annidate (destra).}
+\label{fig:due-viste}
+\end{figure}
+
+\section[Necessità delle attivazioni non lineari]{Necessità delle attivazioni non lineari \simrif{T05 Q4}}
+\label{sec:strati-lineari}
+
+Aggiungere strati nascosti aumenta il potere espressivo \textbf{solo} se le attivazioni sono \textbf{non lineari}.
+
+\begin{proprieta}{Collasso degli strati lineari}
+Una rete profonda con sole funzioni di attivazione lineari ($f(\net)=\net$) equivale sempre a un \textbf{singolo
+strato lineare}.
+\end{proprieta}
+\begin{proof}
+La composizione di trasformazioni lineari (o affini) è ancora una singola trasformazione lineare (affine). Per una rete
+a due strati senza bias:
+\[
+\h = W^{(1)}\x, \qquad \mathbf{o} = W^{(2)}\h = W^{(2)}W^{(1)}\x = W_{\mathrm{eq}}\x, \qquad W_{\mathrm{eq}} = W^{(2)}W^{(1)}.
+\]
+Lo stesso vale includendo i bias:
+\[
+W^{(2)}\big(W^{(1)}\x + \mathbf{b}^{(1)}\big) + \mathbf{b}^{(2)}
+= \underbrace{W^{(2)}W^{(1)}}_{W_{\mathrm{eq}}}\x + \underbrace{W^{(2)}\mathbf{b}^{(1)} + \mathbf{b}^{(2)}}_{\mathbf{b}_{\mathrm{eq}}}.
+\]
+Per induzione, qualunque numero di strati lineari collassa in un unico modello lineare e non può rappresentare funzioni
+non lineari (ad esempio non può ancora risolvere lo XOR).
+\end{proof}
+
+\begin{attenzione}[Domanda Vero/Falso --- T05 Q4]
+L'affermazione \emph{``impilare più strati nascosti con attivazioni lineari aumenta il potere espressivo di una rete
+neurale rispetto a un singolo strato lineare''} è \textbf{FALSA}. Mostrare il collasso algebrico
+$W^{(2)}W^{(1)}\x = W_{\mathrm{eq}}\x$ (anche con bias) e concludere che le attivazioni non lineari (sigmoide,
+$\tanh$, ReLU) sono strettamente indispensabili.
+\end{attenzione}
+
+\section[Approssimazione Universale e limiti]{Teorema di Approssimazione Universale e limiti pratici \simrif{T09 Q1}}
+\label{sec:uat}
+
+\begin{teorema}[Approssimazione Universale --- Cybenko / Hornik]
+Un MLP con \textbf{un solo strato nascosto} contenente un numero finito di unità con funzione di attivazione limitata,
+non costante e continua (es.\ sigmoide logistica o $\tanh$), e uscita lineare, può approssimare \textbf{qualsiasi
+funzione continua su un sottoinsieme compatto di $\R^n$} con precisione arbitraria $\eps > 0$.
+\end{teorema}
+
+\begin{attenzione}[I tre limiti pratici del teorema]
+\begin{enumerate}
+  \item È un \textbf{puro teorema di esistenza}: garantisce che i pesi esistono, ma \textbf{non dice quante unità
+        nascoste $H$ servono} (per funzioni complesse o composizionali, $H$ può crescere \textbf{esponenzialmente} con
+        la dimensione dell'input, motivando le architetture profonde del \rif{sec:deep-vs-shallow}).
+  \item \textbf{Nessuna garanzia sull'apprendimento}: non garantisce che la discesa del gradiente (backpropagation)
+        riesca a trovare i pesi ottimi su una loss non convessa a partire da dati finiti e rumorosi.
+  \item \textbf{Nessuna garanzia di generalizzazione}: approssimare il training set non impedisce l'overfitting su
+        dati nuovi.
+\end{enumerate}
+\end{attenzione}
+
+\section[Derivazione della Backpropagation]{Derivazione della Backpropagation \simrif{T04 Q1}}
+\label{sec:backprop}
+
+Per le unità nascoste non si conosce un target desiderato (\ingl{credit assignment problem}). La \termine{backpropagation}
+risolve il problema calcolando il gradiente esatto rispetto a ogni peso mediante la regola della catena.
+
+Si usi la notazione uniforme del corso: per una generica unità $t$ (nascosta $j$ o di uscita $k$), alimentata da unità
+$s$ o $u$ (con $o_i = x_i$ sullo strato di input e $o_0=1$ per i bias):
+\[
+\net_t = \sum_s w_{ts}\,o_s, \qquad o_t = f_t(\net_t), \qquad E_p = \frac{1}{2}\sum_k (d_k - o_k)^2.
+\]
+Vogliamo derivare $\Delta_p w_{tu} = -\dfrac{\partial E_p}{\partial w_{tu}}$ per un peso generico $w_{tu}$.
+
+\subsection{Passo generale (regola della catena)}
+
+Poiché $E_p$ dipende da $w_{tu}$ solo attraverso $\net_t$:
+\begin{equation}\label{eq:bp-generale}
+\boxed{\;\Delta_p w_{tu} = -\frac{\partial E_p}{\partial w_{tu}} = \underbrace{-\frac{\partial E_p}{\partial \net_t}}_{\delta_t}\cdot\underbrace{\frac{\partial \net_t}{\partial w_{tu}}}_{o_u} = \delta_t\,o_u.\;}
+\end{equation}
+Infatti nella somma $\net_t = \sum_s w_{ts} o_s$ solo il termine $s=u$ dipende da $w_{tu}$, con derivata $o_u$.
+Espandendo il segnale di errore $\delta_t = -\frac{\partial E_p}{\partial\net_t}$ attraverso $o_t = f_t(\net_t)$:
+\[
+\delta_t = -\frac{\partial E_p}{\partial \net_t} = -\frac{\partial E_p}{\partial o_t}\cdot\frac{\partial o_t}{\partial \net_t} = -\frac{\partial E_p}{\partial o_t}\,f'_t(\net_t).
+\]
+Resta da calcolare $-\partial E_p/\partial o_t$ nei due casi.
+
+\subsection{Caso 1: unità di uscita ($t = k$)}
+
+Poiché $E_p = \frac{1}{2}\sum_{k'} (d_{k'} - o_{k'})^2$, l'unico termine che dipende da $o_k$ è quello con $k'=k$, la
+cui derivata è $\frac{1}{2}\cdot 2(d_k - o_k)\cdot(-1) = -(d_k - o_k)$. Dunque $-\partial E_p/\partial o_k = d_k - o_k$
+e:
+\begin{equation}\label{eq:bp-out}
+\boxed{\;\delta_k = (d_k - o_k)\,f'_k(\net_k), \qquad \Delta_p w_{kj} = \delta_k\,o_j.\;}
+\end{equation}
+
+\subsection{Caso 2: unità nascosta ($t = j$)}
+
+L'uscita $o_j$ non compare direttamente in $E_p$, ma influenza $E_p$ attraverso \textbf{tutte} le unità $k$ a valle
+collegate a $j$ (poiché $\net_k = \sum_{j'} w_{kj'} o_{j'}$). Applicando la regola della catena multivariata:
+\[
+-\frac{\partial E_p}{\partial o_j}
+= \sum_k \left(-\frac{\partial E_p}{\partial \net_k}\right)\frac{\partial \net_k}{\partial o_j}
+= \sum_k \delta_k\,w_{kj},
+\]
+poiché $\partial\net_k/\partial o_j = w_{kj}$ e $-\partial E_p/\partial\net_k = \delta_k$ è già noto dallo strato
+successivo. Moltiplicando per $f'_j(\net_j)$ si ottiene:
+\begin{equation}\label{eq:bp-hid}
+\boxed{\;\delta_j = f'_j(\net_j)\sum_k \delta_k\,w_{kj}, \qquad \Delta_p w_{ji} = \delta_j\,o_i.\;}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.35cm, y=0.95cm]
+\node[neur] (i) at (0,0.5) {$i$};
+\node[neurp] (j) at (2,0.5) {$j$};
+\foreach \k/\y in {1/1.9,2/0.5,3/-0.9} \node[neurp] (k\k) at (4.8,\y) {$k_\k$};
+\draw[->] (i) -- (j) node[midway, above, font=\footnotesize] {$w_{ji}$};
+\foreach \k in {1,2,3} \draw[->] (j) -- (k\k) node[pos=0.72, above, font=\scriptsize, sloped] {$w_{k_\k j}$};
+\foreach \k in {1,2,3} \node[font=\scriptsize, rosso, below right] at (k\k.south west) {$\delta_{k_\k}$};
+\draw[->, rosso, densely dashed, very thick] (4.4,2.55) to[bend right=28]
+  node[pos=0.45, above left, font=\scriptsize, rosso, align=right] {retropropagazione dei $\delta_k$} (j.north);
+\node[font=\footnotesize, rosso] at (2,-0.65) {$\delta_j = f'_j(\net_j)\sum_k\delta_k w_{kj}$};
+\foreach \k in {1,2,3} \draw[->] (k\k) -- ++(0.85,0) node[right, font=\scriptsize] {$o_{k_\k}$ vs $d_{k_\k}$};
+\end{tikzpicture}
+\caption{Flusso della backpropagation: in avanti (forward) si calcolano $o_j, o_k$; all'indietro (backward) i delta
+$\delta_k$ vengono pesati con $w_{kj}$ per calcolare $\delta_j$.}
+\label{fig:retropropagazione}
+\end{figure}
+
+Con learning rate $\eta$, l'aggiornamento finale dei pesi (inclusi i bias $\Delta_p w_{t0}=\delta_t\cdot 1$) è:
+\[
+w_{tu}^{\mathrm{new}} = w_{tu} + \eta\,\delta_t\,o_u \quad\text{(on-line)}, \qquad
+w_{tu}^{\mathrm{new}} = w_{tu} + \eta\sum_{p=1}^{l}\delta_{p,t}\,o_{p,u} \quad\text{(batch)}.
+\]
+Poiché ogni $\delta_t$ viene calcolato una sola volta e riusato per tutti i pesi entranti $w_{tu}$, la backpropagation
+ha costo \textbf{lineare} $O(\#W)$ nel numero di pesi (anziché $O(\#W^2)$).
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T04 Q1}: derivazione tramite regola della catena di $\Delta_p w_{tu}$ per unità di uscita ($t=k$) e
+        unità nascosta ($t=j$) (\rif{sec:backprop}).
+  \item \textbf{T05 Q4} (V/F): impilare più strati nascosti lineari aumenta il potere espressivo? \emph{Falso} (\rif{sec:strati-lineari}).
+  \item \textbf{T09 Q1}: equazione completa dell'MLP a 1 strato nascosto; enunciato dell'UAT e limiti pratici (\rif{sec:mlp-eq}, \rif{sec:uat}).
+\end{itemize}
+\end{domande}

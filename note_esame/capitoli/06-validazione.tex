@@ -1,0 +1,201 @@
+\chapter[Validazione e Double CV]{Validazione: Model Selection, Assessment e Double CV}
+\label{cap:validazione}
+
+\begin{inbreve}
+La validazione stima empiricamente l'errore di generalizzazione tramite ricampionamento. Il capitolo distingue
+nettamente \emph{model selection} e \emph{model assessment}, formalizza l'hold-out combinato ($TR/VL/TS$), spiega
+perché la K-Fold CV può andare in overfitting (selection bias) e presenta lo schema formale della \emph{Double
+(Nested) K-Fold CV}.
+\emph{Simulazioni coperte: T01 Q2, T04 Q4, T06 Q3.}
+\end{inbreve}
+
+\section[Selection, Assessment e Hold-out]{Model Selection, Model Assessment e Hold-out \simrif{T01 Q2}}
+\label{sec:holdout}
+
+L'errore sul training set è sempre una stima troppo ottimistica del rischio vero $R(h)$. Per stimare le prestazioni su
+dati nuovi bisogna tenere rigorosamente separati due obiettivi diversi.
+
+\begin{definizione}[Model Selection e Model Assessment]
+\begin{itemize}
+  \item \termine{Model Selection}: confronta le prestazioni relative di modelli o configurazioni di iperparametri
+        diverse (es.\ $\lambda$, $K$, numero di unità nascoste) per \textbf{scegliere il modello migliore} $m^*$.
+        \emph{Restituisce un modello.}
+  \item \termine{Model Assessment} (\ingl{risk estimation}): una volta scelto il modello finale, ne stima
+        \textbf{l'errore di generalizzazione (rischio atteso $R$)} su dati completamente nuovi e mai toccati.
+        \emph{Restituisce una stima imparziale.}
+\end{itemize}
+\end{definizione}
+
+\begin{attenzione}[Regola d'oro della validazione]
+\uline{Obiettivi separati richiedono insiemi di dati disgiunti.} Il Test Set ($TS$) non va \textbf{mai} usato per
+scegliere iperparametri, architetture o feature: se lo si usa per decidere, diventa un Validation Set e la stima
+finale del rischio diventa ottimisticamente distorta.
+\end{attenzione}
+
+\subsection{Schema Hold-out combinato ($D = TR \cup VL \cup TS$)}
+
+Quando il dataset $D$ è abbastanza grande, si divide in tre sottoinsiemi \textbf{a due a due disgiunti}:
+\begin{itemize}
+  \item \textbf{Training Set ($TR$)}: usato esclusivamente per adattare i parametri interni del modello ($\w$).
+  \item \textbf{Validation Set ($VL$)}: usato per scegliere gli iperparametri / l'architettura (\emph{model selection});
+        il suo errore \textbf{non} va riportato come stima finale del rischio.
+  \item \textbf{Test Set ($TS$)}: tenuto rigorosamente da parte durante training e selezione; valutato \textbf{una sola
+        volta} alla fine per stimare senza distorsioni il rischio di generalizzazione (\emph{model assessment}).
+\end{itemize}
+
+\begin{algoritmo}[Hold-out combinato TR / VL / TS]
+\begin{enumerate}
+  \item Partizionare $D$ in tre insiemi disgiunti: $TR$, $VL$, $TS$.
+  \item \textbf{Fase di Model Selection}: per ogni configurazione candidata $m\in\mathcal{M}$, addestrare su $TR$
+        ottenendo $h_m$, calcolare $\Remp(h_m, VL)$ e scegliere $m^* = \argmin_m \Remp(h_m, VL)$.
+  \item \textbf{Fase di Model Assessment}: riaddestrare (pratica standard opzionale) il modello scelto $m^*$ su
+        $TR\cup VL$ (oppure mantenere $h_{m^*}$ addestrato su $TR$), quindi valutare \textbf{una sola volta} su $TS$
+        ottenendo la stima imparziale $\Remp(h_{m^*}, TS)$.
+\end{enumerate}
+\end{algoritmo}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[fill=blu!12, draw=blu, thick] (0,0) rectangle (5.0,0.72) node[midway, font=\small, blu] {\textbf{TR} (stima dei pesi $\w$)};
+\draw[fill=arancio!15, draw=arancio!80!black, thick] (5.0,0) rectangle (7.4,0.72) node[midway, font=\small, arancio!70!black] {\textbf{VL}};
+\draw[fill=verde!15, draw=verde, thick] (7.4,0) rectangle (9.8,0.72) node[midway, font=\small, verde] {\textbf{TS}};
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, blu] (0.05,-0.15) -- (7.35,-0.15)
+  node[midway, below=4pt, font=\footnotesize, blu] {\textbf{Model Selection} (design set $\to$ scelta $m^*$)};
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, verde] (7.45,-0.15) -- (9.75,-0.15)
+  node[midway, below=4pt, font=\footnotesize, verde] {\textbf{Assessment}};
+\node[font=\footnotesize, inchiostro] at (4.9,-1.15) {Riaddestramento opzionale di $m^*$ su $TR\cup VL$ $\;\longrightarrow\;$ valutazione \textbf{una sola volta} su $TS$};
+\end{tikzpicture}
+\caption{Schema Hold-out combinato: partizione disgiunta di $D$ in $TR, VL, TS$ e separazione tra Model Selection e
+Model Assessment.}
+\label{fig:tr-vl-ts}
+\end{figure}
+
+\section[K-Fold CV e overfitting]{K-Fold Cross-Validation e overfitting della CV \simrif{T04 Q4}}
+\label{sec:cv-pitfalls}
+
+Con pochi dati l'hold-out spreca informazioni e dipende molto dalla singola partizione casuale. Nella \termine{K-Fold
+Cross-Validation} si divide il dataset in $K$ sottoinsiemi disgiunti (\ingl{fold}) di uguale taglia $D_1,\dots,D_K$;
+a turno ogni fold $D_k$ funge da validazione mentre i restanti $K-1$ fold ($D\setminus D_k$) fungono da training
+(\figrif{fig:kfold}). Il punteggio di una configurazione $m$ è la media sui $K$ fold (e la deviazione standard ne
+misura la variabilità). Ogni iterazione riparte da zero.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=0.56cm]
+\foreach \r in {1,...,4} {
+  \foreach \c in {1,...,4} {
+    \ifnum\r=\c \fill[inchiostro] (\c,-\r) rectangle ++(1,0.75); \node[white, font=\footnotesize] at (\c+0.5,-\r+0.375) {$D_\c$};
+    \else \draw (\c,-\r) rectangle ++(1,0.75); \node[font=\footnotesize] at (\c+0.5,-\r+0.375) {$D_\c$}; \fi
+  }
+  \node[font=\footnotesize, anchor=west] at (5.2,-\r+0.375) {iterazione \r};
+}
+\end{tikzpicture}
+\caption{4-Fold Cross-Validation: a ogni iterazione un fold (nero) è usato per la valutazione e i restanti per il
+training.}
+\label{fig:kfold}
+\end{figure}
+
+\subsection{Selection bias e overfitting del punteggio di CV}
+
+La K-Fold CV \textbf{non rende immune dall'overfitting della validazione}:
+\begin{itemize}
+  \item Quando si confrontano molti modelli o molte combinazioni di iperparametri sugli \textbf{stessi} fold di CV,
+        scegliere il minimo errore di CV introduce \termine{selection bias}: un modello può vincere anche solo per
+        fluttuazioni casuali favorevoli su quei fold (\ingl{overfitting the validation score}).
+  \item Poiché l'errore di CV è stato usato attivamente per \emph{scegliere} gli iperparametri (c'è stato passaggio di
+        informazione dai fold di validazione alla scelta del modello), l'errore di CV del modello vincitore è una
+        \textbf{stima ottimisticamente distorta} (sottostima il rischio vero $R$).
+\end{itemize}
+
+\begin{esempio}[Il controesempio del target casuale]
+Con 20--30 esempi, 1000 feature casuali e un target binario casuale (vero rischio = 50\%), provando 1000 modelli da una
+sola feature sull'intero dataset se ne trova sempre una che per puro caso correla benissimo con il target, ottenendo
+un errore di CV apparente intorno al 3\% invece del vero 50\%. Il test set va separato \textbf{prima} di qualunque
+selezione, inclusa la feature selection.
+\end{esempio}
+
+\begin{attenzione}[Domanda Vero/Falso --- T04 Q4]
+L'affermazione \emph{``usare la K-Fold CV per la model selection garantisce che il modello scelto non vada in
+overfitting sul punteggio di validazione e che il suo errore di CV sia una stima imparziale del rischio''} è
+\textbf{FALSA}. La scelta del minimo tra molti candidati introduce selection bias (overfitting della CV) e rende
+l'errore di CV \textbf{ottimisticamente distorto}. Per una stima imparziale serve un Test Set separato ($TS$) oppure
+una \textbf{Double (Nested) K-Fold CV}.
+\end{attenzione}
+
+\section[Double (Nested) K-Fold CV]{Double (Nested) K-Fold Cross-Validation \simrif{T06 Q3}}
+\label{sec:double-cv}
+
+Quando i dati sono pochi ma occorre eseguire sia \textbf{model selection} sia \textbf{model assessment} imparziale, si
+annidano due cicli di cross-validation.
+
+\begin{algoritmo}[Double (Nested) K-Fold Cross-Validation]
+Si partizioni l'intero dataset $D$ in $K_{\mathrm{out}}$ fold esterni disgiunti $\{F_1,\dots,F_{K_{\mathrm{out}}}\}$.
+\begin{enumerate}
+  \item \textbf{Ciclo esterno} (per $k = 1,\dots,K_{\mathrm{out}}$ --- \emph{Model Assessment}):
+        \begin{enumerate}
+          \item Porre $TS_k = F_k$ (fold di test esterno) e $D_k = D\setminus F_k$ (development set).
+          \item \textbf{Ciclo interno} (\emph{Model Selection} esclusivamente dentro $D_k$): partizionare $D_k$ in
+                $K_{\mathrm{in}}$ fold interni; per ogni configurazione $m\in\mathcal{M}$ eseguire una
+                $K_{\mathrm{in}}$-fold CV su $D_k$ calcolando l'errore medio interno $\bar E_{VL}(m)$, e selezionare
+                $m_k^* = \argmin_m \bar E_{VL}(m)$.
+          \item \textbf{Riaddestrare} la configurazione scelta $m_k^*$ sull'intero $D_k$, ottenendo $h_{m_k^*}$.
+          \item \textbf{Valutare} sul fold esterno mai toccato $TS_k$: $e_k = \Remp(h_{m_k^*}, TS_k)$.
+        \end{enumerate}
+  \item \textbf{Stima finale del rischio}: mediare sui fold esterni:
+        \begin{equation}\label{eq:double-cv}
+        \boxed{\;\hat R_{TS} = \frac{1}{K_{\mathrm{out}}}\sum_{k=1}^{K_{\mathrm{out}}} e_k.\;}
+        \end{equation}
+\end{enumerate}
+\end{algoritmo}
+
+\begin{figure}[H]
+\centering
+\vspace{-0.15cm}
+\begin{tikzpicture}[x=1.0cm, y=0.56cm]
+\node[font=\small\sffamily\bfseries, blu, anchor=west] at (0,1.4) {Ciclo esterno ($k = 1,\dots,K_{\mathrm{out}}$): Model Assessment};
+\draw[fill=blu!12, draw=blu, thick] (0,0.2) rectangle (6.2,0.95) node[midway, font=\small, blu] {$D_k = D\setminus F_k$ (development set)};
+\draw[fill=verde!15, draw=verde, thick] (6.2,0.2) rectangle (8.2,0.95) node[midway, font=\small, verde] {\textbf{$TS_k$}};
+\draw[densely dashed, arancio!80!black] (0,0.2) -- (0.2,-0.45);
+\draw[densely dashed, arancio!80!black] (6.2,0.2) -- (6.0,-0.45);
+\draw[fill=arancio!8, draw=arancio!80!black, rounded corners=2pt] (0.2,-3.15) rectangle (6.0,-0.45);
+\node[font=\scriptsize\sffamily\bfseries, arancio!75!black] at (3.1,-0.85) {Ciclo interno: $K_{\mathrm{in}}$-Fold CV su $D_k$ (Selection)};
+\foreach \r in {1,2,3} {
+  \foreach \c in {1,2,3} {
+    \pgfmathsetmacro{\x}{0.65 + (\c-1)*1.63}
+    \pgfmathsetmacro{\y}{-1.1 - \r*0.58}
+    \ifnum\r=\c \draw[fill=arancio!30, draw=arancio!80!black] (\x,\y) rectangle ++(1.63,0.48) node[midway, font=\scriptsize] {VL};
+    \else \draw[fill=blu!10, draw=blu!70] (\x,\y) rectangle ++(1.63,0.48) node[midway, font=\scriptsize] {TR}; \fi
+  }
+}
+\draw[->, thick, verde] (6.0,-1.85) -- (7.2,-1.85) -- (7.2,0.2);
+\node[font=\footnotesize, align=left, anchor=west] at (7.45,-1.85) {sceglie $m_k^*$ su $D_k$\\riaddestra su $D_k$\\valuta su $TS_k \to e_k$};
+\end{tikzpicture}
+\caption{Double (Nested) K-Fold CV: per ciascuno dei $K_{\mathrm{out}}$ fold esterni, la selezione degli iperparametri
+avviene tramite una $K_{\mathrm{in}}$-Fold CV confinata a $D_k$; $TS_k$ resta intatto fino alla valutazione $e_k$.}
+\label{fig:double-cv}
+\vspace{-0.15cm}
+\end{figure}
+
+\begin{idea}[Perché due cicli annidati sono strettamente necessari]
+\begin{itemize}
+  \item Il \textbf{ciclo interno} esegue la \textbf{model selection} (tuning degli iperparametri).
+  \item Il \textbf{ciclo esterno} esegue il \textbf{model assessment} (stima imparziale del rischio dell'\emph{intera}
+        procedura di selezione + addestramento) su fold $TS_k$ mai usati in alcuna scelta interna.
+  \item Con un solo ciclo di K-Fold CV, gli stessi fold servirebbero sia a scegliere sia a valutare: si avrebbe
+        \ingl{data leakage} dalla validazione e una stima ottimisticamente distorta.
+  \item Nota pratica: la Double CV restituisce una stima del rischio (ogni ciclo esterno può scegliere $m_k^*$
+        diversi); per rilasciare il modello finale si esegue poi una model selection sull'intero dataset $D$ e si
+        riaddestra su tutto $D$.
+\end{itemize}
+\end{idea}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T01 Q2}: differenza tra model selection e model assessment; disegno/schema dell'Hold-out $TR/VL/TS$ e
+        ruolo di ogni insieme (\rif{sec:holdout}).
+  \item \textbf{T04 Q4} (V/F): la K-Fold CV impedisce l'overfitting della validazione e fornisce una stima imparziale?
+        \emph{Falso} (\rif{sec:cv-pitfalls}).
+  \item \textbf{T06 Q3}: schema della Double (Nested) K-Fold CV e necessità dei due cicli (\rif{sec:double-cv}).
+\end{itemize}
+\end{domande}

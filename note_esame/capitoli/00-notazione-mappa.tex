@@ -1,0 +1,53 @@
+\chapter{Notazione e mappa delle simulazioni}
+
+\section*{Notazione unificata e varianti d'esame}
+
+\begin{center}
+\small
+\begin{tabularx}{0.96\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}X>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+Simbolo & Significato & Varianti d'esame \\
+\midrule
+$x$, $\x$, $X$ & scalare, vettore colonna, matrice & --- \\
+$l$ & numero di esempi del training set & $N$ (SLT, SVM, SVR) \\
+$n$ & dimensione dell'input (numero di feature) & $m_0$ (spazio feature SVM) \\
+$\x_p$, $x_{p,j}$ & $p$-esimo esempio e sua $j$-esima componente & $\x_i$ (SVM, K-NN, VQ) \\
+$d_p$ & target desiderato dell'esempio $p$ & $y_p$ (regressione, Bias--Var) \\
+$h(\x)$, $o(\x)$ & ipotesi del modello; uscita di una rete o unità & $\hat f(\x_q)$ (K-NN), $y$ (SVR) \\
+$\w$, $w_0$ & vettore dei pesi e bias & $b$ (SVM, SVR), $\theta_i$ (RNN) \\
+$L$, $E$ & loss sul singolo esempio; errore sul dataset & $\mathrm{Loss}(\w)$, $\Psi(\w)$ \\
+$R(h)$, $\Remp(h)$ & rischio atteso (vero) e rischio empirico & $R[h]$, $\Remp[h]$ \\
+$K$ & vicini (K-NN), fold (CV), prototipi (K-Means), modelli (ensemble) & $k$ (K-NN, indice fold) \\
+$\eta$, $\lambda$, $\alpha$ & learning rate, regolarizzazione, momentum & $\alpha_i$ (Lagrange in SVM) \\
+$\x(t)$, $\mathbf{l}(t)$, $\y(t)$ & stato, input e uscita in Simple RNN (Cap.~\ref{cap:rnn-grafi}) & $\mathbf{u}(t)$ (ESN), $\h(t)$ \\
+$\mathbf{L}_v$, $\h_v^{(l)}$ & etichetta iniziale e stato al livello $l$ del nodo $v$ (Cap.~\ref{cap:rnn-grafi}) & $\x_v$ (etichetta/Jacobiano) \\
+TR, VL, TS & training set, validation set, test set & $D_{TR}, D_{VL}, D_{TS}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section*{Mappa delle 12 simulazioni e della demo}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{0.98\linewidth}{cX>{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+Cap. & Argomenti chiave & Esercizi coperti \\
+\midrule
+1 & Unbiased learner, loss 0--1 vs MSE, overfitting ($M, l$), matrice di confusione e ROC & T02 Q4, T04 Q2, T08 Q1, T12 Q1 \\
+2 & Equazioni normali, Ridge $L_2$, Lasso $L_1$, iperpiano e distanza, XOR e basis functions & T01 Q1, T03 Q1, T05 Q1, T11 Q1, T12 Q3 \\
+3 & Regole K-NN (anche pesate), Voronoi 1-NN, effetto di $K$, curse of dimensionality & T07 Q1, T07 Q4 (parte $K$) \\
+4 & $R(h)$ vs $\Remp$, shattering e $\VC=3$, $\VC\neq$ parametri, bound di Vapnik e SRM & T01 Q4, T02 Q2, T06 Q1, T09 Q3 \\
+5 & Decomposizione Bias--Varianza, effetto di $\lambda$ e $K$, Bagging vs Boosting & T03 Q2, T07 Q4, T10 Q3 \\
+6 & Model selection vs assessment, Hold-out TR/VL/TS, overfitting CV, Double K-Fold CV & T01 Q2, T04 Q4, T06 Q3 \\
+7 & Perceptron, teorema di convergenza, Perceptron vs LMS, sigmoide logistica e $\tanh$ & Demo (sigmoide), T02 Q1, T07 Q2 \\
+8 & Equazione MLP, Approssimazione Universale, strati lineari, derivazione Backprop & T04 Q1, T05 Q4, T09 Q1 \\
+9 & Init a zero, Batch/SGD/Mini-batch, Momentum e $1/l$, Early Stopping e Weight Decay & T03 Q4, T06 Q2, T08 Q2, T12 Q2 \\
+10 & SVM hard-margin primale/duale, bound margine, soft-margin, Kernel/Mercer, SVR, critica & Demo (primale), T02 Q3, T05 Q3, T06 Q4, T08 Q3, T11 Q3, T12 Q4 \\
+11 & Proprietà CNN, conv 1D/2D e pooling; Deep vs Shallow, rep.\ distribuite, vanishing, ReLU; RVFL/ELM & T01 Q3, T11 Q2, T04 Q3, T09 Q4, T10 Q1, Demo (deep), T09 Q2 \\
+12 & Vector Quantization, K-Means on-line/batch, SOM, SOM vs soft-max K-Means & T03 Q3, T05 Q2, T10 Q4 \\
+13 & Simple RNN e BPTT, ESN ed Echo State Property; MLP su grafi, DGN/GNN e over-* & Demo (RNN), T10 Q2, T07 Q3, T08 Q4, T11 Q4 \\
+\bottomrule
+\end{tabularx}
+\end{center}

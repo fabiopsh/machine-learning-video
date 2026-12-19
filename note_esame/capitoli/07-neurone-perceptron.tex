@@ -1,0 +1,275 @@
+\chapter[Perceptron e attivazioni sigmoidali]{Dal neurone al Perceptron e alle attivazioni sigmoidali}
+\label{cap:perceptron}
+
+\begin{inbreve}
+Questo capitolo introduce l'unità neurale di base e i due algoritmi di apprendimento per una singola unità: il
+\emph{Perceptron} (con il teorema di convergenza e il confronto con l'LMS) e la \emph{delta rule} per attivazioni
+differenziabili: sigmoide logistica e tangente iperbolica ($\tanh$).
+\emph{Simulazioni coperte: Demo (sigmoide logistica), T02 Q1, T07 Q2.}
+\end{inbreve}
+
+\section{Il neurone artificiale}
+\label{sec:neurone}
+
+Un'\termine{unità neurale} (o neurone artificiale) riceve un vettore di input $\x$ (con bias $w_{i0}$ incluso tramite
+$x_0=1$), calcola una combinazione lineare detta \termine{input netto} ($\net$) e vi applica una \termine{funzione di
+attivazione} $f$ (\figrif{fig:unita}):
+\begin{equation}\label{eq:neurone}
+\net_i(\x) = \sum_{j} w_{ij}\,x_j = \w_i\T\x, \qquad o_i(\x) = f\big(\net_i(\x)\big).
+\end{equation}
+\textbf{Convenzione degli indici}: $w_{tu}$ indica il peso della connessione \textbf{dall'unità sorgente $u$ all'unità
+destinazione $t$} (il primo indice è chi riceve).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.82cm]
+\node[font=\small] (x0) at (0,1.9) {$x_0=1$};
+\node[font=\small] (x1) at (0,0.95) {$x_1$};
+\node[font=\small] (x2) at (0,0) {$x_2$};
+\node[font=\small] (xd) at (0,-0.75) {$\vdots$};
+\node[font=\small] (xn) at (0,-1.5) {$x_n$};
+\node[circle, draw, thick, minimum size=1.25cm] (s) at (3.4,0.15) {$\Sigma \mid f$};
+\draw[->] (x0) -- (s) node[pos=0.45, above, font=\footnotesize] {$w_{i0}$};
+\draw[->] (x1) -- (s) node[pos=0.38, above=-1pt, font=\footnotesize] {$w_{i1}$};
+\draw[->] (x2) -- (s) node[pos=0.45, below=-1pt, font=\footnotesize] {$w_{i2}$};
+\draw[->] (xn) -- (s) node[pos=0.45, below, font=\footnotesize] {$w_{in}$};
+\draw[->, thick] (s) -- (6.0,0.15) node[right, font=\small] {$o_i = f(\net_i)$};
+\node[font=\footnotesize, grigio] at (3.4,-1.25) {$\net_i = \sum_j w_{ij} x_j$};
+\end{tikzpicture}
+\caption{Neurone artificiale: somma pesata degli input (bias incluso con $x_0=1$) e attivazione $f$.}
+\label{fig:unita}
+\end{figure}
+
+\section[Perceptron, convergenza e LMS]{Perceptron, convergenza e confronto con LMS \simrif{T07 Q2}}
+\label{sec:perceptron}
+
+Il \termine{Perceptron} è una \ingl{Linear Threshold Unit} (LTU) con attivazione a soglia:
+$o = \sign(\w\T\x) \in \{-1, +1\}$ e target $d \in \{-1, +1\}$. L'algoritmo è \textbf{on-line} ed è guidato dagli
+errori (\ingl{error-driven}): aggiorna i pesi \textbf{solo} sugli esempi classificati male (includendo il caso di
+confine $\w\T\x=0$ come errore).
+
+\begin{definizione}[Regola di apprendimento del Perceptron]
+Dato un esempio $(\x, d)$ e un learning rate $\eta > 0$:
+\begin{equation}\label{eq:regola-perceptron}
+\boxed{\;\w_{\mathrm{new}} = \w + \frac{1}{2}\eta\,(d - o)\,\x \qquad\Big(\text{cioè } \w_{\mathrm{new}} = \w + \eta\,d\,\x \;\text{ solo se } o \neq d\Big).\;}
+\end{equation}
+\end{definizione}
+
+Poiché $d - o$ vale $0$ se $o=d$ e $\pm 2$ se $o\neq d$, i pesi non cambiano sugli esempi corretti. Geometricamente
+(\figrif{fig:perceptron-geometria}), se un punto positivo sta dal lato sbagliato, sommare $\eta\x$ ruota $\w$ verso di
+esso; se è un punto negativo, sottrarre $\eta\x$ allontana $\w$. L'algoritmo si arresta dopo un'intera epoca senza
+errori.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[->, grigio] (-1.8,0) -- (2.3,0); \draw[->, grigio] (0,-1.4) -- (0,2.2);
+\draw[rosso, thick, densely dashed] (-0.45,1.8) -- (0.35,-1.4) node[below, font=\footnotesize] {confine prima};
+\draw[blu, thick, densely dashed] (-1.5,1.43) -- (1.2,-1.14) node[below right, font=\footnotesize] {confine dopo};
+\draw[->, very thick, rosso] (0,0) -- (1.5,0.38) node[below right, font=\small] {$\w$};
+\draw[->, thick, inchiostro] (1.5,0.38) -- (1.2,1.30) node[midway, right, font=\footnotesize] {$\eta d\x$};
+\draw[->, very thick, blu] (0,0) -- (1.2,1.30) node[above, font=\small] {$\w_{\mathrm{new}}$};
+\draw[->, grigio] (0,0) -- (-0.48,1.5);
+\fill[inchiostro] (-0.48,1.5) circle (2pt) node[above left, font=\footnotesize] {$\x$ ($d=+1$)};
+\end{tikzpicture}\hspace{0.5cm}
+\begin{tikzpicture}
+\begin{axis}[stile, width=6.2cm, height=4.2cm, domain=0:5.5, xmin=0, xmax=5.8, ymin=0, ymax=8.8, xtick={4},
+  xticklabels={$q_{\max}$}, ytick=\empty, xlabel={errori $q$}, ylabel={$\norm{\w(q)}^2$}]
+\addplot[thick, blu] {0.25*x^2} node[pos=0.88, left, font=\footnotesize] {$\frac{(q\alpha)^2}{\norm{\w^*}^2}$};
+\addplot[thick, rosso] {x} node[pos=0.62, above left, font=\footnotesize] {$q\beta$};
+\draw[densely dashed, grigio] (axis cs:4,0) -- (axis cs:4,4);
+\end{axis}
+\end{tikzpicture}
+\caption{A sinistra: aggiornamento geometrico del Perceptron su un errore ($d=+1$). A destra: i due limiti della
+dimostrazione di convergenza impongono $q \le q_{\max} = \beta\norm{\w^*}^2/\alpha^2$.}
+\label{fig:perceptron-geometria}
+\end{figure}
+
+\subsection{Teorema di convergenza del Perceptron}
+
+\begin{teorema}[Convergenza del Perceptron]
+Se i dati di training sono \textbf{linearmente separabili}, l'algoritmo del Perceptron converge a un iperpiano
+separatore (errore di training zero) in un \textbf{numero finito di passi}, qualunque sia il vettore iniziale $\w(0)$
+(per ogni $\eta > 0$). La soluzione non è unica e dipende da $\w(0)$.
+\end{teorema}
+\begin{proof}[Dimostrazione per $\w(0)=\vv{0}$ e $\eta=1$]
+1) \textbf{Riduzione a esempi positivi}: per la separabilità lineare esiste $\w^*$ con $d_i({\w^*}\T\x_i)\ge\alpha>0$ per
+ogni $i$, dove $\alpha = \min_i d_i({\w^*}\T\x_i)$. Ponendo $\x'_i = d_i\x_i$, l'algoritmo fa esattamente gli stessi
+errori ($\w\T\x'_i\le 0$) e gli stessi aggiornamenti ($\w+\x'_i$) di prima. Con $\w(0)=\vv{0}$, cambiare $\eta>0$ scala
+tutti i pesi senza mutarne i segni, quindi basta $\eta=1$. Sia $\beta = \max_i\norm{\x'_i}^2$.
+
+2) \textbf{Pesi dopo $q$ errori}: se $i_1,\dots,i_q$ sono gli indici degli esempi sbagliati, $\w(q) = \sum_{j=1}^q \x'_{i_j}$.
+
+3) \textbf{Limite inferiore (crescita $q^2$)}: ${\w^*}\T\w(q) = \sum_{j=1}^q {\w^*}\T\x'_{i_j} \ge q\alpha$. Per
+Cauchy-Schwarz:
+\[
+\norm{\w^*}^2\norm{\w(q)}^2 \ge \big({\w^*}\T\w(q)\big)^2 \ge (q\alpha)^2 \implies \norm{\w(q)}^2 \ge \frac{(q\alpha)^2}{\norm{\w^*}^2}.
+\]
+
+4) \textbf{Limite superiore (crescita $q$)}: poiché il $q$-esimo esempio è un errore, $\w(q-1)\T\x'_{i_q} \le 0$.
+Sviluppando il quadrato:
+\[
+\norm{\w(q)}^2 = \norm{\w(q-1)+\x'_{i_q}}^2 = \norm{\w(q-1)}^2 + \underbrace{2\,\w(q-1)\T\x'_{i_q}}_{\le\,0} + \norm{\x'_{i_q}}^2 \le \norm{\w(q-1)}^2 + \beta.
+\]
+Iterando fino a $\w(0)=\vv{0}$ si ottiene $\norm{\w(q)}^2 \le q\beta$.
+
+5) \textbf{Conclusione}: unendo i due limiti, $q\beta \ge \norm{\w(q)}^2 \ge (q\alpha)^2/\norm{\w^*}^2$, da cui
+$q \le \beta\norm{\w^*}^2/\alpha^2$. Gli errori sono limitati superiormente: l'algoritmo termina in passi finiti.
+\end{proof}
+
+\subsection{Confronto: Perceptron vs LMS (Delta Rule)}
+
+Le due regole si scrivono entrambe $\w_{\mathrm{new}} = \w + \eta'\,\delta\,\x$, ma differiscono in modo sostanziale
+(Tabella~\ref{tab:perc-lms} e \figrif{fig:lms-perceptron}):
+\begin{itemize}
+  \item \textbf{Output usato nell'errore}: il Perceptron usa l'uscita \textbf{discreta con soglia} $o = \sign(\w\T\x)$
+        (aggiorna solo sugli errori); l'LMS usa l'uscita \textbf{lineare continua} $\net = \w\T\x$ (vera discesa del
+        gradiente sull'errore quadratico liscio $E(\w)=\sum_p(d_p-\w\T\x_p)^2$).
+  \item \textbf{Dati linearmente separabili}: il Perceptron trova sempre un separatore a \textbf{zero errori} in passi
+        finiti; l'LMS trova il minimo unico dell'MSE, ma può comunque \textbf{commettere errori di classificazione} se
+        punti corretti ma molto lontani dal confine (outlier) ``tirano'' l'iperpiano.
+  \item \textbf{Dati NON linearmente separabili}: il Perceptron \textbf{non converge mai} (oscilla/cicla
+        indefinitamente); l'LMS \textbf{converge sempre} (per $\eta$ opportuno) alla migliore approssimazione ai minimi
+        quadrati. Inoltre l'approccio a gradiente dell'LMS si estende alle reti multistrato.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scatola, width=6.8cm, height=4.8cm, xmin=-1.5, xmax=7, ymin=-1.5, ymax=6.2, xtick=\empty, ytick=\empty,
+  legend pos=north west, legend style={font=\footnotesize}]
+\addplot[only marks, mark=*, mark size=1.4pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/pl_punti.dat}; \addlegendentry{classe $+1$}
+\addplot[only marks, mark=o, mark size=1.6pt, rosso, thick] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{-1:-1}] {dati/pl_punti.dat}; \addlegendentry{classe $-1$}
+\addplot[very thick, arancio] table {dati/pl_lms.dat}; \addlegendentry{LMS}
+\addplot[thick, inchiostro] table {dati/pl_perc0.dat}; \addlegendentry{Perceptron}
+\addplot[thick, inchiostro, densely dashed] table {dati/pl_perc1.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Problema linearmente separabile: l'LMS (arancione) è deviato dal gruppo lontano di punti $+1$ e sbaglia
+\valplErrLS{} esempi; il Perceptron (nero, due inizializzazioni) li separa tutti senza errori.}
+\label{fig:lms-perceptron}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Confronto tra Perceptron e LMS (Delta Rule).}
+\label{tab:perc-lms}
+\begin{tabularx}{0.96\linewidth}{lXX}
+\toprule
+Aspetto & Perceptron & LMS (Delta Rule) \\
+\midrule
+Uscita e loss & Soglia $o=\sign(\w\T\x)$, guidato dagli errori & Lineare $\net=\w\T\x$, gradiente su MSE liscio \\
+Dati separabili & Converge in passi finiti a \textbf{0 errori} & Minimo unico MSE, ma può sbagliare con outlier \\
+Dati non separabili & \textbf{Non converge} (oscilla/cicla) & \textbf{Converge sempre} alla miglior soluzione LMS \\
+Estensione a MLP & Difficile (soglia non derivabile) & Diretta via gradiente (Backpropagation) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section[Logistica e tangente iperbolica]{Unità sigmoidali: logistica e tangente iperbolica \simrif{Demo, T02 Q1}}
+\label{sec:sigmoidi}
+
+Per combinare la non linearità della soglia con la differenziabilità necessaria alla discesa del gradiente si usano
+attivazioni sigmoidali lisce.
+
+\subsection{Sigmoide logistica \simrif{Demo}}
+
+\begin{definizione}[Sigmoide logistica e derivata]
+Con $\net = \w\T\x$, la \termine{funzione logistica} mappa $\R$ nell'intervallo $(0,1)$:
+\begin{equation}\label{eq:logistica}
+\boxed{\;o = f_\sigma(\net) = \frac{1}{1 + e^{-\net}}, \qquad f'_\sigma(\net) = f_\sigma(\net)\big(1 - f_\sigma(\net)\big) = o(1 - o).\;}
+\end{equation}
+(Con parametro di pendenza $a>0$: $f_\sigma(\net) = \frac{1}{1+e^{-a\net}}$ e $f'_\sigma(\net) = a\,o(1-o)$.)
+\end{definizione}
+\begin{proof}[Derivazione della derivata]
+Scrivendo $f_\sigma(\net) = (1+e^{-\net})^{-1}$:
+\[
+f'_\sigma(\net) = -(1+e^{-\net})^{-2}(-e^{-\net}) = \frac{1}{1+e^{-\net}}\cdot\frac{e^{-\net}}{1+e^{-\net}} = f_\sigma(\net)\big(1 - f_\sigma(\net)\big). \qedhere
+\]
+\end{proof}
+
+Il grafico ha forma a S: passa per $(0,\;0{,}5)$ dove raggiunge la pendenza massima $f'_\sigma(0) = \mathbf{0{,}25}$, e
+ha asintoti orizzontali $o\to 0$ per $\net\to -\infty$ e $o\to 1$ per $\net\to +\infty$ (\figrif{fig:sigmoidi},
+sinistra).
+
+\textbf{Regola di apprendimento (Delta rule per 1 unità logistica).} Minimizzando $E_p = \frac{1}{2}(d_p - o_p)^2$ con
+la regola della catena:
+\[
+\frac{\partial E_p}{\partial w_j} = -(d_p - o_p)\,\frac{\partial o_p}{\partial\net_p}\,\frac{\partial\net_p}{\partial w_j} = -(d_p - o_p)\,o_p(1 - o_p)\,x_{p,j}.
+\]
+L'aggiornamento on-line (o sommato su $p=1,\dots,l$ in batch) è quindi:
+\begin{equation}\label{eq:delta-logistica}
+\boxed{\;\Delta w_j = \eta\,(d_p - o_p)\,o_p(1 - o_p)\,x_{p,j}, \qquad \w_{\mathrm{new}} = \w + \eta\,(d_p - o_p)\,o_p(1 - o_p)\,\x_p.\;}
+\end{equation}
+
+\subsection{Tangente iperbolica ($\tanh$) \simrif{T02 Q1}}
+
+\begin{definizione}[Tangente iperbolica e derivata]
+La \termine{tangente iperbolica} è una sigmoide \textbf{dispari} ($f(-\net)=-f(\net)$), centrata in zero, con
+codominio $(-1, +1)$:
+\begin{equation}\label{eq:tanh}
+\boxed{\;o = \tanh(\net) = \frac{e^{\net} - e^{-\net}}{e^{\net} + e^{-\net}}, \qquad f'(\net) = 1 - \tanh^2(\net) = 1 - o^2.\;}
+\end{equation}
+\end{definizione}
+\begin{proof}[Derivazione della derivata]
+Con la regola del quoziente su $\frac{e^x-e^{-x}}{e^x+e^{-x}}$:
+\[
+\frac{d}{dx}\tanh(x) = \frac{(e^x+e^{-x})(e^x+e^{-x}) - (e^x-e^{-x})(e^x-e^{-x})}{(e^x+e^{-x})^2} = 1 - \left(\frac{e^x-e^{-x}}{e^x+e^{-x}}\right)^2 = 1 - \tanh^2(x). \qedhere
+\]
+\end{proof}
+
+Il grafico (\figrif{fig:sigmoidi}, destra) è una curva a S liscia che passa per l'\textbf{origine $(0,0)$} con pendenza
+massima $f'(0)=\mathbf{1}$, e tende agli asintoti orizzontali $o\to +1$ per $\net\to +\infty$ e $o\to -1$ per
+$\net\to -\infty$.
+
+\textbf{Regola di apprendimento (Delta rule per 1 unità $\tanh$).} Minimizzando $E_p = \frac{1}{2}(d_p - o_p)^2$:
+\[
+\frac{\partial E_p}{\partial w_j} = -(d_p - o_p)\,\frac{\partial o_p}{\partial\net_p}\,\frac{\partial\net_p}{\partial w_j} = -(d_p - o_p)\,(1 - o_p^2)\,x_{p,j}.
+\]
+L'aggiornamento on-line dei pesi (in modalità batch si somma su $p=1,\dots,l$) è:
+\begin{equation}\label{eq:delta-tanh}
+\boxed{\;\Delta w_j = \eta\,(d_p - o_p)\,(1 - o_p^2)\,x_{p,j}, \qquad \w_{\mathrm{new}} = \w + \eta\,(d_p - o_p)\,(1 - o_p^2)\,\x_p.\;}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.2cm}, stile, width=6.4cm, height=4.5cm,
+  xmin=-6.2, xmax=6.2, domain=-6.2:6.2, samples=150, xtick={-4,0,4}, xlabel={$\net$}]
+\nextgroupplot[ymin=-0.08, ymax=1.22, ytick={0,0.25,0.5,1}, yticklabels={$0$,$0{,}25$,$0{,}5$,$1$},
+  title={\small Sigmoide logistica}, legend style={at={(0.02,0.92)}, anchor=north west, fill=white, fill opacity=0.85, text opacity=1}]
+\draw[grigio, densely dashed] (axis cs:-6.2,1) -- (axis cs:6.2,1);
+\addplot[very thick, blu] {1/(1+exp(-x))}; \addlegendentry{$f_\sigma(\net)$}
+\addplot[thick, rosso, densely dashed] {exp(-x)/(1+exp(-x))^2}; \addlegendentry{$f'_\sigma = o(1-o)$}
+\fill[rosso] (axis cs:0,0.5) circle (1.8pt);
+\node[font=\scriptsize, right] at (axis cs:0.2,0.43) {$(0;\,0{,}5)$, $f'=0{,}25$};
+
+\nextgroupplot[ymin=-1.22, ymax=1.28, ytick={-1,0,1}, title={\small Tangente iperbolica},
+  legend style={at={(0.02,0.94)}, anchor=north west, fill=white, fill opacity=0.85, text opacity=1}]
+\draw[grigio, densely dashed] (axis cs:-6.2,1) -- (axis cs:6.2,1);
+\draw[grigio, densely dashed] (axis cs:-6.2,-1) -- (axis cs:6.2,-1);
+\draw[grigio, thin] (axis cs:-6.2,0) -- (axis cs:6.2,0);
+\draw[grigio, thin] (axis cs:0,-1.22) -- (axis cs:0,1.28);
+\addplot[very thick, blu] {tanh(x)}; \addlegendentry{$\tanh(\net)$}
+\addplot[thick, rosso, densely dashed] {1-tanh(x)^2}; \addlegendentry{$f' = 1-o^2$}
+\fill[rosso] (axis cs:0,0) circle (1.8pt);
+\node[font=\scriptsize, below right] at (axis cs:0.2,-0.08) {$(0,0)$, $f'=1$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Sigmoide logistica (sinistra, codominio $(0,1)$, pendenza massima $0{,}25$) e tangente iperbolica (destra,
+dispari, codominio $(-1,+1)$, pendenza massima $1$ in $(0,0)$), con le rispettive derivate prime.}
+\label{fig:sigmoidi}
+\end{figure}
+
+\begin{idea}[Zona lineare e saturazione]
+Entrambe le sigmoidi hanno derivata massima vicino a $\net=0$ e quasi nulla nelle code (saturazione). Per evitare che
+la derivata si annulli subito bloccando l'apprendimento, si parte da \textbf{pesi piccoli}.
+\end{idea}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{Demo}: equazione della sigmoide logistica, derivata, grafico e regola di apprendimento (\rif{sec:sigmoidi}).
+  \item \textbf{T02 Q1}: equazione di $\tanh(\net)$, derivata, grafico e sviluppo della delta rule per 1 unità (\rif{sec:sigmoidi}).
+  \item \textbf{T07 Q2}: regola del Perceptron, teorema di convergenza e confronto completo Perceptron vs LMS (\rif{sec:perceptron}).
+\end{itemize}
+\end{domande}

@@ -1,0 +1,423 @@
+\chapter[CNN, Deep e Randomizzate]{CNN, Deep Learning e Reti Randomizzate}
+\label{cap:cnn-deep-random}
+
+\begin{inbreve}
+Questo capitolo raccoglie tre pilastri delle architetture neurali moderne: le \emph{Reti Convoluzionali} (proprietà
+architetturali, convoluzione 1D/2D e pooling), il \emph{Deep Learning} (deep vs shallow, rappresentazioni distribuite,
+vanishing gradient e ReLU) e le \emph{Reti Neurali Randomizzate} (RVFL/ELM con readout Ridge).
+\emph{Simulazioni coperte: T01 Q3, T11 Q2, Demo (Deep vs Shallow), T09 Q4, T04 Q3, T10 Q1, T09 Q2.}
+\end{inbreve}
+
+\section[Reti Neurali Convoluzionali (CNN)]{Reti Neurali Convoluzionali (CNN) \simrif{T01 Q3, T11 Q2}}
+\label{sec:cnn}
+
+\begin{attenzione}[Due significati di ``kernel'']
+Nelle CNN il termine \emph{kernel} indica il \textbf{filtro convoluzionale} (una piccola matrice di pesi scorrevole),
+non la funzione di similarità delle SVM (Capitolo~\ref{cap:svm}).
+\end{attenzione}
+
+\subsection{Proprietà architetturali (bias induttivo) e riduzione dei parametri \simrif{T01 Q3}}
+
+Le CNN incorporano nell'architettura sei proprietà chiave adatte a segnali e immagini:
+\begin{itemize}
+  \item \textbf{Campi recettivi locali (\ingl{sparse connectivity})}: ogni neurone è connesso solo a un piccolo
+        vicinato spaziale (\ingl{patch}/kernel) dello strato precedente, sfruttando la località spaziale dei dati.
+  \item \textbf{Condivisione dei pesi (\ingl{weight sharing / tied weights})}: lo stesso filtro (stessi pesi) scorre
+        su tutte le posizioni spaziali per produrre una \emph{feature map}; un singolo rilevatore cerca lo stesso
+        pattern ovunque nell'input.
+  \item \textbf{Drastica riduzione dei parametri}: grazie a località e weight sharing, il numero di pesi di una
+        feature map dipende \textbf{solo dalla dimensione del filtro} (es.\ $3\times 3 + 1 = 10$ pesi) e \textbf{non
+        dalla risoluzione dell'immagine} (a differenza di un MLP denso dove i pesi scalano come
+        $\text{pixel}\times\text{unità nascoste}$). Ciò abbatte drasticamente overfitting e costo computazionale.
+  \item \textbf{Equivarianza alle traslazioni (convoluzione)}: traslare l'input produce la stessa traslazione nella
+        feature map risultante.
+  \item \textbf{Invarianza locale alle traslazioni e subsampling (pooling)}: gli strati di pooling aggregano finestre
+        locali, riducendo la dimensione spaziale e rendendo le rappresentazioni robuste a piccoli spostamenti o
+        distorsioni.
+  \item \textbf{Estrazione gerarchica delle feature}: impilando strati convoluzionali e di pooling si costruisce
+        automaticamente una gerarchia da feature locali di basso livello (bordi, texture) a parti e oggetti di alto
+        livello, seguita da strati densi per la classificazione (\figrif{fig:cnn}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.92cm, y=0.92cm]
+\newcommand{\pila}[5]{%
+  \foreach \k in {1,...,#4} \draw[fill=white] (#1+0.11*\k, 0.11*\k) rectangle ++(#2,#3);
+  \node[font=\scriptsize, align=center, anchor=north] at (#1+0.055*#4+#2/2, -0.1) {#5};}
+\pila{0}{1.5}{1.5}{1}{input}
+\pila{2.1}{1.2}{1.2}{4}{conv.\\(+ReLU)}
+\pila{4.2}{0.72}{0.72}{4}{pooling}
+\pila{5.9}{0.58}{0.58}{7}{conv.}
+\pila{7.8}{0.32}{0.32}{7}{pooling}
+\foreach \y in {0.2,0.48,...,1.35} \fill (9.6,\y) circle (1.4pt);
+\node[font=\scriptsize, anchor=north, align=center] at (9.6,-0.1) {strati\\densi};
+\foreach \y in {0.48,0.78,1.08} \draw (10.6,\y) circle (2.4pt);
+\node[font=\scriptsize, anchor=north, align=center] at (10.6,-0.1) {uscita\\(softmax)};
+\draw[decorate, decoration={brace, amplitude=4pt}] (2.1,2.2) -- (8.8,2.2) node[midway, above=4pt, font=\footnotesize] {estrazione gerarchica delle feature};
+\draw[decorate, decoration={brace, amplitude=4pt}] (9.2,2.2) -- (11.0,2.2) node[midway, above=4pt, font=\footnotesize] {classificatore};
+\end{tikzpicture}
+\caption{Architettura completa di una CNN: blocchi alternati di convoluzione (+ReLU) e pooling seguiti da strati
+completamente connessi.}
+\label{fig:cnn}
+\end{figure}
+
+\subsection{Convoluzione discreta 1D/2D, stride, feature map e pooling \simrif{T11 Q2}}
+
+\textbf{Convoluzione 1D con filtro di taglia 3.} Data una sequenza $x_t$ e un filtro con pesi condivisi
+$(w_1, w_2, w_3)$ (\figrif{fig:conv1d}):
+\begin{equation}\label{eq:conv1d}
+\boxed{\;\out_t = \sum_{i=1}^{3} w_i\,x_{t + i - 2} = w_1 x_{t-1} + w_2 x_t + w_3 x_{t+1}\;}
+\end{equation}
+(a cui si aggiungono un bias e un'attivazione non lineare, es.\ ReLU). In \textbf{2D} la stessa somma pesata scorre su
+una finestra spaziale $k\times k$ dell'immagine (\figrif{fig:conv2d}).
+
+\begin{itemize}
+  \item \termine{Feature map}: griglia di attivazioni prodotta facendo scorrere \textbf{un singolo filtro} sull'intero
+        input. Usare più filtri diversi produce più canali (feature map) che rilevano pattern distinti.
+  \item \termine{Stride ($s$)}: passo di scorrimento del filtro sull'input; $s=1$ avanza di $1$ posizione, mentre
+        $s>1$ salta posizioni riducendo la taglia della feature map (\ingl{downsampling}).
+  \item \termine{Padding ($p$)}: cornice di valori (di solito zeri) aggiunta ai bordi per permettere al filtro di
+        centrarsi sui pixel esterni; con ingresso $H$, filtro $k$, padding $p$ e stride $s$, la dimensione in uscita è
+        $\lfloor(H+2p-k)/s\rfloor+1$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.0cm, y=0.85cm]
+\foreach \i/\lbl/\col in {0/$x_{t-2}$/grigiochiaro, 1/$x_{t-1}$/blu!15, 2/$x_t$/blu!15, 3/$x_{t+1}$/blu!15, 4/$x_{t+2}$/grigiochiaro} {
+  \draw[fill=\col] (\i*1.15,0) rectangle ++(1.15,0.68) node[midway, font=\footnotesize] {\lbl};
+}
+\node[draw, rounded corners=2pt, fill=verde!14, minimum width=1.4cm, minimum height=0.68cm, font=\small] (out) at (2.875,2.2) {$\out_t$};
+\draw[->, rosso, thick] (1.725,0.68) -- (2.45,1.82) node[midway, left, font=\scriptsize] {$w_1$};
+\draw[->, rosso, thick] (2.875,0.68) -- (2.875,1.82) node[midway, right, font=\scriptsize] {$w_2$};
+\draw[->, rosso, thick] (4.025,0.68) -- (3.30,1.82) node[midway, right, font=\scriptsize] {$w_3$};
+\node[font=\footnotesize, align=left, anchor=west] at (6.0,1.2) {stessi pesi condivisi $(w_1,w_2,w_3)$\\spostati di passo $s$ (stride)};
+\end{tikzpicture}
+\caption{Convoluzione discreta 1D con filtro di taglia 3: somma pesata locale con pesi condivisi $(w_1,w_2,w_3)$.}
+\label{fig:conv1d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.60cm, y=0.68cm]
+\foreach \r/\riga in {0/{a,b,c,d}, 1/{e,f,g,h}, 2/{i,j,k,l}} {
+  \foreach \v [count=\c from 0] in \riga {
+    \draw (\c,-\r) rectangle ++(1,1); \node[font=\small] at (\c+0.5,-\r+0.5) {$\v$};
+  }
+}
+\draw[ultra thick, blu] (0,-1) rectangle (2,1);
+\node[font=\footnotesize] at (2,-2.5) {input $3\times 4$};
+\begin{scope}[xshift=4.6cm]
+\foreach \v [count=\c from 0] in {w,x} { \draw (\c,0) rectangle ++(1,1); \node[font=\small] at (\c+0.5,0.5) {$\v$}; }
+\foreach \v [count=\c from 0] in {y,z} { \draw (\c,-1) rectangle ++(1,1); \node[font=\small] at (\c+0.5,-0.5) {$\v$}; }
+\node[font=\footnotesize] at (1,-2.5) {kernel $2\times 2$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\node[draw, fill=blu!10, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (1.6,0.5) {$aw+bx+ey+fz$};
+\node[draw, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (6.0,0.5) {$bw+cx+fy+gz$};
+\node[draw, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (10.4,0.5) {$cw+dx+gy+hz$};
+\node[draw, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (1.6,-0.5) {$ew+fx+iy+jz$};
+\node[draw, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (6.0,-0.5) {$fw+gx+jy+kz$};
+\node[draw, minimum width=2.64cm, minimum height=0.68cm, font=\scriptsize] at (10.4,-0.5) {$gw+hx+ky+lz$};
+\node[font=\footnotesize] at (6.0,-2.5) {feature map $2\times 3$ (stride 1, no padding)};
+\end{scope}
+\end{tikzpicture}
+\caption{Convoluzione 2D: un filtro $2\times 2$ scorre su un input $3\times 4$ producendo una feature map $2\times 3$.}
+\label{fig:conv2d}
+\end{figure}
+
+\textbf{Pooling (Max vs Average).} Il \termine{pooling} aggrega le attivazioni in piccole finestre locali (es.\
+$2\times 2$, stride 2) di ciascuna feature map \textbf{senza introdurre alcun peso addestrabile} (\figrif{fig:maxpool}):
+\begin{itemize}
+  \item \textbf{Max Pooling}: restituisce il valore massimo nella finestra (rileva la presenza più forte della
+        feature).
+  \item \textbf{Average Pooling}: restituisce la media aritmetica nella finestra.
+\end{itemize}
+\textbf{Scopi}: (1) riduce la dimensione spaziale (meno parametri e calcolo negli strati profondi), (2) \textbf{aumenta
+il campo recettivo effettivo} degli strati successivi, (3) fornisce \textbf{invarianza locale alle traslazioni}
+(piccoli spostamenti dentro la finestra non alterano l'uscita).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.65cm, y=0.65cm]
+\foreach \r/\riga in {0/{1,1,2,4}, 1/{5,6,7,8}, 2/{3,2,1,0}, 3/{1,2,3,4}} {
+  \foreach \v [count=\c from 0] in \riga {
+    \pgfmathtruncatemacro{\q}{(\c>1)+2*(\r>1)}
+    \ifcase\q \def\col{blu!14}\or \def\col{rosso!14}\or \def\col{verde!16}\or \def\col{arancio!18}\fi
+    \fill[\col] (\c,-\r) rectangle ++(1,1); \draw (\c,-\r) rectangle ++(1,1);
+    \node[font=\small] at (\c+0.5,-\r+0.5) {\v};
+  }
+}
+\node[font=\footnotesize] at (2,-3.6) {feature map $4\times 4$};
+\draw[->, thick] (4.4,-0.25) -- (6.3,0.65) node[midway, above, font=\scriptsize, sloped] {Max $2\times 2$};
+\foreach \v/\c/\r/\col in {6/0/0/blu!14, 8/1/0/rosso!14, 3/0/1/verde!16, 4/1/1/arancio!18} {
+  \fill[\col] (6.8+\c,0.7-\r) rectangle ++(1,1); \draw (6.8+\c,0.7-\r) rectangle ++(1,1);
+  \node[font=\small] at (7.3+\c,1.2-\r) {\v};
+}
+\node[font=\footnotesize] at (7.8,-0.75) {Max Pooling};
+\draw[->, thick] (4.4,-1.85) -- (6.3,-2.75) node[midway, below, font=\scriptsize, sloped] {Avg $2\times 2$};
+\foreach \v/\c/\r/\col in {{3{,}25}/0/0/blu!14, {5{,}25}/1/0/rosso!14, {2}/0/1/verde!16, {2}/1/1/arancio!18} {
+  \fill[\col] (6.8+\c,-2.6-\r) rectangle ++(1,1); \draw (6.8+\c,-2.6-\r) rectangle ++(1,1);
+  \node[font=\scriptsize] at (7.3+\c,-2.1-\r) {$\v$};
+}
+\node[font=\footnotesize] at (7.8,-4.15) {Average Pooling};
+\end{tikzpicture}
+\caption{Confronto tra Max Pooling e Average Pooling ($2\times 2$, stride 2) sulla stessa feature map $4\times 4$.}
+\label{fig:maxpool}
+\end{figure}
+
+\section[Deep Learning]{Deep Learning: profondità, rappresentazioni e gradienti \simrif{Demo, T09 Q4, T04 Q3, T10 Q1}}
+\label{sec:deep}
+
+\subsection{Reti Deep vs Shallow: espressività contro efficienza \simrif{Demo}}
+\label{sec:deep-vs-shallow}
+
+\begin{attenzione}[Domanda Vero/Falso --- Demo ufficiale]
+L'affermazione \emph{``le reti neurali profonde (deep) sono strettamente più espressive degli MLP shallow a 1 strato
+nascosto''} è \textbf{FALSA}. Per il Teorema di Approssimazione Universale (\rif{sec:uat}), un solo strato nascosto
+basta già ad approssimare qualunque funzione continua su compatti. Il vero vantaggio della profondità è
+l'\textbf{efficienza rappresentativa e statistica (compattezza)}: molte funzioni composizionali richiedono un numero
+\textbf{esponenziale} di unità in una rete shallow e solo un numero \textbf{polinomiale} in una rete deep (teoremi di
+\ingl{no-flattening}), riducendo il numero di parametri e di esempi necessari per generalizzare.
+\end{attenzione}
+
+\begin{esempio}[La parità di $n$ bit]
+La funzione di parità dispari su $n$ bit vale $1$ se il numero di $1$ è dispari:
+\begin{itemize}
+  \item \textbf{Circuito shallow (2 strati AND--OR)}: deve elencare tutte le $2^{n-1}$ configurazioni dispari $\implies$
+        $2^{n-1}+1$ porte (esponenziale: \textbf{129 porte} per $n=8$).
+  \item \textbf{Albero binario profondo di XOR} (\figrif{fig:parita}): $\log_2 n$ livelli di XOR ($2\log_2 n$ strati
+        di porte) e $n-1$ nodi XOR da 3 porte ciascuno $\implies 3(n-1)$ porte (lineare: \textbf{21 porte} per $n=8$).
+\end{itemize}
+\end{esempio}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.88cm, y=0.92cm, xr/.style={circle, draw, fill=grigiochiaro, inner sep=1pt, font=\scriptsize, minimum size=5.5mm}]
+\foreach \i in {1,...,8} \node[font=\small] (x\i) at (\i,0) {$x_\i$};
+\foreach \k in {1,...,4} { \pgfmathtruncatemacro{\a}{2*\k-1} \pgfmathtruncatemacro{\b}{2*\k}
+  \node[xr] (p\k) at (2*\k-0.5,1) {XOR}; \draw (x\a) -- (p\k); \draw (x\b) -- (p\k); }
+\node[xr] (q1) at (2.5,2) {XOR}; \draw (p1) -- (q1); \draw (p2) -- (q1);
+\node[xr] (q2) at (6.5,2) {XOR}; \draw (p3) -- (q2); \draw (p4) -- (q2);
+\node[xr] (r) at (4.5,3) {XOR}; \draw (q1) -- (r); \draw (q2) -- (r);
+\draw[->] (r) -- (4.5,3.65) node[above, font=\small] {parità};
+\node[font=\footnotesize, align=left, anchor=west] at (8.8,1.5) {$\log_2 8 = 3$ livelli XOR\\$7$ XOR $\times 3 = 21$ porte\\(vs $129$ in 2 strati)};
+\end{tikzpicture}
+\caption{Parità di 8 bit con albero di XOR: numero di porte lineare ($3(n-1)$) contro esponenziale ($2^{n-1}+1$) in 2
+strati.}
+\label{fig:parita}
+\end{figure}
+
+\subsection{Rappresentazioni distribuite vs locali \simrif{T09 Q4}}
+\label{sec:distribuite}
+
+\begin{itemize}
+  \item \textbf{Modelli a rappresentazione locale} (K-NN, clustering, kernel RBF stretti, codifica \ingl{one-hot}):
+        partizionano lo spazio di input in regioni separate con almeno un prototipo/esempio per regione. Con $k$ unità
+        distinguono solo \textbf{$O(k)$ regioni}: in alta dimensione il numero di regioni richieste cresce
+        esponenzialmente (\textbf{curse of dimensionality}).
+  \item \textbf{Rappresentazioni distribuite} (strati nascosti di MLP e reti profonde): ogni concetto è codificato da
+        una \textbf{combinazione di attributi/feature condivisi} attivi simultaneamente su più unità. Ogni unità divide
+        lo spazio con un iperpiano, quindi $k$ unità distinguono fino a \textbf{$O(2^k)$ regioni/concetti}
+        (\figrif{fig:local-dist}). Ciò abilita la \textbf{generalizzazione combinatoria} su combinazioni mai viste di
+        attributi noti (es.\ ``bici blu'' dopo aver visto ``auto rossa'', ``auto blu'', ``bici rossa'') con
+        esponenzialmente meno parametri ed esempi.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88]
+% Locale: 4 regioni one-hot
+\node[font=\footnotesize\sffamily\bfseries, rosso] at (1.5,3.15) {Locale ($k$ unità $\to O(k)$ regioni)};
+\draw[fill=blu!10] (0,0) rectangle (1.4,1.1) node[midway, font=\scriptsize, align=center] {auto\\rossa};
+\draw[fill=rosso!10] (1.6,0) rectangle (3.0,1.1) node[midway, font=\scriptsize, align=center] {auto\\blu};
+\draw[fill=verde!10] (0,1.25) rectangle (1.4,2.3) node[midway, font=\scriptsize, align=center] {bici\\rossa};
+\draw[fill=arancio!12] (1.6,1.25) rectangle (3.0,2.3) node[midway, font=\scriptsize, align=center] {bici\\blu};
+\node[font=\scriptsize, grigio] at (1.5,-0.45) {4 prototipi separati ($[1,0,0,0]$, \dots)};
+% Distribuita: 2 attributi -> 2^2=4 combinazioni
+\begin{scope}[xshift=5.6cm]
+\node[font=\footnotesize\sffamily\bfseries, verde] at (2.4,3.15) {Distribuita ($k$ unità $\to O(2^k)$ regioni)};
+\draw[thick, blu] (2.4,-0.05) -- (2.4,2.35);
+\node[font=\scriptsize, blu, above] at (2.4,2.32) {unità 1: colore};
+\draw[thick, rosso] (0.0,1.15) -- (4.8,1.15) node[right, font=\scriptsize, rosso] {unità 2: tipo};
+\node[font=\scriptsize] at (1.15,1.72) {bici rossa $(0,1)$};
+\node[font=\scriptsize, verde] at (3.65,1.72) {\textbf{bici blu $(1,1)$}};
+\node[font=\scriptsize] at (1.15,0.58) {auto rossa $(0,0)$};
+\node[font=\scriptsize] at (3.65,0.58) {auto blu $(1,0)$};
+\node[font=\scriptsize, grigio] at (2.4,-0.45) {2 unità condivise $\to$ generalizza a $(1,1)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Rappresentazione locale (4 prototipi indipendenti) contro rappresentazione distribuita (2 attributi condivisi
+generano $2^2=4$ regioni, permettendo generalizzazione combinatoria).}
+\label{fig:local-dist}
+\end{figure}
+
+\begin{attenzione}[Domanda Vero/Falso --- T09 Q4]
+L'affermazione \emph{``i modelli locali (K-NN, kernel RBF) possono rappresentare funzioni complesse in alta dimensione
+con la stessa efficienza in campioni e unità delle rappresentazioni distribuite''} è \textbf{FALSA}. I modelli locali
+distinguono $O(k)$ regioni e soffrono la curse of dimensionality; le rappresentazioni distribuite distinguono fino a
+$O(2^k)$ combinazioni di attributi condivisi con generalizzazione combinatoria.
+\end{attenzione}
+
+\subsection{Vanishing (ed Exploding) Gradient \simrif{T04 Q3}}
+\label{sec:vanishing}
+
+Si consideri una rete profonda di $M$ strati, $F = F_M \circ \dots \circ F_1$ con $\h_i = F_i(\h_{i-1})$. Per la regola
+della catena, il gradiente rispetto a un peso $w_l$ in uno strato iniziale $l$ è un \textbf{prodotto di $M-l$ matrici
+Jacobiane}:
+\begin{equation}\label{eq:vanishing}
+\boxed{\;\frac{\partial F}{\partial w_l} = \frac{\partial F_M}{\partial \h_{M-1}}\cdot\frac{\partial F_{M-1}}{\partial \h_{M-2}}\cdots\frac{\partial F_{l+1}}{\partial \h_l}\cdot\frac{\partial F_l}{\partial w_l}.\;}
+\end{equation}
+Ogni fattore include la matrice dei pesi $W$ e la derivata dell'attivazione $f'(\net)$. Per la sigmoide logistica vale
+$f'(\net)\le 0{,}25$ (e sia logistica sia $\tanh$ hanno $f'\approx 0$ in saturazione). Moltiplicare molti fattori con
+norma $< 1$ fa \textbf{decadere esponenzialmente} il gradiente con la profondità $(M-l)$: gli strati iniziali ricevono
+un gradiente quasi nullo e smettono di apprendere (\termine{vanishing gradient}). Al contrario, norme $>1$ fanno
+crescere esponenzialmente il gradiente (\termine{exploding gradient}).
+
+\textbf{Principali tecniche di mitigazione:}
+\begin{itemize}
+  \item \textbf{Attivazioni non saturanti (ReLU e varianti)}: derivata costante $f'(x)=1$ per $x>0$, evita attenuazioni
+        esponenziali sul lato positivo (\rif{sec:relu}).
+  \item \textbf{Connessioni residuali / skip connection (ResNet)}: scorciatoie identità
+        $\h_l = \h_{l-1} + \mathcal{F}(\h_{l-1})$ creano un'autostrada additiva che porta il gradiente direttamente
+        agli strati iniziali (\figrif{fig:resnet}).
+  \item \textbf{Batch Normalization}: normalizza le pre-attivazioni di ogni mini-batch a media zero e varianza unitaria,
+        prevenendo la saturazione e stabilizzando la scala dei gradienti.
+  \item \textbf{Inizializzazione adeguata dei pesi (Xavier/Glorot, He)}: scala la varianza iniziale con il
+        \ingl{fan-in} per mantenere di ordine $1$ le varianze forward e backward attraverso gli strati.
+  \item \textbf{Per l'exploding gradient --- Gradient Clipping}: se $\norm{\mathbf{g}} > v$, si riscala il gradiente
+        $\mathbf{g} \leftarrow v\,\mathbf{g}/\norm{\mathbf{g}}$ preservandone la direzione (e \textbf{LSTM/gate} nelle
+        RNN).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.85cm]
+\node[font=\small] (in) at (0,0) {$\h_{l-1}$};
+\node[blocco, fill=grigiochiaro, minimum width=2.2cm] (f) at (3.2,0) {blocco $\mathcal{F}(\h_{l-1})$};
+\node[circle, draw, thick, inner sep=1.5pt, font=\small] (add) at (6.0,0) {$+$};
+\node[font=\small] (out) at (8.3,0) {$\h_l = \h_{l-1} + \mathcal{F}(\h_{l-1})$};
+\draw[->] (in) -- (f); \draw[->] (f) -- (add); \draw[->] (add) -- (out);
+\draw[->, very thick, blu] (1.0,0) -- (1.0,1.1) -- (6.0,1.1) node[midway, above, font=\footnotesize, blu] {skip connection (identità $\to$ flusso diretto del gradiente)} -- (add);
+\end{tikzpicture}
+\caption{Blocco residuale (ResNet): la skip connection identità garantisce un percorso diretto al gradiente verso gli
+strati iniziali.}
+\label{fig:resnet}
+\end{figure}
+
+\subsection{Funzione di attivazione ReLU \simrif{T10 Q1}}
+\label{sec:relu}
+
+\begin{definizione}[ReLU --- Rectified Linear Unit]
+\begin{equation}\label{eq:relu}
+\boxed{\;
+f(x) = \max(0, x) = \begin{cases} 0 & x < 0 \\ x & x \ge 0,\end{cases}
+\qquad
+f'(x) = \begin{cases} 0 & x < 0 \\ 1 & x > 0\end{cases}
+\;}
+\end{equation}
+(non differenziabile esattamente in $x=0$; in pratica si usa il subgradiente $0$ o $1$).
+\end{definizione}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=6.6cm, height=3.8cm, xmin=-3.5, xmax=3.5, ymin=-0.3, ymax=3.4,
+  xtick={-2,0,2}, ytick={0,1,2,3}, xlabel={$x$}, ylabel={$f(x)$}]
+\draw[grigio, thin] (axis cs:0,-0.3) -- (axis cs:0,3.4);
+\draw[grigio, thin] (axis cs:-3.5,0) -- (axis cs:3.5,0);
+\addplot[very thick, blu, domain=-3.2:0] {0};
+\addplot[very thick, blu, domain=0:3.2] {x};
+\fill[rosso] (axis cs:0,0) circle (2pt);
+\node[font=\footnotesize, grigio] at (axis cs:-1.8,0.45) {$f'(x)=0$};
+\node[font=\footnotesize, blu, anchor=west] at (axis cs:1.45,1.05) {$f'(x)=1$ (slope $1$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Funzione di attivazione ReLU: piatta a $0$ per $x<0$ e identità (pendenza $1$, non saturante) per $x\ge 0$.}
+\label{fig:relu}
+\end{figure}
+
+\textbf{Vantaggi rispetto alle sigmoidi e uno svantaggio:}
+\begin{itemize}
+  \item \textbf{Propagazione efficiente del gradiente}: derivata costante $f'(x)=1$ per $x>0$, non satura sul semiasse
+        positivo e mitiga fortemente il \textbf{vanishing gradient}.
+  \item \textbf{Efficienza computazionale}: richiede solo una soglia/confronto (nessun esponenziale costoso come in
+        sigmoide o $\tanh$).
+  \item \textbf{Attivazioni sparse}: le unità con $x<0$ emettono esattamente $0$, inducendo rappresentazioni sparse.
+  \item \textbf{Svantaggio --- Dying ReLU}: se i pesi portano $\net < 0$ per tutti gli input di training (es.\ per un
+        learning rate $\eta$ troppo alto), il gradiente resta permanentemente $0$ e il neurone ``muore'' smettendo di
+        apprendere (mitigato da \textbf{Leaky ReLU} $0{,}01x$ per $x<0$, o \textbf{ELU}).
+\end{itemize}
+
+\section[Reti Neurali Randomizzate (RVFL / ELM)]{Reti Neurali Randomizzate (RVFL / ELM) \simrif{T09 Q2}}
+\label{sec:randomizzate}
+
+Una \termine{rete feedforward randomizzata} (es.\ \ingl{Random Vector Functional Link}, RVFL, o \ingl{Extreme Learning
+Machine}, ELM) possiede uno strato nascosto ampio i cui pesi $W$ sono estratti \textbf{casualmente e lasciati fissi
+(non addestrati)}; si addestra \textbf{solo il readout lineare} $W^{\mathrm{out}}$ (\figrif{fig:rete-random}). Per il
+\textbf{Teorema di Cover}, una proiezione non lineare casuale in uno spazio ad alta dimensione aumenta la probabilità
+che il problema diventi linearmente separabile.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.08cm, y=0.52cm]
+\foreach \i in {1,...,3} \node[neur] (x\i) at (0,3.6-1.4*\i) {$x_\i$};
+\foreach \j in {1,...,7} \node[neurp, minimum size=4.6mm] (h\j) at (2.6,4.5-\j*1.05) {};
+\foreach \k in {1,2} \node[neur] (o\k) at (5.2,2.2-1.5*\k) {$o_\k$};
+\foreach \i in {1,...,3} \foreach \j in {1,...,7} \draw[grigio!70] (x\i) -- (h\j);
+\foreach \j in {1,...,7} \foreach \k in {1,2} \draw[rosso!80] (h\j) -- (o\k);
+\node[font=\footnotesize, align=center] at (1.3,-4.1) {$W$ casuale\\(fissa)};
+\node[font=\footnotesize, align=center, rosso] at (3.9,-4.1) {$W^{\mathrm{out}}$\\(addestrata)};
+\node[font=\footnotesize] at (2.6,4.5) {$\h(\x) = f(W\x)$ (molte unità)};
+\end{tikzpicture}
+\caption{Rete feedforward randomizzata (RVFL/ELM): pesi nascosti $W$ casuali e fissi, solo readout lineare
+$W^{\mathrm{out}}$ addestrato in forma chiusa.}
+\label{fig:rete-random}
+\end{figure}
+
+\textbf{Equazioni (forward pass e readout chiuso).} Con attivazione nascosta non lineare $f$:
+\begin{equation}\label{eq:rvfl}
+\boxed{\;\h(\x) = f(W\x), \qquad \mathbf{o}(\x) = W^{\mathrm{out}}\,\h(\x) = W^{\mathrm{out}}\,f(W\x).\;}
+\end{equation}
+Costruita la matrice $H \in \R^{l\times n_h}$ avente per riga $p$ il vettore nascosto $\h(\x_p)\T$ e il vettore dei
+target $\dd\in\R^l$, il readout lineare si calcola \textbf{in un solo passo} con pseudoinversa o Ridge ($L_2$,
+essenziale visto l'alto numero di unità $n_h$):
+\begin{equation}\label{eq:rvfl-ridge}
+\boxed{\;\w^{\mathrm{out}} = H^+\dd \qquad\text{oppure (Ridge $L_2$):}\qquad \w^{\mathrm{out}} = (H\T H + \lambda I)^{-1} H\T \dd.\;}
+\end{equation}
+(Per $m$ uscite, $\dd$ diventa la matrice $D\in\R^{l\times m}$ e si traspone la soluzione in $W^{\mathrm{out}}\in\R^{m\times n_h}$;
+se invece si dispongono gli esempi \emph{per colonne} come nelle ESN del \rif{sec:esn}, la stessa formula si scrive
+$W^{\mathrm{out}} = D H\T(H H\T + \lambda I)^{-1}$.)
+
+\textbf{Vantaggi e svantaggi rispetto a un MLP standard con backpropagation:}
+\begin{itemize}
+  \item \textbf{Vantaggi}:
+        \begin{itemize}
+          \item addestramento \textbf{estremamente veloce} in un solo passo (forma chiusa lineare, niente
+                backpropagation iterativa);
+          \item ottimizzazione \textbf{convessa} per il readout: ottimo globale unico, nessun minimo locale né
+                vanishing gradient;
+          \item mantiene la proprietà di approssimazione universale (espansione in basi non lineare casuale).
+        \end{itemize}
+  \item \textbf{Svantaggi}:
+        \begin{itemize}
+          \item richiede in genere \textbf{molte più unità nascoste} rispetto a un MLP addestrato (maggiore memoria e
+                costo di inferenza);
+          \item \textbf{nessun representation learning adattivo} nello strato nascosto (le feature non si adattano al
+                task, penalizzando domini complessi ad alta dimensione come immagini grezze);
+          \item prestazioni sensibili alla scala dell'inizializzazione casuale e all'iperparametro $\lambda$.
+        \end{itemize}
+\end{itemize}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T01 Q3}: elenco per punti delle proprietà architetturali CNN e riduzione parametri vs MLP (\rif{sec:cnn}).
+  \item \textbf{T11 Q2}: equazione/diagramma convoluzione 1D (taglia 3), stride, feature map, Max vs Average pooling (\rif{sec:cnn}).
+  \item \textbf{Demo} (V/F): reti deep strettamente più espressive delle shallow? \emph{Falso} (\rif{sec:deep-vs-shallow}).
+  \item \textbf{T09 Q4} (V/F): modelli locali efficienti come rappresentazioni distribuite? \emph{Falso} (\rif{sec:distribuite}).
+  \item \textbf{T04 Q3}: causa matematica del vanishing gradient (chain rule) e elenco per punti delle mitigazioni (\rif{sec:vanishing}).
+  \item \textbf{T10 Q1}: equazione, derivata, grafico, vantaggi per punti e svantaggio (Dying ReLU) della ReLU (\rif{sec:relu}).
+  \item \textbf{T09 Q2}: equazioni RVFL/ELM + readout Ridge e pro/contro per punti rispetto a MLP backprop (\rif{sec:randomizzate}).
+\end{itemize}
+\end{domande}

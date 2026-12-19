@@ -1,0 +1,368 @@
+\chapter[RNN, ESN e Grafi (DGN / GNN)]{Reti Ricorrenti (RNN, ESN) e Grafi (DGN / GNN)}
+\label{cap:rnn-grafi}
+
+\begin{inbreve}
+L'ultimo capitolo estende le reti neurali dai vettori di taglia fissa alle \emph{sequenze} e ai \emph{grafi}. Copre
+la Simple RNN (Elman), le sue proprietà, l'unfolding nel tempo (BPTT), le \emph{Echo State Networks} (con la
+\emph{Echo State Property}), perché gli MLP falliscono sui grafi e le \emph{Deep Graph Networks} (message passing,
+approccio a strati vs ricorsivo, over-smoothing e over-squashing).
+\emph{Simulazioni coperte: Demo (proprietà Simple RNN), T10 Q2, T07 Q3, T08 Q4, T11 Q4.}
+\end{inbreve}
+
+\begin{attenzione}[Notazione d'esame in questo capitolo]
+Per aderenza esatta alle slide e alle simulazioni del corso: nelle \textbf{Simple RNN} l'input è $\mathbf{l}(t)$, lo
+stato ricorrente è $\x(t)$ (equivalente a $\h(t)$) e l'uscita è $\y(t)$; nelle \textbf{ESN} l'input è $\mathbf{u}(t)$,
+lo stato del reservoir è $\x(t)$ e l'uscita $\y(t)$; nei \textbf{grafi} l'etichetta del nodo $v$ è $\mathbf{L}_v$
+(scritta anche $\x_v$, in particolare nello Jacobiano) e il suo embedding al livello $l$ è $\h_v^{(l)}$.
+\end{attenzione}
+
+\section[Simple RNN (Elman) e BPTT]{Simple RNN (Elman) e Backpropagation Through Time \simrif{Demo, T10 Q2}}
+\label{sec:rnn}
+
+\subsection{Equazioni come sistema dinamico}
+
+Una \termine{Simple RNN (rete di Elman)} modella sequenze di lunghezza arbitraria come un sistema dinamico a
+transizione di stato (\figrif{fig:unita-ricorrente}), con stato iniziale $\x(0) = \vv{0}$:
+\begin{equation}\label{eq:rnn-sistema}
+\boxed{\;
+\begin{cases}
+\x(t) = \tau\big(\x(t-1),\;\mathbf{l}(t)\big) \\
+\y(t) = g\big(\x(t)\big).
+\end{cases}
+\;}
+\end{equation}
+In forma esplicita per la singola unità nascosta ricorrente $i$ e in forma matriciale:
+\begin{equation}\label{eq:rnn-elman}
+\boxed{\;
+x_i(t) = f\!\Big(\!\sum_{j=1}^{m} w_{ij}l_j(t) + \sum_{k}\hat w_{ik}x_k(t-1) + \theta_i\Big),
+\;\;\;
+\begin{aligned}
+\x(t) &= f\big(W\mathbf{l}(t) + \hat W\x(t-1) + \btheta\big), \\
+\y(t) &= f_{\mathrm{out}}\big(W_{\mathrm{out}}\x(t)\big).
+\end{aligned}
+\;}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.9cm]
+\node[font=\small] (l) at (0,0) {$\mathbf{l}(t)$};
+\node[circle, draw, thick, minimum size=0.95cm] (u) at (2.3,0) {$f$};
+\node[font=\small] (x) at (4.6,0) {$\x(t)$};
+\draw[->] (l) -- (u) node[midway, above, font=\footnotesize] {$W$};
+\draw[->, thick] (u) -- (x);
+\node[draw, font=\footnotesize, minimum size=6mm] (q) at (2.3,1.45) {$q^{-1}$};
+\draw[->] (3.5,0) |- (q);
+\draw[->] (q) -- (u) node[midway, left, font=\footnotesize] {$\hat W$};
+\node[font=\scriptsize, grigio, right] at (3.55,0.95) {$\x(t-1)$};
+\end{tikzpicture}
+\caption{Unità ricorrente: il ritardo unitario $q^{-1}$ riporta lo stato precedente $\x(t-1)$ come ingresso pesato da
+$\hat W$.}
+\label{fig:unita-ricorrente}
+\end{figure}
+
+\subsection{Proprietà principali della Simple RNN \simrif{Demo}}
+
+\begin{itemize}
+  \item \textbf{Stato interno continuo e memoria adattiva}: grazie alle connessioni di feedback $\hat W$, lo stato
+        $\x(t)$ codifica l'intera storia passata di lunghezza arbitraria (un contesto appreso dai dati). Ad esempio
+        $x(t) = l(t) + x(t-1)$ conta gli ``1'' in sequenze di lunghezza arbitraria, cosa impossibile per una rete a
+        finestra fissa (IDNN).
+  \item \textbf{Tre assunzioni fondanti}:
+        \begin{enumerate}
+          \item \textbf{Causalità}: l'uscita al tempo $t_0$ dipende solo dagli input per $t\le t_0$ (condizione
+                necessaria e sufficiente per avere uno stato interno).
+          \item \textbf{Stazionarietà}: la stessa funzione di transizione $\tau$ (stessi pesi $W, \hat W$) è applicata
+                a ogni istante, consentendo di trattare sequenze di lunghezza variabile con un numero fisso di
+                parametri.
+          \item \textbf{Adattività}: le matrici dei pesi sono apprese direttamente dai dati.
+        \end{enumerate}
+  \item \textbf{Potere espressivo}: è un \textbf{approssimatore universale} di sistemi dinamici non lineari ed è
+        \textbf{Turing-equivalente}.
+  \item \textbf{Addestramento e limite}: si addestra srotolando la rete nel tempo (BPTT), ma soffre nel catturare
+        \textbf{dipendenze a lungo termine}.
+\end{itemize}
+
+\subsection{Unfolding nel tempo (BPTT) e dipendenze a lungo termine \simrif{T10 Q2}}
+
+Per addestrare una RNN su una sequenza di lunghezza $T$, l'\termine{unfolding in time} srotola il grafo ciclico in una
+\textbf{rete feedforward profonda di $T$ strati} (\figrif{fig:unfolding}): ogni istante $t$ riceve $\mathbf{l}(t)$,
+passa lo stato $\x(t)$ all'istante $t+1$ e produce $\y(t)$, \textbf{condividendo esattamente gli stessi pesi}
+$(W, \hat W, W_{\mathrm{out}})$ a ogni passo. Applicare la backpropagation a questa rete srotolata è l'algoritmo
+\termine{Backpropagation Through Time (BPTT)}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.88cm]
+% Rete compatta a sinistra
+\node[neurp, minimum size=8.5mm] (r) at (0,0.8) {$\x$};
+\node[font=\footnotesize] (ri) at (0,-0.55) {$\mathbf{l}(t)$};
+\node[font=\footnotesize, verde] (ro) at (0,2.15) {$\y(t)$};
+\draw[->] (ri) -- (r); \draw[->, verde] (r) -- (ro);
+\draw[->, rosso, thick] (r) to[out=25, in=-25, looseness=5.5] node[right, font=\scriptsize, rosso] {$\hat W$} (r);
+\node[font=\small] at (2.05,0.8) {$\Longrightarrow$};
+% 3 passi srotolati
+\foreach \k/\lbl in {1/t-1, 2/t, 3/t+1} {
+  \pgfmathsetmacro{\px}{3.3 + (\k-1)*2.55}
+  \node[draw, rounded corners=2pt, fill=blu!12, draw=blu, minimum width=1.25cm, minimum height=0.68cm, font=\footnotesize] (s\k) at (\px,0.8) {$\x(\lbl)$};
+  \node[font=\footnotesize] (i\k) at (\px,-0.55) {$\mathbf{l}(\lbl)$};
+  \node[font=\footnotesize, verde] (o\k) at (\px,2.15) {$\y(\lbl)$};
+  \draw[->] (i\k) -- (s\k) node[midway, right, font=\scriptsize] {$W$};
+  \draw[->, verde] (s\k) -- (o\k) node[midway, right, font=\scriptsize, verde] {$W_{\mathrm{out}}$};
+}
+\draw[->, rosso, thick] (s1) -- (s2) node[midway, above, font=\scriptsize, rosso] {$\hat W$};
+\draw[->, rosso, thick] (s2) -- (s3) node[midway, above, font=\scriptsize, rosso] {$\hat W$};
+\draw[->, grigio, densely dashed] (2.4,0.8) -- (s1);
+\draw[->, grigio, densely dashed] (s3) -- (9.5,0.8);
+\end{tikzpicture}
+\caption{Unfolding nel tempo per la BPTT: la RNN ciclica diventa una rete feedforward profonda di $T$ passi con pesi
+condivisi $(W, \hat W, W_{\mathrm{out}})$.}
+\label{fig:unfolding}
+\end{figure}
+
+\begin{attenzione}[Perché le dipendenze a lungo termine sono difficili]
+Retropropagare il gradiente attraverso $T$ passi temporali moltiplica ripetutamente per la stessa matrice ricorrente
+$\hat W$ e per le derivate di attivazione $f'$. Su sequenze lunghe, il gradiente \textbf{svanisce (vanishing) o esplode
+(exploding) esponenzialmente con $T$}, impedendo alla Simple RNN di apprendere correlazioni tra eventi molto distanti
+nel tempo (da qui architetture a \emph{gate} come LSTM/GRU o meccanismi di Attenzione/Transformer).
+\end{attenzione}
+
+\section[Echo State Networks (ESN) ed ESP]{Echo State Networks (ESN) ed Echo State Property \simrif{T07 Q3}}
+\label{sec:esn}
+
+Le \termine{Echo State Networks (ESN)} estendono le reti randomizzate (\rif{sec:randomizzate}) ai dati sequenziali
+(\termine{Reservoir Computing}). L'architettura (\figrif{fig:esn}) è composta da:
+\begin{itemize}
+  \item uno strato ricorrente ampio e sparso detto \textbf{Reservoir} $\x(t)$, con pesi di ingresso $W_{\mathrm{in}}$ e
+        ricorrenti $\hat W$ \textbf{inizializzati casualmente e lasciati fissi (non addestrati)};
+  \item un \textbf{Readout lineare} $W_{\mathrm{out}}$, unico strato addestrato, risolto in forma chiusa (Ridge
+        Regression o pseudoinversa).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=0.95cm]
+\node[blocco, fill=grigiochiaro, minimum width=1.1cm] (u) at (0,0) {$\mathbf{u}(t)$};
+\draw[->, grigio, thick, densely dashed] (u.east) -- (1.85,0) node[midway, above, font=\footnotesize] {$W_{\mathrm{in}}$}
+  node[midway, below, font=\scriptsize, grigio] {(fissi)};
+\draw[thick, blu, fill=blu!10] (3.45,0) ellipse (1.55 and 0.92);
+\node[font=\footnotesize\sffamily\bfseries, blu] at (3.45,0.38) {Reservoir $\x(t)$};
+\node[font=\scriptsize, blu] at (3.45,0.0) {$\hat W$ casuale, fissa};
+\node[font=\scriptsize, blu] at (3.45,-0.38) {$\rho(\hat W) < 1$ (ESP)};
+\draw[->, rosso, very thick] (5.0,0) -- (6.8,0) node[midway, above, font=\footnotesize, rosso] {$W_{\mathrm{out}}$}
+  node[midway, below, font=\scriptsize, rosso] {(addestrati)};
+\node[blocco, fill=rosso!10, draw=rosso, minimum width=1.1cm] (y) at (7.4,0) {$\y(t)$};
+\end{tikzpicture}
+\caption{Architettura di una Echo State Network (ESN): input $\mathbf{u}(t)$ e reservoir $\x(t)$ hanno pesi fissi
+casuali; solo il readout lineare $W_{\mathrm{out}}$ è addestrato.}
+\label{fig:esn}
+\end{figure}
+
+\textbf{Equazioni di stato, uscita e readout chiuso:}
+\begin{equation}\label{eq:esn}
+\boxed{\;
+\x(t) = f\big(W_{\mathrm{in}}\mathbf{u}(t) + \hat W\x(t-1)\big), \quad
+\y(t) = W_{\mathrm{out}}\,\x(t), \quad
+W_{\mathrm{out}} = Y_{\mathrm{target}} X\T\big(X X\T + \lambda I\big)^{-1}
+\;}
+\end{equation}
+(dove le colonne di $X$ raccolgono gli stati del reservoir $\x(t)$ e quelle di $Y_{\mathrm{target}}$ i target
+corrispondenti; alternativamente $W_{\mathrm{out}} = Y_{\mathrm{target}} X^+$).
+
+\begin{definizione}[Echo State Property (ESP) e condizione matematica]
+\begin{itemize}
+  \item \textbf{Definizione}: lo stato del reservoir $\x(t)$ dipende asintoticamente \textbf{solo dalla storia degli
+        input} (come un'eco che svanisce nel tempo) e \textbf{non dallo stato iniziale $\x(0)$}. In altre parole il
+        reservoir è un sistema dinamico stabile/\textbf{contrattivo} (che organizza le sequenze in modo markoviano per
+        suffisso comune).
+  \item \textbf{Condizione matematica}: contrattività della mappa di transizione di stato; in pratica si impone
+        scalando il \textbf{raggio spettrale} della matrice ricorrente:
+        \begin{equation}\label{eq:esp}
+        \boxed{\;\rho(\hat W) < 1\;}
+        \end{equation}
+        (condizione necessaria per $\tanh$ con input nullo; $\norm{\hat W}_2 < 1$ è condizione sufficiente).
+\end{itemize}
+\end{definizione}
+
+\textbf{Principale vantaggio computazionale}: addestramento \textbf{estremamente veloce e convesso} (soluzione lineare
+in forma chiusa per il solo readout), evitando completamente la BPTT, i minimi locali e il vanishing gradient nei pesi
+ricorrenti.
+
+\section[Dati strutturati e grafi (DGN / GNN)]{Dati strutturati e grafi: Deep Graph Networks (DGN / GNN) \simrif{T08 Q4, T11 Q4}}
+\label{sec:grafi}
+
+Un grafo etichettato $G=(V,E)$ associa a ogni nodo $v\in V$ un'etichetta vettoriale $\mathbf{L}_v$ (o $\x_v$), con
+connettività descritta dalla \termine{matrice di adiacenza} $A$ e vicinato $\mathcal{N}(v) = \{u : (u,v)\in E\}$.
+
+\subsection{Perché un MLP standard fallisce sui grafi \simrif{T08 Q4}}
+
+\begin{attenzione}[Domanda Vero/Falso --- T08 Q4]
+L'affermazione \emph{``un MLP standard può elaborare efficacemente grafi generici semplicemente concatenando le feature
+di tutti i nodi in un unico vettore di lunghezza fissa''} è \textbf{FALSA}. I motivi strutturali sono tre:
+\begin{enumerate}
+  \item \textbf{Dimensione variabile}: grafi diversi hanno numero variabile di nodi $\abs{V}$, archi $\abs{E}$ e gradi
+        $\abs{\mathcal{N}(v)}$, mentre un MLP richiede un vettore piatto di lunghezza fissa (padding spreca spazio,
+        troncamento perde informazione).
+  \item \textbf{Assenza di ordinamento canonico (mancanza di invarianza/equivarianza alle permutazioni)}: i nodi di un
+        grafo non hanno un ordine naturale. Concatenarli impone un ordine arbitrario: permutare i nodi dello
+        \emph{stesso} grafo genera un vettore del tutto diverso, costringendo l'MLP a re-imparare tutte le $\abs{V}!$
+        permutazioni separatamente.
+  \item \textbf{Perdita della topologia}: la semplice concatenazione ignora gli archi (matrice di adiacenza $A$) che
+        codificano le dipendenze relazionali tra i nodi.
+\end{enumerate}
+\textbf{Soluzione}: ``portare i modelli ai dati'' con le \textbf{Deep Graph Networks (GNN / message passing)}, che
+condividono i pesi tra i nodi e usano aggregazioni invarianti alle permutazioni (es.\ somma/media).
+\end{attenzione}
+
+\subsection{Message Passing, equazione DGN e analogia con le CNN \simrif{T11 Q4}}
+
+Il \termine{message passing} aggiorna lo stato (embedding) $\h_v^{(l)}$ di ogni nodo $v$ al livello $l$ in tre passi:
+(1) ogni vicino $u\in\mathcal{N}(v)$ invia un messaggio; (2) $v$ aggrega i messaggi con un operatore \textbf{invariante
+alle permutazioni} (es.\ somma o media); (3) $v$ aggiorna il proprio stato tramite pesi condivisi $W^{(l)}$
+(\figrif{fig:message-passing}). L'\textbf{equazione generale di uno strato DGN} è:
+\begin{equation}\label{eq:dgn}
+\boxed{\;\h_v^{(l)} = \mathrm{AGG}_{W^{(l)}}\!\Big(\mathbf{L}_v,\;\h_v^{(l-1)},\;\big\{\h_u^{(l-1)} : u\in\mathcal{N}(v)\big\}\Big).\;}
+\end{equation}
+Un'istanza concreta a livello di nodo è
+$\h_v^{(l)} = f\!\big(W_{\mathrm{self}}^{(l)}\h_v^{(l-1)} + \sum_{u\in\mathcal{N}(v)} W_{\mathrm{neigh}}^{(l)}\h_u^{(l-1)}\big)$,
+o in forma matriciale (GCN, con una riga per nodo e adiacenza normalizzata $\hat A$):
+$H^{(l)} = \mathrm{ReLU}(\hat A H^{(l-1)} W^{(l)})$. Per task a livello di grafo, un \textbf{global pooling}
+invariante alle permutazioni (somma/media) aggrega gli $\h_v$ in $\h_g$.
+
+\textbf{Analogia con le CNN} (\figrif{fig:cnn-vs-gnn}): il message passing generalizza la convoluzione spaziale da
+griglie regolari di pixel (vicinati \textbf{fissi e ordinati}) a \textbf{vicinati irregolari, di taglia variabile e non
+ordinati}, mantenendo connettività locale e \textbf{weight sharing} su tutti i nodi. Impilare $l$ strati estende il
+campo recettivo di ciascun nodo al suo \textbf{vicinato a $l$-hop} (\figrif{fig:contesto}): la profondità serve a far
+crescere il contesto.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.85cm, y=0.85cm, nd/.style={circle, draw, fill=grigiochiaro, inner sep=0pt, minimum size=5.4mm, font=\footnotesize}]
+% Message passing
+\node[nd, fill=rosso!25] (v) at (0,0) {$v$};
+\foreach \a/\n in {90/1,205/2,335/3} \node[nd] (u\n) at (\a:1.45) {$u_\n$};
+\foreach \n in {1,2,3} \draw[->, very thick, rosso] (u\n) -- (v);
+\node[font=\footnotesize, align=center] at (0,-1.6) {Message passing\\su $\mathcal{N}(v)$};
+% CNN grid vs Graph
+\begin{scope}[xshift=4.6cm, yshift=-0.85cm]
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+  \pgfmathtruncatemacro{\c}{(\i==1 && \j==1)}
+  \ifnum\c=1 \fill[blu!30] (\i*0.6,\j*0.6) rectangle ++(0.6,0.6); \else \fill[blu!10] (\i*0.6,\j*0.6) rectangle ++(0.6,0.6); \fi
+  \draw (\i*0.6,\j*0.6) rectangle ++(0.6,0.6);
+}
+\node[font=\scriptsize] at (0.9,0.9) {$v$};
+\node[font=\footnotesize, align=center] at (0.9,-0.75) {\textbf{CNN}: griglia fissa\\e ordinata};
+\end{scope}
+\begin{scope}[xshift=9.6cm, yshift=0cm]
+\node[nd, fill=blu!30] (g0) at (0,0) {$v$};
+\node[nd, fill=blu!10] (g1) at (-1.1,0.75) {};
+\node[nd, fill=blu!10] (g2) at (1.1,0.65) {};
+\node[nd, fill=blu!10] (g3) at (0.85,-0.8) {};
+\node[nd, fill=blu!10] (g4) at (-0.95,-0.7) {};
+\node[nd] (g5) at (2.0,0.0) {};
+\foreach \k in {1,2,3,4} \draw[thick] (g0) -- (g\k);
+\draw[grigio] (g2) -- (g5) -- (g3);
+\node[font=\footnotesize, align=center] at (0.3,-1.6) {\textbf{DGN}: vicinato irregolare,\\variabile e non ordinato};
+\end{scope}
+\end{tikzpicture}
+\caption{Message passing sul nodo $v$ (sinistra) e analogia CNN vs DGN (destra): stessa idea di località e weight
+sharing, ma su vicinati non ordinati e di grado variabile.}
+\label{fig:message-passing}\label{fig:cnn-vs-gnn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.64cm, y=0.64cm, nd/.style={circle, draw, inner sep=0pt, minimum size=3.8mm}]
+\foreach \s/\r in {0/0,1/1,2/2} {
+  \begin{scope}[xshift=\s*5.5cm]
+    \coordinate (P0) at (0,0); \coordinate (P1) at (1.2,0.5); \coordinate (P2) at (-1.1,0.7); \coordinate (P3) at (0.2,-1.1);
+    \coordinate (P4) at (2.4,0.1); \coordinate (P5) at (-2.2,0.1); \coordinate (P6) at (1.4,-1.4); \coordinate (P7) at (3.3,0.9);
+    \foreach \a/\b in {0/1,0/2,0/3,1/4,2/5,3/6,4/7,4/6} \draw[grigio] (P\a) -- (P\b);
+    \foreach \k in {0,...,7} \node[nd] at (P\k) {};
+    \ifnum\r>0 \foreach \k in {1,2,3} \node[nd, fill=rosso!35] at (P\k) {}; \fi
+    \ifnum\r>1 \foreach \k in {4,5,6} \node[nd, fill=rosso!15] at (P\k) {}; \fi
+    \node[nd, fill=rosso] at (P0) {};
+    \node[font=\footnotesize] at (0.5,-2.15) {$l=\r$ ($r=\r$-hop)};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Espansione del campo recettivo di un nodo (rosso) al crescere degli strati di message passing ($l$ strati
+$\to$ contesto a $l$-hop).}
+\label{fig:contesto}
+\end{figure}
+
+\subsection{Approccio a strati vs ricorsivo e problemi della profondità \simrif{T11 Q4}}
+
+Le DGN si dividono in due famiglie architetturali (\figrif{fig:layered-rec}):
+\begin{itemize}
+  \item \textbf{Approccio a strati / costruttivo (NN4G, GCN)}: usa $L$ strati distinti con \textbf{pesi propri
+        $W^{(l)}$} a ogni livello; il contesto cresce passo dopo passo ($l$ strati $\to$ vicinato a $l$-hop). Le GCN si
+        addestrano end-to-end; \textbf{NN4G} costruisce gli strati uno alla volta in modo incrementale (evitando il
+        vanishing gradient tra strati).
+  \item \textbf{Approccio ricorsivo / a punto fisso (GNN, GraphESN)}: applica iterativamente \textbf{gli stessi pesi
+        condivisi} fino alla convergenza dello stato a un \textbf{punto fisso} $\h^*$. Richiede la \textbf{contrattività}
+        della mappa di transizione (analoga alla ESP nelle ESN). Nella GNN i pesi sono addestrati; nella
+        \textbf{GraphESN} il reservoir su grafo è casuale fisso
+        $\h_v^{(l)} = \tanh\big(W_{\mathrm{in}}\x_v + \sum_{u\in\mathcal{N}(v)}\hat W\h_u^{(l-1)}\big)$ con readout
+        lineare addestrato.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.96cm, y=0.88cm, bx/.style={draw, rounded corners=2pt, inner sep=3.5pt, font=\footnotesize, align=center}]
+% A strati
+\node[font=\footnotesize\sffamily\bfseries, blu] at (2.55,1.85) {A strati (NN4G / GCN)};
+\node[bx, fill=blu!10] (l0) at (0,0) {$\h^{(0)}$};
+\node[bx, fill=blu!10] (l1) at (1.7,0) {$\h^{(1)}$};
+\node[bx, fill=blu!10] (l2) at (3.4,0) {$\h^{(2)}$};
+\node[bx, fill=blu!10] (l3) at (5.1,0) {$\h^{(L)}$};
+\draw[->] (l0) -- (l1) node[midway, above, font=\scriptsize] {$W^{(1)}$};
+\draw[->] (l1) -- (l2) node[midway, above, font=\scriptsize] {$W^{(2)}$};
+\draw[->, densely dashed] (l2) -- (l3) node[midway, above, font=\scriptsize] {$W^{(L)}$};
+\node[font=\scriptsize, grigio] at (2.55,-0.8) {pesi distinti per strato ($L$-hop)};
+% Ricorsivo
+\begin{scope}[xshift=7.4cm]
+\node[font=\footnotesize\sffamily\bfseries, rosso] at (2.25,1.85) {Ricorsivo (GNN / GraphESN)};
+\node[bx, fill=rosso!10] (r0) at (0,0) {$\h^{(0)}$};
+\node[bx, fill=rosso!15, minimum width=1.35cm] (rt) at (2.0,0) {$\h^{(l)}$};
+\node[bx, fill=verde!12] (rs) at (4.7,0) {$\h^*$};
+\draw[->] (r0) -- (rt);
+\draw[->, rosso, thick] (rt) to[out=55, in=125, looseness=4.2] node[above, font=\scriptsize, rosso] {$\hat W$ condivisi (contrattiva)} (rt);
+\draw[->, verde, thick] (rt) -- (rs) node[midway, below=2pt, font=\scriptsize, verde] {convergenza};
+\node[font=\scriptsize, grigio] at (2.25,-0.8) {punto fisso unico};
+\end{scope}
+\end{tikzpicture}
+\caption{Approccio a strati (pesi distinti $W^{(l)}$ per ogni livello) contro approccio ricorsivo (stessi pesi $\hat W$
+iterati con dinamica contrattiva fino al punto fisso $\h^*$).}
+\label{fig:layered-rec}
+\end{figure}
+
+\textbf{Problemi della profondità (``Over-*''):}
+\begin{itemize}
+  \item \termine{Over-smoothing}: all'aumentare della profondità $L$ (tipicamente oltre $4\text{--}5$ strati), le medie
+        ripetute sui vicinati agiscono come una diffusione e fanno \textbf{collassare le rappresentazioni dei nodi verso
+        vettori indistinguibili}, perdendo potere discriminativo.
+  \item \termine{Over-squashing}: il vicinato a $L$-hop cresce \textbf{esponenzialmente} con $L$, costringendo una
+        quantità esponenziale di informazione proveniente da nodi lontani a venire \textbf{compressa in un vettore
+        embedding di dimensione fissa} (collo di bottiglia informativo). La sensibilità dello stato di $v$ all'input di
+        un nodo lontano $u$ soddisfa il limite superiore dello Jacobiano:
+        \begin{equation}\label{eq:oversquashing}
+        \boxed{\;\left\lVert\frac{\partial \h_v^{(L)}}{\partial \x_u}\right\rVert \;\le\; \prod_{l=1}^{L}\norm{W^{(l)}}\cdot\big(A^L\big)_{u,v}.\;}
+        \end{equation}
+        Quando $\norm{W^{(l)}}<1$, la sensibilità è costretta a decadere esponenzialmente con $L$ (evidenziando la
+        tensione strutturale con la contrattività richiesta dagli approcci ricorsivi). Insieme, over-smoothing e
+        over-squashing causano \emph{under-reaching} sulle interazioni a lungo raggio.
+\end{itemize}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{Demo}: proprietà della Simple RNN per punti (\rif{sec:rnn}).
+  \item \textbf{T10 Q2}: equazioni di stato e uscita della Simple RNN, disegno unfolding BPTT e difficoltà sulle
+        dipendenze a lungo termine (\rif{sec:rnn}).
+  \item \textbf{T07 Q3}: architettura ed equazioni ESN, definizione e condizione di ESP ($\rho(\hat W)<1$), vantaggio
+        computazionale (\rif{sec:esn}).
+  \item \textbf{T08 Q4} (V/F): un MLP può elaborare grafi concatenando i nodi? \emph{Falso} (\rif{sec:grafi}).
+  \item \textbf{T11 Q4}: equazione generale Message Passing DGN, analogia CNN, approccio a strati vs ricorsivo,
+        over-smoothing e over-squashing (\rif{sec:grafi}).
+\end{itemize}
+\end{domande}

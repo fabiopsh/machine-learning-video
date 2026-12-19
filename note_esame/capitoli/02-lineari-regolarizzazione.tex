@@ -1,0 +1,338 @@
+\chapter[Modelli lineari e regolarizzazione]{Modelli lineari, regolarizzazione $L_2$/$L_1$ e limiti lineari}
+\label{cap:lineari}
+
+\begin{inbreve}
+Questo capitolo copre il modello lineare nella regressione (equazioni normali e limiti dell'inversione diretta),
+la regolarizzazione $L_2$ (Ridge / Weight Decay) e il confronto geometrico con $L_1$ (Lasso), la geometria
+dell'iperpiano in classificazione (distanza con segno) e i limiti dei modelli lineari (XOR e funzioni di base).
+\emph{Simulazioni coperte: T01 Q1, T03 Q1, T05 Q1, T11 Q1, T12 Q3.}
+\end{inbreve}
+
+\section[Regressione lineare ed equazioni normali]{Regressione lineare multivariata ed equazioni normali \simrif{T01 Q1}}
+\label{sec:equazioni-normali}
+
+Conviene assorbire il bias $w_0$ nei pesi aggiungendo all'input una componente fissa $x_0=1$:
+\[
+\x_p = [1, x_{p,1}, \dots, x_{p,n}]\T \in \R^{n+1}, \qquad \w = [w_0, w_1, \dots, w_n]\T \in \R^{n+1}.
+\]
+Il \termine{modello lineare multivariato} è il prodotto scalare tra pesi e input:
+\begin{equation}\label{eq:modello-lineare}
+\boxed{\;h_\w(\x) = \w\T\x = w_0 + \sum_{j=1}^{n} w_j x_j.\;}
+\end{equation}
+Dato un training set di $l$ esempi $\{(\x_p, d_p)\}_{p=1}^{l}$ (con target spesso indicato $y_p$ in regressione), sia
+$X \in \R^{l\times(n+1)}$ la \termine{matrice di disegno} che ha per righe gli $\x_p\T$ e $\dd \in \R^l$ il vettore dei
+target. La \termine{loss ai minimi quadrati} (\ingl{Least Squares / SSE}) è:
+\begin{equation}\label{eq:sse}
+\boxed{\;E(\w) = \sum_{p=1}^{l}\big(d_p - h_\w(\x_p)\big)^2 = \norm{\dd - X\w}^2.\;}
+\end{equation}
+Moltiplicare $E(\w)$ per $\frac{1}{l}$ (MSE) o per $\frac{1}{2}$ non cambia il punto di minimo $\w^*$.
+
+\subsection{Soluzione in forma chiusa}
+
+Poiché $E(\w)$ è una funzione quadratica \textbf{convessa} in $\w$, ogni punto stazionario è un minimo globale.
+Derivando rispetto a una singola componente $w_j$ (e raccogliendo le componenti in forma vettoriale):
+\[
+\frac{\partial E(\w)}{\partial w_j} = -2\sum_{p=1}^{l}\big(d_p - \x_p\T\w\big)\,x_{p,j}
+\quad\Longrightarrow\quad
+\nabla_\w E(\w) = -2\,X\T(\dd - X\w).
+\]
+Imponendo $\nabla_\w E(\w) = \vv{0}$ si ottengono le \termine{equazioni normali} $(X\T X)\w = X\T\dd$.
+
+\begin{teorema}[Soluzione diretta ai minimi quadrati]
+Se la matrice $X\T X$ è non singolare (invertibile), la soluzione ottima è unica:
+\begin{equation}\label{eq:normali}
+\boxed{\;\w = (X\T X)^{-1} X\T \dd = X^+\dd,\;}
+\end{equation}
+dove $X^+ = (X\T X)^{-1} X\T$ è la \termine{pseudoinversa di Moore-Penrose}.
+\end{teorema}
+
+\subsection{Quando l'inversione diretta fallisce e come rimediare}
+
+La formula $(X\T X)^{-1}X\T\dd$ non può essere applicata direttamente (o è numericamente instabile) in tre casi:
+\begin{itemize}
+  \item \textbf{feature collineari o linearmente dipendenti}: le colonne di $X$ non hanno rango pieno, quindi $X\T X$ è
+        \textbf{singolare} (non invertibile) o \textbf{mal condizionata};
+  \item \textbf{pochi esempi rispetto ai parametri ($l < n+1$)}: il sistema è sottodeterminato e $X\T X$ ha rango al
+        più $l < n+1$, quindi è singolare;
+  \item \textbf{costo computazionale}: invertire una matrice $(n+1)\times(n+1)$ costa $O(n^3)$, proibitivo quando il
+        numero di feature $n$ è molto grande.
+\end{itemize}
+
+\begin{idea}[I tre rimedi standard]
+\begin{enumerate}
+  \item \textbf{SVD (\ingl{Singular Value Decomposition})}: calcola direttamente la pseudoinversa $X^+ = V\Sigma^+U\T$
+        (invertendo solo i valori singolari non nulli) e fornisce la soluzione a norma minima anche se $X\T X$ è
+        singolare.
+  \item \textbf{Regolarizzazione $L_2$ (Ridge / Tikhonov)}: sostituisce $X\T X$ con $X\T X + \lambda I$ ($\lambda>0$),
+        sempre invertibile (\rif{sec:ridge}).
+  \item \textbf{Discesa del gradiente iterativa (LMS / Delta rule)}: parte da un $\w$ iniziale e aggiorna
+        $\w_{\mathrm{new}} = \w + \eta\,\Delta\w$ con $\Delta\w = -\nabla E(\w)$, evitando del tutto l'inversione
+        matriciale (approfondita nel Capitolo~\ref{cap:addestramento}).
+\end{enumerate}
+\end{idea}
+
+\section[Regolarizzazione L2 (Ridge)]{Regolarizzazione $L_2$ (Ridge / Tikhonov) \simrif{T03 Q1}}
+\label{sec:ridge}
+
+Nel Capitolo~\ref{cap:fondamenti} abbiamo visto che l'overfitting si manifesta con pesi di modulo enorme. La
+\termine{regolarizzazione di Tikhonov} (o \termine{Ridge Regression}, norma $L_2$) aggiunge all'errore sui dati una
+penalità quadratica sulla norma dei pesi:
+\begin{equation}\label{eq:ridge}
+\boxed{\;E_{\mathrm{reg}}(\w) = \sum_{p=1}^{l}\big(d_p - \w\T\x_p\big)^2 + \lambda\,\norm{\w}_2^2 = \norm{\dd - X\w}^2 + \lambda\,\w\T\w,\;}
+\end{equation}
+dove $\lambda \ge 0$ è l'iperparametro di regolarizzazione (di norma il bias $w_0$ è escluso dalla penalità).
+
+\subsection{Soluzione chiusa e regola di Weight Decay}
+
+\begin{proprieta}{Soluzione chiusa della Ridge Regression}
+Imponendo $\nabla_\w E_{\mathrm{reg}}(\w) = -2X\T(\dd-X\w) + 2\lambda\w = \vv{0}$ si ottiene:
+\begin{equation}\label{eq:ridge-chiusa}
+\boxed{\;\w = (X\T X + \lambda I)^{-1} X\T \dd.\;}
+\end{equation}
+Per ogni $\lambda > 0$, la matrice $X\T X + \lambda I$ è \textbf{strettamente definita positiva} e quindi \textbf{sempre
+invertibile}.
+\end{proprieta}
+\begin{proof}
+Per qualunque vettore $\vv{v}\neq\vv{0}$ vale
+$\vv{v}\T(X\T X + \lambda I)\vv{v} = \norm{X\vv{v}}^2 + \lambda\norm{\vv{v}}^2 > 0$, poiché $\norm{X\vv{v}}^2\ge 0$ e
+$\lambda\norm{\vv{v}}^2 > 0$. Una matrice definita positiva ha autovalori tutti strettamente positivi ed è quindi
+invertibile.
+\end{proof}
+
+Applicando invece la discesa del gradiente a \eqref{eq:ridge}, il gradiente della penalità $\lambda\norm{\w}^2$ vale
+$2\lambda\w$. Si ottiene la regola iterativa del \termine{weight decay}:
+\begin{equation}\label{eq:weight-decay}
+\boxed{\;\w_{\mathrm{new}} = \w + \eta\,\Delta\w_{\mathrm{data}} - 2\lambda_{\mathrm{wd}}\,\w = (1 - 2\lambda_{\mathrm{wd}})\,\w + \eta\,\Delta\w_{\mathrm{data}},\;}
+\end{equation}
+dove $\Delta\w_{\mathrm{data}} = -\nabla E_{\mathrm{data}}(\w)$ è il passo sul solo errore e $\lambda_{\mathrm{wd}} =
+\eta\lambda$ assorbe il learning rate $\eta$ secondo la notazione del corso.
+
+\subsection{Ruolo dell'iperparametro $\lambda$}
+
+\begin{itemize}
+  \item \textbf{Compromesso adattamento / complessità}: $\lambda$ bilancia l'errore sul training e la norma dei pesi;
+        pesi più piccoli producono funzioni più lisce (minore varianza).
+  \item \textbf{Beneficio numerico}: con $\lambda>0$ rende $X\T X+\lambda I$ ben condizionata e invertibile anche con
+        feature collineari o $l<n+1$.
+  \item \textbf{Estremi}: per $\lambda\to 0$ si torna all'LMS non regolarizzato (rischio di \textbf{overfitting}); per
+        $\lambda$ troppo grande i pesi vengono schiacciati verso $\vv{0}$ (alto bias, \textbf{underfitting}).
+\end{itemize}
+
+\section[Regolarizzazione L2 vs L1 (Lasso)]{Regolarizzazione $L_2$ vs $L_1$ (Lasso) e sparsità \simrif{T12 Q3}}
+\label{sec:l1-l2}
+
+Sostituendo la norma euclidea al quadrato con la norma $L_1$ si ottiene la regolarizzazione \termine{Lasso}:
+\begin{equation}\label{eq:l2-l1}
+\boxed{\;
+E_{L_2}(\w) = E_{\mathrm{data}}(\w) + \lambda\sum_{j=1}^{n} w_j^2, \qquad
+E_{L_1}(\w) = E_{\mathrm{data}}(\w) + \lambda\sum_{j=1}^{n}\abs{w_j}.
+\;}
+\end{equation}
+La differenza fondamentale è che \textbf{$L_1$ induce sparsità} (porta alcuni pesi esattamente a $0$, realizzando una
+\emph{feature selection} automatica), mentre \textbf{$L_2$ restringe tutti i pesi} senza annullarli esattamente.
+
+\subsection{Interpretazione geometrica 2D}
+
+Minimizzare la loss regolarizzata equivale a minimizzare $E_{\mathrm{data}}(\w)$ soggetto a un vincolo sulla norma:
+$\norm{\w}_2^2 \le t$ (per $L_2$) oppure $\norm{\w}_1 \le t$ (per $L_1$). Le curve di livello dell'errore quadratico
+$E_{\mathrm{data}}(\w)$ sono \textbf{ellissi} centrate nel minimo non regolarizzato $\hat\w$. La soluzione ottima è il
+\textbf{primo punto di tangenza} tra le ellissi che si espandono e la regione ammissibile (\figrif{fig:l1-l2}):
+\begin{itemize}
+  \item \textbf{Regione $L_2$ (cerchio $w_1^2+w_2^2\le t$)}: ha contorno liscio, senza spigoli; la tangenza cade in
+        genere fuori dagli assi coordinati ($w_1, w_2 \neq 0$).
+  \item \textbf{Regione $L_1$ (rombo $\abs{w_1}+\abs{w_2}\le t$)}: ha \textbf{spigoli vivi proprio sugli assi
+        coordinati}; le ellissi colpiscono molto frequentemente un vertice del rombo, dove una o più coordinate sono
+        \textbf{esattamente nulle} ($w_j=0$).
+\end{itemize}
+
+Anche analiticamente il motivo è trasparente: la spinta di $L_2$ verso zero è $2\lambda w_j$, che si attenua quando
+$w_j\to 0$; il subgradiente di $L_1$ è $\lambda\sign(w_j)$, una spinta \textbf{costante} che porta il peso fino a $0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88]
+% SINISTRA: L2 (cerchio)
+\draw[->, grigio] (-1.6,0) -- (3.6,0) node[right, black, font=\small] {$w_1$};
+\draw[->, grigio] (0,-1.4) -- (0,2.9) node[above, black, font=\small] {$w_2$};
+\draw[thick, blu, fill=blu!10] (0,0) circle (1);
+\draw[rosso, thin] (1.3,1.7) ellipse ({1.002} and {0.4295});
+\draw[rosso, thick] (1.3,1.7) ellipse ({2.004} and {0.859});
+\fill[rosso] (1.3,1.7) circle (1.6pt) node[right, font=\footnotesize] {$\hat\w$};
+\fill[verde] (0.254,0.967) circle (2.2pt);
+\node[font=\footnotesize, verde, fill=white, inner sep=1pt, anchor=west] at (1.12,0.45) {$w_1,w_2\neq 0$};
+\draw[verde, thin] (1.10,0.50) -- (0.32,0.92);
+\node[font=\small] at (1.0,-1.85) {$L_2$ (Ridge): $w_1^2+w_2^2\le t$};
+% DESTRA: L1 (rombo)
+\begin{scope}[xshift=6.2cm]
+\draw[->, grigio] (-1.6,0) -- (3.6,0) node[right, black, font=\small] {$w_1$};
+\draw[->, grigio] (0,-1.4) -- (0,2.9) node[above, black, font=\small] {$w_2$};
+\draw[thick, arancio, fill=arancio!14] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+\draw[rosso, thin] (1.3,1.7) ellipse ({1.044} and {0.4475});
+\draw[rosso, thick] (1.3,1.7) ellipse ({2.088} and {0.895});
+\fill[rosso] (1.3,1.7) circle (1.6pt) node[right, font=\footnotesize] {$\hat\w$};
+\fill[verde] (0,1) circle (2.2pt);
+\node[font=\footnotesize, verde, anchor=east] at (-0.25,0.82) {vertice: $w_1=0$};
+\draw[verde, thin] (-0.23,0.86) -- (-0.05,0.98);
+\node[font=\small] at (1.0,-1.85) {$L_1$ (Lasso): $\abs{w_1}+\abs{w_2}\le t$};
+\end{scope}
+\end{tikzpicture}
+\caption{Interpretazione geometrica 2D di $L_2$ e $L_1$: le ellissi rosse sono curve di livello di $E_{\mathrm{data}}(\w)$
+centrate nel minimo non regolarizzato $\hat\w$. Il cerchio $L_2$ è liscio e il contatto avviene fuori dagli assi; il
+rombo $L_1$ ha vertici sugli assi e induce soluzioni sparse ($w_1=0$).}
+\label{fig:l1-l2}
+\end{figure}
+
+\section[Geometria dell'iperpiano]{Classificazione lineare: geometria dell'iperpiano \simrif{T05 Q1}}
+\label{sec:geometria-iperpiano}
+
+Un classificatore binario lineare separa lo spazio $\R^n$ tramite l'\termine{iperpiano}
+\[
+g(\x) = \w\T\x + w_0 = 0, \qquad h(\x) = \sign(\w\T\x + w_0) \in \{-1, +1\}.
+\]
+Esso divide $\R^n$ in due semispazi (regioni di decisione): la regione positiva ($+1$) dove $\w\T\x+w_0 > 0$ e la
+regione negativa ($-1$) dove $\w\T\x+w_0 < 0$. Qui $\w = (w_1,\dots,w_n)\T$ non include il bias $w_0$.
+
+\begin{proprieta}{Significato geometrico di $\w$, $w_0$ e distanza con segno}
+\begin{enumerate}
+  \item \textbf{Orientamento ($\w$)}: il vettore $\w$ è \textbf{ortogonale (normale)} all'iperpiano e punta verso la
+        regione positiva.
+  \item \textbf{Traslazione ($w_0$)}: il bias controlla lo spostamento dall'origine; la distanza con segno
+        dell'iperpiano dall'origine $\vv{0}$ è $-w_0/\norm{\w}$ (quindi $w_0=0 \iff$ l'iperpiano passa per l'origine).
+  \item \textbf{Distanza con segno di un punto $\x$ dall'iperpiano}:
+        \begin{equation}\label{eq:distanza-iperpiano}
+        \boxed{\;r = \frac{\w\T\x + w_0}{\norm{\w}} = \frac{g(\x)}{\norm{\w}},\qquad \text{distanza euclidea } \abs{r} = \frac{\abs{\w\T\x + w_0}}{\norm{\w}}.\;}
+        \end{equation}
+\end{enumerate}
+\end{proprieta}
+\begin{proof}
+1) Presi due punti qualunque $\x_A,\x_B$ sull'iperpiano, vale $\w\T\x_A+w_0=0$ e $\w\T\x_B+w_0=0$. Sottraendo:
+$\w\T(\x_A-\x_B)=0$, quindi $\w$ è ortogonale a ogni vettore giacente sull'iperpiano.
+2--3) Ogni punto $\x\in\R^n$ si scompone rispetto alla sua proiezione ortogonale $\x_p$ sull'iperpiano (dove
+$g(\x_p)=0$) come $\x = \x_p + r\,\frac{\w}{\norm{\w}}$. Valutando $g(\x)$:
+\[
+g(\x) = \w\T\x_p + w_0 + r\,\frac{\w\T\w}{\norm{\w}} = \underbrace{g(\x_p)}_{=0} + r\,\norm{\w} \implies r = \frac{g(\x)}{\norm{\w}}.
+\]
+Per l'origine $\x=\vv{0}$, la sua distanza con segno dall'iperpiano è $g(\vv{0})/\norm{\w} = w_0/\norm{\w}$, quindi la
+posizione con segno dell'iperpiano lungo $\w/\norm{\w}$ è $-w_0/\norm{\w}$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+% Assi
+\draw[->, grigio] (-0.4,0) -- (5.4,0) node[right, black, font=\small] {$x_1$};
+\draw[->, grigio] (0,-0.4) -- (0,3.8) node[above, black, font=\small] {$x_2$};
+\fill[inchiostro] (0,0) circle (1.5pt) node[below left, font=\footnotesize] {$O$};
+% Iperpiano: retta 0.75*x1 + x2 - 3.3 = 0 -> (0.4,3.0) a (4.4,0)
+% Normale unitaria u = (0.6, 0.8)
+\draw[very thick, blu] (0.2,3.15) -- (4.6,-0.15);
+\node[font=\small, blu, anchor=west] at (0.35,3.25) {$\w\T\x + w_0 = 0$};
+% Origine proiezione: distanza |w0|/||w|| = 3.3/1.25 = 2.64 lungo u=(0.6,0.8) -> (1.584, 2.112)
+\coordinate (Oproj) at (1.584,2.112);
+\draw[densely dotted, grigio, thick] (0,0) -- (Oproj) node[pos=0.68, above left, font=\footnotesize, inchiostro] {$-\frac{w_0}{\norm{\w}}$};
+% Retta ortogonale simbolo
+\draw[grigio] ($(Oproj)+(-0.14,0.105)$) -- ($(Oproj)+(-0.245,-0.035)$) -- ($(Oproj)+(-0.105,-0.14)$);
+% Vettore w normale da (2.6, 1.35)
+\coordinate (W0) at (2.6,1.35);
+\draw[->, very thick, rosso] (W0) -- ($(W0)+(0.72,0.96)$) node[right, font=\small, rosso] {$\w\perp$};
+% Punto x e proiezione xp
+\coordinate (xp) at (3.4,0.75);
+\coordinate (xpt) at ($(xp)+(0.96,1.28)$);
+\draw[densely dashed, inchiostro, thick] (xp) -- (xpt) node[midway, right, font=\small] {$r$};
+\fill[inchiostro] (xp) circle (1.6pt) node[below left, font=\footnotesize] {$\x_p$};
+\fill[inchiostro] (xpt) circle (2pt) node[above right, font=\small] {$\x$};
+% Regioni
+\node[font=\footnotesize, verde, align=center] at (4.5,3.15) {\textbf{Regione $+1$}\\$\w\T\x+w_0 > 0$};
+\node[font=\footnotesize, rosso, align=center] at (1.65,0.62) {\textbf{Regione $-1$}\\$\w\T\x+w_0 < 0$};
+\end{tikzpicture}
+\caption{Geometria dell'iperpiano $\w\T\x+w_0=0$ in $\R^2$: vettore normale $\w$ rivolto verso la regione positiva,
+offset dall'origine $-w_0/\norm{\w}$ e distanza con segno $r=(\w\T\x+w_0)/\norm{\w}$ di un punto $\x$.}
+\label{fig:iperpiano-geom}
+\end{figure}
+
+\section[Limiti lineari: XOR e basis functions]{Limiti dei modelli lineari: XOR e funzioni di base \simrif{T11 Q1}}
+\label{sec:xor-basi}
+
+Un singolo classificatore lineare separa senza errori solo dati \termine{linearmente separabili}, cioè divisibili da un
+singolo iperpiano. Il controesempio classico è la funzione booleana \termine{XOR}:
+\[
+(0,0)\mapsto 0, \quad (1,1)\mapsto 0, \qquad (0,1)\mapsto 1, \quad (1,0)\mapsto 1.
+\]
+
+\begin{proprieta}{Lo XOR non è linearmente separabile}
+Nessuna retta $w_1 x_1 + w_2 x_2 + w_0 = 0$ in $\R^2$ può separare $(0,0),(1,1)$ da $(0,1),(1,0)$.
+\end{proprieta}
+\begin{proof}
+Se una retta separasse le due classi, dovrebbe valere contemporaneamente:
+\begin{align*}
+(0,0)\mapsto 0 &\implies w_0 < 0, &
+(0,1)\mapsto 1 &\implies w_2 + w_0 \ge 0, \\
+(1,0)\mapsto 1 &\implies w_1 + w_0 \ge 0, &
+(1,1)\mapsto 0 &\implies w_1 + w_2 + w_0 < 0.
+\end{align*}
+Sommando le due disuguaglianze dei positivi si ottiene $w_1 + w_2 + 2w_0 \ge 0$. Poiché $w_0 < 0$, segue
+$w_1 + w_2 + w_0 > w_1 + w_2 + 2w_0 \ge 0$, in contraddizione con $w_1+w_2+w_0 < 0$ in $(1,1)$. Geometricamente, i
+vertici opposti del quadrato hanno la stessa classe: nessun semipiano convesso può contenere una diagonale senza
+tagliare l'altra.
+\end{proof}
+
+\subsection{Superare la non separabilità lineare}
+
+La strategia generale consiste nel mappare gli input con una trasformazione \textbf{non lineare} $\bphi(\x)$ in un
+nuovo spazio dove le classi diventano linearmente separabili:
+\begin{enumerate}
+  \item \textbf{Linear Basis Expansion (funzioni di base fissate)}: $h_\w(\x) = \sum_{k=0}^K w_k \phi_k(\x)$, lineare
+        nei pesi ma non nell'input. Per lo XOR basta la mappa fissa $\bphi(x_1,x_2) = (x_1, x_2, x_1 x_2)\in\R^3$: il
+        piano lineare $x_1 + x_2 - 2x_1 x_2 = 0{,}5$ separa esattamente i 4 punti (vale $0$ in $(0,0)$ e $(1,1)$, e $1$
+        in $(0,1)$ e $(1,0)$).
+  \item \textbf{MLP a 1 strato nascosto (basi adattive)}: due unità nascoste non lineari calcolano
+        $h_1 = \mathrm{AND}(x_1,x_2)$ e $h_2 = \mathrm{OR}(x_1,x_2)$, proiettando entrambi i punti positivi $(0,1)$ e
+        $(1,0)$ nello stesso punto $(0,1)$ dello spazio nascosto $(h_1,h_2)$. L'unità di uscita lineare separa allora
+        $\bar h_1 \wedge h_2$ con la retta $h_2 - h_1 = 0{,}5$ (\figrif{fig:xor-rete}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+\node[neur] (x1) at (0,1.4) {$x_1$}; \node[neur] (x2) at (0,0) {$x_2$};
+\node[neurp] (h1) at (2.2,1.4) {$h_1$}; \node[neurp] (h2) at (2.2,0) {$h_2$};
+\node[neurp] (o) at (4.3,0.7) {$o$};
+\draw[->] (x1) -- (h1) node[pos=0.35, above, font=\scriptsize] {$1$};
+\draw[->] (x1) -- (h2) node[pos=0.25, above, font=\scriptsize] {$1$};
+\draw[->] (x2) -- (h1) node[pos=0.25, below, font=\scriptsize] {$1$};
+\draw[->] (x2) -- (h2) node[pos=0.35, below, font=\scriptsize] {$1$};
+\draw[->] (h1) -- (o) node[midway, above, font=\scriptsize] {$-1$};
+\draw[->] (h2) -- (o) node[midway, below, font=\scriptsize] {$+1$};
+\node[font=\scriptsize, above] at (h1.north) {AND, $w_0=-1{,}5$};
+\node[font=\scriptsize, below] at (h2.south) {OR, $w_0=-0{,}5$};
+\node[font=\scriptsize, above] at (o.north) {$w_0=-0{,}5$};
+\begin{scope}[xshift=5.9cm, yshift=-0.2cm, scale=1.25]
+\draw[->, grigio] (-0.25,0) -- (1.4,0) node[right, black, font=\footnotesize] {$x_1$};
+\draw[->, grigio] (0,-0.25) -- (0,1.4) node[above, black, font=\footnotesize] {$x_2$};
+\node[cneg] at (0,0) {}; \node[cpos] at (1,0) {}; \node[cpos] at (0,1) {}; \node[cneg] at (1,1) {};
+\node[font=\footnotesize] at (0.65,-0.48) {input: non separabile};
+\end{scope}
+\draw[->, thick, blu] (7.95,0.6) -- (8.85,0.6) node[midway, above, font=\footnotesize] {$\bphi(\x)$};
+\begin{scope}[xshift=9.5cm, yshift=-0.2cm, scale=1.25]
+\draw[->, grigio] (-0.25,0) -- (1.4,0) node[right, black, font=\footnotesize] {$h_1$};
+\draw[->, grigio] (0,-0.25) -- (0,1.4) node[above, black, font=\footnotesize] {$h_2$};
+\node[cneg] at (0,0) {}; \node[cpos] at (0,1) {}; \node[cneg] at (1,1) {};
+\node[font=\scriptsize, right] at (0.06,1.08) {$\times 2$};
+\draw[thick, rosso] (-0.2,0.3) -- (0.9,1.4);
+\node[font=\footnotesize] at (0.65,-0.48) {nascosto: separabile};
+\end{scope}
+\end{tikzpicture}
+\caption{Risoluzione dello XOR: nello spazio degli input $(x_1,x_2)$ nessuna retta separa le classi; trasformando gli
+input in $(h_1,h_2)=(\mathrm{AND},\mathrm{OR})$, i due positivi collassano in $(0,1)$ e la retta rossa li separa.}
+\label{fig:xor-rete}
+\end{figure}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T01 Q1}: modello lineare multivariato, loss SSE, equazioni normali, quando falliscono e rimedi (\rif{sec:equazioni-normali}).
+  \item \textbf{T03 Q1}: loss Ridge $L_2$, forma chiusa, regola weight decay e ruolo di $\lambda$ (\rif{sec:ridge}).
+  \item \textbf{T05 Q1}: disegno iperpiano in $\R^2$, ruolo di $\w$ e $w_0$, formula distanza con segno (\rif{sec:geometria-iperpiano}).
+  \item \textbf{T11 Q1}: perché lo XOR non è separabile (disegno/dimostrazione) e soluzione con $\bphi(\x)$ o MLP (\rif{sec:xor-basi}).
+  \item \textbf{T12 Q3}: loss $L_2$ vs $L_1$ e disegno geometrico 2D (ellissi + cerchio/rombo) sulla sparsità (\rif{sec:l1-l2}).
+\end{itemize}
+\end{domande}

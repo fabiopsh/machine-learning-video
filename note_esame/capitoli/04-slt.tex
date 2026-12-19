@@ -1,0 +1,277 @@
+\chapter[SLT e VC-Dimension]{Statistical Learning Theory e VC-Dimension}
+\label{cap:slt}
+
+\begin{inbreve}
+La Statistical Learning Theory (SLT) formalizza il legame tra errore di training e generalizzazione. Il capitolo
+definisce rischio atteso e rischio empirico (spiegando i limiti dell'ERM), introduce lo \emph{shattering} e la
+VC-dimension (con la dimostrazione di $\VC=3$ nel piano e i controesempi rispetto al numero di parametri), presenta
+il bound di Vapnik--Chervonenkis e la Structural Risk Minimization (SRM).
+\emph{Simulazioni coperte: T01 Q4, T02 Q2, T06 Q1, T09 Q3.}
+\end{inbreve}
+
+\section[Rischio atteso, rischio empirico ed ERM]{Rischio atteso, rischio empirico e principio ERM \simrif{T02 Q2}}
+\label{sec:rischio}
+
+Si assumano gli esempi $z = (\x, d)$ estratti in modo \termine{i.i.d.} (indipendente e identicamente distribuito) da
+una distribuzione congiunta sconosciuta $P(\x, d)$, e sia $L(d, h(\x))$ una funzione di loss.
+
+\begin{definizione}[Rischio atteso e rischio empirico]
+\begin{itemize}
+  \item Il \termine{rischio atteso} (\ingl{Expected / True Risk}) è l'errore medio di $h$ sull'intera distribuzione
+        dei dati:
+        \begin{equation}\label{eq:rischio}
+        \boxed{\;R(h) = \E\big[L\big(d, h(\x)\big)\big] = \int L\big(d, h(\x)\big)\,dP(\x, d).\;}
+        \end{equation}
+  \item Il \termine{rischio empirico} (\ingl{Empirical Risk}) è la media della loss su un training set finito
+        $D_l = \{(\x_p, d_p)\}_{p=1}^{l}$ (spesso indicato con $N$ esempi nella letteratura SLT/SVM):
+        \begin{equation}\label{eq:rischio-empirico}
+        \boxed{\;\Remp(h) = \frac{1}{l}\sum_{p=1}^{l} L\big(d_p, h(\x_p)\big).\;}
+        \end{equation}
+\end{itemize}
+\end{definizione}
+
+Poiché $P(\x,d)$ è sconosciuta, $R(h)$ non si può calcolare direttamente. Il principio di \termine{Empirical Risk
+Minimization (ERM)} sceglie l'ipotesi che minimizza $\Remp(h)$ sui dati osservati.
+
+\begin{idea}[Perché minimizzare $\Remp$ da solo non basta]
+Si osserva solo un campione finito di taglia $l$. Se lo spazio delle ipotesi $H$ ha \textbf{capacità (VC-dimension)
+troppo elevata} rispetto a $l$, l'ERM sceglie facilmente un'ipotesi con $\Remp(h)\approx 0$ che \textbf{memorizza i
+dati di training e il loro rumore (overfitting)}, ottenendo un rischio vero $R(h)$ molto alto. Per garantire una
+buona generalizzazione (convergenza uniforme di $\Remp$ a $R$) occorre controllare \textbf{sia} $\Remp(h)$ \textbf{sia}
+la capacità di $H$: è l'idea della Structural Risk Minimization (\rif{sec:srm}).
+\end{idea}
+
+\section[Shattering e VC-Dimension]{Shattering e VC-Dimension \simrif{T06 Q1}}
+\label{sec:vc}
+
+Per misurare la complessità di uno spazio delle ipotesi $H$ anche quando contiene infinite funzioni (come gli iperpiani
+a pesi reali), Vapnik e Chervonenkis misurano il massimo numero di punti che $H$ può classificare in ogni modo
+possibile. Su $m$ punti esistono $2^m$ possibili etichettature binarie, dette \termine{dicotomie}.
+
+\begin{definizione}[Shattering e VC-dimension]
+\begin{itemize}
+  \item Un insieme di $m$ punti $\{\x_1,\dots,\x_m\}$ è \termine{frammentato} (\ingl{shattered}) da $H$ se per
+        \textbf{ogni} possibile etichettatura binaria (tutte le $2^m$ dicotomie) esiste almeno un'ipotesi $h\in H$ che
+        separa le due classi senza errori.
+  \item La \termine{VC-dimension} $\VC(H)$ è la \textbf{cardinalità massima} di un insieme di punti che può essere
+        frammentato da $H$: $\VC(H) = p$ significa che esiste \textbf{almeno una} configurazione di $p$ punti
+        frammentabile da $H$, mentre \textbf{nessuna} configurazione di $p+1$ punti può essere frammentata. Se $H$
+        frammenta insiemi arbitrariamente grandi, $\VC(H) = \infty$.
+\end{itemize}
+\end{definizione}
+
+\subsection{VC-dimension degli iperpiani: dimostrazione di $\VC=3$ in $\R^2$}
+
+\begin{teorema}[VC-dimension degli iperpiani separatori]
+Per la classe $H$ delle rette in $\R^2$, $h(\x)=\sign(\w\T\x+w_0)$, vale $\VC(H) = 3$. In generale, per gli iperpiani
+in $\R^n$ vale:
+\begin{equation}\label{eq:vc-iperpiani}
+\boxed{\;\VC(H) = n + 1.\;}
+\end{equation}
+\end{teorema}
+\begin{proof}
+Mostriamo entrambi i versi in $\R^2$.
+
+\textbf{1. $\VC(H)\ge 3$ ($m=3$ punti sono frammentabili).} Si prendano $3$ punti \textbf{non allineati} (vertici di un
+triangolo). Tutte le $2^3=8$ dicotomie sono separabili da una retta (\figrif{fig:dicotomie}): se i tre punti hanno la
+stessa etichetta basta una retta esterna; altrimenti un solo punto ha etichetta opposta agli altri due, e una retta
+può sempre isolare quel vertice del triangolo. (Tre punti allineati non sono frammentabili, ma per il limite inferiore
+basta che esista \emph{una} configurazione frammentabile.)
+
+\textbf{2. $\VC(H)<4$ (nessuna configurazione di $m=4$ punti è frammentabile).} Dati $4$ punti qualsiasi nel piano, si
+presentano esattamente tre casi esaustivi (\figrif{fig:quattro-casi}). In ogni caso un semipiano è un insieme
+\textbf{convesso} (se contiene due punti, contiene tutto il segmento che li unisce):
+\begin{itemize}
+  \item \textbf{Caso A (quadrilatero convesso)}: l'etichettatura XOR (vertici opposti con la stessa classe) non è
+        separabile, perché le due diagonali si incrociano e il punto di intersezione dovrebbe appartenere a entrambi i
+        semispazi disgiunti.
+  \item \textbf{Caso B (triangolo + 1 punto interno)}: assegnando $+1$ al punto interno e $-1$ ai tre vertici, ogni
+        semipiano che contiene i tre vertici contiene l'intero triangolo e quindi anche il punto interno.
+  \item \textbf{Caso C (3 o 4 punti allineati)}: assegnando etichette alternate lungo la retta (es.\ $+,-,+$, con il
+        punto centrale diverso dagli estremi), il semipiano degli estremi contiene necessariamente anche il punto
+        centrale.
+\end{itemize}
+Poiché nessuna configurazione di $4$ punti è frammentabile, $\VC(H)<4$, dunque $\VC(H)=3$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.60]
+\foreach \a/\b/\c/\L [count=\i from 0] in {0/0/0/n, 1/0/0/A, 0/1/0/B, 0/0/1/C, 1/1/0/C, 1/0/1/B, 0/1/1/A, 1/1/1/n} {
+  \pgfmathtruncatemacro{\col}{mod(\i,4)}
+  \pgfmathtruncatemacro{\row}{\i/4}
+  \begin{scope}[xshift=\col*3.5cm, yshift=-\row*3.0cm]
+    \draw[grigio!60] (-0.6,-0.7) rectangle (2.6,2.15);
+    \ifnum\a=1 \fill[blu] (0,0) circle (4.5pt); \else \draw[rosso, thick] (0,0) circle (4.5pt); \fi
+    \ifnum\b=1 \fill[blu] (2,0) circle (4.5pt); \else \draw[rosso, thick] (2,0) circle (4.5pt); \fi
+    \ifnum\c=1 \fill[blu] (1,1.55) circle (4.5pt); \else \draw[rosso, thick] (1,1.55) circle (4.5pt); \fi
+    \if\L A \draw[thick] (0.85,-0.55) -- (-0.45,1.0); \fi
+    \if\L B \draw[thick] (1.15,-0.55) -- (2.45,1.0); \fi
+    \if\L C \draw[thick] (-0.45,0.92) -- (2.45,0.92); \fi
+    \if\L n \draw[thick] (-0.45,-0.45) -- (2.45,-0.45); \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{$m=3$ punti non allineati in $\R^2$: tutte le $2^3=8$ dicotomie (pieno $=+1$, vuoto $=-1$) sono separate da
+una retta.}
+\label{fig:dicotomie}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% Caso A: quadrilatero convesso (XOR)
+\begin{scope}
+\draw[grigio!60] (-0.5,-0.5) rectangle (2.5,2.2);
+\draw[blu, densely dashed] (0.2,0.2) -- (1.8,1.5);
+\draw[rosso, densely dashed] (1.8,0.2) -- (0.2,1.5);
+\fill[blu] (0.2,0.2) circle (2.8pt); \fill[blu] (1.8,1.5) circle (2.8pt);
+\draw[rosso, thick, fill=white] (1.8,0.2) circle (2.8pt); \draw[rosso, thick, fill=white] (0.2,1.5) circle (2.8pt);
+\node[font=\footnotesize, align=center] at (1.0,-0.95) {Caso A: quadrilatero\\convesso (XOR)};
+\end{scope}
+% Caso B: triangolo + punto interno
+\begin{scope}[xshift=4.2cm]
+\draw[grigio!60] (-0.5,-0.5) rectangle (2.5,2.2);
+\draw[rosso!60, fill=rosso!6] (0.1,0.15) -- (1.9,0.15) -- (1.0,1.75) -- cycle;
+\draw[rosso, thick, fill=white] (0.1,0.15) circle (2.8pt);
+\draw[rosso, thick, fill=white] (1.9,0.15) circle (2.8pt);
+\draw[rosso, thick, fill=white] (1.0,1.75) circle (2.8pt);
+\fill[blu] (1.0,0.72) circle (2.8pt);
+\node[font=\footnotesize, align=center] at (1.0,-0.95) {Caso B: triangolo\\+ punto interno};
+\end{scope}
+% Caso C: 3 punti allineati
+\begin{scope}[xshift=8.4cm]
+\draw[grigio!60] (-0.5,-0.5) rectangle (2.5,2.2);
+\draw[grigio, densely dashed] (-0.2,0.7) -- (2.2,0.7);
+\fill[blu] (0.1,0.7) circle (2.8pt);
+\draw[rosso, thick, fill=white] (1.0,0.7) circle (2.8pt);
+\fill[blu] (1.9,0.7) circle (2.8pt);
+\fill[blu] (1.3,1.65) circle (2.8pt);
+\node[font=\footnotesize, align=center] at (1.0,-0.95) {Caso C: 3 o 4 punti\\allineati (alternati)};
+\end{scope}
+\end{tikzpicture}
+\caption{Nessun insieme di $m=4$ punti in $\R^2$ è frammentabile da rette: i tre casi esaustivi producono sempre una
+dicotomia non separabile per convessità dei semispazi.}
+\label{fig:quattro-casi}
+\end{figure}
+
+\section[VC-Dimension e parametri liberi]{VC-Dimension e numero di parametri liberi \simrif{T01 Q4}}
+\label{sec:vc-parametri}
+
+Per gli iperpiani in $\R^n$ la VC-dimension ($n+1$) coincide numericamente con il numero di parametri liberi
+($w_0,w_1,\dots,w_n$). Tuttavia, \textbf{in generale la VC-dimension NON è uguale al numero di parametri}: misura la
+capacità combinatoria di shattering della famiglia funzionale, non il conteggio dei pesi.
+
+\begin{itemize}
+  \item \textbf{Pochissimi parametri, VC-dimension infinita (controesempio canonico)}: si consideri la famiglia a
+        \textbf{un solo parametro libero} $\alpha\in\R$:
+        \[
+        h_\alpha(x) = \sign\big(\sin(\alpha x)\big).
+        \]
+        Scegliendo $\alpha$ abbastanza grande (alta frequenza di oscillazione), la sinusoide può cambiare segno in modo
+        arbitrario e \textbf{frammentare insiemi di cardinalità arbitrariamente grande} (per posizionamenti opportuni
+        dei punti, es.\ $x_i = 10^{-i}$): quindi $\VC(H) = \infty$ con un solo parametro (\figrif{fig:sin-alpha}).
+        Anche il 1-NN ha $\VC = \infty$ (classifica senza errori qualsiasi etichettatura del training set).
+  \item \textbf{Molti parametri, VC-dimension piccola (caso opposto)}: un modello con parametri ridondanti o vincolati
+        ha capacità effettiva molto inferiore al conteggio grezzo dei parametri. Un esempio fondamentale sono le
+        \textbf{SVM con margine grande} $\rho$ in spazi ad alta o infinita dimensione $m_0$, dove
+        $\VC \le \min(\lceil D^2/\rho^2\rceil, m_0) + 1$ (\rif{sec:svm-vapnik}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=8.6cm, height=3.6cm, xmin=0, xmax=6.5, ymin=-1.3, ymax=1.65,
+  xlabel={$x$}, ylabel={$\sin(\alpha x)$}, xtick=\empty, ytick={-1,0,1}]
+\draw[grigio, thin] (axis cs:0,0) -- (axis cs:6.5,0);
+\addplot[thick, blu, domain=0:6.3, samples=260] {sin(deg(3.2*x))};
+\addplot[only marks, mark=*, mark size=2pt, blu] coordinates {(0.5,0) (2.45,0) (4.4,0)};
+\addplot[only marks, mark=o, mark size=2.1pt, rosso, thick] coordinates {(1.45,0) (3.4,0) (5.4,0)};
+\node[font=\footnotesize, blu, anchor=west] at (axis cs:3.65,1.38) {$h_\alpha(x)=\sign(\sin(\alpha x))$};
+\end{axis}
+\end{tikzpicture}
+\caption{Controesempio con 1 solo parametro libero $\alpha$ e $\VC=\infty$: regolando la frequenza $\alpha$,
+$\sign(\sin(\alpha x))$ realizza qualsiasi dicotomia su insiemi arbitrariamente grandi.}
+\label{fig:sin-alpha}
+\end{figure}
+
+\begin{attenzione}[Domanda Vero/Falso --- T01 Q4]
+L'affermazione \emph{``la VC-dimension di uno spazio delle ipotesi coincide sempre con il numero di parametri liberi
+del modello''} è \textbf{FALSA}. Citare subito il controesempio $h_\alpha(x)=\sign(\sin(\alpha x))$ ($1$ parametro,
+$\VC=\infty$) e, come caso opposto, le SVM a margine grande (molti/infiniti parametri, $\VC$ controllata dal margine).
+\end{attenzione}
+
+\section[Bound di Vapnik e SRM]{Bound di Vapnik--Chervonenkis e Structural Risk Minimization \simrif{T09 Q3}}
+\label{sec:srm}
+
+\begin{teorema}[Bound di generalizzazione di Vapnik--Chervonenkis]
+Con probabilità almeno $1-\delta$, per ogni $h\in H$ (con $\VC < N$, dove $N = l$ è il numero di esempi di training):
+\begin{equation}\label{eq:vc-bound}
+\boxed{\;
+R[h] \;\le\; \Remp[h] + \eps(\VC, N, \delta), \qquad
+\eps(\VC, N, \delta) = \sqrt{\frac{\VC\!\left(\ln\frac{2N}{\VC} + 1\right) - \ln\frac{\delta}{4}}{N}}.
+\;}
+\end{equation}
+\end{teorema}
+
+Il termine $\eps(\VC, N, \delta)$ è la \termine{VC-confidence} (termine di confidenza / capacità):
+\begin{itemize}
+  \item \textbf{cresce} con la capacità $\VC$ (a $N$ fissato);
+  \item \textbf{decresce} all'aumentare del numero di esempi $N$ (dipende essenzialmente dal rapporto $\VC/N$).
+\end{itemize}
+Il bound spiega in modo formale \textbf{underfitting} ($\VC$ bassa: $\eps$ piccolo ma $\Remp$ alto) e
+\textbf{overfitting} ($\VC$ alta rispetto a $N$: $\Remp$ basso ma $\eps$ grande, quindi il rischio garantito risale).
+
+\subsection{Structural Risk Minimization (SRM)}
+
+\begin{definizione}[Structural Risk Minimization]
+Si organizza lo spazio delle ipotesi in una \textbf{struttura annidata} di classi ordinate per VC-dimension crescente:
+\[
+H_1 \subseteq H_2 \subseteq \dots \subseteq H_n, \qquad \VC(H_1) \le \VC(H_2) \le \dots \le \VC(H_n).
+\]
+La \termine{SRM} sceglie la classe $H^*$ (e l'ipotesi al suo interno) che minimizza il \textbf{rischio garantito}
+$\Remp[h] + \eps(\VC, N, \delta)$ (\figrif{fig:srm}).
+\end{definizione}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=8.4cm, height=5.0cm, domain=0.6:10, xmin=0, xmax=10.6, ymin=0, ymax=1.22,
+  xlabel={VC-dimension (struttura annidata $H_1 \subseteq H_2 \subseteq \dots \subseteq H_n$)}, ylabel={rischio},
+  xtick={1.4,3.82,7.0,9.5}, xticklabels={$H_1$,$H^*$,$H_k$,$H_n$}, ytick=\empty, legend pos=outer north east]
+\addplot[thick, blu] {0.95*exp(-x/2.2)}; \addlegendentry{$\Remp$ (training)}
+\addplot[thick, verde] {0.035*x^1.35}; \addlegendentry{VC-confidence $\eps(\VC)$}
+\addplot[very thick, rosso] {0.95*exp(-x/2.2)+0.035*x^1.35}; \addlegendentry{bound garantito $\Remp + \eps$}
+\draw[densely dashed, rosso] (axis cs:3.82,0) -- (axis cs:3.82,0.38);
+\fill[rosso] (axis cs:3.82,0.38) circle (2.2pt);
+\node[font=\footnotesize, above, rosso] at (axis cs:3.82,0.44) {ottimo SRM ($H^*$)};
+\node[font=\footnotesize, grigio, fill=white, inner sep=1pt] at (axis cs:1.35,0.20) {underfitting};
+\node[font=\footnotesize, grigio] at (axis cs:8.3,0.14) {overfitting};
+\end{axis}
+\end{tikzpicture}
+\caption{Principio SRM a $N$ fissato: $\Remp$ decresce con $\VC$, la confidenza $\eps$ cresce, e il bound garantito
+$\Remp+\eps$ ha andamento a U con un minimo in $H^*$.}
+\label{fig:srm}
+\end{figure}
+
+\begin{idea}[I due modi pratici per realizzare la SRM]
+\begin{enumerate}
+  \item \textbf{Fissare la capacità} (classe di ipotesi, architettura o regolarizzazione) e \textbf{minimizzare
+        $\Remp$}: è l'approccio delle \textbf{reti neurali} (con validazione sull'architettura / weight decay / early
+        stopping).
+  \item \textbf{Fissare $\Remp$} (es.\ imporre $\Remp=0$ su dati separabili) e \textbf{minimizzare la capacità
+        ($\VC$-dimension)}: è il principio esatto delle \textbf{SVM hard-margin}, che massimizzando il margine
+        minimizzano la $\VC$-dimension (Capitolo~\ref{cap:svm}).
+\end{enumerate}
+\end{idea}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T01 Q4} (V/F): la VC-dimension coincide sempre con il numero di parametri? \emph{Falso} (\rif{sec:vc-parametri}).
+  \item \textbf{T02 Q2}: equazioni di $R(h)$ e $\Remp(h)$; perché ERM da sola non garantisce generalizzazione (\rif{sec:rischio}).
+  \item \textbf{T06 Q1}: definizioni di shattering e VC-dimension; dimostrazione (con disegno) di $\VC=3$ in $\R^2$ e
+        valore $n+1$ in $\R^n$ (\rif{sec:vc}).
+  \item \textbf{T09 Q3}: bound di Vapnik--Chervonenkis, grafico SRM e i due modi pratici per implementare la SRM
+        (\rif{sec:srm}).
+\end{itemize}
+\end{domande}

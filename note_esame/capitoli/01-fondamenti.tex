@@ -1,0 +1,313 @@
+\chapter[Fondamenti, loss e metriche]{Apprendimento, bias induttivo, loss e metriche}
+\label{cap:fondamenti}
+
+\begin{inbreve}
+Questo capitolo fissa le basi del Machine Learning supervisionato. Mostra perché la generalizzazione è impossibile
+senza un \emph{bias induttivo}, confronta la loss 0--1 con i surrogati lisci come l'MSE, definisce \emph{overfitting}
+e \emph{underfitting} tramite il fitting polinomiale e introduce la matrice di confusione e la curva ROC.
+\emph{Simulazioni coperte: T02 Q4, T04 Q2, T08 Q1, T12 Q1.}
+\end{inbreve}
+
+\section{Apprendimento supervisionato e bias induttivo}
+\label{sec:bias-induttivo}
+
+Nell'\termine{apprendimento supervisionato} si osserva un insieme finito di $l$ esempi etichettati, il \termine{training
+set} $TR = \{(\x_p, d_p)\}_{p=1}^{l}$, generati da una funzione sconosciuta $f$ (possibilmente affetta da rumore).
+\begin{itemize}
+  \item Se il target $d_p$ è un numero reale si parla di \termine{regressione}.
+  \item Se il target $d_p$ appartiene a un insieme finito di etichette (es.\ $\{-1,+1\}$ o $\{0,1\}$) si parla di
+        \termine{classificazione}.
+\end{itemize}
+Un algoritmo di apprendimento sceglie una funzione $h$, detta \termine{ipotesi}, dentro uno \termine{spazio delle
+ipotesi} $H$. Lo scopo non è memorizzare $TR$, ma ottenere buona \termine{generalizzazione}, cioè predizioni accurate su
+nuovi esempi mai visti.
+
+\subsection{Il problema mal posto e il version space \simrif{T02 Q4}}
+
+Ricostruire $f$ a partire da un campione finito è un \textbf{problema mal posto} (\ingl{ill-posed}): moltissime
+ipotesi diverse sono ugualmente compatibili con i dati osservati.
+
+\begin{definizione}[Consistenza e version space]
+Un'ipotesi $h\in H$ è \termine{consistente} con $TR$ se $h(\x_p) = d_p$ per ogni esempio $(\x_p,d_p)\in TR$. Il
+\termine{version space} $VS_{H,TR}$ è il sottoinsieme di tutte le ipotesi di $H$ consistenti con $TR$.
+\end{definizione}
+
+Nel caso delle funzioni booleane su $n$ variabili binarie, lo spazio di input ha $\abs{X} = 2^n$ configurazioni,
+quindi esistono $\abs{H} = 2^{2^n}$ funzioni possibili. Dopo aver osservato $l$ esempi distinti, sui restanti $2^n-l$
+input il valore resta libero: sopravvivono ancora $2^{2^n-l}$ ipotesi consistenti.
+
+\subsection{Futilità di un learner senza bias \simrif{T02 Q4}}
+
+Un \termine{unbiased learner} usa uno spazio delle ipotesi $H$ che contiene \textbf{tutte} le funzioni possibili sul
+dominio di input $X$, senza alcuna assunzione a priori.
+
+\begin{teorema}[Un learner senza bias non può generalizzare]
+Con un \ingl{unbiased learner} le uniche istanze classificate in modo non ambiguo dal version space sono gli esempi di
+training stessi. Su qualunque nuova istanza $\x\notin TR$, il learner non può generalizzare.
+\end{teorema}
+\begin{proof}
+Sia $\x\notin TR$ un'istanza non vista e sia $h\in VS_{H,TR}$ un'ipotesi consistente.
+\begin{enumerate}
+  \item Si definisca la funzione $h'$ identica a $h$ su tutti gli input tranne che in $\x$, dove predice la classe
+        opposta: $h'(\x) \neq h(\x)$.
+  \item Poiché $H$ contiene \emph{tutte} le funzioni su $X$, anche $h'\in H$.
+  \item Poiché $\x\notin TR$, $h'$ coincide con $h$ su tutti gli esempi di training: dunque anche $h'\in VS_{H,TR}$.
+  \item La mappa $h\mapsto h'$ accoppia ogni ipotesi consistente che predice $+1$ su $\x$ con una che predice $-1$.
+\end{enumerate}
+Esattamente metà delle ipotesi del version space vota $+1$ e metà vota $-1$: il voto è sempre in parità perfetta.
+\end{proof}
+
+\begin{esempio}[Un solo input binario]
+Con un input $x\in\{0,1\}$, lo spazio completo è $H = \{x,\ \neg x,\ 0,\ 1\}$. Se $TR = \{(0,0)\}$, il version space è
+$\{x, 0\}$. Sull'istanza nuova $x=1$, $x$ predice $1$ mentre $0$ predice $0$: non c'è base razionale per decidere.
+\end{esempio}
+
+\begin{definizione}[Bias induttivo]
+Il \termine{bias induttivo} è l'insieme di assunzioni a priori che permette a un learner di generalizzare oltre $TR$.
+Si realizza in due modi:
+\begin{itemize}
+  \item \termine{language bias} (o \ingl{restriction bias}): restringe esplicitamente lo spazio delle ipotesi $H$ (ad
+        esempio solo funzioni lineari, o solo regole congiuntive di cardinalità $3^n+1$);
+  \item \termine{search bias} (o \ingl{preference bias}): lascia uno spazio $H$ ricco, ma guida la ricerca a preferire
+        ipotesi più semplici o più lisce (ad esempio tramite regolarizzazione o ordine di ricerca).
+\end{itemize}
+\end{definizione}
+
+\begin{attenzione}[Domanda Vero/Falso --- T02 Q4]
+L'affermazione \emph{``un unbiased learner è il learner migliore perché non fa assunzioni a priori''} è
+\textbf{FALSA}. L'apprendimento da dati finiti è mal posto: senza bias induttivo il learner può solo memorizzare $TR$
+(come una \ingl{lookup table}) e su ogni $\x\notin TR$ tutte le predizioni restano equamente consistenti. \uline{Senza
+bias induttivo non c'è generalizzazione.}
+\end{attenzione}
+
+\section[Funzioni di loss: 0--1 e surrogati]{Funzioni di loss: 0--1 loss e surrogati lisci \simrif{T12 Q1}}
+\label{sec:loss}
+
+Una \termine{funzione di loss} $L(h_\w(\x_p), d_p)$ misura l'errore commesso dall'ipotesi $h_\w$ sul singolo esempio
+$(\x_p, d_p)$. L'errore empirico sul training set è la media (o la somma) delle loss sugli $l$ esempi.
+
+\begin{definizione}[Loss 0--1 e Mean Squared Error (MSE)]
+\begin{itemize}
+  \item \textbf{Loss 0--1} (per classificazione binaria o multiclasse):
+        \begin{equation}\label{eq:loss01}
+        \boxed{\;L_{0/1}\big(h_\w(\x_p), d_p\big) = \begin{cases} 0 & \text{se } h_\w(\x_p) = d_p\\ 1 & \text{altrimenti,}\end{cases}
+        \qquad E_{0/1}(\w) = \frac{1}{l}\sum_{p=1}^{l} L_{0/1}\big(h_\w(\x_p), d_p\big).\;}
+        \end{equation}
+  \item \textbf{Loss quadratica / Mean Squared Error (MSE)}:
+        \begin{equation}\label{eq:mse}
+        \boxed{\;E(\w) = \frac{1}{l}\sum_{p=1}^{l}\big(d_p - h_\w(\x_p)\big)^2.\;}
+        \end{equation}
+\end{itemize}
+\end{definizione}
+
+\subsection{Perché non si minimizza direttamente la loss 0--1}
+
+In classificazione la loss 0--1 misura esattamente il tasso d'errore, ma non viene quasi mai minimizzata direttamente
+con algoritmi basati sul gradiente. I motivi matematici sono tre:
+\begin{enumerate}
+  \item è una funzione \textbf{costante a tratti e discontinua}: la sua derivata è \textbf{nulla quasi ovunque} e
+        \textbf{non definita sul confine di decisione};
+  \item di conseguenza la discesa del gradiente e la backpropagation non ricevono alcuna direzione utile su come
+        aggiornare i pesi;
+  \item è \textbf{non convessa} e la sua minimizzazione esatta è in generale un problema combinatorio
+        \textbf{NP-hard}.
+\end{enumerate}
+
+\begin{idea}[Smooth surrogate loss]
+In pratica si sostituisce la loss 0--1 con una \termine{loss surrogata liscia} (\ingl{smooth surrogate loss}), continua
+e differenziabile: ad esempio l'errore quadratico (LMS/MSE) applicato all'uscita lineare $\w\T\x$, la
+\ingl{cross-entropy} nelle reti neurali, oppure la \ingl{hinge loss} nelle SVM. Come mostra la
+\figrif{fig:loss-liscia}, il surrogato ha gradiente informativo ovunque e spinge l'uscita nella zona di classificazione
+corretta.
+\end{idea}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=7.2cm, height=4.4cm, xmin=-2.3, xmax=3.3, ymin=0, ymax=3.3, xlabel={$\w\T\x$},
+  ylabel={loss}, xtick={-2,-1,0,1,2,3}, ytick={1,2,3}, legend pos=outer north east]
+\addplot[very thick, rosso, domain=-2.2:3.2] {(1-x)^2}; \addlegendentry{surrogata quadratica $(1-\w\T\x)^2$}
+\addplot[very thick, blu, const plot] coordinates {(-2.2,1) (0,1) (0,0) (3.2,0)}; \addlegendentry{loss 0--1 su $\sign(\w\T\x)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Loss 0--1 e loss quadratica per un esempio con target $d=+1$: la 0--1 è a gradino (derivata nulla ovunque
+tranne il salto in $0$), mentre la quadratica è liscia, convessa e fornisce un gradiente utile.}
+\label{fig:loss-liscia}
+\end{figure}
+
+\section[Overfitting e fitting polinomiale]{Overfitting, underfitting e fitting polinomiale \simrif{T04 Q2}}
+\label{sec:overfitting}
+
+Un errore di training molto basso non garantisce buone predizioni sui dati futuri.
+
+\begin{definizione}[Overfitting e underfitting]
+Sia $E$ l'errore di training (empirico) e $R$ l'errore vero su dati nuovi (rischio). Un modello va in
+\termine{overfitting} se restituisce un'ipotesi $h\in H$ quando esiste un'altra ipotesi $h'\in H$ tale che
+\[
+E' > E \qquad\text{ma}\qquad R' < R :
+\]
+$h$ si adatta meglio al training (imparando anche il rumore), ma generalizza peggio. Al contrario, un modello è in
+\termine{underfitting} quando è troppo rigido per cogliere la funzione target: entrambi gli errori (training e test)
+sono alti.
+\end{definizione}
+
+\subsection{Caso di studio: polinomi di grado $M$ su $l$ dati}
+
+Si consideri una regressione univariata su $l=10$ campioni rumorosi di $f(x)=\sin(2\pi x)$ usando polinomi di grado
+$M$:
+\[
+h_\w(x) = w_0 + w_1x + w_2x^2 + \dots + w_Mx^M = \sum_{j=0}^{M} w_j x^j .
+\]
+Per confrontare dataset di dimensione diversa si usa il \termine{Root-Mean-Square error}:
+\[
+E_{RMS} = \sqrt{\frac{1}{l}\sum_{p=1}^{l}\big(d_p - h_{\w^*}(x_p)\big)^2}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.35cm}, scatola, width=4.35cm, height=3.5cm,
+  xmin=-0.05, xmax=1.05, ymin=-1.6, ymax=1.6, xtick={0,1}, ytick={-1,0,1}, yticklabels={,,}, xlabel={$x$}]
+\nextgroupplot[title={\small $M=0$}, yticklabels={$-1$,$0$,$1$}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[thick, rosso] table {dati/poly_M0.dat};
+\addplot[only marks, mark=o, mark size=1.5pt, blu, thick] table {dati/poly_tr10.dat};
+\nextgroupplot[title={\small $M=1$}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[thick, rosso] table {dati/poly_M1.dat};
+\addplot[only marks, mark=o, mark size=1.5pt, blu, thick] table {dati/poly_tr10.dat};
+\nextgroupplot[title={\small $M=3$}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[thick, rosso] table {dati/poly_M3.dat};
+\addplot[only marks, mark=o, mark size=1.5pt, blu, thick] table {dati/poly_tr10.dat};
+\nextgroupplot[title={\small $M=9$}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[thick, rosso] table {dati/poly_M9.dat};
+\addplot[only marks, mark=o, mark size=1.5pt, blu, thick] table {dati/poly_tr10.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Fitting polinomiale di grado $M=0,1,3,9$ (rosso) su $l=10$ campioni rumorosi (blu) di $\sin(2\pi x)$ (verde).}
+\label{fig:polinomi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=7.2cm, height=4.4cm, xmin=-0.3, xmax=9.4, ymin=0, ymax=1.25,
+  xlabel={grado del polinomio $M$}, ylabel={$E_{RMS}$},
+  xtick={0,3,6,9}, ytick={0,0.5,1}, yticklabels={$0$,$0{,}5$,$1$}, legend pos=north east]
+\addplot[thick, blu, mark=o, mark size=1.5pt] table[x=M, y=train] {dati/poly_rms_M.dat}; \addlegendentry{training}
+\addplot[thick, rosso, mark=o, mark size=1.5pt, restrict y to domain=0:1.25] table[x=M, y=test] {dati/poly_rms_M.dat}; \addlegendentry{test}
+\draw[densely dashed, grigio] (axis cs:3,0) -- (axis cs:3,1.15);
+\node[font=\footnotesize, grigio] at (axis cs:1.4,1.12) {underfitting};
+\node[font=\footnotesize, grigio] at (axis cs:5.8,0.68) {overfitting};
+\end{axis}
+\end{tikzpicture}\hspace{0.35cm}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.35cm}, scatola, width=4.0cm, height=4.4cm,
+  xmin=-0.05, xmax=1.05, ymin=-1.7, ymax=1.7, xtick={0,1}, ytick={-1,0,1}, xlabel={$x$}]
+\nextgroupplot[title={\small $M=9$, $l=15$}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[thick, rosso] table {dati/poly9_l15.dat};
+\addplot[only marks, mark=o, mark size=1.2pt, blu] table {dati/poly9_l15_pts.dat};
+\nextgroupplot[title={\small $M=9$, $l=100$}, yticklabels={,,}]
+\addplot[thick, verde] table {dati/poly_vera.dat};
+\addplot[only marks, mark=o, mark size=0.9pt, blu] table {dati/poly9_l100_pts.dat};
+\addplot[thick, rosso] table {dati/poly9_l100.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{A sinistra: $E_{RMS}$ di training e test al variare di $M$ ($l=10$). A destra: effetto dell'aumento dei dati
+sul polinomio $M=9$: passando da $l=15$ a $l=100$ l'overfitting si riduce drasticamente.}
+\label{fig:rms-M}
+\end{figure}
+
+L'esperimento (\figrif{fig:polinomi} e \figrif{fig:rms-M}) sintetizza tre comportamenti da saper disegnare e spiegare:
+\begin{itemize}
+  \item \textbf{Underfitting ($M$ piccolo, es.\ $M=0,1$)}: il modello è troppo rigido; sia l'errore di training sia
+        quello di test sono alti.
+  \item \textbf{Overfitting ($M$ grande, es.\ $M=9$)}: l'errore di training decresce monotonicamente fino a
+        \textbf{zero} per $M \ge l-1$ (interpolazione esatta degli $l$ punti), ma i pesi $w_j$ diventano enormi e di
+        segno alterno, la curva oscilla sul rumore e l'errore di test \textbf{esplode}.
+  \item \textbf{Effetto dell'aumento di $l$}: a parità di grado complesso ($M=9$), aumentare la dimensione del dataset
+        (da $l=10$ a $l=15$ e poi $l=100$) vincola fortemente il polinomio e \textbf{riduce l'overfitting}.
+\end{itemize}
+
+\section[Metriche di classificazione e ROC]{Metriche di classificazione e curva ROC \simrif{T08 Q1}}
+\label{sec:metriche}
+
+Per un classificatore binario, i risultati su un insieme di valutazione si riassumono nella \termine{matrice di
+confusione}:
+
+\begin{center}
+\small
+\begin{tabular}{l|cc}
+\toprule
+Classe reale $\backslash$ Predetta & Predetto Positivo & Predetto Negativo \\
+\midrule
+\textbf{Reale Positivo} & $TP$ (veri positivi) & $FN$ (falsi negativi) \\
+\textbf{Reale Negativo} & $FP$ (falsi positivi) & $TN$ (veri negativi) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Da essa si ricavano le metriche principali:
+\begin{equation}\label{eq:metriche}
+\boxed{\;
+\mathrm{Accuracy} = \frac{TP+TN}{TP+TN+FP+FN},\;
+\mathrm{Precision} = \frac{TP}{TP+FP},\;
+\mathrm{Recall\;(TPR)} = \frac{TP}{TP+FN}
+\;}
+\end{equation}
+Alle tre formule si affiancano la \termine{Specificità} ($\mathrm{TNR} = \frac{TN}{FP+TN}$) e il \termine{False
+Positive Rate}:
+\[
+\mathrm{FPR} = \frac{FP}{FP+TN} = 1 - \mathrm{Specificit\grave{a}}.
+\]
+La \textbf{Precision} indica quanti dei predetti positivi lo sono davvero; la \textbf{Recall} (o \ingl{Sensitivity},
+$\mathrm{TPR}$) indica quale frazione dei positivi reali è stata individuata.
+
+\begin{attenzione}[Perché l'Accuracy da sola può ingannare]
+\begin{enumerate}
+  \item \textbf{Dataset sbilanciati}: con il 99\% di negativi e l'1\% di positivi, un classificatore banale che predice
+        sempre ``Negativo'' ottiene il \textbf{99\% di Accuracy}, pur fallendo del tutto sulla classe minoritaria
+        ($\mathrm{Recall} = 0$).
+  \item \textbf{Costi asimmetrici degli errori}: l'Accuracy pesa allo stesso modo falsi positivi ($FP$) e falsi
+        negativi ($FN$), mentre in molti ambiti (es.\ diagnosi medica) un $FN$ è molto più grave di un $FP$.
+\end{enumerate}
+\end{attenzione}
+
+\begin{definizione}[Curva ROC e AUC]
+La \termine{curva ROC} (\ingl{Receiver Operating Characteristic}) rappresenta il $\mathrm{TPR}$ (Recall) sull'asse
+verticale in funzione del $\mathrm{FPR}$ ($1-\mathrm{Specificit\grave{a}}$) sull'asse orizzontale, su $[0,1]\times[0,1]$,
+al variare della \textbf{soglia di decisione} del classificatore (\figrif{fig:roc}). L'area sottesa alla curva è
+l'\termine{AUC} (\ingl{Area Under the Curve}).
+\end{definizione}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scatola, width=6.2cm, height=5.8cm, xmin=0, xmax=1, ymin=0, ymax=1.10,
+  xlabel={$\mathrm{FPR}$ ($1 - \mathrm{Specificit\grave{a}}$)}, ylabel={$\mathrm{TPR}$ (Recall / Sensibilità)},
+  xtick={0,0.5,1}, ytick={0,0.5,1}, xticklabels={$0$,$0{,}5$,$1$}, yticklabels={$0$,$0{,}5$,$1$}, domain=0:1]
+\addplot[thick, grigio, densely dashed] {x};
+\node[font=\footnotesize, grigio, rotate=40] at (axis cs:0.57,0.46) {casuale ($\mathrm{AUC}=0{,}5$)};
+\addplot[very thick, blu] {x^0.22};
+\node[font=\footnotesize, blu] at (axis cs:0.39,0.65) {classificatore};
+\addplot[only marks, mark=*, mark size=2.4pt, verde] coordinates {(0,1)};
+\node[font=\footnotesize, verde, anchor=west] at (axis cs:0.04,1.03) {ideale $(0,1)$, $\mathrm{AUC}=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Curva ROC: la diagonale rappresenta il classificatore casuale ($\mathrm{TPR}=\mathrm{FPR}$, $\mathrm{AUC}=0{,}5$);
+il punto ideale in alto a sinistra $(0,1)$ corrisponde a $\mathrm{TPR}=1, \mathrm{FPR}=0$ ($\mathrm{AUC}=1$). Curve
+più vicine a $(0,1)$ indicano classificatori migliori.}
+\label{fig:roc}
+\end{figure}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T02 Q4} (V/F): un unbiased learner è il migliore perché non fa assunzioni? \emph{Falso} (\rif{sec:bias-induttivo}).
+  \item \textbf{T04 Q2}: grafico TR/TS error vs grado polinomiale $M$; underfitting, overfitting ed effetto di $l$ (\rif{sec:overfitting}).
+  \item \textbf{T08 Q1}: matrice di confusione, Accuracy/Precision/Recall, curva ROC e limiti dell'Accuracy (\rif{sec:metriche}).
+  \item \textbf{T12 Q1}: formule loss 0--1 e MSE; perché usare una smooth surrogate loss (\rif{sec:loss}).
+\end{itemize}
+\end{domande}

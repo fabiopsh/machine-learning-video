@@ -1,0 +1,227 @@
+\chapter[Non supervisionato: VQ, K-Means e SOM]{Apprendimento non supervisionato: VQ, K-Means e SOM}
+\label{cap:unsupervised}
+
+\begin{inbreve}
+Nell'apprendimento non supervisionato si dispone solo degli input $\{\x_1,\dots,\x_l\}$, senza target. Il capitolo
+presenta la \emph{Vector Quantization} (errore di quantizzazione), il \emph{K-Means} nelle versioni on-line (WTA) e
+batch (Lloyd), e le \emph{Self-Organizing Maps (SOM)}, mettendo in evidenza la differenza fondamentale rispetto al
+soft-max K-Means nello spazio di input.
+\emph{Simulazioni coperte: T03 Q3, T05 Q2, T10 Q4.}
+\end{inbreve}
+
+\section[Vector Quantization e K-Means]{Vector Quantization (VQ) e K-Means \simrif{T05 Q2}}
+\label{sec:kmeans}
+
+Nella \termine{Vector Quantization} (e nel clustering basato su prototipi) si rappresentano $l$ pattern
+$\{\x_1,\dots,\x_l\}\subset\R^n$ mediante un insieme finito di $K$ \termine{prototipi} (o centroidi)
+$\{\w_1,\dots,\w_K\}\subset\R^n$. Ogni pattern $\x_i$ è assegnato al prototipo più vicino (\termine{Best Matching
+Unit}, BMU):
+\[
+i^*(\x_i) = \argmin_{k=1,\dots,K} \norm{\x_i - \w_k}^2.
+\]
+
+\begin{definizione}[Errore di Quantizzazione (distorsione)]
+L'\termine{errore di quantizzazione} misura la distorsione totale tra i pattern e il rispettivo prototipo vincitore:
+\begin{equation}\label{eq:quantization-error}
+\boxed{\;E = \sum_{i=1}^{l}\sum_{j=1}^{K} \norm{\x_i - \w_j}^2\,\delta_{\mathrm{winner}}(i, j),\;}
+\end{equation}
+dove $\delta_{\mathrm{winner}}(i, j) = 1$ se $j = i^*(\x_i)$ e $0$ altrimenti.
+\end{definizione}
+
+\subsection{K-Means on-line (WTA) e K-Means batch (algoritmo di Lloyd)}
+
+\begin{itemize}
+  \item \textbf{K-Means on-line (\ingl{Competitive Learning / Winner-Take-All}, WTA)}: si applica la discesa stocastica
+        del gradiente su $E$ (dentro ciascuna cella di Voronoi vale $\partial E_i/\partial\w_j = -2(\x_i-\w_j)\delta_{\mathrm{winner}}(i,j)$).
+        Per ogni pattern estratto $\x_i$, si individua il vincitore $i^* = \argmin_k\norm{\x_i-\w_k}^2$ e si aggiorna
+        \textbf{solo il prototipo vincitore}:
+        \begin{equation}\label{eq:kmeans-online}
+        \boxed{\;\w_{i^*}^{\mathrm{new}} = \w_{i^*} + \eta\,(\x_i - \w_{i^*}).\;}
+        \end{equation}
+  \item \textbf{K-Means batch (algoritmo di Lloyd)} (\figrif{fig:kmeans}): si ripetono due passi fino a convergenza:
+        \begin{enumerate}
+          \item \emph{Passo di assegnazione}: assegnare ogni $\x_i$ al centroide più vicino $i^*(\x_i) = \argmin_k\norm{\x_i-\w_k}^2$.
+          \item \emph{Passo di aggiornamento}: ricalcolare ciascun centroide come \textbf{media} del proprio cluster
+                (annullando la derivata dell'errore del cluster $\partial/\partial\w_k \sum_{\x_i\in C_k}\norm{\x_i-\w_k}^2 = -2\sum(\x_i-\w_k)=\vv{0}$):
+                \begin{equation}\label{eq:kmeans-batch}
+                \boxed{\;\w_k = \frac{1}{\abs{\mathrm{cluster}_k}}\sum_{\x_i\in\mathrm{cluster}_k} \x_i.\;}
+                \end{equation}
+        \end{enumerate}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.25cm}, scatola, width=4.25cm, height=4.1cm,
+  xmin=0, xmax=4, ymin=0, ymax=4, xtick=\empty, ytick=\empty]
+\nextgroupplot[title={\footnotesize 1.\ inizializzazione}]
+\addplot[only marks, mark=*, mark size=0.95pt, grigio] table {dati/km_punti.dat};
+\addplot[only marks, mark=x, mark size=3.8pt, very thick, inchiostro] table {dati/km_centri0.dat};
+\nextgroupplot[title={\footnotesize 2.\ assegnazione}]
+\addplot[only marks, mark=*, mark size=0.95pt, rosso] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{0:0}] {dati/km_ass0.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/km_ass0.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, verde] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{2:2}] {dati/km_ass0.dat};
+\addplot[only marks, mark=x, mark size=3.8pt, very thick, inchiostro] table {dati/km_centri0.dat};
+\nextgroupplot[title={\footnotesize 3.\ nuovi centri}]
+\addplot[only marks, mark=*, mark size=0.95pt, rosso] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{0:0}] {dati/km_ass0.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/km_ass0.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, verde] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{2:2}] {dati/km_ass0.dat};
+\addplot[only marks, mark=x, mark size=3.8pt, very thick, inchiostro] table {dati/km_centri1.dat};
+\nextgroupplot[title={\footnotesize 4.\ riassegnazione}]
+\addplot[only marks, mark=*, mark size=0.95pt, rosso] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{0:0}] {dati/km_ass1.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, blu] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{1:1}] {dati/km_ass1.dat};
+\addplot[only marks, mark=*, mark size=0.95pt, verde] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{2:2}] {dati/km_ass1.dat};
+\addplot[only marks, mark=x, mark size=3.8pt, very thick, inchiostro] table {dati/km_centri1.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{K-Means batch ($K=3$): inizializzazione dei centroidi ($\times$), assegnazione ai cluster, ricalcolo come
+media e nuova assegnazione.}
+\label{fig:kmeans}
+\end{figure}
+
+Il K-Means è semplice ma soffre di minimi locali e \textbf{non induce alcun ordine} tra gli indici dei prototipi. Per
+mitigare i minimi locali esiste l'estensione \textbf{soft-max K-Means}, che aggiorna tutti i prototipi pesandoli in
+base alla distanza $\norm{\x-\w_i}$ \textbf{nello spazio dei dati di input}: nemmeno questa variante induce alcun
+ordine spaziale o visualizzazione 2D.
+
+\section[Self-Organizing Map (SOM)]{Self-Organizing Map (SOM) \simrif{T03 Q3, T10 Q4}}
+\label{sec:som}
+
+Una \termine{Self-Organizing Map (SOM)} dispone i neuroni su una \textbf{griglia topologica regolare a bassa
+dimensione} (di solito 2D): ogni unità $i$ possiede sia un vettore di pesi (prototipo) $\w_i\in\R^n$ nello spazio di
+input, sia una posizione fissa $\vv{r}_i$ sulle \textbf{coordinate della griglia} (\figrif{fig:som-griglia}).
+
+\begin{definizione}[Equazioni competitiva e cooperativa della SOM \simrif{T03 Q3}]
+Dato un pattern di input $\x\in\R^n$ all'iterazione $t$:
+\begin{itemize}
+  \item \textbf{Fase competitiva (BMU / Winner-Take-All)}: si trova l'unità vincitrice con prototipo più vicino a $\x$:
+        \begin{equation}\label{eq:som-comp}
+        \boxed{\;i^*(\x) = \argmin_i \norm{\x - \w_i}.\;}
+        \end{equation}
+  \item \textbf{Fase cooperativa (aggiornamento dei pesi)}: si aggiornano il vincitore \textbf{e i suoi vicini sulla
+        griglia della mappa}:
+        \begin{equation}\label{eq:som-coop}
+        \boxed{\;\w_i(t+1) = \w_i(t) + \eta(t)\,h_{i, i^*(\x)}(t)\,\big[\x - \w_i(t)\big],\;}
+        \end{equation}
+        dove una tipica \termine{funzione di vicinato} gaussiana definita \textbf{sulla griglia della mappa} è:
+        \begin{equation}\label{eq:som-neigh}
+        \boxed{\;h_{i, i^*}(t) = \exp\!\left(-\frac{\norm{\vv{r}_i - \vv{r}_{i^*}}^2}{2\sigma^2(t)}\right).\;}
+        \end{equation}
+\end{itemize}
+\end{definizione}
+
+\subsection{Ruolo di $h_{i,i^*}(t)$ e andamento temporale di $\eta(t)$ e $\sigma(t)$}
+
+\begin{itemize}
+  \item \textbf{Ruolo di $h_{i,i^*}(t)$}: accoppia il vincitore $i^*$ con i suoi vicini topologici \textbf{sulla
+        griglia 2D della mappa} (e NON nello spazio di input), trascinando unità adiacenti sulla griglia verso input
+        simili. In questo modo emerge spontaneamente l'\textbf{ordine topologico} (input vicini in $\R^n$ mappano su
+        unità vicine sulla griglia 2D, \figrif{fig:som-training}), consentendo riduzione dimensionale e visualizzazione
+        dei cluster tramite \textbf{U-Matrix} (mappa delle distanze tra i pesi di unità adiacenti).
+  \item \textbf{Evoluzione di $\eta(t)$ e $\sigma(t)$}: sia il learning rate $\eta(t)$ sia il raggio del vicinato
+        $\sigma(t)$ devono \textbf{decrescere monotonicamente nel tempo}:
+        \begin{enumerate}
+          \item \emph{Fase iniziale (ordinamento globale / \ingl{ordering})}: $\sigma(t)$ e $\eta(t)$ \textbf{grandi}
+                allineano globalmente la griglia alla distribuzione dei dati (evitando pieghe e minimi locali).
+          \item \emph{Fase finale (convergenza / \ingl{fine-tuning})}: $\sigma(t)$ e $\eta(t)$ \textbf{piccoli}
+                raffinano l'accuratezza locale dei singoli prototipi (al limite $\sigma\to 0$, $h_{i,i^*}\to\delta_{i,i^*}$
+                e la SOM si riduce al K-Means on-line WTA).
+        \end{enumerate}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.92cm, y=0.92cm]
+% Spazio input
+\pgfmathsetseed{4}
+\foreach \k in {1,...,34} \fill[grigio] ({0.35+2.1*rnd},{0.35+2.1*rnd}) circle (1pt);
+\draw[grigio] (0,0) rectangle (2.8,2.8);
+\node[font=\footnotesize] at (1.4,-0.35) {spazio di input $\R^n$};
+\fill[rosso] (1.8,1.95) circle (2pt) node[above, font=\scriptsize] {$\x$};
+% Griglia SOM
+\begin{scope}[xshift=4.3cm, yshift=0.15cm]
+\foreach \i in {0,...,4} \foreach \j in {0,...,4} \node[circle, draw, inner sep=0pt, minimum size=3mm] (u\i\j) at (\i*0.52,\j*0.52) {};
+\foreach \i in {0,...,4} \foreach \j in {0,...,3} { \pgfmathtruncatemacro{\jj}{\j+1} \draw[grigio] (u\i\j) -- (u\i\jj); }
+\foreach \i in {0,...,3} \foreach \j in {0,...,4} { \pgfmathtruncatemacro{\ii}{\i+1} \draw[grigio] (u\i\j) -- (u\ii\j); }
+\fill[rosso] (u22) circle (1.5mm);
+\foreach \a/\b in {1/2,3/2,2/1,2/3} \fill[rosso!40] (u\a\b) circle (1.5mm);
+\node[font=\scriptsize, rosso, fill=white, inner sep=0.6pt, above right=1pt] at (u22.north east) {$\vv{r}_{i^*}$};
+\node[font=\scriptsize, blu, fill=white, inner sep=0.6pt, below right=1pt] at (u32.south east) {$\vv{r}_i$};
+\node[font=\footnotesize, align=center] at (1.04,-0.55) {griglia 2D ($\norm{\vv{r}_i-\vv{r}_{i^*}}$)};
+\end{scope}
+\draw[->, rosso, thick] (1.9,2.05) to[bend left=18] node[above, font=\scriptsize] {BMU $i^*(\x)$} (5.3,1.25);
+% Gaussiana decrescente
+\begin{scope}[xshift=8.3cm, yshift=-0.1cm]
+\begin{axis}[stile, width=5.0cm, height=3.6cm, xmin=-3.1, xmax=3.3, ymin=0, ymax=1.52,
+  xtick={0}, xticklabels={$\vv{r}_{i^*}$}, ytick={0,1}, xlabel={distanza sulla griglia}, ylabel={$h_{i,i^*}(t)$},
+  domain=-3.1:3.1, samples=100, legend style={at={(0.99,0.99)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.85, text opacity=1}]
+\addplot[thick, blu] {exp(-x^2/(2*1.4^2))}; \addlegendentry{$\sigma$ grande ($t_1$)}
+\addplot[thick, arancio] {exp(-x^2/(2*0.65^2))}; \addlegendentry{$\sigma$ medio ($t_2$)}
+\addplot[thick, rosso] {exp(-x^2/(2*0.25^2))}; \addlegendentry{$\sigma$ piccolo ($t_3$)}
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{A sinistra: mappatura dell'input $\x$ sul vincitore $\vv{r}_{i^*}$ della griglia 2D e aggiornamento dei vicini
+sulla griglia. A destra: restringimento della gaussiana $h_{i,i^*}(t)$ al decrescere di $\sigma(t)$.}
+\label{fig:som-griglia}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=0.28cm}, scatola, width=4.1cm, height=4.0cm,
+  xmin=-0.05, xmax=1.05, ymin=-0.05, ymax=1.05, xtick=\empty, ytick=\empty]
+\nextgroupplot[title={\scriptsize $t=0$}]
+\addplot[thin, blu] table {dati/som_0.dat};
+\nextgroupplot[title={\scriptsize $t=100$ (ordering)}]
+\addplot[thin, blu] table {dati/som_100.dat};
+\nextgroupplot[title={\scriptsize $t=1000$}]
+\addplot[thin, blu] table {dati/som_1000.dat};
+\nextgroupplot[title={\scriptsize $t=20\,000$ (fine-tuning)}]
+\addplot[thin, blu] table {dati/som_20000.dat};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Evoluzione di una SOM $10\times 10$ su dati uniformi nel quadrato: la griglia si distende preservando la
+topologia (ordinamento globale $\to$ raffinamento locale).}
+\label{fig:som-training}
+\end{figure}
+
+\subsection{SOM contro Soft-Max K-Means \simrif{T10 Q4}}
+
+\begin{attenzione}[Domanda Vero/Falso --- T10 Q4]
+L'affermazione \emph{``una SOM è equivalente al K-Means on-line esteso con un aggiornamento soft-max basato sulle
+distanze nello spazio dei dati di input''} è \textbf{FALSA}.
+\begin{itemize}
+  \item Il K-Means on-line standard (WTA) aggiorna solo il vincitore $i^*$; la sua estensione \textbf{soft-max}
+        aggiorna i prototipi vicini pesandoli secondo la distanza da $\x$ \textbf{nello spazio dei dati di input}.
+        Nessuno dei due genera un ordine tra gli indici dei prototipi.
+  \item Nella \textbf{SOM}, la funzione di vicinato $h_{i,i^*}(t)$ dipende dalla \textbf{distanza topologica sulla
+        griglia/mappa di uscita} ($\norm{\vv{r}_i - \vv{r}_{i^*}}$), \textbf{NON} nello spazio di input.
+  \item \textbf{Conseguenza chiave}: solo la cooperazione sulla griglia produce \textbf{ordine topologico},
+        permettendo riduzione dimensionale e visualizzazione (es.\ U-Matrix), assenti nel K-Means e nel suo soft-max.
+\end{itemize}
+\end{attenzione}
+
+\begin{table}[H]
+\centering\small
+\caption{Confronto tra K-Means (WTA / soft-max in input) e SOM.}
+\begin{tabularx}{0.96\linewidth}{lXX}
+\toprule
+Aspetto & K-Means (WTA e soft-max in input) & Self-Organizing Map (SOM) \\
+\midrule
+Chi viene aggiornato & Solo vincitore $i^*$ (o prototipi vicini in $\R^n$) & Vincitore $i^*$ e vicini \textbf{sulla griglia 2D} \\
+Distanza di cooperazione & Nessuna / nello spazio dei dati $\norm{\x-\w_i}$ & Sulla mappa di uscita $\norm{\vv{r}_i-\vv{r}_{i^*}}$ \\
+Ordine topologico & Assente (indici arbitrari) & \textbf{Presente} (input vicini $\to$ unità adiacenti) \\
+Visualizzazione 2D & Nessuna & Sì (mappa 2D, U-Matrix) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T03 Q3}: equazioni competitiva e cooperativa della SOM, ruolo di $h_{i,i^*}(t)$ ed evoluzione di
+        $\eta(t), \sigma(t)$ (\rif{sec:som}).
+  \item \textbf{T05 Q2}: equazione errore di quantizzazione (VQ/K-Means), aggiornamento on-line WTA e algoritmo batch (\rif{sec:kmeans}).
+  \item \textbf{T10 Q4} (V/F): SOM equivalente a K-Means on-line con soft-max nello spazio di input? \emph{Falso} (\rif{sec:som}).
+\end{itemize}
+\end{domande}

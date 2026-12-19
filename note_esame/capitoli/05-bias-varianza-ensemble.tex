@@ -1,0 +1,207 @@
+\chapter{Bias--Varianza ed Ensemble}
+\label{cap:bv}
+
+\begin{inbreve}
+La decomposizione bias--varianza analizza l'errore atteso di regressione al variare del training set. Il capitolo ne
+svolge la dimostrazione, traccia il compromesso in funzione della complessità (chiarendo l'effetto degli iperparametri
+$\lambda$ e $K$) e mette a confronto le due principali famiglie di ensemble: \emph{Bagging} e \emph{Boosting}.
+\emph{Simulazioni coperte: T03 Q2, T07 Q4, T10 Q3.}
+\end{inbreve}
+
+\section[Decomposizione Bias--Varianza]{Decomposizione Bias--Varianza \simrif{T03 Q2}}
+\label{sec:decomposizione}
+
+Si consideri un problema di regressione con loss quadratica in cui i dati sono generati da
+\[
+y = f(\x) + \eps, \qquad \E[\eps] = 0, \qquad \Var[\eps] = \sigma^2,
+\]
+dove $y$ è il target rumoroso (indicato anche con $d$) e $f(\x)$ è la funzione target vera. Addestrando lo stesso
+algoritmo su diversi training set $D$ estratti i.i.d.\ da $P$, si ottengono ipotesi diverse $h(\x)$. Sia
+\[
+\bar h(\x) = \E_D\big[h(\x)\big]
+\]
+la \textbf{predizione media} nel punto $\x$ rispetto alla scelta del training set.
+
+\begin{teorema}[Decomposizione Bias--Varianza dell'errore quadratico atteso]
+Per ogni punto $\x$ vale:
+\begin{equation}\label{eq:bv}
+\boxed{\;
+\E_P\big[(y - h(\x))^2\big]
+= \underbrace{\E_P\big[(h(\x) - \bar h(\x))^2\big]}_{\text{Varianza}}
++ \underbrace{\big(\bar h(\x) - f(\x)\big)^2}_{\text{Bias}^2}
++ \underbrace{\E_P\big[(y - f(\x))^2\big]}_{\text{Rumore irriducibile } (\sigma^2)}.
+\;}
+\end{equation}
+\end{teorema}
+\begin{proof}
+Il valore atteso $\E_P$ media su due sorgenti indipendenti di casualità: il training set $D$ (da cui dipende $h$) e il
+rumore $\eps$ del nuovo punto di test $(\x,y)$.
+\begin{enumerate}
+  \item Sviluppando il quadrato per linearità del valore atteso:
+        $\E_P[(y-h(\x))^2] = \E_P[h(\x)^2] + \E_P[y^2] - 2\,\E_P[y\,h(\x)]$.
+  \item Poiché il rumore del nuovo punto è indipendente dal training set, $y$ e $h(\x)$ sono indipendenti:
+        $\E_P[y\,h(\x)] = \E_P[y]\,\E_P[h(\x)] = f(\x)\,\bar h(\x)$, dato che $\E_P[y] = f(\x) + \E[\eps] = f(\x)$.
+  \item Applicando il lemma della varianza ($\E[Z^2] = \bar Z^2 + \Var[Z]$) a $Z=h(\x)$ (media $\bar h(\x)$) e a $Z=y$ (media
+        $f(\x)$):
+        \[
+        \E_P[h(\x)^2] = \E_P\big[(h(\x)-\bar h(\x))^2\big] + \bar h(\x)^2, \qquad
+        \E_P[y^2] = \E_P\big[(y-f(\x))^2\big] + f(\x)^2.
+        \]
+  \item Sostituendo nel passo 1 e raccogliendo $\bar h(\x)^2 - 2f(\x)\bar h(\x) + f(\x)^2 = (\bar h(\x)-f(\x))^2$ si
+        ottiene esattamente \eqref{eq:bv}, dove $\E_P[(y-f(\x))^2] = \E[\eps^2] = \sigma^2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Significato dei tre termini e grafico vs complessità}
+
+\begin{itemize}
+  \item \textbf{$\Bias^2$} $= (\bar h(\x)-f(\x))^2$: \textbf{errore sistematico}; misura quanto il modello \emph{medio}
+        $\bar h(\x)$ si discosta dalla funzione vera $f(\x)$. Un bias alto corrisponde a un modello troppo rigido
+        (\textbf{underfitting}).
+  \item \textbf{Varianza} $= \E_P[(h(\x)-\bar h(\x))^2]$: misura la \textbf{sensibilità} dell'ipotesi appresa alle
+        fluttuazioni dello specifico training set estratto. Una varianza alta corrisponde a un modello troppo flessibile
+        (\textbf{overfitting}).
+  \item \textbf{Rumore irriducibile ($\sigma^2$)}: rumore intrinseco del processo generatore dei dati; nessun modello
+        può ridurlo sotto la soglia $\sigma^2$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[stile, width=8.4cm, height=5.2cm, domain=0.5:9.5, xmin=0, xmax=10.2, ymin=0, ymax=1.28,
+  xlabel={complessità del modello $\longrightarrow$ \quad ($\longleftarrow$ aumento di $\lambda$ in Ridge o di $K$ in K-NN)},
+  ylabel={errore atteso}, xtick=\empty, ytick=\empty, legend pos=outer north east]
+\addplot[thick, grigio, densely dashed, domain=0:9.8, forget plot] {0.14};
+\node[font=\footnotesize, grigio, anchor=south east] at (axis cs:9.8,0.14) {rumore irriducibile $\sigma^2$};
+\addplot[thick, blu] {0.88*exp(-x/2.1)}; \addlegendentry{$\Bias^2$}
+\addplot[thick, verde] {0.012*x^2}; \addlegendentry{Varianza}
+\addplot[very thick, rosso] {0.14 + 0.88*exp(-x/2.1) + 0.012*x^2}; \addlegendentry{Errore totale atteso}
+% Minimo: -0.88/2.1*exp(-x/2.1) + 0.024*x = 0 -> x ~ 4.45
+\draw[densely dashed, rosso] (axis cs:4.45,0) -- (axis cs:4.45,0.483);
+\fill[rosso] (axis cs:4.45,0.483) circle (2.2pt);
+\node[font=\footnotesize, rosso, anchor=south, fill=white, inner sep=1pt] at (axis cs:4.45,0.58) {compromesso ottimo};
+\node[font=\footnotesize, grigio, fill=white, inner sep=1pt] at (axis cs:1.45,0.23) {underfitting};
+\node[font=\footnotesize, grigio] at (axis cs:8.3,0.42) {overfitting};
+\end{axis}
+\end{tikzpicture}
+\caption{Compromesso Bias--Varianza al crescere della complessità del modello: $\Bias^2$ decresce monotonicamente,
+Varianza cresce monotonicamente, e l'errore totale atteso descrive una curva a U sopra la soglia del rumore $\sigma^2$.}
+\label{fig:bv-complessita}
+\end{figure}
+
+\section[Effetto di \texorpdfstring{$\lambda$}{lambda} (Ridge) e \texorpdfstring{$K$}{K} (K-NN) su Bias e Varianza]{Effetto di $\lambda$ (Ridge) e $K$ (K-NN) su Bias e Varianza \simrif{T07 Q4}}
+\label{sec:bv-iperparametri}
+
+Molti esercizi chiedono in che direzione si muovono bias e varianza al variare degli iperparametri di regolarizzazione.
+Sia $\lambda$ nella Ridge Regression sia $K$ nel K-NN \textbf{riducono la flessibilità} del modello quando aumentano
+(quindi spostano verso \textbf{sinistra} nella \figrif{fig:bv-complessita}):
+
+\begin{itemize}
+  \item \textbf{Aumentare $\lambda$ in Ridge Regression}: penalizza più fortemente $\norm{\w}^2$, schiacciando i pesi
+        verso $\vv{0}$ e rendendo la funzione più liscia e rigida. Il modello varia molto meno al cambiare del training
+        set $\implies$ \textbf{la varianza diminuisce}; al tempo stesso si allontana dal fit non distorto verso una
+        funzione piatta $\implies$ \textbf{il bias aumenta} (per $\lambda\to\infty$, $\w\to\vv{0}$: varianza zero,
+        bias massimo).
+  \item \textbf{Aumentare $K$ nel K-NN}: calcola la media (o il voto) su un vicinato sempre più ampio. Mediare più
+        punti smorza le fluttuazioni del rumore locale (la varianza decresce circa come $1/K$) $\implies$ \textbf{la
+        varianza diminuisce}; d'altro canto sfoca le variazioni locali di $f(\x)$ $\implies$ \textbf{il bias aumenta}
+        (per $K=l$ il modello è costante).
+\end{itemize}
+
+\begin{attenzione}[Domanda Vero/Falso --- T07 Q4]
+L'affermazione \emph{``aumentare $\lambda$ nella Ridge Regression (o $K$ nel K-NN) riduce il bias e aumenta la
+varianza''} è \textbf{FALSA}. Accade esattamente l'opposto: entrambi \textbf{aumentano il bias} e \textbf{riducono la
+varianza}, perché vincolano di più il modello.
+\end{attenzione}
+
+\section[Ensemble: Bagging vs Boosting]{Ensemble Learning: Bagging vs Boosting \simrif{T10 Q3}}
+\label{sec:ensemble}
+
+I metodi \termine{ensemble} combinano più modelli di base $h_1,\dots,h_K$ in un unico predittore per ridurre
+l'errore di generalizzazione (per la disuguaglianza di Jensen, su una loss convessa come l'MSE la media di un comitato
+non è mai peggiore dell'errore medio dei suoi membri). Le due famiglie principali agiscono su componenti diverse
+della decomposizione bias--varianza (\figrif{fig:bagging-boosting} e Tabella~\ref{tab:bag-boost}).
+
+\subsection{Bagging (\ingl{Bootstrap Aggregating})}
+\begin{itemize}
+  \item \textbf{Meccanismo}: addestra $K$ modelli \textbf{in modo indipendente e in parallelo} su $K$ diversi
+        \textbf{campioni bootstrap} (estratti casualmente \emph{con reinserimento} da $TR$), e combina le predizioni
+        con \textbf{media uniforme} (regressione) o \textbf{voto di maggioranza uniforme} (classificazione).
+  \item \textbf{Effetto su Bias e Varianza}: \textbf{riduce principalmente la varianza}, mediando le fluttuazioni di
+        modelli di base instabili ad alta varianza e basso bias (come alberi di decisione profondi); il bias resta
+        sostanzialmente invariato.
+  \item \textbf{Dati rumorosi}: \textbf{robusto} al rumore sulle etichette e agli outlier, perché la media smorza
+        l'impatto dei singoli esempi anomali.
+\end{itemize}
+
+\subsection{Boosting (es.\ AdaBoost)}
+\begin{itemize}
+  \item \textbf{Meccanismo}: addestra i modelli \textbf{in modo sequenziale}; ogni nuovo \ingl{weak learner} (un
+        modello semplice, appena migliore del caso) si concentra sugli esempi \textbf{classificati male dai modelli
+        precedenti}, aumentandone il peso nel campionamento/errore. Le predizioni finali sono combinate con un
+        \textbf{voto pesato} in base all'accuratezza di ciascun modello.
+  \item \textbf{Effetto su Bias e Varianza}: \textbf{riduce principalmente il bias}, trasformando modelli deboli ad
+        alto bias in un \ingl{strong learner} molto accurato (e può ridurre anche la varianza allargando il margine).
+  \item \textbf{Dati rumorosi}: \textbf{sensibile al rumore sulle etichette e agli outlier}. Gli esempi rumorosi
+        vengono classificati male ripetutamente e ricevono pesi che crescono esponenzialmente: il boosting finisce per
+        inseguire il rumore e degradare la generalizzazione.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, box/.style={draw, rounded corners=1.5pt, inner sep=3.5pt, font=\footnotesize, align=center}]
+% Bagging
+\node[font=\small\sffamily\bfseries, blu] at (2.8,2.55) {Bagging (parallelo)};
+\node[box, fill=grigiochiaro] (tr1) at (0,0.9) {$TR$};
+\foreach \i/\y in {1/1.75, 2/0.9, 3/0.05} {
+  \node[box, fill=blu!8] (b\i) at (2.5,\y) {Bootstrap $D_\i \to h_\i$};
+  \draw[->] (tr1) -- (b\i);
+}
+\node[box, fill=verde!10] (agg1) at (5.55,0.9) {media / voto\\uniforme};
+\foreach \i in {1,2,3} \draw[->] (b\i) -- (agg1);
+
+% Boosting
+\begin{scope}[xshift=8.1cm]
+\node[font=\small\sffamily\bfseries, rosso] at (2.6,2.55) {Boosting (sequenziale)};
+\node[font=\scriptsize, grigio] at (2.6,2.05) {(peso maggiore sugli errori)};
+\node[box, fill=rosso!8] (m1) at (0.6,1.2) {$h_1$};
+\node[box, fill=rosso!8] (m2) at (2.6,1.2) {$h_2$};
+\node[box, fill=rosso!8] (m3) at (4.6,1.2) {$h_3$};
+\draw[->, thick, rosso] (m1) -- (m2) node[midway, above, font=\scriptsize] {ripesa};
+\draw[->, thick, rosso] (m2) -- (m3) node[midway, above, font=\scriptsize] {ripesa};
+\node[box, fill=verde!10] (agg2) at (2.6,-0.05) {voto pesato $\sum_k \alpha_k h_k$};
+\draw[->] (m1) |- (agg2); \draw[->] (m2) -- (agg2); \draw[->] (m3) |- (agg2);
+\end{scope}
+\end{tikzpicture}
+\caption{Confronto strutturale: il Bagging addestra modelli indipendenti in parallelo su campioni bootstrap; il
+Boosting addestra modelli in sequenza aumentando il peso degli esempi sbagliati.}
+\label{fig:bagging-boosting}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Confronto sintetico tra Bagging e Boosting.}
+\label{tab:bag-boost}
+\begin{tabularx}{0.95\linewidth}{lXX}
+\toprule
+Proprietà & Bagging & Boosting (es.\ AdaBoost) \\
+\midrule
+Addestramento & Indipendente, \textbf{in parallelo} su campioni bootstrap & \textbf{Sequenziale}, aumentando il peso degli errori \\
+Combinazione & Media o voto di maggioranza \textbf{uniforme} & Voto \textbf{pesato} per accuratezza \\
+Modelli di base & Instabili, alta varianza / basso bias (alberi profondi) & \ingl{Weak learner}, alto bias / bassa varianza \\
+Effetto principale & Riduce la \textbf{varianza} (bias invariato) & Riduce il \textbf{bias} (da weak a strong learner) \\
+Rumore / outlier & \textbf{Robusto} (la media smorza il rumore) & \textbf{Sensibile} (pesi enormi sui punti rumorosi) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{domande}
+\begin{itemize}
+  \item \textbf{T03 Q2}: formula matematica della decomposizione Bias--Varianza, definizione dei 3 termini e grafico
+        rispetto alla complessità del modello (\rif{sec:decomposizione}).
+  \item \textbf{T07 Q4} (V/F): aumentare $\lambda$ in Ridge o $K$ in K-NN riduce il bias e aumenta la varianza?
+        \emph{Falso} (\rif{sec:bv-iperparametri}).
+  \item \textbf{T10 Q3}: confronto per punti tra Bagging e Boosting su meccanismo, varianza, bias e dati rumorosi
+        (\rif{sec:ensemble}).
+\end{itemize}
+\end{domande}
