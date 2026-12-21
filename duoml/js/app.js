@@ -7,6 +7,7 @@
   let activeSession = null;
   let examTimerInterval = null;
   let savedScrollY = 0;
+  let openPopoverKey = null;
 
   function lockBodyScroll() {
     if (document.body.classList.contains('scroll-locked')) return;
@@ -25,15 +26,35 @@
     window.scrollTo(0, savedScrollY);
   }
 
-  const NODE_DEFS = [
-    { index: 0, iconName: 'star', label: 'Simboli e Concetti' },
-    { index: 1, iconName: 'blocks', label: 'Costruzione Formule' },
-    { index: 2, iconName: 'shield', label: 'Trappole e V/F' },
-    { index: 3, iconName: 'chest', label: 'Forziere Bonus', isChest: true },
-    { index: 4, iconName: 'trophy', label: 'Boss d’Esame' }
-  ];
+  const SERPENTINE_PATTERN = [0, -46, -66, -30, 26, 58, 30, -18];
+  const SERPENTINE_MOBILE = [0, -34, -48, -22, 22, 46, 24, -14];
 
-  const SERPENTINE_X = [0, -48, -68, -28, 36];
+  function getSerpentineOffset(idx, unitIdx) {
+    const isMob = window.innerWidth <= 760;
+    const pat = isMob ? SERPENTINE_MOBILE : SERPENTINE_PATTERN;
+    const base = pat[idx % pat.length];
+    return base * (unitIdx % 2 === 0 ? 1 : -1);
+  }
+
+  // Render crisp segmented circular SVG progress ring around a stage node
+  function renderNodeRingSvg(completedSteps, stepsTotal, color, isLegendary) {
+    if (!stepsTotal || stepsTotal <= 1) return '';
+    const r = 42;
+    const cx = 48, cy = 48;
+    const circ = 2 * Math.PI * r;
+    const gap = 10;
+    const segLen = (circ - gap * stepsTotal) / stepsTotal;
+    const activeColor = isLegendary ? '#FFC800' : color;
+    const arcs = [];
+    for (let i = 0; i < stepsTotal; i++) {
+      const done = i < completedSteps;
+      const offset = -i * (segLen + gap) - gap / 2;
+      arcs.push(
+        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${done ? activeColor : 'var(--border-strong)'}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(1)} ${(circ - segLen).toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" opacity="${done ? '1' : '0.45'}"/>`
+      );
+    }
+    return `<svg class="node-ring-svg" viewBox="0 0 96 96" aria-hidden="true">${arcs.join('')}</svg>`;
+  }
 
   function $(sel, root = document) { return root.querySelector(sel); }
   function $$(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
@@ -191,19 +212,133 @@
   }
 
   // =========================================================================
-  // TAB 1: SERPENTINE PATH VIEW (13 Units, sequential + Jump Ahead)
+  // TAB 1: DUOLINGO SERPENTINE PATH VIEW (Adaptive 5-8 Stages, Rings, 3D Popovers)
   // =========================================================================
+  function closeNodePopover() {
+    openPopoverKey = null;
+    $$('.node-popover').forEach(el => el.remove());
+  }
+
+  function openNodePopover(unit, stage, stageIdx, nodeWrapEl, locked) {
+    const key = `${unit.id}:${stage.id}`;
+    if (openPopoverKey === key) {
+      closeNodePopover();
+      return;
+    }
+    closeNodePopover();
+    openPopoverKey = key;
+
+    const stepsDone = window.DuoState.getStageCompletedSteps(unit.id, stage);
+    const stepsTotal = stage.stepsTotal || 1;
+    const isComplete = stepsDone >= stepsTotal;
+    const up = window.DuoState.getUnitProgress(unit.id);
+    const isChest = stage.kind === 'chest';
+    const isBoss = stage.kind === 'boss';
+    const isReview = stage.kind === 'review';
+
+    let subtitle = '';
+    let ctaLabel = '';
+    let bgColor = unit.color;
+    let darkColor = unit.colorDark;
+
+    if (locked) {
+      bgColor = '#777777';
+      darkColor = '#555555';
+      subtitle = window.DuoState.isUnitUnlocked(unit.id)
+        ? 'Completa la tappa precedente per sbloccare questa lezione.'
+        : 'Sblocca questa unità completando la precedente o con "Salta qui".';
+      ctaLabel = '';
+    } else if (isChest) {
+      bgColor = '#E5A200';
+      darkColor = '#B57E00';
+      subtitle = isComplete ? 'Forziere già riscattato! Continua verso il Boss.' : 'Premio di metà unità: +40 Gemme bonus!';
+      ctaLabel = isComplete ? '' : 'APRI FORZIERE +40 GEMME';
+    } else if (isReview) {
+      subtitle = isComplete
+        ? 'Ripasso mirato completato · Rigioca sui tuoi punti deboli'
+        : '6 domande personalizzate sulle formule più deboli dell’unità';
+      ctaLabel = isComplete ? 'RIPASSA +15 XP' : 'INIZIA RIPASSO +25 XP';
+    } else if (isBoss) {
+      subtitle = isComplete
+        ? 'Boss sconfitto! Rigioca il mix completo d’esame'
+        : `8 domande d’esame · Sblocca ${unit.id < 13 ? `Unità ${unit.id + 1}` : 'il completamento del corso'}`;
+      ctaLabel = isComplete ? 'RIGIOCA BOSS +20 XP' : 'SFIDA BOSS +45 XP';
+    } else {
+      const nextStep = Math.min(stepsDone + 1, stepsTotal);
+      if (isComplete) {
+        subtitle = `Completata (${stepsTotal}/${stepsTotal}) · Rigioca per consolidare`;
+        ctaLabel = 'RIPASSA +15 XP';
+      } else {
+        subtitle = nextStep === 1
+          ? `Lezione 1 di ${stepsTotal} · 5 domande base (~1 min)`
+          : `Lezione ${nextStep} di ${stepsTotal} · 5 domande mix avanzato`;
+        ctaLabel = `INIZIA +20 XP`;
+      }
+    }
+
+    const pop = document.createElement('div');
+    pop.className = 'node-popover';
+    pop.style.background = bgColor;
+    pop.style.boxShadow = `0 6px 0 ${darkColor}, 0 12px 26px rgba(0,0,0,0.22)`;
+    pop.innerHTML = `
+      <div class="node-popover-arrow" style="border-bottom-color:${bgColor};"></div>
+      <div class="node-popover-title">${stage.title}</div>
+      <div class="node-popover-sub">${subtitle}</div>
+      ${ctaLabel ? `<button class="node-popover-btn" style="color:${darkColor};" data-launch-stage="1">${ctaLabel}</button>` : ''}
+    `;
+
+    // Anchor to the parent path-row (centered cleanly so it never overflows 390px iPhone!)
+    const rowEl = nodeWrapEl.closest('.path-row') || nodeWrapEl;
+    rowEl.appendChild(pop);
+
+    // Position the arrow right under the actual node button
+    const rowRect = rowEl.getBoundingClientRect();
+    const nodeBtn = $('.path-node', nodeWrapEl);
+    if (nodeBtn) {
+      const btnRect = nodeBtn.getBoundingClientRect();
+      const popRect = pop.getBoundingClientRect();
+      const arrowLeft = Math.max(24, Math.min(popRect.width - 24, (btnRect.left + btnRect.width / 2) - popRect.left));
+      const arrowEl = $('.node-popover-arrow', pop);
+      if (arrowEl) arrowEl.style.left = `${arrowLeft}px`;
+    }
+
+    const launchBtn = $('[data-launch-stage]', pop);
+    if (launchBtn) {
+      launchBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        closeNodePopover();
+        window.DuoAudio.tap();
+        if (isChest) {
+          const reward = window.DuoState.claimStageChest(unit.id, stage.id);
+          if (reward > 0) {
+            window.DuoAudio.chest();
+            burstConfetti(30);
+            showToast(`Forziere Unità ${unit.id} aperto: +${reward} Gemme!`);
+            renderAll();
+          }
+        } else {
+          const nextStepIdx = isComplete ? Math.floor(Math.random() * stepsTotal) : stepsDone;
+          startStageLesson(unit.id, stageIdx, nextStepIdx, false);
+        }
+      });
+    }
+
+    pop.addEventListener('click', e => e.stopPropagation());
+  }
+
   function renderPathView() {
+    closeNodePopover();
     const view = $('#main-view');
     const units = window.DUO_UNITS || [];
 
+    // Locate the first incomplete stage across unlocked units
     let firstActiveTarget = null;
     for (const u of units) {
       if (!window.DuoState.isUnitUnlocked(u.id)) continue;
-      const up = window.DuoState.getUnitProgress(u.id);
-      for (const n of NODE_DEFS) {
-        if (!up.nodesDone.includes(n.index)) {
-          firstActiveTarget = `${u.id}:${n.index}`;
+      const stages = u.stages || [];
+      for (const st of stages) {
+        if (!window.DuoState.isStageComplete(u.id, st)) {
+          firstActiveTarget = `${u.id}:${st.id}`;
           break;
         }
       }
@@ -213,64 +348,88 @@
     view.innerHTML = units.map((u, uIdx) => {
       const unlocked = window.DuoState.isUnitUnlocked(u.id);
       const up = window.DuoState.getUnitProgress(u.id);
-      const all5Done = [0, 1, 2, 3, 4].every(i => up.nodesDone.includes(i));
+      const stages = u.stages || [];
+      const unitComplete = window.DuoState.isUnitComplete(u.id, stages);
       const isLegendary = up.legendary;
 
-      const nodesHtml = NODE_DEFS.map((nd, idx) => {
-        const done = up.nodesDone.includes(nd.index);
-        const prevDone = nd.index === 0 || up.nodesDone.includes(nd.index - 1);
-        const nodeUnlocked = unlocked && (prevDone || done);
-        const isCurrent = `${u.id}:${nd.index}` === firstActiveTarget;
-        const offsetX = SERPENTINE_X[idx] * (uIdx % 2 === 0 ? 1 : -1);
+      const gradRowIdx = 1;
+      const propRowIdx = stages.length >= 6 ? stages.length - 3 : Math.min(3, stages.length - 1);
+
+      const nodesHtml = stages.map((st, idx) => {
+        const stepsTotal = st.stepsTotal || 1;
+        const stepsDone = window.DuoState.getStageCompletedSteps(u.id, st);
+        const done = stepsDone >= stepsTotal;
+        const prevDone = idx === 0 || window.DuoState.isStageComplete(u.id, stages[idx - 1]);
+        const nodeUnlocked = unlocked && (prevDone || done || stepsDone > 0);
+        const isCurrent = `${u.id}:${st.id}` === firstActiveTarget;
+        const offsetX = getSerpentineOffset(idx, uIdx);
+        const isChest = st.kind === 'chest';
 
         let bgStyle = `background:${u.color}; box-shadow:0 7px 0 ${u.colorDark}; color:#fff;`;
-        let iconHtml = ico(nd.iconName, 30);
+        let iconHtml = ico(st.iconName || 'star', 29);
         let extraClass = '';
 
         if (!nodeUnlocked) {
           extraClass = 'locked';
           bgStyle = '';
-          iconHtml = ico(nd.isChest ? 'chest' : 'lock', 26);
-        } else if (nd.isChest) {
-          if (up.chestClaimed) {
-            iconHtml = ico('check', 28);
-            bgStyle = `background:var(--gold); box-shadow:0 7px 0 var(--gold-dark); color:#3a2700;`;
-          } else {
-            iconHtml = ico('chest', 32);
-            bgStyle = `background:var(--gold); box-shadow:0 7px 0 var(--gold-dark); color:#3a2700;`;
-            extraClass = 'current';
-          }
+          iconHtml = ico(isChest ? 'chest' : 'lock', 25);
+        } else if (isChest) {
+          iconHtml = ico(done ? 'check' : 'chest', 30);
+          bgStyle = `background:var(--gold); box-shadow:0 7px 0 var(--gold-dark); color:#3a2700;`;
+          if (!done) extraClass = 'current';
         } else if (done) {
-          iconHtml = ico(isLegendary ? 'crown' : 'check', 28);
+          iconHtml = ico(isLegendary ? 'crown' : 'check', 27);
           if (isLegendary) extraClass = 'legendary';
         } else if (isCurrent) {
           extraClass = 'current';
         }
 
-        const mascotSide = idx === 2 ? `
-          <div class="path-mascot-side ${uIdx % 2 === 0 ? '' : 'left'}">
-            ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 84 })}
-          </div>` : '';
+        const ringHtml = (nodeUnlocked && !isChest && stepsTotal > 1)
+          ? renderNodeRingSvg(stepsDone, stepsTotal, u.color, isLegendary)
+          : '';
+
+        const stepPillText = isCurrent
+          ? (isChest ? 'APRI' : (stepsDone > 0 && stepsTotal > 1 ? `${stepsDone}/${stepsTotal}` : 'INIZIA'))
+          : '';
+
+        // Alternating animated Grad (row 1) + unique ML Unit Prop (lower row) on opposite pocket of serpentine!
+        let sideDecorHtml = '';
+        if (idx === gradRowIdx) {
+          const gradSide = offsetX <= 0 ? 'right' : 'left';
+          sideDecorHtml = `
+            <div class="path-decor-side ${gradSide}">
+              ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 84 })}
+            </div>`;
+        } else if (idx === propRowIdx && idx !== gradRowIdx) {
+          const propSide = offsetX <= 0 ? 'right' : 'left';
+          sideDecorHtml = `
+            <div class="path-decor-side path-prop-side ${propSide}">
+              ${window.DuoMascot.renderUnitProp(u.id, unlocked ? u.color : '#AFAFAF')}
+            </div>`;
+        }
 
         return `
           <div class="path-row">
-            ${mascotSide}
+            ${sideDecorHtml}
             <div class="node-wrap" style="transform:translateX(${offsetX}px)">
-              ${isCurrent ? `<div class="node-start-pill">${nd.isChest ? 'APRI' : 'INIZIA'}</div>` : ''}
-              <button
-                class="path-node ${extraClass}"
-                style="${bgStyle}"
-                ${!nodeUnlocked ? 'disabled' : ''}
-                data-unit="${u.id}"
-                data-node="${nd.index}"
-                aria-label="${nd.label}"
-              >${iconHtml}</button>
-              <div class="node-label ${nodeUnlocked ? 'active' : ''}">${nd.label}</div>
+              ${stepPillText ? `<div class="node-start-pill">${stepPillText}</div>` : ''}
+              <div class="node-ring-wrap">
+                ${ringHtml}
+                <button
+                  class="path-node ${extraClass}"
+                  style="${bgStyle}"
+                  data-unit="${u.id}"
+                  data-stage-idx="${idx}"
+                  data-locked="${nodeUnlocked ? '0' : '1'}"
+                  aria-label="${st.title}"
+                >${iconHtml}</button>
+              </div>
+              <div class="node-label ${nodeUnlocked ? 'active' : ''}">${st.title}</div>
             </div>
           </div>`;
       }).join('');
 
-      const legendaryBtn = all5Done ? `
+      const legendaryBtn = unitComplete ? `
         <div style="text-align:center;margin-top:8px;">
           <button class="btn ${isLegendary ? 'btn-outline' : 'btn-gold'} btn-sm" data-legendary="${u.id}">
             ${ico('crown', 18)}
@@ -284,28 +443,31 @@
           <button class="btn btn-blue btn-sm" data-skip-unit="${u.id}">${ico('rocket', 17)} Salta qui (Test rapido 6 domande)</button>
         </div>` : '';
 
-      // Build continuous curved SVG trail connecting the 5 serpentine nodes
-      const dir = uIdx % 2 === 0 ? 1 : -1;
-      const pts = NODE_DEFS.map((_, i) => ({
-        x: 130 + SERPENTINE_X[i] * dir,
-        y: 45 + i * 116
+      // Dynamic continuous curved SVG trail connecting all stages.length nodes
+      const rowStep = 122;
+      const svgH = Math.max(220, (stages.length - 1) * rowStep + 130);
+      const pts = stages.map((_, i) => ({
+        x: 130 + getSerpentineOffset(i, uIdx),
+        y: 74 + i * rowStep
       }));
       const trailSegments = [];
       for (let i = 0; i < pts.length - 1; i++) {
         const a = pts[i], b = pts[i + 1];
         const midY = (a.y + b.y) / 2;
-        const segDone = unlocked && up.nodesDone.includes(i);
+        const segDone = unlocked && window.DuoState.isStageComplete(u.id, stages[i]);
         trailSegments.push(
-          `<path d="M${a.x},${a.y} C${a.x},${midY} ${b.x},${midY} ${b.x},${b.y}" fill="none" stroke="${segDone ? u.color : 'var(--border-strong)'}" stroke-width="6" stroke-linecap="round" ${segDone ? '' : 'stroke-dasharray="9 9" opacity="0.65"'}/>`
+          `<path d="M${a.x},${a.y} C${a.x},${midY} ${b.x},${midY} ${b.x},${b.y}" fill="none" stroke="${segDone ? u.color : 'var(--border-strong)'}" stroke-width="6" stroke-linecap="round" ${segDone ? '' : 'stroke-dasharray="9 9" opacity="0.62"'}/>`
         );
       }
-      const trailSvg = `<svg class="path-trail-svg" viewBox="0 0 260 560" preserveAspectRatio="none" aria-hidden="true">${trailSegments.join('')}</svg>`;
+      const trailSvg = `<svg class="path-trail-svg" viewBox="0 0 260 ${svgH}" preserveAspectRatio="none" aria-hidden="true">${trailSegments.join('')}</svg>`;
+
+      const doneStagesCount = stages.filter(st => window.DuoState.isStageComplete(u.id, st)).length;
 
       return `
         <article class="unit-section" id="unit-${u.id}">
           <div class="unit-banner ${unlocked ? '' : 'locked'}" style="background:${u.color};">
-            <div>
-              <div class="unit-kicker">Unità ${u.id} · ${(u.examTags || []).join(' · ')}</div>
+            <div style="min-width:0;">
+              <div class="unit-kicker">Unità ${u.id} · ${doneStagesCount}/${stages.length} tappe · ${(u.examTags || []).slice(0, 3).join(' · ')}</div>
               <h2 class="unit-title">${u.title}</h2>
               <div class="unit-sub">${u.subtitle}</div>
             </div>
@@ -322,29 +484,23 @@
         </article>`;
     }).join('');
 
-    $$('.path-node:not(:disabled)', view).forEach(btn => {
-      btn.addEventListener('click', () => {
+    $$('.path-node', view).forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
         const unitId = Number(btn.dataset.unit);
-        const nodeIdx = Number(btn.dataset.node);
+        const stageIdx = Number(btn.dataset.stageIdx);
+        const locked = btn.dataset.locked === '1';
+        const unit = getUnitById(unitId);
+        const stage = unit && unit.stages ? unit.stages[stageIdx] : null;
+        if (!unit || !stage) return;
         window.DuoAudio.tap();
-        if (nodeIdx === 3) {
-          const reward = window.DuoState.claimUnitChest(unitId);
-          if (reward > 0) {
-            window.DuoAudio.chest();
-            burstConfetti(30);
-            showToast(`Forziere Unità ${unitId} aperto: +${reward} Gemme!`);
-            renderAll();
-          } else {
-            showToast('Forziere già riscattato. Affronta il Boss d’Esame!');
-          }
-        } else {
-          startUnitLesson(unitId, nodeIdx, false);
-        }
+        openNodePopover(unit, stage, stageIdx, btn.closest('.node-wrap'), locked);
       });
     });
 
     $$('[data-guide-unit]', view).forEach(btn => {
       btn.addEventListener('click', () => {
+        closeNodePopover();
         window.DuoAudio.tap();
         openUnitGuideModal(Number(btn.dataset.guideUnit));
       });
@@ -352,6 +508,7 @@
 
     $$('[data-skip-unit]', view).forEach(btn => {
       btn.addEventListener('click', () => {
+        closeNodePopover();
         window.DuoAudio.tap();
         startSkipTest(Number(btn.dataset.skipUnit));
       });
@@ -359,7 +516,9 @@
 
     $$('[data-legendary]', view).forEach(btn => {
       btn.addEventListener('click', () => {
+        closeNodePopover();
         const unitId = Number(btn.dataset.legendary);
+        const unit = getUnitById(unitId);
         const up = window.DuoState.getUnitProgress(unitId);
         if (!up.legendary) {
           if (window.DuoState.get().gems < 30) {
@@ -372,7 +531,8 @@
           renderRightRail();
         }
         window.DuoAudio.tap();
-        startUnitLesson(unitId, 4, true);
+        const bossIdx = unit && unit.stages ? unit.stages.length - 1 : 0;
+        startStageLesson(unitId, bossIdx, 0, true);
       });
     });
   }
@@ -788,7 +948,9 @@
       btn.addEventListener('click', () => {
         window.DuoAudio.tap();
         const uid = Number(btn.dataset.trainWeak);
-        startUnitLesson(uid, 1, false);
+        const u = getUnitById(uid);
+        const revIdx = u && u.stages ? u.stages.findIndex(st => st.kind === 'review') : 0;
+        startStageLesson(uid, revIdx >= 0 ? revIdx : 0, 0, false);
       });
     });
 
@@ -853,16 +1015,24 @@
   // =========================================================================
   // INTERACTIVE LESSON / EXAM / SKIP / PRACTICE PLAYER
   // =========================================================================
-  function startUnitLesson(unitId, nodeIndex, isLegendary) {
-    const queue = window.DuoExercises.buildUnitLesson(unitId, nodeIndex, { isLegendary });
+  function startStageLesson(unitId, stageIdx, stepIdx = 0, isLegendary = false) {
+    const unit = getUnitById(unitId);
+    const stage = unit && unit.stages ? unit.stages[stageIdx] : null;
+    const queue = window.DuoExercises.buildStageLesson(unitId, stageIdx, stepIdx, { isLegendary });
     launchSession({
       mode: isLegendary ? 'legendary' : 'unit',
       unitId,
-      nodeIndex,
+      stageIdx,
+      stepIdx,
+      stage,
       isLegendary,
       queue,
       totalInitial: queue.length
     });
+  }
+
+  function startUnitLesson(unitId, nodeIndex, isLegendary) {
+    startStageLesson(unitId, nodeIndex, 0, isLegendary);
   }
 
   function startSkipTest(unitId) {
@@ -1341,7 +1511,7 @@
       <div class="lesson-header">
         <button class="close-btn" id="btn-exit-lesson" aria-label="Chiudi">${ico('cross', 22)}</button>
         <div class="progress-track">
-          <div class="progress-fill ${s.isLegendary ? 'gold' : ''}" style="width:${pct}%"></div>
+          <div class="progress-fill ${s.isLegendary ? 'gold' : ''} ${s.combo >= 3 ? 'hot' : ''}" style="width:${pct}%"></div>
         </div>
         ${s.mode === 'exam' ? `<span class="combo-pill" id="exam-timer" style="background:var(--blue-bg);color:var(--blue-dark);">${ico('clock', 15)} 00:00</span>` : ''}
         ${s.combo >= 2 ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>` : ''}
@@ -1560,6 +1730,7 @@
     let extraBanner = '';
 
     if (s.mode === 'unit' || s.mode === 'legendary') {
+      const stage = s.stage || { id: `u${s.unitId}_boss`, kind: 'boss', stepsTotal: 1, title: `Unità ${s.unitId}` };
       if (s.isLegendary) {
         if (acc >= 85) {
           title = 'Sfida Leggendaria Vinta!';
@@ -1567,7 +1738,7 @@
           xpGain = 100;
           gemGain = 50;
           mascotMood = 'legendary';
-          window.DuoState.completeNode(s.unitId, 4, acc, true);
+          window.DuoState.completeStageStep(s.unitId, stage, acc, true);
           window.DuoAudio.legendary();
           burstConfetti(48);
         } else {
@@ -1578,16 +1749,30 @@
           mascotMood = 'thinking';
         }
       } else {
-        window.DuoState.completeNode(s.unitId, s.nodeIndex, acc, false);
-        if (s.nodeIndex === 4) {
+        window.DuoState.completeStageStep(s.unitId, stage, acc, false);
+        const doneSteps = window.DuoState.getStageCompletedSteps(s.unitId, stage);
+        const totalSteps = stage.stepsTotal || 1;
+        if (stage.kind === 'boss') {
           title = `Boss Unità ${s.unitId} Sconfitto!`;
           sub = s.unitId < 13 ? `Hai sbloccato l’Unità ${s.unitId + 1}!` : 'Hai completato tutte le 13 unità del corso!';
-          xpGain += 30;
+          xpGain += 25;
           gemGain += 15;
           mascotMood = 'legendary';
+        } else if (stage.kind === 'review') {
+          title = 'Ripasso Mirato Completato!';
+          sub = 'I tuoi punti deboli ora sono più solidi: pronto per il Boss!';
+          xpGain = 25 + Math.round(acc / 5);
+        } else if (doneSteps < totalSteps) {
+          title = `Lezione ${doneSteps}/${totalSteps} Completata!`;
+          sub = `${stage.title}: prossimo passo → mix avanzato su queste stesse formule!`;
+          xpGain = 20 + Math.round(acc / 6);
+        } else {
+          title = `Tappa Completata!`;
+          sub = `${stage.title} padroneggiata: avanti verso la prossima tappa!`;
+          xpGain = 22 + Math.round(acc / 5);
         }
         window.DuoAudio.fanfare();
-        burstConfetti(36);
+        burstConfetti(34);
       }
     } else if (s.mode === 'skip') {
       const passed = acc >= 80;
@@ -1715,7 +1900,15 @@
     if (currentTab === 'profile') renderProfileView();
   }
 
+  document.addEventListener('click', () => {
+    if (openPopoverKey) closeNodePopover();
+  });
+
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && openPopoverKey) {
+      closeNodePopover();
+      return;
+    }
     if (!activeSession) return;
     const s = activeSession;
     if (s.mode === 'recall') {

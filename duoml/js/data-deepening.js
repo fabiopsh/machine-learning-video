@@ -1,8 +1,8 @@
-// DuoML — Deepening formulas, conceptual traps & step-by-step derivations from all 19 chapters of note_migliorate/
-// Enriches window.DUO_UNITS cleanly without duplicating existing items.
+// DuoML — Verified Deepening formulas, conceptual traps & derivations
+// 100% grounded verbatim in note_migliorate/capitoli/*.tex and note_esame/capitoli/*.tex (zero external/invented content).
 (function () {
   const ENRICHMENTS = {
-    // UNIT 1 — Fondamenti, Matematica, Bias Induttivo, Metriche
+    // UNIT 1 — Fondamenti, Bias induttivo, Loss e Metriche (note_esame 01 + note_migliorate 02, 03, 09)
     1: {
       formulas: [
         {
@@ -16,7 +16,7 @@
             '\\frac{FP + FN}{TP + TN + FP + FN}',
             '\\frac{TP + FP}{TP + TN + FP + FN}'
           ],
-          meaning: 'Frazione totale di predizioni corrette (positivi e negativi) sull’intero insieme di valutazione.',
+          meaning: 'Frazione totale di esempi classificati correttamente sull’insieme di valutazione.',
           notationHint: 'Può ingannare su dataset sbilanciati o con costi asimmetrici tra FP e FN.',
           tokens: ['(TP + TN)', '\\div', '(', 'TP + TN', '+', 'FP + FN', ')'],
           distractors: ['TP + FP', 'FP + FN'],
@@ -28,54 +28,112 @@
           },
           bug: {
             wrongLatex: '\\frac{FP + FN}{TP + TN + FP + FN}',
-            prompt: 'Questa frazione viene presentata come Accuracy, ma calcola l’opposto. Qual è il numeratore sbagliato?',
-            options: ['FP + FN (questo è l’Error Rate! Serve TP + TN)', 'TP + TN + FP + FN', '\\text{Serve solo } TP', 'Nulla'],
+            prompt: 'Questa frazione viene presentata come Accuracy, ma calcola l’errore. Qual è il numeratore sbagliato?',
+            options: ['FP + FN (questo è l’errore! Serve TP + TN)', 'TP + TN + FP + FN', '\\text{Serve solo } TP', 'Nulla'],
             correctIndex: 0,
-            explanation: '$(FP+FN)/Tot$ è il tasso d’errore ($1 - \\mathrm{Accuracy}$); l’Accuracy somma i casi corretti $TP + TN$.'
+            explanation: '$(FP+FN)/Tot$ è il tasso d’errore; l’Accuracy somma i casi corretti $TP + TN$.'
           }
         },
         {
-          id: 'u1_f1',
-          name: 'F1-Score (Media armonica Precision e Recall)',
-          examTag: 'Note Cap. 9',
-          latex: 'F_1 = \\frac{2 \\cdot \\mathrm{Precision} \\cdot \\mathrm{Recall}}{\\mathrm{Precision} + \\mathrm{Recall}}',
-          blindLatex: '\\frac{2 \\cdot P \\cdot R}{P + R}',
+          id: 'u1_specificity',
+          name: 'Specificità (True Negative Rate)',
+          examTag: 'T08 Q1',
+          latex: '\\mathrm{Specificit\\grave{a}\\;(TNR)} = \\frac{TN}{FP + TN} = 1 - \\mathrm{FPR}',
+          blindLatex: '\\frac{TN}{FP + TN}',
           confusables: [
-            '\\frac{P + R}{2}',
-            '\\frac{P \\cdot R}{P + R}',
-            '\\sqrt{P \\cdot R}'
+            '\\frac{FP}{FP + TN}',
+            '\\frac{TP}{TP + FN}',
+            '\\frac{TN}{FN + TN}'
           ],
-          meaning: 'Media armonica tra Precision ($P$) e Recall ($R$): penalizza fortemente se una delle due è bassa.',
-          notationHint: 'Molto più informativa dell’Accuracy su classi sbilanciate.',
-          tokens: ['F_1', '=', '2 \\cdot P \\cdot R', '\\div', '(P + R)'],
-          distractors: ['\\frac{P + R}{2}', '(P - R)'],
+          meaning: 'Frazione di negativi reali correttamente riconosciuti dal classificatore.',
+          notationHint: 'Complementare al False Positive Rate: $\\mathrm{FPR} = 1 - \\mathrm{Specificit\\grave{a}}$.',
+          tokens: ['TN', '\\div', '(', 'FP', '+', 'TN', ')'],
+          distractors: ['FN', 'TP'],
           cloze: {
-            before: 'F_1 = \\frac{',
-            after: '}{P + R}',
-            answer: '2 \\cdot P \\cdot R',
-            options: ['2 \\cdot P \\cdot R', 'P \\cdot R', 'P + R', '2(P + R)']
+            before: '\\frac{TN}{',
+            after: '}',
+            answer: 'FP + TN',
+            options: ['FP + TN', 'FN + TN', 'TP + FP', 'TP + FN']
           },
           bug: {
-            wrongLatex: 'F_1 = \\frac{P + R}{2}',
-            prompt: 'Qual è l’errore in questa formula dell’F1-Score?',
-            options: ['È la media aritmetica: F1 è la media ARMONICA $\\frac{2PR}{P+R}$', 'Manca il quadrato', 'Serve $P-R$', 'Nulla'],
+            wrongLatex: '\\frac{TN}{FN + TN}',
+            prompt: 'Individua il denominatore errato in questa formula della Specificità (TNR):',
+            options: ['FN + TN (i negativi reali sono FP + TN!)', 'TN', '\\text{Serve } FP \\text{ al numeratore}', 'Nulla'],
             correctIndex: 0,
-            explanation: 'Con $P=1, R=0$ la media aritmetica darebbe $0.5$, mentre la media armonica $F_1 = \\frac{2PR}{P+R}$ dà correttamente $0$.'
+            explanation: 'I negativi reali nella matrice di confusione sono $FP + TN$: quindi $\\mathrm{Specificit\\grave{a}} = \\frac{TN}{FP+TN}$.'
+          }
+        },
+        {
+          id: 'u1_rms',
+          name: 'Root-Mean-Square Error (E_RMS)',
+          examTag: 'T04 Q2',
+          latex: 'E_{\\mathrm{RMS}} = \\sqrt{\\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2}',
+          blindLatex: '\\sqrt{\\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2}',
+          confusables: [
+            '\\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2',
+            '\\frac{1}{l}\\sum_{p=1}^{l}\\big|d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big|',
+            '\\sqrt{\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2}'
+          ],
+          meaning: 'Radice quadrata dell’MSE: ha la stessa unità di misura del target e permette di confrontare dataset di taglia $l$ diversa.',
+          notationHint: 'Usata negli appunti nel caso di studio del fitting polinomiale su $l$ punti.',
+          tokens: ['E_{\\mathrm{RMS}}', '=', '\\big(', '\\frac{1}{l}\\sum_{p=1}^{l}', '(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p))^2', '\\big)^{1/2}'],
+          distractors: ['|d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)|', '\\frac{1}{2}'],
+          cloze: {
+            before: 'E_{\\mathrm{RMS}} = \\sqrt{',
+            after: '\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2}',
+            answer: '\\frac{1}{l}',
+            options: ['\\frac{1}{l}', '\\frac{1}{2}', '\\frac{1}{n}', 'l']
+          },
+          bug: {
+            wrongLatex: 'E_{\\mathrm{RMS}} = \\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2',
+            prompt: 'Cosa manca affinché questa sia $E_{\\mathrm{RMS}}$ e non MSE?',
+            options: ['Manca la radice quadrata $\\sqrt{\\cdot}$ sull’intera media!', 'Manca il valore assoluto', 'Manca $\\lambda$', 'Nulla'],
+            correctIndex: 0,
+            explanation: '$E_{\\mathrm{RMS}}$ (Root-Mean-Square) è la radice quadrata dell’MSE: $\\sqrt{\\mathrm{MSE}}$.'
+          }
+        },
+        {
+          id: 'u1_mae',
+          name: 'Errore Assoluto Medio (MAE)',
+          examTag: 'Note Cap. 9',
+          latex: '\\mathrm{MAE} = \\frac{1}{l}\\sum_{p=1}^{l}\\big|d_p - o_p\\big|',
+          blindLatex: '\\frac{1}{l}\\sum_{p=1}^{l}\\big|d_p - o_p\\big|',
+          confusables: [
+            '\\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - o_p\\big)^2',
+            '\\max_{p=1,\\dots,l}\\big|d_p - o_p\\big|',
+            '\\frac{1}{l}\\sum_{p=1}^{l}(d_p - o_p)'
+          ],
+          meaning: 'Media dei valori assoluti degli errori $e_p = d_p - o_p$ in regressione.',
+          notationHint: 'Negli appunti (Cap. 9) affiancata a MSE, RMS ed errore assoluto massimo $\\max_i |e_i|$.',
+          tokens: ['\\frac{1}{l}', '\\sum_{p=1}^{l}', '|d_p - o_p|'],
+          distractors: ['(d_p - o_p)^2', '\\max_p'],
+          cloze: {
+            before: '\\mathrm{MAE} = \\frac{1}{l}\\sum_{p=1}^{l} ',
+            after: '',
+            answer: '|d_p - o_p|',
+            options: ['|d_p - o_p|', '(d_p - o_p)^2', 'd_p - o_p', '\\max |d_p - o_p|']
+          },
+          bug: {
+            wrongLatex: '\\mathrm{MAE} = \\max_{p=1,\\dots,l} |d_p - o_p|',
+            prompt: 'Questa formula viene presentata come MAE (Errore Assoluto Medio): cosa calcola invece?',
+            options: ['L’errore assoluto MASSIMO: per il MAE serve la media $\\frac{1}{l}\\sum_p |d_p - o_p|$!', 'L’MSE', 'L’Accuracy', 'Nulla'],
+            correctIndex: 0,
+            explanation: 'MAE = $\\mathrm{mean}_p[|e_p|] = \\frac{1}{l}\\sum_p |d_p - o_p|$; $\\max_p |e_p|$ è l’errore assoluto massimo.'
           }
         },
         {
           id: 'u1_conjunctive',
           name: 'Spazio delle ipotesi: Regole congiuntive',
           examTag: 'Note Cap. 3',
-          latex: '|H_{\\mathrm{conj}}| = 3^n + 1 \\ll 2^{2^n}',
+          latex: '|H| = 3^n + 1 \\ll 2^{2^n}',
           blindLatex: '3^n + 1 \\ll 2^{2^n}',
           confusables: [
             '2^n + 1 \\ll 2^{2^n}',
             '3^{2^n} \\ll 2^{2^n}',
             'n^3 + 1 \\ll 2^{2^n}'
           ],
-          meaning: 'Esempio di language bias su $n$ attributi binari: ogni attributo può essere positivo, negato o ignorato (3 scelte) più la regola vuota.',
-          notationHint: 'Con $n=6$: tutte le funzioni sono $2^{64}$, le regole congiuntive solo $3^6+1 = 730$.',
+          meaning: 'Esempio di language bias su $n$ attributi binari (Cap. 3): da $2^{2^n}$ funzioni booleane a $3^n + 1$ regole congiuntive distinte.',
+          notationHint: 'Ogni variabile ha 3 scelte (positiva, negata o indifferente) più l’ipotesi vuota.',
           tokens: ['|H|', '=', '3^n + 1', '\\ll', '2^{2^n}'],
           distractors: ['2^n', 'n^3'],
           cloze: {
@@ -86,10 +144,10 @@
           },
           bug: {
             wrongLatex: '|H_{\\text{congiuntive}}| = 2^n + 1',
-            prompt: 'Perché su $n$ variabili binarie le regole congiuntive non sono $2^n+1$?',
-            options: ['Ogni variabile ha 3 stati (presente, negata, "don’t care"): serve $3^n + 1$', 'Serve $n!$', 'Serve $2^{2^n}$', 'Nulla'],
+            prompt: 'Perché su $n$ variabili binarie le regole congiuntive semanticamente distinte non sono $2^n+1$?',
+            options: ['Ogni variabile ha 3 stati (positiva, negata, indifferente): serve $3^n + 1$', 'Serve $n!$', 'Serve $2^{2^n}$', 'Nulla'],
             correctIndex: 0,
-            explanation: 'Tre scelte per ciascuna delle $n$ variabili (es. $x_j$, $\\neg x_j$, oppure omessa) più l’ipotesi sempre falsa: $3^n + 1$.'
+            explanation: 'Tre scelte per ciascuna delle $n$ variabili più la regola sempre falsa: $3^n + 1$ (molto minore di $2^{2^n}$).'
           }
         }
       ],
@@ -110,7 +168,7 @@
       plotIds: ['roc', 'overfitting']
     },
 
-    // UNIT 2 — Modelli lineari & Regolarizzazione
+    // UNIT 2 — Modelli lineari & Regolarizzazione (note_migliorate 04, 05)
     2: {
       formulas: [
         {
@@ -195,172 +253,98 @@
             'Poiché $\\|X\\mathbf{v}\\|^2 \\ge 0$ e $\\lambda\\|\\mathbf{v}\\|^2 > 0$ (con $\\lambda > 0$), la somma è strettamente positiva ($> 0$).',
             'Una matrice strettamente definita positiva ha tutti gli autovalori $> 0$, dunque determinante non nullo ed è sempre invertibile.'
           ],
-          explanation: 'Questo dimostra formalmente il beneficio numerico della Ridge Regression contro collinearità e $l < n+1$.'
+          explanation: 'Questo dimostra formalmente il beneficio numerico della Ridge Regression contro collinearità e $l \\lt n+1$.'
         }
       ],
       plotIds: ['l1_l2']
     },
 
-    // UNIT 3 — K-NN
+    // UNIT 3 — K-NN (note_migliorate 06)
     3: {
       formulas: [
         {
           id: 'u3_bayes_opt',
-          name: 'Classificatore Ottimo di Bayes e bound 1-NN',
+          name: 'Classificatore Ottimo di Bayes',
           examTag: 'Note Cap. 6',
-          latex: 'h_{\\mathrm{Bayes}}(\\mathbf{x}) = \\arg\\max_{c} P(c \\mid \\mathbf{x}), \\qquad R_{1\\text{-NN}} \\le 2 R_{\\mathrm{Bayes}}',
-          blindLatex: '\\arg\\max_{c} P(c \\mid \\mathbf{x}), \\qquad R_{1\\text{-NN}} \\le 2 R_{\\mathrm{Bayes}}',
+          latex: 'h(\\mathbf{x}) = \\arg\\max_{v} P(v \\mid \\mathbf{x})',
+          blindLatex: '\\arg\\max_{v} P(v \\mid \\mathbf{x})',
           confusables: [
-            '\\arg\\min_{c} P(c \\mid \\mathbf{x}), \\qquad R_{1\\text{-NN}} \\le 2 R_{\\mathrm{Bayes}}',
-            '\\arg\\max_{c} P(\\mathbf{x} \\mid c), \\qquad R_{1\\text{-NN}} = 0',
-            '\\arg\\max_{c} P(c \\mid \\mathbf{x}), \\qquad R_{1\\text{-NN}} \\le \\frac{1}{2} R_{\\mathrm{Bayes}}'
+            '\\arg\\min_{v} P(v \\mid \\mathbf{x})',
+            '\\arg\\max_{v} P(\\mathbf{x} \\mid v)',
+            '\\arg\\max_{v} P(v)'
           ],
-          meaning: 'Il classificatore di Bayes ottiene il minimo errore teorico possibile; per $l\\to\\infty$, l’errore del 1-NN non supera il doppio dell’errore di Bayes.',
-          notationHint: 'Richiede di conoscere la distribuzione a posteriori $P(c\\mid\\mathbf{x})$.',
-          tokens: ['h_{\\mathrm{Bayes}}(\\mathbf{x})', '=', '\\arg\\max_c', 'P(c \\mid \\mathbf{x})'],
-          distractors: ['\\arg\\min_c', 'P(\\mathbf{x} \\mid c)'],
+          meaning: 'Nota $P(\\mathbf{x}, d)$, assegna la classe più probabile dato $\\mathbf{x}$: raggiunge il minimo errore teorico possibile (Bayes rate).',
+          notationHint: 'Il K-NN approssima $P(v \\mid \\mathbf{x})$ con le proporzioni di classe in un intorno locale di $\\mathbf{x}$.',
+          tokens: ['h(\\mathbf{x})', '=', '\\arg\\max_v', 'P(v \\mid \\mathbf{x})'],
+          distractors: ['\\arg\\min_v', 'P(\\mathbf{x} \\mid v)'],
           cloze: {
-            before: '\\text{Asintoticamente } (l\\to\\infty): \\quad R_{1\\text{-NN}} \\le ',
+            before: 'h(\\mathbf{x}) = \\arg\\max_v ',
             after: '',
-            answer: '2 R_{\\mathrm{Bayes}}',
-            options: ['2 R_{\\mathrm{Bayes}}', 'R_{\\mathrm{Bayes}} / 2', '0', 'R_{\\mathrm{Bayes}}^2']
+            answer: 'P(v \\mid \\mathbf{x})',
+            options: ['P(v \\mid \\mathbf{x})', 'P(\\mathbf{x} \\mid v)', 'P(v)', '1 - P(v \\mid \\mathbf{x})']
           },
           bug: {
-            wrongLatex: 'h_{\\mathrm{Bayes}}(\\mathbf{x}) = \\arg\\max_c P(\\mathbf{x} \\mid c)',
-            prompt: 'Quale probabilità è sbagliata nella regola di decisione ottima di Bayes?',
-            options: ['P(\\mathbf{x} \\mid c) (serve la probabilità a posteriori P(c \\mid \\mathbf{x})!)', '\\arg\\max_c', 'h_{\\mathrm{Bayes}}', 'Nulla'],
+            wrongLatex: 'h(\\mathbf{x}) = \\arg\\max_v P(\\mathbf{x} \\mid v)',
+            prompt: 'Quale probabilità è sbagliata nella definizione del classificatore ottimo di Bayes?',
+            options: ['P(\\mathbf{x} \\mid v) (serve la probabilità condizionata della classe dato l’input: P(v \\mid \\mathbf{x})!)', '\\arg\\max_v', 'h(\\mathbf{x})', 'Nulla'],
             correctIndex: 0,
-            explanation: 'La regola di Bayes massimizza la probabilità a posteriori della classe dato l’input: $P(c \\mid \\mathbf{x})$.'
+            explanation: 'La scelta ottima di Bayes massimizza la probabilità a posteriori della classe $v$ dato $\\mathbf{x}$: $P(v \\mid \\mathbf{x})$.'
           }
-        },
+        }
+      ],
+      traps: [
         {
-          id: 'u3_zscore',
-          name: 'Standardizzazione (Z-score) delle feature',
+          type: 'mcq',
           examTag: 'Note Cap. 6',
-          latex: 'x\'_j = \\frac{x_j - \\mu_j}{\\sigma_j}',
-          blindLatex: '\\frac{x_j - \\mu_j}{\\sigma_j}',
-          confusables: [
-            '\\frac{x_j + \\mu_j}{\\sigma_j}',
-            '\\frac{x_j - \\mu_j}{\\sigma_j^2}',
-            '\\frac{\\mu_j - x_j}{\\sigma_j}'
+          prompt: 'Nel K-NN, quale effetto ha riscalare una variabile di input (es. a media zero e varianza unitaria)?',
+          options: [
+            'Equivale a cambiare la metrica di distanza e può cambiare del tutto quale esempio risulta il vicino più prossimo.',
+            'Non cambia mai le predizioni del K-NN perché la distanza euclidea è invariante a riscalamenti diversi sugli assi.',
+            'Trasforma il K-NN in un algoritmo eager.',
+            'Elimina completamente la maledizione della dimensionalità.'
           ],
-          meaning: 'Porta ogni feature a media $0$ e deviazione standard $1$ (essenziale per K-NN e SVM affinché scale diverse non falsino la distanza).',
-          notationHint: '$\\mu_j$ e $\\sigma_j$ vanno calcolati SOLO sul Training Set $TR$ (mai su $TS$, per evitare data leakage!).',
-          tokens: ['x\'_j', '=', '(x_j - \\mu_j)', '\\div', '\\sigma_j'],
-          distractors: ['\\sigma_j^2', '(x_j + \\mu_j)'],
-          cloze: {
-            before: 'x\'_j = \\frac{x_j - \\mu_j}{',
-            after: '}',
-            answer: '\\sigma_j',
-            options: ['\\sigma_j', '\\sigma_j^2', 'l', '\\mu_j']
-          },
-          bug: {
-            wrongLatex: 'x\'_j = \\frac{x_j - \\mu_j}{\\sigma_j^2}',
-            prompt: 'Individua l’errore nella formula della standardizzazione z-score:',
-            options: ['\\sigma_j^2 (si divide per la deviazione standard \\sigma_j, non la varianza!)', 'x_j - \\mu_j', 'x\'_j', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Per ottenere varianza unitaria si divide lo scarto per la deviazione standard $\\sigma_j$ (non $\\sigma_j^2$).'
-          }
+          correctIndex: 0,
+          explanation: 'Come evidenziato in Cap. 6, riscalare diversamente le feature cambia la metrica e i vicinati: il K-NN è sensibile alla scala delle variabili.'
         }
       ],
       plotIds: ['voronoi']
     },
 
-    // UNIT 4 — SLT
+    // UNIT 4 — SLT (note_migliorate 07)
     4: {
-      formulas: [
-        {
-          id: 'u4_hoeffding_finite',
-          name: 'Bound SLT per spazio delle ipotesi finito |H|',
-          examTag: 'Note Cap. 7',
-          latex: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{\\ln |H| + \\ln(2/\\delta)}{2N}}',
-          blindLatex: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{\\ln |H| + \\ln(2/\\delta)}{2N}}',
-          confusables: [
-            'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{|H| + \\ln(2/\\delta)}{2N}}',
-            'R[h] \\le R_{\\mathrm{emp}}[h] - \\sqrt{\\frac{\\ln |H| + \\ln(2/\\delta)}{2N}}',
-            'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{2N}{\\ln |H| + \\ln(2/\\delta)}}'
-          ],
-          meaning: 'Bound di Hoeffding + union bound per spazi finiti: fallisce per spazi continui ($|H|=\\infty$), motivando la VC-dimension.',
-          notationHint: 'Cresce logaritmicamente con $|H|$ e decresce come $1/\\sqrt{N}$.',
-          tokens: ['R[h]', '\\le', 'R_{\\mathrm{emp}}[h]', '+', '\\sqrt{\\frac{\\ln|H| + \\ln(2/\\delta)}{2N}}'],
-          distractors: ['-', '\\sqrt{\\frac{|H|}{N}}'],
-          cloze: {
-            before: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{',
-            after: ' + \\ln(2/\\delta)}{2N}}',
-            answer: '\\ln |H|',
-            options: ['\\ln |H|', '|H|', '2^{|H|}', '\\mathrm{VC}^2']
-          },
-          bug: {
-            wrongLatex: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\sqrt{\\frac{2N}{\\ln|H| + \\ln(2/\\delta)}}',
-            prompt: 'Perché questo bound per $|H|$ finito ha la frazione sbagliata?',
-            options: ['La frazione è capovolta: $2N$ deve stare al DENOMINATORE così il bound cala con $N$!', 'Manca $-$', 'Usa $\\ln|H|$', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Con più dati $N$, l’incertezza deve diminuire ($\\propto 1/\\sqrt{N}$): quindi $2N$ va al denominatore.'
-          }
-        }
-      ],
       plotIds: ['srm']
     },
 
-    // UNIT 5 — Bias–Varianza ed Ensemble
+    // UNIT 5 — Bias–Varianza ed Ensemble (note_migliorate 08)
     5: {
       formulas: [
         {
           id: 'u5_jensen_ens',
-          name: 'Disuguaglianza di Jensen per Ensemble in regressione',
+          name: 'Disuguaglianza di Jensen per il comitato (Ensemble)',
           examTag: 'Note Cap. 8',
-          latex: 'E_{\\mathrm{ens}} = \\left(y - \\frac{1}{K}\\sum_{k=1}^{K} h_k(\\mathbf{x})\\right)^2 \\le \\frac{1}{K}\\sum_{k=1}^{K}\\big(y - h_k(\\mathbf{x})\\big)^2',
-          blindLatex: '\\left(y - \\frac{1}{K}\\sum_{k=1}^{K} h_k(\\mathbf{x})\\right)^2 \\le \\frac{1}{K}\\sum_{k=1}^{K}\\big(y - h_k(\\mathbf{x})\\big)^2',
+          latex: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\le \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
+          blindLatex: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\le \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
           confusables: [
-            '\\left(y - \\frac{1}{K}\\sum_{k=1}^{K} h_k(\\mathbf{x})\\right)^2 \\ge \\frac{1}{K}\\sum_{k=1}^{K}\\big(y - h_k(\\mathbf{x})\\big)^2',
-            '\\left(y - \\sum_{k=1}^{K} h_k(\\mathbf{x})\\right)^2 \\le \\sum_{k=1}^{K}\\big(y - h_k(\\mathbf{x})\\big)^2',
-            '\\frac{1}{K}\\sum_{k=1}^{K} h_k(\\mathbf{x}) = f(\\mathbf{x})'
+            '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\ge \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
+            '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) = \\min_i \\mathrm{loss}(h_i)',
+            '\\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big] = 0'
           ],
-          meaning: 'Per convessità del quadrato, l’errore dell’ensemble medio non è mai peggiore dell’errore medio dei singoli membri (e migliora tanto più i modelli sono diversi).',
-          notationHint: 'Con modelli identici vale l’uguaglianza: serve diversità tra i membri!',
-          tokens: ['E_{\\mathrm{ens}}', '\\le', '\\frac{1}{K}\\sum_{k=1}^K', '(y - h_k(\\mathbf{x}))^2'],
-          distractors: ['\\ge', '\\max_k'],
+          meaning: 'Per loss convessa (es. quadratica), la loss della predizione media del comitato non supera mai la media delle loss dei singoli modelli.',
+          notationHint: 'Esempio degli appunti (target $d=5$, modelli $2$ e $4$): media errori $= 5$, errore comitato $(5-3)^2 = 4$.',
+          tokens: ['\\mathrm{loss}(\\mathbb{E}_i[h_i])', '\\le', '\\mathbb{E}_i[\\mathrm{loss}(h_i)]'],
+          distractors: ['\\ge', '\\max_i'],
           cloze: {
-            before: '\\left(y - \\frac{1}{K}\\sum_{k=1}^K h_k(\\mathbf{x})\\right)^2 ',
-            after: ' \\frac{1}{K}\\sum_{k=1}^K (y - h_k(\\mathbf{x}))^2',
+            before: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) ',
+            after: ' \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
             answer: '\\le',
-            options: ['\\le', '\\ge', '=', '>']
+            options: ['\\le', '\\ge', '>', '=']
           },
           bug: {
-            wrongLatex: 'E_{\\mathrm{ens}} \\ge \\frac{1}{K}\\sum_{k=1}^{K}(y - h_k(\\mathbf{x}))^2',
-            prompt: 'Quale simbolo capovolge la disuguaglianza di Jensen per gli ensemble?',
-            options: ['\\ge (l’errore dell’ensemble è MINORE O UGUALE alla media degli errori: \\le!)', '\\frac{1}{K}', '(y - h_k(\\mathbf{x}))^2', 'Nulla'],
+            wrongLatex: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\ge \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
+            prompt: 'Quale segno capovolge la disuguaglianza di Jensen per gli ensemble?',
+            options: ['\\ge (la loss della media è MINORE O UGUALE alla media delle loss: \\le!)', '\\mathbb{E}_i[h_i]', '\\mathrm{loss}', 'Nulla'],
             correctIndex: 0,
-            explanation: 'Per la convessità di $z \\mapsto z^2$, la media delle predizioni ha errore $\\le$ della media degli errori individuali.'
-          }
-        },
-        {
-          id: 'u5_adaboost_comb',
-          name: 'Predizione finale pesata di AdaBoost',
-          examTag: 'Note Cap. 8',
-          latex: 'H(\\mathbf{x}) = \\mathrm{sign}\\!\\left(\\sum_{m=1}^{M} \\alpha_m\\, h_m(\\mathbf{x})\\right)',
-          blindLatex: '\\mathrm{sign}\\!\\left(\\sum_{m=1}^{M} \\alpha_m\\, h_m(\\mathbf{x})\\right)',
-          confusables: [
-            '\\mathrm{sign}\\!\\left(\\frac{1}{M}\\sum_{m=1}^{M} h_m(\\mathbf{x})\\right)',
-            '\\arg\\max_m\\big(\\alpha_m h_m(\\mathbf{x})\\big)',
-            '\\mathrm{sign}\\!\\left(\\prod_{m=1}^{M} \\alpha_m\\, h_m(\\mathbf{x})\\right)'
-          ],
-          meaning: 'Voto di maggioranza PESATO in cui ogni weak learner $h_m$ ha peso $\\alpha_m$ proporzionale alla propria accuratezza.',
-          notationHint: 'Nel Bagging invece i pesi sono uniformi (tutti uguali a $1/K$).',
-          tokens: ['H(\\mathbf{x})', '=', '\\mathrm{sign}\\Big(', '\\sum_{m=1}^M', '\\alpha_m h_m(\\mathbf{x})', '\\Big)'],
-          distractors: ['\\frac{1}{M}', '\\prod_{m=1}^M'],
-          cloze: {
-            before: 'H(\\mathbf{x}) = \\mathrm{sign}\\!\\left(\\sum_{m=1}^{M} ',
-            after: '\\, h_m(\\mathbf{x})\\right)',
-            answer: '\\alpha_m',
-            options: ['\\alpha_m', '1/M', '\\lambda', 'w_0']
-          },
-          bug: {
-            wrongLatex: 'H_{\\mathrm{Boost}}(\\mathbf{x}) = \\mathrm{sign}\\!\\left(\\frac{1}{M}\\sum_{m=1}^{M} h_m(\\mathbf{x})\\right)',
-            prompt: 'Cosa manca in questa combinazione affinché sia AdaBoost e non Bagging?',
-            options: ['Mancano i pesi di accuratezza $\\alpha_m$ di ciascun weak learner!', 'Manca $\\mathrm{sign}$', 'Manca $M$', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Il voto uniforme è tipico del Bagging; nel Boosting ogni weak learner viene pesato con $\\alpha_m$ in base alla sua accuratezza.'
+            explanation: 'Per convessità della loss quadratica vale $\\mathrm{loss}(\\mathbb{E}_i[h_i]) \\le \\mathbb{E}_i[\\mathrm{loss}(h_i)]$.'
           }
         }
       ],
@@ -381,57 +365,39 @@
       plotIds: ['bias_var']
     },
 
-    // UNIT 6 — Validazione
+    // UNIT 6 — Validazione (note_migliorate 09)
     6: {
-      formulas: [
-        {
-          id: 'u6_loocv',
-          name: 'Leave-One-Out Cross-Validation (LOOCV)',
-          examTag: 'Note Cap. 9',
-          latex: 'K = l \\implies \\hat{R}_{\\mathrm{LOO}} = \\frac{1}{l}\\sum_{p=1}^{l} L\\big(d_p, h^{(-p)}(\\mathbf{x}_p)\\big)',
-          blindLatex: '\\frac{1}{l}\\sum_{p=1}^{l} L\\big(d_p, h^{(-p)}(\\mathbf{x}_p)\\big)',
-          confusables: [
-            '\\frac{1}{l}\\sum_{p=1}^{l} L\\big(d_p, h(\\mathbf{x}_p)\\big)',
-            '\\frac{1}{K}\\sum_{k=1}^{K} L\\big(d_k, h_k(\\mathbf{x}_k)\\big)',
-            '\\min_{p=1,\\dots,l} L\\big(d_p, h^{(-p)}(\\mathbf{x}_p)\\big)'
-          ],
-          meaning: 'Caso estremo di K-Fold CV con $K=l$: ogni fold contiene 1 solo esempio; bias di stima quasi nullo ma alta varianza e costo $l$ addestramenti.',
-          notationHint: '$h^{(-p)}$ è il modello addestrato su tutti gli esempi tranne il $p$-esimo.',
-          tokens: ['\\hat{R}_{\\mathrm{LOO}}', '=', '\\frac{1}{l}\\sum_{p=1}^l', 'L(d_p, h^{(-p)}(\\mathbf{x}_p))'],
-          distractors: ['h(\\mathbf{x}_p)', '\\frac{1}{K}'],
-          cloze: {
-            before: '\\text{LOOCV equivale a K-Fold CV con } K = ',
-            after: '',
-            answer: 'l',
-            options: ['l', '1', '2', 'l/2']
-          },
-          bug: {
-            wrongLatex: '\\hat{R}_{\\mathrm{LOO}} = \\frac{1}{l}\\sum_{p=1}^{l} L\\big(d_p, h(\\mathbf{x}_p)\\big)',
-            prompt: 'Quale dettaglio notazionale trasforma questa LOOCV in semplice errore di training?',
-            options: ['Manca $(-p)$: $h^{(-p)}$ deve essere addestrata ESCLUDENDO l’esempio $p$!', 'Manca $1/K$', 'Manca il quadrato', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Valutare $h$ sullo stesso esempio usato in training misura $R_{\\mathrm{emp}}$; in LOOCV si valuta $h^{(-p)}$ su $\\mathbf{x}_p$.'
-          }
-        }
-      ],
       traps: [
         {
           type: 'mcq',
           examTag: 'Note Cap. 9',
-          prompt: 'Perché la Random Search è spesso superiore alla Grid Search quando solo 1 o 2 iperparametri sono davvero influenti?',
+          prompt: 'Perché la Random Search funziona meglio della Grid Search quando solo uno di due iperparametri conta davvero?',
           options: [
-            'Con $B$ prove, una griglia $3\\times 3$ testa solo 3 valori distinti per asse, mentre Random Search testa $B$ valori distinti su ogni dimensione.',
-            'Perché Random Search valuta sempre direttamente sul Test Set.',
-            'Perché Random Search garantisce il minimo globale analitico.',
-            'Perché Grid Search non funziona con la K-Fold Cross-Validation.'
+            'Una griglia $10\\times 10$ prova solo 10 valori distinti per l’iperparametro influente, mentre 100 prove casuali ne esplorano 100 valori distinti.',
+            'Perché la Random Search valuta direttamente sul Test Set.',
+            'Perché la Random Search non richiede la cross-validation.',
+            'Perché la Grid Search può variare un solo iperparametro alla volta.'
           ],
           correctIndex: 0,
-          explanation: 'La griglia spreca valutazioni ripetendo gli stessi valori sugli iperparametri importanti; Random Search massimizza la copertura marginale!'
+          explanation: 'Negli appunti (Cap. 9): la griglia ripete gli stessi valori lungo gli assi irrilevanti; la random search massimizza i valori distinti testati.'
+        },
+        {
+          type: 'mcq',
+          examTag: 'Note Cap. 9',
+          prompt: 'Cos’è la Leave-One-Out Cross-Validation e qual è il suo principale svantaggio pratico?',
+          options: [
+            'È la K-Fold CV con $K = l$ (1 solo esempio per fold): non spreca dati di training ma è computazionalmente costosa ($l$ addestramenti) e può avere comportamenti anomali.',
+            'È un Hold-out con 1 solo esempio nel training set.',
+            'È equivalente a valutare il modello sullo stesso training set.',
+            'Elimina definitivamente il rischio di selection bias.'
+          ],
+          correctIndex: 0,
+          explanation: 'In Cap. 9: Leave-one-out corrisponde al caso estremo $K = l$ (utile solo con dataset piccolissimi).'
         }
       ]
     },
 
-    // UNIT 7 — Neurone, Perceptron, Sigmoidi
+    // UNIT 7 — Neurone, Perceptron, Sigmoidi (note_migliorate 10)
     7: {
       formulas: [
         {
@@ -474,8 +440,8 @@
             'q \\ge \\frac{\\beta\\,\\|\\mathbf{w}^*\\|^2}{\\alpha^2}',
             'q \\le \\frac{\\beta\\,\\|\\mathbf{w}^*\\|}{\\alpha}'
           ],
-          meaning: 'Numero massimo finito di aggiornamenti $q$ del Perceptron su dati linearmente separabili con margine $\\alpha$ e norma max $\\beta = \\max_i\\|\\mathbf{x}_i\\|^2$.',
-          notationHint: 'Margine $\\alpha$ più grande $\\implies$ convergenza molto più rapida!',
+          meaning: 'Numero massimo finito di errori $q$ del Perceptron su dati linearmente separabili con margine $\\alpha$ e norma max $\\beta = \\max_i\\|\\mathbf{x}\'_i\\|^2$.',
+          notationHint: 'Margine $\\alpha$ più grande $\\implies$ convergenza molto più rapida.',
           tokens: ['q', '\\le', '\\beta\\,\\|\\mathbf{w}^*\\|^2', '\\div', '\\alpha^2'],
           distractors: ['\\ge', '\\alpha'],
           cloze: {
@@ -522,65 +488,65 @@
       plotIds: ['activations']
     },
 
-    // UNIT 8 — MLP & Backprop
+    // UNIT 8 — MLP & Backprop (note_migliorate 11, 12)
     8: {
       formulas: [
         {
           id: 'u8_softmax',
-          name: 'Funzione Softmax (Uscita classificazione multiclasse)',
-          examTag: 'Note Cap. 11',
-          latex: 'o_k = \\frac{e^{\\mathrm{net}_k}}{\\sum_{j=1}^{C} e^{\\mathrm{net}_j}}',
-          blindLatex: '\\frac{e^{\\mathrm{net}_k}}{\\sum_{j=1}^{C} e^{\\mathrm{net}_j}}',
+          name: 'Funzione Softmax (Uscita multi-classe)',
+          examTag: 'Note Cap. 12',
+          latex: 'o_k(\\mathbf{x}) = \\frac{e^{\\mathrm{net}_k}}{\\sum_{j=1}^{K} e^{\\mathrm{net}_j}}',
+          blindLatex: '\\frac{e^{\\mathrm{net}_k}}{\\sum_{j=1}^{K} e^{\\mathrm{net}_j}}',
           confusables: [
             '\\frac{1}{1 + e^{-\\mathrm{net}_k}}',
-            '\\frac{e^{-\\mathrm{net}_k}}{\\sum_{j=1}^{C} e^{\\mathrm{net}_j}}',
-            '\\frac{\\mathrm{net}_k}{\\sum_{j=1}^{C} \\mathrm{net}_j}'
+            '\\frac{e^{-\\mathrm{net}_k}}{\\sum_{j=1}^{K} e^{\\mathrm{net}_j}}',
+            '\\frac{\\mathrm{net}_k}{\\sum_{j=1}^{K} \\mathrm{net}_j}'
           ],
-          meaning: 'Trasforma un vettore di punteggi reali in una distribuzione di probabilità sulle $C$ classi (tutte $>0$ e somma $1$).',
-          notationHint: 'Abbinata tipicamente alla Cross-Entropy loss in classificazione multiclasse.',
-          tokens: ['o_k', '=', 'e^{\\mathrm{net}_k}', '\\div', '\\sum_{j=1}^{C} e^{\\mathrm{net}_j}'],
+          meaning: 'Per target 0/1 multi-classe (Cap. 12): le uscite sommano a $1$ e si interpretano come probabilità $p(\\text{classe}=k\\mid\\mathbf{x})$.',
+          notationHint: 'Spesso abbinata alla cross-entropy loss.',
+          tokens: ['o_k(\\mathbf{x})', '=', 'e^{\\mathrm{net}_k}', '\\div', '\\sum_{j=1}^{K} e^{\\mathrm{net}_j}'],
           distractors: ['1 + e^{-\\mathrm{net}_k}', '\\mathrm{net}_k'],
           cloze: {
-            before: 'o_k = \\frac{e^{\\mathrm{net}_k}}{',
+            before: 'o_k(\\mathbf{x}) = \\frac{e^{\\mathrm{net}_k}}{',
             after: '}',
-            answer: '\\sum_{j=1}^{C} e^{\\mathrm{net}_j}',
-            options: ['\\sum_{j=1}^{C} e^{\\mathrm{net}_j}', '1 + e^{-\\mathrm{net}_k}', 'C', '\\sum_{j=1}^C \\mathrm{net}_j']
+            answer: '\\sum_{j=1}^{K} e^{\\mathrm{net}_j}',
+            options: ['\\sum_{j=1}^{K} e^{\\mathrm{net}_j}', '1 + e^{-\\mathrm{net}_k}', 'K', '\\sum_{j=1}^K \\mathrm{net}_j']
           },
           bug: {
-            wrongLatex: 'o_k = \\frac{\\mathrm{net}_k}{\\sum_{j=1}^{C} \\mathrm{net}_j}',
+            wrongLatex: 'o_k(\\mathbf{x}) = \\frac{\\mathrm{net}_k}{\\sum_{j=1}^{K} \\mathrm{net}_j}',
             prompt: 'Perché questa normalizzazione lineare non è una Softmax valida?',
-            options: ['Mancano gli esponenziali $e^{\\mathrm{net}}$ (punteggi negativi rompono le probabilità!)', 'Manca $1/C$', 'Serve il quadrato', 'Nulla'],
+            options: ['Mancano gli esponenziali $e^{\\mathrm{net}}$ (punteggi negativi rompono le probabilità!)', 'Manca $1/K$', 'Serve il quadrato', 'Nulla'],
             correctIndex: 0,
             explanation: 'Gli esponenziali garantiscono uscite strettamente positive che sommano esattamente a $1$.'
           }
         },
         {
           id: 'u8_cross_entropy',
-          name: 'Binary Cross-Entropy Loss',
-          examTag: 'Note Cap. 11',
-          latex: 'E_{CE} = -\\sum_{p=1}^{l} \\Big[ d_p \\ln o_p + (1 - d_p) \\ln(1 - o_p) \\Big]',
-          blindLatex: '-\\sum_{p=1}^{l} \\Big[ d_p \\ln o_p + (1 - d_p) \\ln(1 - o_p) \\Big]',
+          name: 'Cross-Entropy Loss (Stima di massima verosimiglianza)',
+          examTag: 'Note Cap. 12',
+          latex: '-\\sum_{p=1}^{l} \\Big\\{ d_p \\log\\big(\\mathrm{out}(\\mathbf{x}_p)\\big) + (1 - d_p) \\log\\big(1 - \\mathrm{out}(\\mathbf{x}_p)\\big) \\Big\\}',
+          blindLatex: '-\\sum_{p=1}^{l} \\Big\\{ d_p \\log\\big(\\mathrm{out}(\\mathbf{x}_p)\\big) + (1 - d_p) \\log\\big(1 - \\mathrm{out}(\\mathbf{x}_p)\\big) \\Big\\}',
           confusables: [
-            '+\\sum_{p=1}^{l} \\Big[ d_p \\ln o_p + (1 - d_p) \\ln(1 - o_p) \\Big]',
-            '-\\sum_{p=1}^{l} \\Big[ o_p \\ln d_p + (1 - o_p) \\ln(1 - d_p) \\Big]',
-            '\\frac{1}{2}\\sum_{p=1}^{l} (d_p - o_p)^2'
+            '+\\sum_{p=1}^{l} \\Big\\{ d_p \\log\\big(\\mathrm{out}(\\mathbf{x}_p)\\big) + (1 - d_p) \\log\\big(1 - \\mathrm{out}(\\mathbf{x}_p)\\big) \\Big\\}',
+            '-\\sum_{p=1}^{l} \\Big\\{ \\mathrm{out}(\\mathbf{x}_p) \\log(d_p) + (1 - \\mathrm{out}(\\mathbf{x}_p)) \\log(1 - d_p) \\Big\\}',
+            '\\frac{1}{2}\\sum_{p=1}^{l} \\big(d_p - \\mathrm{out}(\\mathbf{x}_p)\\big)^2'
           ],
-          meaning: 'Loss probabilistica per classificazione binaria con uscita sigmoide $o_p \\in (0,1)$: evita lo stallo del gradiente in saturazione.',
-          notationHint: 'Derivata rispetto a $\\mathrm{net}_k$ con sigmoide: si semplifica in $(o_k - d_k)$, senza il fattore $o_k(1-o_k)$!',
-          tokens: ['E_{CE}', '=', '-\\sum_{p=1}^l', '\\big[ d_p \\ln o_p', '+ (1-d_p)\\ln(1-o_p) \\big]'],
+          meaning: 'Loss alternativa all’MSE per classificazione binaria (Cap. 12), derivata dalla stima di massima verosimiglianza.',
+          notationHint: 'Notazione esatta di `note_migliorate` Cap. 12.',
+          tokens: ['-\\sum_{p=1}^l', '\\big\\{ d_p \\log(\\mathrm{out}(\\mathbf{x}_p))', '+ (1-d_p)\\log(1-\\mathrm{out}(\\mathbf{x}_p)) \\big\\}'],
           distractors: ['+\\sum_{p=1}^l', '(d_p - o_p)^2'],
           cloze: {
-            before: 'E_{CE} = -\\sum_{p=1}^{l} \\Big[ d_p \\ln o_p + ',
-            after: '\\Big]',
-            answer: '(1 - d_p) \\ln(1 - o_p)',
-            options: ['(1 - d_p) \\ln(1 - o_p)', '(1 - o_p) \\ln(1 - d_p)', 'd_p \\ln(1 - o_p)', '(1 + d_p) \\ln o_p']
+            before: '-\\sum_{p=1}^{l} \\Big\\{ d_p \\log\\big(\\mathrm{out}(\\mathbf{x}_p)\\big) + ',
+            after: '\\Big\\}',
+            answer: '(1 - d_p)\\log(1 - \\mathrm{out}(\\mathbf{x}_p))',
+            options: ['(1 - d_p)\\log(1 - \\mathrm{out}(\\mathbf{x}_p))', '(1 - \\mathrm{out}(\\mathbf{x}_p))\\log(1 - d_p)', 'd_p\\log(1 - \\mathrm{out}(\\mathbf{x}_p))', '(1 + d_p)\\log(\\mathrm{out}(\\mathbf{x}_p))']
           },
           bug: {
-            wrongLatex: 'E_{CE} = +\\sum_{p=1}^{l} [d_p \\ln o_p + (1 - d_p)\\ln(1 - o_p)]',
-            prompt: 'Quale segno è sbagliato in questa Binary Cross-Entropy?',
-            options: ['Segno $+$ davanti alla somma (poiché $\\ln o_p \\le 0$, serve il segno $-$ per avere loss $\\ge 0$!)', 'd_p \\ln o_p', '(1 - d_p)', 'Nulla'],
+            wrongLatex: '+\\sum_{p=1}^{l} \\{d_p \\log(\\mathrm{out}(\\mathbf{x}_p)) + (1 - d_p)\\log(1 - \\mathrm{out}(\\mathbf{x}_p))\\}',
+            prompt: 'Quale segno è sbagliato in questa Cross-Entropy?',
+            options: ['Segno $+$ davanti alla somma (poiché $\\log(\\mathrm{out}) \\le 0$, serve il segno $-$ per avere loss $\\ge 0$!)', 'd_p \\log(\\mathrm{out})', '(1 - d_p)', 'Nulla'],
             correctIndex: 0,
-            explanation: 'Con $o_p \\in (0,1)$ i logaritmi sono negativi: serve il segno MENO davanti affinché la loss sia positiva e da minimizzare!'
+            explanation: 'Con $\\mathrm{out} \\in (0,1)$ i logaritmi sono negativi: serve il segno MENO davanti affinché la loss sia positiva!'
           }
         }
       ],
@@ -600,36 +566,36 @@
       ]
     },
 
-    // UNIT 9 — Addestramento pratico NN
+    // UNIT 9 — Addestramento pratico NN (note_migliorate 12)
     9: {
       formulas: [
         {
           id: 'u9_mom_wd',
-          name: 'Aggiornamento combinato Momentum + Weight Decay',
+          name: 'Momentum e Weight Decay insieme (Cap. 12)',
           examTag: 'Note Cap. 12',
-          latex: '\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} + \\alpha\\,\\Delta \\mathbf{w}_{\\mathrm{old}} - 2\\lambda\\,\\mathbf{w}',
-          blindLatex: '\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} + \\alpha\\,\\Delta \\mathbf{w}_{\\mathrm{old}} - 2\\lambda\\,\\mathbf{w}',
+          latex: '\\Delta w_{tu} = \\eta\\,\\delta_t\\, o_u - \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
+          blindLatex: '\\eta\\,\\delta_t\\, o_u - \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
           confusables: [
-            '\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} + \\alpha\\,\\Delta \\mathbf{w}_{\\mathrm{old}} + 2\\lambda\\,\\mathbf{w}',
-            '\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} - \\alpha\\,\\mathbf{w}_{\\mathrm{old}} - 2\\lambda\\,\\mathbf{w}',
-            '\\mathbf{w} - \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} + \\alpha\\,\\Delta \\mathbf{w}_{\\mathrm{old}} - \\lambda\\,\\|\\mathbf{w}\\|_1'
+            '\\eta\\,\\delta_t\\, o_u + \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
+            '\\eta\\,\\delta_t\\, o_u - \\lambda\\, w_{tu} + \\alpha\\, w_{tu}^{\\mathrm{old}}',
+            '\\eta\\,\\delta_t\\, o_u - \\lambda\\, \\Delta w_{tu}^{\\mathrm{old}} + \\alpha\\, w_{tu}'
           ],
-          meaning: 'Unisce accelerazione/inerzia del Momentum ($+\\alpha\\Delta\\mathbf{w}_{\\mathrm{old}}$) e regolarizzazione $L_2$ ($-2\\lambda\\mathbf{w}$).',
-          notationHint: 'Regola pratica usata molto spesso negli MLP classici (es. benchmark MONK del corso).',
-          tokens: ['\\mathbf{w}_{\\mathrm{new}}', '=', '\\mathbf{w}', '+ \\eta\\Delta\\mathbf{w}_{\\mathrm{data}}', '+ \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}}', '- 2\\lambda\\mathbf{w}'],
-          distractors: ['+ 2\\lambda\\mathbf{w}', '+ \\alpha\\mathbf{w}'],
+          meaning: 'Regola combinata di Cap. 12: $\\eta$ moltiplica solo il termine d’errore così cambiare $\\eta$ non altera il peso della regolarizzazione $\\lambda$.',
+          notationHint: 'Poi $w_{tu}^{\\mathrm{new}} = w_{tu} + \\Delta w_{tu}$.',
+          tokens: ['\\Delta w_{tu}', '=', '\\eta\\,\\delta_t o_u', '- \\lambda\\, w_{tu}', '+ \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}'],
+          distractors: ['+ \\lambda\\, w_{tu}', '+ \\alpha\\, w_{tu}^{\\mathrm{old}}'],
           cloze: {
-            before: '\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{data}} + ',
-            after: ' - 2\\lambda\\,\\mathbf{w}',
-            answer: '\\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}',
-            options: ['\\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}', '\\alpha\\,\\mathbf{w}_{\\mathrm{old}}', '-\\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}', '\\frac{1}{l}\\mathbf{w}']
+            before: '\\Delta w_{tu} = \\eta\\,\\delta_t\\, o_u - \\lambda\\, w_{tu} + ',
+            after: '',
+            answer: '\\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
+            options: ['\\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\alpha\\, w_{tu}^{\\mathrm{old}}', '-\\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\eta\\,\\lambda\\, w_{tu}']
           },
           bug: {
-            wrongLatex: '\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\Delta\\mathbf{w}_{\\mathrm{data}} + \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}} + 2\\lambda\\mathbf{w}',
+            wrongLatex: '\\Delta w_{tu} = \\eta\\,\\delta_t\\, o_u + \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
             prompt: 'Trova il segno errato nella regola combinata Momentum + Weight Decay:',
-            options: ['+ 2\\lambda\\mathbf{w} (il weight decay deve SOTTRARRE -2\\lambda\\mathbf{w}!)', '+ \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}}', '+ \\eta\\Delta\\mathbf{w}_{\\mathrm{data}}', 'Nulla'],
+            options: ['+ \\lambda\\, w_{tu} (il weight decay deve SOTTRARRE -\\lambda w_{tu}!)', '+ \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\eta\\,\\delta_t o_u', 'Nulla'],
             correctIndex: 0,
-            explanation: 'Il weight decay spinge i pesi verso zero, quindi ha sempre segno negativo: $-2\\lambda\\mathbf{w}$.'
+            explanation: 'Il termine di weight decay riduce la norma del peso verso zero, quindi va SOTTRATTO ($-\\lambda w_{tu}$).'
           }
         }
       ],
@@ -651,7 +617,7 @@
       plotIds: ['early_stopping']
     },
 
-    // UNIT 10 — SVM, Kernel, SVR
+    // UNIT 10 — SVM, Kernel, SVR (note_migliorate 13)
     10: {
       formulas: [
         {
@@ -684,35 +650,6 @@
           }
         },
         {
-          id: 'u10_hinge_loss',
-          name: 'Hinge Loss (Forma equivalente Soft-Margin SVM)',
-          examTag: 'Note Cap. 13',
-          latex: 'L_{\\mathrm{hinge}}(d_i, g(\\mathbf{x}_i)) = \\max\\big(0,\\; 1 - d_i g(\\mathbf{x}_i)\\big)',
-          blindLatex: '\\max\\big(0,\\; 1 - d_i g(\\mathbf{x}_i)\\big)',
-          confusables: [
-            '\\max\\big(0,\\; |d_i - g(\\mathbf{x}_i)| - \\varepsilon\\big)',
-            '\\max\\big(0,\\; d_i g(\\mathbf{x}_i) - 1\\big)',
-            '\\big(1 - d_i g(\\mathbf{x}_i)\\big)^2'
-          ],
-          meaning: 'Loss convessa a cerniera: vale $0$ per punti corretti oltre il margine ($d_i g \\ge 1$) e cresce linearmente dentro/oltre il confine.',
-          notationHint: 'Permette di scrivere la Soft-Margin SVM come $\\min \\frac{1}{2}\\|\\mathbf{w}\\|^2 + C\\sum \\max(0, 1 - d_i g(\\mathbf{x}_i))$.',
-          tokens: ['L', '=', '\\max\\big(', '0,', '1 - d_i g(\\mathbf{x}_i)', '\\big)'],
-          distractors: ['d_i g(\\mathbf{x}_i) - 1', '|d_i - g(\\mathbf{x}_i)| - \\varepsilon'],
-          cloze: {
-            before: 'L_{\\mathrm{hinge}} = \\max\\big(0,\\; ',
-            after: '\\big)',
-            answer: '1 - d_i g(\\mathbf{x}_i)',
-            options: ['1 - d_i g(\\mathbf{x}_i)', 'd_i g(\\mathbf{x}_i) - 1', '|d_i - g(\\mathbf{x}_i)| - \\varepsilon', '1 + d_i g(\\mathbf{x}_i)']
-          },
-          bug: {
-            wrongLatex: 'L_{\\mathrm{hinge}} = \\max\\big(0,\\; d_i g(\\mathbf{x}_i) - 1\\big)',
-            prompt: 'Cosa è invertito dentro questa Hinge Loss?',
-            options: ['d_i g(\\mathbf{x}_i) - 1 penalizza i punti corretti! Serve 1 - d_i g(\\mathbf{x}_i)', '\\max', '0', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Se $d_i g(\\mathbf{x}_i) \\ge 1$ (corretto oltre margine) $1 - d_i g \\le 0$, quindi $\\max(0, 1 - d_i g) = 0$!'
-          }
-        },
-        {
           id: 'u10_kernel_poly',
           name: 'Kernel Polinomiale',
           examTag: 'T08 Q3',
@@ -721,9 +658,9 @@
           confusables: [
             '(\\mathbf{x} - \\mathbf{x}\')^p + c',
             '\\exp\\!\\left(-\\frac{\\|\\mathbf{x} - \\mathbf{x}\'\\|^2}{2\\sigma^2}\\right)',
-            '\\tanh(\\kappa\\,\\mathbf{x}^T\\mathbf{x}\' + c)'
+            '(\\|\\mathbf{x} - \\mathbf{x}\'\\|^2 + c)^p'
           ],
-          meaning: 'Calcola il prodotto scalare nello spazio di tutti i monomi fino al grado $p$ (con $c \\ge 0$) direttamente in spazio input.',
+          meaning: 'Calcola il prodotto scalare nello spazio dei monomi fino al grado $p$ (con $c \\ge 0$) direttamente in spazio input.',
           notationHint: 'Per $c=0, p=2$ in $\\mathbb{R}^2$ corrisponde a $\\Phi(x_1,x_2)=(x_1^2, \\sqrt{2}x_1 x_2, x_2^2)$.',
           tokens: ['k(\\mathbf{x}, \\mathbf{x}\')', '=', '(', '\\mathbf{x}^T \\mathbf{x}\'', '+ c', ')^p'],
           distractors: ['\\|\\mathbf{x}-\\mathbf{x}\'\\|^2', '- c'],
@@ -759,7 +696,7 @@
       plotIds: ['svr_eps']
     },
 
-    // UNIT 11 — CNN, Deep, Randomizzate
+    // UNIT 11 — CNN, Deep, Randomizzate (note_migliorate 14, 15, 16)
     11: {
       formulas: [
         {
@@ -788,36 +725,7 @@
             prompt: 'Quale fattore manca nel numeratore della formula della dimensione convoluzionale?',
             options: ['p (il padding si aggiunge su ENTRAMBI i bordi: serve 2p!)', '- k', '/ s', '+ 1'],
             correctIndex: 0,
-            explanation: 'Il padding $p$ viene aggiunto sia a sinistra sia a destra (o sopra e sotto), quindi allarga l’ingresso di $2p$!'
-          }
-        },
-        {
-          id: 'u11_batchnorm',
-          name: 'Batch Normalization (Normalizzazione + Rescaling)',
-          examTag: 'T04 Q3',
-          latex: '\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}, \\qquad y_i = \\gamma\\,\\hat{x}_i + \\beta',
-          blindLatex: '\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}, \\qquad y_i = \\gamma\\,\\hat{x}_i + \\beta',
-          confusables: [
-            '\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sigma_B^2 + \\varepsilon}, \\qquad y_i = \\gamma\\,\\hat{x}_i + \\beta',
-            '\\hat{x}_i = \\frac{x_i + \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}, \\qquad y_i = \\hat{x}_i',
-            'y_i = \\mathbf{h}_{l-1} + \\mathcal{F}(\\mathbf{h}_{l-1})'
-          ],
-          meaning: 'Normalizza le pre-attivazioni di ciascun mini-batch e applica scala $\\gamma$ e shift $\\beta$ apprendibili per prevenire saturazione e vanishing.',
-          notationHint: 'Stabilizza la scala dei gradienti e permette learning rate più alti.',
-          tokens: ['\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}', ',\\quad', 'y_i =', '\\gamma\\hat{x}_i + \\beta'],
-          distractors: ['\\sigma_B^2', '\\max(0, x_i)'],
-          cloze: {
-            before: '\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sqrt{\\sigma_B^2 + \\varepsilon}}, \\qquad y_i = ',
-            after: '',
-            answer: '\\gamma\\hat{x}_i + \\beta',
-            options: ['\\gamma\\hat{x}_i + \\beta', '\\hat{x}_i^2', '\\lambda\\hat{x}_i', '\\max(0, \\hat{x}_i)']
-          },
-          bug: {
-            wrongLatex: '\\hat{x}_i = \\frac{x_i - \\mu_B}{\\sigma_B^2 + \\varepsilon}',
-            prompt: 'Quale operazione manca al denominatore della Batch Normalization?',
-            options: ['Manca la radice quadrata $\\sqrt{\\sigma_B^2 + \\varepsilon}$ (serve la deviazione standard!)', 'Manca $+ \\mu_B$', 'Manca $2$', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'Per normalizzare a varianza unitaria si divide per la deviazione standard $\\sqrt{\\sigma_B^2 + \\varepsilon}$.'
+            explanation: 'Il padding $p$ viene aggiunto sia a sinistra sia a destra, quindi allarga l’ingresso di $2p$!'
           }
         }
       ],
@@ -825,21 +733,34 @@
         {
           type: 'mcq',
           examTag: 'Note Cap. 15',
-          prompt: 'Come regolarizza il Dropout una rete neurale profonda?',
+          prompt: 'Come spiegano gli appunti il funzionamento del Dropout nelle reti profonde?',
           options: [
-            'Spegne casualmente unità con probabilità $p$ durante ogni passo di training (impedendo co-adattamenti e simulando un ensemble implicito di sottoreti), riscalando i pesi a inferenza.',
+            'Seleziona casualmente una sotto-rete a ogni passo: agisce come bagging implicito ed economico di un numero esponenziale di sotto-reti, evitando co-adattamenti e lasciando 1 sola rete a test time.',
             'Elimina definitivamente i neuroni con peso negativo dopo la prima epoca.',
-            'Aggiunge una penalità $L_1$ direttamente sull’errore di test.',
+            'Normalizza le attivazioni di ogni mini-batch a media zero e varianza unitaria.',
             'Sostituisce la ReLU con la sigmoide logistica.'
           ],
           correctIndex: 0,
-          explanation: 'Il Dropout forza rappresentazioni ridondanti e distribuite, riducendo drasticamente l’overfitting negli strati densi.'
+          explanation: 'Cap. 15: il Dropout combina due idee note — ensemble (bagging implicito di sotto-reti) e regolarizzazione (evita co-adattamenti).'
+        },
+        {
+          type: 'mcq',
+          examTag: 'Note Cap. 15',
+          prompt: 'Cosa fa la Batch Normalization in una rete profonda e quali sono i suoi due effetti principali?',
+          options: [
+            'Normalizza in ogni strato le attivazioni del mini-batch a media zero e varianza unitaria (inclusa nella backprop): produce regolarizzazione e apprendimento più rapido.',
+            'Riduce la risoluzione spaziale prendendo il massimo su finestre $2\\times 2$.',
+            'Azzera casualmente metà dei neuroni durante l’addestramento.',
+            'Sostituisce la backpropagation con l’inversione matriciale Ridge.'
+          ],
+          correctIndex: 0,
+          explanation: 'Cap. 15: mantenere normalizzati i dati che fluiscono negli strati intermedi previene la saturazione, accelera il training e regolarizza.'
         }
       ],
       plotIds: ['activations']
     },
 
-    // UNIT 12 — Non supervisionato
+    // UNIT 12 — Non supervisionato (note_migliorate 17)
     12: {
       formulas: [
         {
@@ -903,7 +824,7 @@
       ]
     },
 
-    // UNIT 13 — RNN, Transformer & Grafi
+    // UNIT 13 — RNN, Transformer & Grafi (note_migliorate 18, 19)
     13: {
       formulas: [
         {
@@ -918,7 +839,7 @@
             '\\mathrm{ReLU}\\big(\\hat{A}\\, W^{(l)}\\big)'
           ],
           meaning: 'Propagazione simultanea su tutti i nodi del grafo tramite matrice di adiacenza normalizzata con auto-archi $\\hat{A}$.',
-          notationHint: 'Gli auto-archi in $\\hat{A}$ servono a includere anche lo stato precedente del nodo stesso!',
+          notationHint: 'Gli auto-archi in $\\hat{A}$ servono a includere anche lo stato precedente del nodo stesso.',
           tokens: ['H^{(l)}', '=', '\\mathrm{ReLU}\\big(', '\\hat{A}', 'H^{(l-1)}', 'W^{(l)}\\big)'],
           distractors: ['H^{(l+1)}', 'A^T'],
           cloze: {
@@ -934,35 +855,6 @@
             correctIndex: 0,
             explanation: 'Senza $\\hat{A}$ non c’è alcun scambio di messaggi tra nodi adiacenti!'
           }
-        },
-        {
-          id: 'u13_attention',
-          name: 'Scaled Dot-Product Attention (Transformer)',
-          examTag: 'Note Cap. 18',
-          latex: '\\mathrm{Attention}(Q, K, V) = \\mathrm{softmax}\\!\\left(\\frac{Q K^T}{\\sqrt{d_k}}\\right) V',
-          blindLatex: '\\mathrm{softmax}\\!\\left(\\frac{Q K^T}{\\sqrt{d_k}}\\right) V',
-          confusables: [
-            '\\mathrm{softmax}\\!\\left(\\frac{Q K^T}{d_k}\\right) Q',
-            '\\mathrm{softmax}\\!\\left(Q V^T\\right) K',
-            '\\mathrm{sigmoid}\\!\\left(\\frac{Q K^T}{\\sqrt{d_k}}\\right) V'
-          ],
-          meaning: 'Collega direttamente posizioni arbitrarie nella sequenza senza ricorrenza sequenziale, superando il collo di bottiglia BPTT sulle dipendenze lunghe.',
-          notationHint: 'Dividere per $\\sqrt{d_k}$ impedisce ai prodotti scalari di crescere troppo saturando la softmax.',
-          tokens: ['\\mathrm{softmax}\\Big(', '\\frac{Q K^T}{\\sqrt{d_k}}', '\\Big)', 'V'],
-          distractors: ['Q V^T', 'd_k'],
-          cloze: {
-            before: '\\mathrm{softmax}\\!\\left(\\frac{Q K^T}{',
-            after: '}\\right) V',
-            answer: '\\sqrt{d_k}',
-            options: ['\\sqrt{d_k}', 'd_k^2', 'N', '\\sigma']
-          },
-          bug: {
-            wrongLatex: '\\mathrm{softmax}\\!\\left(\\frac{Q V^T}{\\sqrt{d_k}}\\right) K',
-            prompt: 'Quali matrici sono scambiate in questa formula di Attention?',
-            options: ['Query $Q$ si confronta con le Key $K^T$ e poi pesa i Value $V$ (non $Q V^T$ su $K$!)', '\\sqrt{d_k}', '\\mathrm{softmax}', 'Nulla'],
-            correctIndex: 0,
-            explanation: 'I pesi di attenzione nascono dalla similarità Query–Key ($Q K^T$) e vengono applicati ai Value ($V$).'
-          }
         }
       ],
       traps: [
@@ -971,25 +863,153 @@
           examTag: 'Note Cap. 18',
           prompt: 'Perché una rete feedforward a finestra fissa (IDNN / Time-Delay NN) non può sostituire una Simple RNN in generale?',
           options: [
-            'Ha memoria finita limitata all’ampiezza fissa della finestra temporale: non può contare eventi o gestire dipendenze di lunghezza arbitraria come lo stato ricorrente $\\mathbf{x}(t)$.',
+            'Ha memoria finita limitata all’ampiezza della finestra nota in anticipo (e i pesi dipendono da essa): non gestisce dipendenze di lunghezza arbitraria come lo stato ricorrente $\\mathbf{x}(t)$.',
             'Non può usare funzioni di attivazione non lineari.',
             'Non può essere addestrata con backpropagation.',
             'Richiede che la sequenza sia un grafo non orientato.'
           ],
           correctIndex: 0,
-          explanation: 'Una IDNN guarda solo gli ultimi $k$ passi fissi; la Simple RNN usa lo stato ricorrente $\\mathbf{x}(t)$ come memoria adattiva di lunghezza arbitraria.'
+          explanation: 'Cap. 18: una IDNN applica una finestra scorrevole di ampiezza fissa; la Simple RNN usa lo stato ricorrente come memoria adattiva di lunghezza arbitraria.'
+        },
+        {
+          type: 'mcq',
+          examTag: 'Note Cap. 18',
+          prompt: 'Come supera il meccanismo di attenzione dei Transformer il limite delle Simple RNN sulle dipendenze a lungo termine?',
+          options: [
+            'Permette di accedere direttamente a qualunque punto della sequenza pesando tutti gli stati secondo una rilevanza appresa, senza degradare l’informazione passo dopo passo.',
+            'Usa una matrice ricorrente casuale fissa con raggio spettrale $\\rho \\lt 1$.',
+            'Limita la lunghezza della sequenza a una finestra scorrevole di 3 passi.',
+            'Elimina completamente i pesi addestrabili.'
+          ],
+          correctIndex: 0,
+          explanation: 'Cap. 18: lo strato di attenzione pesa tutti gli stati secondo una rilevanza appresa, portando informazione diretta anche da elementi molto lontani.'
         }
       ]
     }
   };
 
-  // Merge enrichments into window.DUO_UNITS
+  // Adaptive thematic stages per unit (5 to 8 stages tailored to real topic density)
+  // Every 'topic' stage has 2 micro-lessons of 5 questions (~60-90s): Step 1 introduces, Step 2 reshuffles harder!
+  const UNIT_STAGES = {
+    1: [
+      { id: 'u1_s1', kind: 'topic', iconName: 'star', title: 'Bias Induttivo & Loss 0–1', stepsTotal: 2, formulaIds: ['u1_conjunctive', 'u1_loss01'], derivationIds: ['drv_unbiased'], trapIndices: [0, 1] },
+      { id: 'u1_s2', kind: 'topic', iconName: 'blocks', title: 'MSE, RMS e MAE', stepsTotal: 2, formulaIds: ['u1_mse', 'u1_rms', 'u1_mae'], plotIds: ['overfitting'], trapIndices: [3] },
+      { id: 'u1_s3', kind: 'topic', iconName: 'shield', title: 'Precision, Recall e Accuracy', stepsTotal: 2, formulaIds: ['u1_precision', 'u1_recall', 'u1_accuracy'], trapIndices: [2] },
+      { id: 'u1_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u1_s4', kind: 'topic', iconName: 'star', title: 'Specificità, FPR e ROC', stepsTotal: 2, formulaIds: ['u1_fpr', 'u1_specificity'], plotIds: ['roc'] },
+      { id: 'u1_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u1_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 1', stepsTotal: 1 }
+    ],
+    2: [
+      { id: 'u2_s1', kind: 'topic', iconName: 'star', title: 'Equazioni Normali & LMS', stepsTotal: 2, formulaIds: ['u2_normal_eq', 'u2_lms_gd'], trapIndices: [0] },
+      { id: 'u2_s2', kind: 'topic', iconName: 'blocks', title: 'Ridge Regression (L2)', stepsTotal: 2, formulaIds: ['u2_ridge_loss', 'u2_ridge_closed'], derivationIds: ['drv_ridge_pd'] },
+      { id: 'u2_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u2_s3', kind: 'topic', iconName: 'shield', title: 'Lasso (L1) & Sparsità', stepsTotal: 2, formulaIds: ['u2_lasso', 'u2_ridge_loss'], plotIds: ['l1_l2'], trapIndices: [1] },
+      { id: 'u2_s4', kind: 'topic', iconName: 'star', title: 'Iperpiani, Basi & XOR', stepsTotal: 2, formulaIds: ['u2_dist_hyperplane', 'u2_basis_exp'], derivationIds: ['drv_hyperplane_dist'], trapIndices: [2] },
+      { id: 'u2_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u2_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 2', stepsTotal: 1 }
+    ],
+    3: [
+      { id: 'u3_s1', kind: 'topic', iconName: 'star', title: 'Regole K-NN, Bayes & Voronoi', stepsTotal: 2, formulaIds: ['u3_knn_class', 'u3_knn_reg', 'u3_bayes_opt'], plotIds: ['voronoi'], trapIndices: [0] },
+      { id: 'u3_s2', kind: 'topic', iconName: 'blocks', title: 'K-NN Pesato & Curse of Dim.', stepsTotal: 2, formulaIds: ['u3_knn_weighted', 'u3_curse_side'], trapIndices: [1, 2] },
+      { id: 'u3_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u3_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u3_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 3', stepsTotal: 1 }
+    ],
+    4: [
+      { id: 'u4_s1', kind: 'topic', iconName: 'star', title: 'Rischio Atteso vs Empirico', stepsTotal: 2, formulaIds: ['u4_expected_risk', 'u4_emp_risk'] },
+      { id: 'u4_s2', kind: 'topic', iconName: 'shield', title: 'VC-Dim, Vapnik & SRM', stepsTotal: 2, formulaIds: ['u4_vc_hyperplanes', 'u4_vc_bound', 'u4_sin_counterexample'], plotIds: ['srm'], trapIndices: [0, 1] },
+      { id: 'u4_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u4_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u4_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 4', stepsTotal: 1 }
+    ],
+    5: [
+      { id: 'u5_s1', kind: 'topic', iconName: 'star', title: 'Decomposizione Bias² & Var', stepsTotal: 2, formulaIds: ['u5_bv_decomp', 'u5_mean_pred'], derivationIds: ['drv_bv_decomp'] },
+      { id: 'u5_s2', kind: 'topic', iconName: 'blocks', title: 'Trade-off, λ e K', stepsTotal: 2, formulaIds: ['u5_var_term', 'u5_bias_term'], plotIds: ['bias_var'], trapIndices: [0] },
+      { id: 'u5_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u5_s3', kind: 'topic', iconName: 'shield', title: 'Ensemble: Jensen, Bagging, Boosting', stepsTotal: 2, formulaIds: ['u5_jensen_ens', 'u5_bv_decomp'], trapIndices: [1] },
+      { id: 'u5_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u5_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 5', stepsTotal: 1 }
+    ],
+    6: [
+      { id: 'u6_s1', kind: 'topic', iconName: 'star', title: 'Hold-out: Selection vs Assessment', stepsTotal: 2, formulaIds: ['u6_selection', 'u6_holdout_split'], trapIndices: [2] },
+      { id: 'u6_s2', kind: 'topic', iconName: 'shield', title: 'K-Fold, LOO & Double CV', stepsTotal: 2, formulaIds: ['u6_double_cv', 'u6_selection'], trapIndices: [0, 1, 3] },
+      { id: 'u6_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u6_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u6_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 6', stepsTotal: 1 }
+    ],
+    7: [
+      { id: 'u7_s1', kind: 'topic', iconName: 'star', title: 'Neurone & Regola Perceptron', stepsTotal: 2, formulaIds: ['u7_neuron_net', 'u7_perceptron'], trapIndices: [0] },
+      { id: 'u7_s2', kind: 'topic', iconName: 'blocks', title: 'Convergenza del Perceptron', stepsTotal: 2, formulaIds: ['u7_perc_bound', 'u7_perceptron'], derivationIds: ['drv_perceptron_conv'] },
+      { id: 'u7_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u7_s3', kind: 'topic', iconName: 'shield', title: 'Logistica, Tanh & Delta Rule', stepsTotal: 2, formulaIds: ['u7_logistic', 'u7_tanh', 'u7_delta_tanh'], plotIds: ['activations'], derivationIds: ['drv_delta_tanh'], trapIndices: [1] },
+      { id: 'u7_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u7_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 7', stepsTotal: 1 }
+    ],
+    8: [
+      { id: 'u8_s1', kind: 'topic', iconName: 'star', title: 'Architettura MLP & UAT', stepsTotal: 2, formulaIds: ['u8_mlp_eq', 'u8_bp_gen'], trapIndices: [0, 1] },
+      { id: 'u8_s2', kind: 'topic', iconName: 'blocks', title: 'Backpropagation: δ Uscita & Nascoste', stepsTotal: 2, formulaIds: ['u8_bp_out', 'u8_bp_hid', 'u8_bp_gen'], derivationIds: ['drv_backprop'] },
+      { id: 'u8_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u8_s3', kind: 'topic', iconName: 'shield', title: 'Softmax & Cross-Entropy', stepsTotal: 2, formulaIds: ['u8_softmax', 'u8_cross_entropy'] },
+      { id: 'u8_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u8_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 8', stepsTotal: 1 }
+    ],
+    9: [
+      { id: 'u9_s1', kind: 'topic', iconName: 'star', title: 'Init Pesi, Batch & Scaling η', stepsTotal: 2, formulaIds: ['u9_lr_scale', 'u9_momentum'], trapIndices: [0] },
+      { id: 'u9_s2', kind: 'topic', iconName: 'blocks', title: 'Momentum & Accelerazione', stepsTotal: 2, formulaIds: ['u9_momentum', 'u9_momentum_gain'] },
+      { id: 'u9_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u9_s3', kind: 'topic', iconName: 'shield', title: 'Weight Decay & Early Stopping', stepsTotal: 2, formulaIds: ['u9_weight_decay', 'u9_mom_wd'], plotIds: ['early_stopping'], trapIndices: [1, 2] },
+      { id: 'u9_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u9_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 9', stepsTotal: 1 }
+    ],
+    10: [
+      { id: 'u10_s1', kind: 'topic', iconName: 'star', title: 'Hard-Margin: Primale & Margine ρ', stepsTotal: 2, formulaIds: ['u10_margin_rho', 'u10_svm_primal'] },
+      { id: 'u10_s2', kind: 'topic', iconName: 'blocks', title: 'Duale SVM & Bound di Vapnik', stepsTotal: 2, formulaIds: ['u10_svm_dual', 'u10_vapnik_margin'], derivationIds: ['drv_svm_dual'], trapIndices: [1] },
+      { id: 'u10_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u10_s3', kind: 'topic', iconName: 'shield', title: 'Soft-Margin (Slack ξ e C)', stepsTotal: 2, formulaIds: ['u10_svm_soft', 'u10_svm_primal'], trapIndices: [0] },
+      { id: 'u10_s4', kind: 'topic', iconName: 'star', title: 'Kernel Trick: RBF & Polinomiale', stepsTotal: 2, formulaIds: ['u10_kernel_rbf', 'u10_kernel_poly'] },
+      { id: 'u10_s5', kind: 'topic', iconName: 'blocks', title: 'Support Vector Regression (SVR)', stepsTotal: 2, formulaIds: ['u10_svr', 'u10_svm_soft'], plotIds: ['svr_eps'] },
+      { id: 'u10_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u10_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 10', stepsTotal: 1 }
+    ],
+    11: [
+      { id: 'u11_s1', kind: 'topic', iconName: 'star', title: 'CNN: Convoluzione & Dimensioni', stepsTotal: 2, formulaIds: ['u11_conv1d', 'u11_conv_size'] },
+      { id: 'u11_s2', kind: 'topic', iconName: 'blocks', title: 'Vanishing Gradient, ReLU & Deep', stepsTotal: 2, formulaIds: ['u11_vanishing', 'u11_relu'], plotIds: ['activations'], trapIndices: [2, 3] },
+      { id: 'u11_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u11_s3', kind: 'topic', iconName: 'shield', title: 'Deep vs Shallow & RVFL/ELM', stepsTotal: 2, formulaIds: ['u11_rvfl', 'u11_vanishing'], trapIndices: [0, 1] },
+      { id: 'u11_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u11_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 11', stepsTotal: 1 }
+    ],
+    12: [
+      { id: 'u12_s1', kind: 'topic', iconName: 'star', title: 'VQ & K-Means (WTA e Lloyd)', stepsTotal: 2, formulaIds: ['u12_vq_error', 'u12_kmeans_online', 'u12_kmeans_batch'] },
+      { id: 'u12_s2', kind: 'topic', iconName: 'blocks', title: 'SOM: BMU & Fase Cooperativa', stepsTotal: 2, formulaIds: ['u12_som_bmu', 'u12_som_coop'] },
+      { id: 'u12_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u12_s3', kind: 'topic', iconName: 'shield', title: 'Vicinato Topologico & U-Matrix', stepsTotal: 2, formulaIds: ['u12_som_neigh', 'u12_som_coop'], trapIndices: [0] },
+      { id: 'u12_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u12_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 12', stepsTotal: 1 }
+    ],
+    13: [
+      { id: 'u13_s1', kind: 'topic', iconName: 'star', title: 'Simple RNN, IDNN & Attenzione', stepsTotal: 2, formulaIds: ['u13_rnn_state'], trapIndices: [2, 3] },
+      { id: 'u13_s2', kind: 'topic', iconName: 'blocks', title: 'Echo State Networks (ESN)', stepsTotal: 2, formulaIds: ['u13_esn_esp', 'u13_rnn_state'] },
+      { id: 'u13_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
+      { id: 'u13_s3', kind: 'topic', iconName: 'shield', title: 'DGN: Message Passing & GCN', stepsTotal: 2, formulaIds: ['u13_dgn_mp', 'u13_gcn_matrix'], trapIndices: [0, 1] },
+      { id: 'u13_s4', kind: 'topic', iconName: 'star', title: 'Over-smoothing & Over-squashing', stepsTotal: 2, formulaIds: ['u13_oversquashing', 'u13_dgn_mp'] },
+      { id: 'u13_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
+      { id: 'u13_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 13', stepsTotal: 1 }
+    ]
+  };
+
+  // Merge enrichments and adaptive stages into window.DUO_UNITS
   (window.DUO_UNITS || []).forEach(u => {
     const extra = ENRICHMENTS[u.id];
-    if (!extra) return;
-    if (extra.formulas) u.formulas = (u.formulas || []).concat(extra.formulas);
-    if (extra.traps) u.traps = (u.traps || []).concat(extra.traps);
-    if (extra.derivations) u.derivations = extra.derivations;
-    if (extra.plotIds) u.plotIds = extra.plotIds;
+    if (extra) {
+      if (extra.formulas) u.formulas = (u.formulas || []).concat(extra.formulas);
+      if (extra.traps) u.traps = (u.traps || []).concat(extra.traps);
+      if (extra.derivations) u.derivations = extra.derivations;
+      if (extra.plotIds) u.plotIds = extra.plotIds;
+    }
+    if (UNIT_STAGES[u.id]) {
+      u.stages = UNIT_STAGES[u.id];
+    }
   });
 })();

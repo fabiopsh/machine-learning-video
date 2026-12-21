@@ -150,9 +150,51 @@
 
     getUnitProgress(unitId) {
       if (!this.state.unitProgress[unitId]) {
-        this.state.unitProgress[unitId] = { nodesDone: [], chestClaimed: false, legendary: false };
+        this.state.unitProgress[unitId] = {
+          stageSteps: {},
+          chestClaimedIds: [],
+          nodesDone: [],
+          chestClaimed: false,
+          legendary: false
+        };
       }
-      return this.state.unitProgress[unitId];
+      const up = this.state.unitProgress[unitId];
+      if (!up.stageSteps) up.stageSteps = {};
+      if (!up.chestClaimedIds) up.chestClaimedIds = [];
+      // Seamless one-time migration from legacy 5-node saves
+      if (Array.isArray(up.nodesDone) && up.nodesDone.length > 0 && Object.keys(up.stageSteps).length === 0 && window.DUO_UNITS) {
+        const unit = window.DUO_UNITS.find(u => u.id === unitId);
+        if (unit && Array.isArray(unit.stages)) {
+          if (up.nodesDone.includes(4)) {
+            unit.stages.forEach(st => {
+              up.stageSteps[st.id] = st.stepsTotal || 1;
+              if (st.kind === 'chest' && !up.chestClaimedIds.includes(st.id)) up.chestClaimedIds.push(st.id);
+            });
+          } else {
+            const doneCount = Math.min(up.nodesDone.length, unit.stages.length);
+            for (let i = 0; i < doneCount; i++) {
+              const st = unit.stages[i];
+              up.stageSteps[st.id] = st.stepsTotal || 1;
+            }
+          }
+        }
+      }
+      return up;
+    }
+
+    getStageCompletedSteps(unitId, stage) {
+      const up = this.getUnitProgress(unitId);
+      const val = Number(up.stageSteps[stage.id] || 0);
+      return Math.min(stage.stepsTotal || 1, Math.max(0, val));
+    }
+
+    isStageComplete(unitId, stage) {
+      return this.getStageCompletedSteps(unitId, stage) >= (stage.stepsTotal || 1);
+    }
+
+    isUnitComplete(unitId, stages) {
+      if (!Array.isArray(stages) || stages.length === 0) return false;
+      return stages.every(st => this.isStageComplete(unitId, st));
     }
 
     isUnitUnlocked(unitId) {
@@ -263,19 +305,19 @@
       this._save();
     }
 
-    completeNode(unitId, nodeIndex, accuracy, isLegendary) {
+    completeStageStep(unitId, stage, accuracy, isLegendary) {
       this._checkDateRollover();
       const up = this.getUnitProgress(unitId);
-      if (!up.nodesDone.includes(nodeIndex)) {
-        up.nodesDone.push(nodeIndex);
-        up.nodesDone.sort((a, b) => a - b);
+      if (stage && stage.id) {
+        const cur = Number(up.stageSteps[stage.id] || 0);
+        const maxSteps = stage.stepsTotal || 1;
+        up.stageSteps[stage.id] = Math.min(maxSteps, cur + 1);
       }
       if (isLegendary) {
         up.legendary = true;
         this.unlockAchievement('legendary_1');
       }
-      // Node 4 (index 4 = Boss d'Esame) unlocks the next unit!
-      if (nodeIndex === 4) {
+      if (stage && stage.kind === 'boss') {
         this.unlockAchievement('unit_1');
         if (unitId < 13) this.unlockUnit(unitId + 1);
       }
@@ -287,18 +329,28 @@
       this._save();
     }
 
-    claimUnitChest(unitId) {
+    claimStageChest(unitId, stageId) {
       const up = this.getUnitProgress(unitId);
-      if (up.chestClaimed) return 0;
+      if (up.chestClaimedIds.includes(stageId)) return 0;
+      up.chestClaimedIds.push(stageId);
+      up.stageSteps[stageId] = 1;
       up.chestClaimed = true;
-      if (!up.nodesDone.includes(3)) {
-        up.nodesDone.push(3);
-        up.nodesDone.sort((a, b) => a - b);
-      }
       const reward = 40;
       this.state.gems += reward;
       this._save();
       return reward;
+    }
+
+    completeNode(unitId, nodeIndex, accuracy, isLegendary) {
+      const unit = (window.DUO_UNITS || []).find(u => u.id === unitId);
+      const stage = unit && unit.stages ? unit.stages[Math.min(nodeIndex, unit.stages.length - 1)] : null;
+      this.completeStageStep(unitId, stage || { id: `u${unitId}_legacy_${nodeIndex}`, kind: nodeIndex === 4 ? 'boss' : 'topic', stepsTotal: 1 }, accuracy, isLegendary);
+    }
+
+    claimUnitChest(unitId) {
+      const unit = (window.DUO_UNITS || []).find(u => u.id === unitId);
+      const chest = unit && unit.stages ? unit.stages.find(s => s.kind === 'chest') : null;
+      return this.claimStageChest(unitId, chest ? chest.id : `u${unitId}_chest`);
     }
 
     recordExamResult(examId, grade, passed) {

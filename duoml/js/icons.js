@@ -188,6 +188,14 @@
     sparkle: `
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M12 2.5L14.3 9.7L21.5 12L14.3 14.3L12 21.5L9.7 14.3L2.5 12L9.7 9.7L12 2.5Z" fill="#FFC800" stroke="#D99B00" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>`,
+    dumbbell: `
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="9" width="4" height="10" rx="2" fill="currentColor" opacity="0.82"/>
+        <rect x="7" y="6.5" width="3.8" height="15" rx="1.9" fill="currentColor"/>
+        <rect x="10.8" y="12.2" width="6.4" height="3.6" rx="1.2" fill="currentColor"/>
+        <rect x="17.2" y="6.5" width="3.8" height="15" rx="1.9" fill="currentColor"/>
+        <rect x="21" y="9" width="4" height="10" rx="2" fill="currentColor" opacity="0.82"/>
       </svg>`
   };
 
