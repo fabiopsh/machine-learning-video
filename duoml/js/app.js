@@ -26,8 +26,24 @@
     window.scrollTo(0, savedScrollY);
   }
 
-  const SERPENTINE_PATTERN = [0, -46, -66, -30, 26, 58, 30, -18];
-  const SERPENTINE_MOBILE = [0, -34, -48, -22, 22, 46, 24, -14];
+  const SERPENTINE_PATTERN = [0, -56, -74, -32, 32, 68, 34, -22];
+  const SERPENTINE_MOBILE = [0, -46, -54, -22, 30, 50, 22, -16];
+
+  const GRAD_PATH_QUOTES = {
+    1: 'Bias & ROC!',
+    2: 'Minimi quadrati!',
+    3: 'Occhio ai K vicini!',
+    4: 'VC-Dimension!',
+    5: 'Bias vs Varianza!',
+    6: 'Mai toccare TS!',
+    7: 'Convergenza!',
+    8: 'Chain Rule!',
+    9: 'Momentum & WD!',
+    10: 'Margine max!',
+    11: 'Weight sharing!',
+    12: 'Ordine topologico!',
+    13: 'Message passing!'
+  };
 
   function getSerpentineOffset(idx, unitIdx) {
     const isMob = window.innerWidth <= 760;
@@ -392,28 +408,35 @@
           ? (isChest ? 'APRI' : (stepsDone > 0 && stepsTotal > 1 ? `${stepsDone}/${stepsTotal}` : 'INIZIA'))
           : '';
 
-        // Alternating animated Grad (row 1) + unique ML Unit Prop (lower row) on opposite pocket of serpentine!
+        // Alternating large animated Grad (row 1) + rich ML Unit Prop (lower row) filling the serpentine pockets!
         let sideDecorHtml = '';
         if (idx === gradRowIdx) {
           const gradSide = offsetX <= 0 ? 'right' : 'left';
+          const quote = unlocked ? (GRAD_PATH_QUOTES[u.id] || 'Avanti!') : 'Pronto a sbloccare?';
           sideDecorHtml = `
-            <div class="path-decor-side ${gradSide}">
-              ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 84 })}
+            <div class="path-decor-side path-grad-side ${gradSide}" style="--decor-tint:${unlocked ? u.color : '#8a9ba8'};">
+              <div class="path-grad-bubble">${quote}</div>
+              <div class="path-grad-aura">
+                ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 132 })}
+              </div>
             </div>`;
         } else if (idx === propRowIdx && idx !== gradRowIdx) {
           const propSide = offsetX <= 0 ? 'right' : 'left';
           sideDecorHtml = `
-            <div class="path-decor-side path-prop-side ${propSide}">
+            <div class="path-decor-side path-prop-side ${propSide}" style="--decor-tint:${unlocked ? u.color : '#8a9ba8'};">
               ${window.DuoMascot.renderUnitProp(u.id, unlocked ? u.color : '#AFAFAF')}
             </div>`;
         }
+
+        const isPulse = isCurrent || (nodeUnlocked && isChest && !done);
+        const pulseColor = isChest ? 'var(--gold)' : u.color;
 
         return `
           <div class="path-row">
             ${sideDecorHtml}
             <div class="node-wrap" style="transform:translateX(${offsetX}px)">
               ${stepPillText ? `<div class="node-start-pill">${stepPillText}</div>` : ''}
-              <div class="node-ring-wrap">
+              <div class="node-ring-wrap ${isPulse ? 'is-current' : ''}" style="--node-accent:${pulseColor};">
                 ${ringHtml}
                 <button
                   class="path-node ${extraClass}"
@@ -444,7 +467,7 @@
         </div>` : '';
 
       // Dynamic continuous curved SVG trail connecting all stages.length nodes
-      const rowStep = 122;
+      const rowStep = 114;
       const svgH = Math.max(220, (stages.length - 1) * rowStep + 130);
       const pts = stages.map((_, i) => ({
         x: 130 + getSerpentineOffset(i, uIdx),
