@@ -1,5 +1,5 @@
 // DuoML — Offline-First Service Worker (caches app shell + local KaTeX + all math fonts)
-const CACHE_NAME = 'duoml-cache-v4';
+const CACHE_NAME = 'duoml-cache-v5';
 
 const APP_ASSETS = [
   './',

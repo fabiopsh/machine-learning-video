@@ -9,6 +9,22 @@
     return a;
   }
 
+  function fitWideFormulas(root) {
+    if (!root) return;
+    const boxes = root.querySelectorAll('.formula-display-box, .opt-content');
+    boxes.forEach(box => {
+      const katexEl = box.querySelector('.katex-display > .katex, .katex');
+      if (!katexEl) return;
+      katexEl.style.fontSize = '';
+      const avail = box.clientWidth - 8;
+      const needed = katexEl.scrollWidth;
+      if (avail > 80 && needed > avail) {
+        const scale = Math.max(0.72, avail / needed);
+        katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
+      }
+    });
+  }
+
   function renderMath(root) {
     if (!root) return;
     if (typeof window.renderMathInElement === 'function') {
@@ -21,6 +37,7 @@
           throwOnError: false,
           strict: false
         });
+        requestAnimationFrame(() => fitWideFormulas(root));
       } catch (e) {
         // ignore KaTeX parse edge cases
       }
