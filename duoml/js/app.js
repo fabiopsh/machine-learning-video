@@ -6,6 +6,24 @@
   let currentTab = 'path';
   let activeSession = null;
   let examTimerInterval = null;
+  let savedScrollY = 0;
+
+  function lockBodyScroll() {
+    if (document.body.classList.contains('scroll-locked')) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.classList.add('scroll-locked');
+  }
+
+  function unlockBodyScroll() {
+    const lessonOpen = !$('#lesson-overlay').classList.contains('hidden');
+    const modalOpen = !$('#modal-backdrop').classList.contains('hidden');
+    if (lessonOpen || modalOpen) return;
+    if (!document.body.classList.contains('scroll-locked')) return;
+    document.body.classList.remove('scroll-locked');
+    document.body.style.top = '';
+    window.scrollTo(0, savedScrollY);
+  }
 
   const NODE_DEFS = [
     { index: 0, iconName: 'star', label: 'Simboli e Concetti' },
@@ -402,6 +420,7 @@
         </div>
       </div>`;
     backdrop.classList.remove('hidden');
+    lockBodyScroll();
     renderMath(backdrop);
     $('#close-modal', backdrop).addEventListener('click', closeModal);
     backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
@@ -409,6 +428,7 @@
 
   function closeModal() {
     $('#modal-backdrop').classList.add('hidden');
+    unlockBodyScroll();
   }
 
   // =========================================================================
@@ -862,6 +882,7 @@
       maxCombo: 0
     };
     $('#lesson-overlay').classList.remove('hidden');
+    lockBodyScroll();
     renderRecallCard();
   }
 
@@ -885,7 +906,7 @@
         <span class="combo-pill" style="background:var(--blue-bg);color:var(--blue-dark);">${s.idx + 1}/${s.deck.length}</span>
       </div>
 
-      <div class="lesson-body ex-stage-enter">
+      <div class="lesson-body ${!s.revealed ? 'ex-stage-enter' : ''}">
         <div class="ex-badge-row">
           <span class="ex-type-badge">Foglio Bianco · Active Recall SM-2</span>
           <span class="ex-exam-tag">Unità ${f.unitId}${f.examTag ? ` · ${f.examTag}` : ''}</span>
@@ -1025,9 +1046,11 @@
       matchSelectedLeft: null,
       matchSelectedRight: null,
       matchedIds: [],
-      matchErrors: 0
+      matchErrors: 0,
+      lastRenderedIdx: -1
     };
     $('#lesson-overlay').classList.remove('hidden');
+    lockBodyScroll();
     if (examTimerInterval) clearInterval(examTimerInterval);
     if (activeSession.mode === 'exam') {
       examTimerInterval = setInterval(updateExamTimer, 1000);
@@ -1048,6 +1071,7 @@
     if (examTimerInterval) { clearInterval(examTimerInterval); examTimerInterval = null; }
     activeSession = null;
     $('#lesson-overlay').classList.add('hidden');
+    unlockBodyScroll();
     renderAll();
   }
 
@@ -1075,6 +1099,10 @@
     }
 
     const ex = s.queue[s.idx];
+    const isNewExercise = s.lastRenderedIdx !== s.idx;
+    const prevBody = $('.lesson-body', ov);
+    const prevScrollTop = (!isNewExercise && prevBody) ? prevBody.scrollTop : 0;
+    s.lastRenderedIdx = s.idx;
     const pct = Math.round((s.idx / s.queue.length) * 100);
     const mood = s.checked
       ? (s.lastCorrect ? (s.combo >= 4 ? 'legendary' : 'happy') : 'oops')
@@ -1302,7 +1330,7 @@
         ${s.combo >= 2 ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>` : ''}
       </div>
 
-      <div class="lesson-body ${!s.checked && s.selectedOption === null && s.builtIndices.length === 0 && s.tfChoice === null && s.matchedIds.length === 0 ? 'ex-stage-enter' : ''}">
+      <div class="lesson-body ${isNewExercise ? 'ex-stage-enter' : ''}">
         ${examBanner}
         <div class="ex-badge-row">
           <span class="ex-type-badge">${ex.badge || 'Esercizio'}</span>
@@ -1334,6 +1362,8 @@
       </div>`;
 
     renderMath(ov);
+    const newBody = $('.lesson-body', ov);
+    if (newBody && prevScrollTop > 0) newBody.scrollTop = prevScrollTop;
     if (s.mode === 'exam') updateExamTimer();
 
     $('#btn-exit-lesson', ov).addEventListener('click', () => {
