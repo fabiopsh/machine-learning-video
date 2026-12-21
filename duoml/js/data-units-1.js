@@ -88,7 +88,7 @@ window.DUO_UNITS_1 = [
         ],
         meaning: 'Quota dei predetti positivi che sono realmente positivi.',
         notationHint: 'Denominatore: tutti i predetti positivi ($TP + FP$).',
-        tokens: ['\\frac{TP}{', 'TP', '+', 'FP', '}'],
+        tokens: ['TP', '\\div', '(', 'TP', '+', 'FP', ')'],
         distractors: ['FN', 'TN'],
         cloze: {
           before: '\\frac{TP}{',
@@ -117,7 +117,7 @@ window.DUO_UNITS_1 = [
         ],
         meaning: 'Frazione dei positivi reali correttamente individuati dal classificatore.',
         notationHint: 'Asse verticale della curva ROC.',
-        tokens: ['\\frac{TP}{', 'TP', '+', 'FN', '}'],
+        tokens: ['TP', '\\div', '(', 'TP', '+', 'FN', ')'],
         distractors: ['FP', 'TN'],
         cloze: {
           before: '\\frac{TP}{',
@@ -146,7 +146,7 @@ window.DUO_UNITS_1 = [
         ],
         meaning: 'Frazione di negativi reali classificati erroneamente come positivi (asse X della ROC).',
         notationHint: 'Equivale a $1 - \\mathrm{Specificit\\grave{a}}$ (dove Specificità $= \\frac{TN}{FP+TN}$).',
-        tokens: ['\\frac{FP}{', 'FP', '+', 'TN', '}'],
+        tokens: ['FP', '\\div', '(', 'FP', '+', 'TN', ')'],
         distractors: ['TP', 'FN'],
         cloze: {
           before: '\\frac{FP}{',
@@ -410,7 +410,7 @@ window.DUO_UNITS_1 = [
           'Ogni volta che si include il termine di bias $w_0$.'
         ],
         correctIndex: 0,
-        explanation: 'Con collinearità o $l<n+1$ la matrice $X^T X$ è singolare; rimedi: SVD, Ridge ($+\\lambda I$) o discesa del gradiente.'
+        explanation: 'Con collinearità o $l\\lt n+1$ la matrice $X^T X$ è singolare; rimedi: SVD, Ridge ($+\\lambda I$) o discesa del gradiente.'
       },
       {
         type: 'mcq',

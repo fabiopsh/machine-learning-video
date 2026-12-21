@@ -288,7 +288,7 @@
             'La ReLU non si annulla mai sul semiasse negativo.'
           ],
           correctIndex: 0,
-          explanation: 'Logistica e $\\tanh$ saturano con derivata $\\approx 0$ nelle code; la ReLU resta lineare con $f\'=1$ per $x>0$ (unico rischio: Dying ReLU per $x<0$).'
+          explanation: 'Logistica e $\\tanh$ saturano con derivata $\\approx 0$ nelle code; la ReLU resta lineare con $f\'=1$ per $x>0$ (unico rischio: Dying ReLU per $x\\lt 0$).'
         }
       ]
     },

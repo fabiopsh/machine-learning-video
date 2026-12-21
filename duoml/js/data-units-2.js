@@ -289,7 +289,7 @@ window.DUO_UNITS_2 = [
         ],
         meaning: 'Somma geometrica dei passi coerenti accumulati su un plateau piatto con gradiente costante.',
         notationHint: 'Con $\\alpha = 0.9$, il passo effettivo aumenta fino a $10\\times$!',
-        tokens: ['\\frac{1}{', '1', '-', '\\alpha', '}'],
+        tokens: ['1', '\\div', '(', '1', '-', '\\alpha', ')'],
         distractors: ['+', '\\alpha^2'],
         cloze: {
           before: '1 + \\alpha + \\alpha^2 + \\dots = ',
@@ -302,7 +302,7 @@ window.DUO_UNITS_2 = [
           prompt: 'Qual è l’errore nella serie geometrica del Momentum?',
           options: ['1 + \\alpha al denominatore (deve essere 1 - \\alpha)', '1 al numeratore', '\\alpha^2', 'Nulla'],
           correctIndex: 0,
-          explanation: 'Per $|\\alpha|<1$, $\\sum_{k=0}^\\infty \\alpha^k = \\frac{1}{1-\\alpha}$ (con $\\alpha=0.9$ vale $10$, non $0.52$!).'
+          explanation: 'Per $|\\alpha|\\lt 1$, $\\sum_{k=0}^\\infty \\alpha^k = \\frac{1}{1-\\alpha}$ (con $\\alpha=0.9$ vale $10$, non $0.52$!).'
         }
       }
     ],
@@ -358,7 +358,7 @@ window.DUO_UNITS_2 = [
       'Hard-margin Primale: $\\min \\frac{1}{2}\\mathbf{w}^T\\mathbf{w}$ s.t. $d_i(\\mathbf{w}^T\\mathbf{x}_i+b)\\ge 1$. Margine $\\rho = 2/\\|\\mathbf{w}\\|$.',
       'Duale: $\\max Q(\\boldsymbol{\\alpha}) = \\sum \\alpha_i - \\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j d_i d_j \\mathbf{x}_i^T\\mathbf{x}_j$ s.t. $\\sum \\alpha_i d_i = 0$, $\\alpha_i \\ge 0$. Support Vector $\\iff \\alpha_i > 0$.',
       'Bound di Vapnik sul margine: $VC \\le \\min(\\lceil D^2/\\rho^2\\rceil, m_0) + 1$ — indipendente da $m_0$ (anche $m_0=\\infty$ con RBF!).',
-      'Soft-margin: $+C\\sum \\xi_i$, vincoli $d_i(\\mathbf{w}^T\\mathbf{x}_i+b)\\ge 1-\\xi_i, \\xi_i\\ge 0$ (nel duale $0\\le\\alpha_i\\le C$). $\\xi_i=0$ fuori/sul margine, $0<\\xi_i<1$ nel margine corretto, $\\xi_i>1$ errato.',
+      'Soft-margin: $+C\\sum \\xi_i$, vincoli $d_i(\\mathbf{w}^T\\mathbf{x}_i+b)\\ge 1-\\xi_i, \\xi_i\\ge 0$ (nel duale $0\\le\\alpha_i\\le C$). $\\xi_i=0$ fuori/sul margine, $0\\lt \\xi_i\\lt 1$ nel margine corretto, $\\xi_i>1$ errato.',
       'Kernel Trick: $k(\\mathbf{x}_i,\\mathbf{x}_j)=\\Phi(\\mathbf{x}_i)^T\\Phi(\\mathbf{x}_j)$; Mercer $\\iff$ simmetrico e Gram PSD. SVR usa loss $\\varepsilon$-insensitive con due slack $\\xi_i, \\xi\'_i$.'
     ],
     formulas: [
@@ -634,7 +634,7 @@ window.DUO_UNITS_2 = [
           '\\frac{\\partial F_l}{\\partial w_l} \\cdot \\frac{1}{M - l}',
           '\\mathbf{h}_{l-1} + \\mathcal{F}(\\mathbf{h}_{l-1})'
         ],
-        meaning: 'Prodotto di $M-l$ matrici Jacobiane: se le norme sono $<1$ (es. sigmoide $f\'\\le 0.25$), il gradiente decade esponenzialmente.',
+        meaning: 'Prodotto di $M-l$ matrici Jacobiane: se le norme sono $\\lt 1$ (es. sigmoide $f\'\\le 0.25$), il gradiente decade esponenzialmente.',
         notationHint: 'ResNet usa $\\mathbf{h}_l = \\mathbf{h}_{l-1} + \\mathcal{F}(\\mathbf{h}_{l-1})$ come autostrada additiva per il gradiente.',
         tokens: ['\\frac{\\partial F}{\\partial w_l}', '=', '\\frac{\\partial F_M}{\\partial \\mathbf{h}_{M-1}}', '\\cdots', '\\frac{\\partial F_{l+1}}{\\partial \\mathbf{h}_l}', '\\frac{\\partial F_l}{\\partial w_l}'],
         distractors: ['+', '\\sum_{i=l}^M'],
@@ -649,7 +649,7 @@ window.DUO_UNITS_2 = [
           prompt: 'Perché questa formula non spiega il decadimento esponenziale del vanishing gradient?',
           options: ['Usa una SOMMA invece del PRODOTTO di Jacobiani della chain rule', 'Manca $1/M$', 'Manca $w_0$', 'Nulla'],
           correctIndex: 0,
-          explanation: 'È il PRODOTTO di $M-l$ fattori $<1$ (chain rule) a causare il decadimento esponenziale negli strati iniziali!'
+          explanation: 'È il PRODOTTO di $M-l$ fattori $\\lt 1$ (chain rule) a causare il decadimento esponenziale negli strati iniziali!'
         }
       },
       {
@@ -664,7 +664,7 @@ window.DUO_UNITS_2 = [
           'f(x) = |x|, \\qquad f\'(x) = \\begin{cases} -1 & x < 0 \\\\ 1 & x > 0 \\end{cases}'
         ],
         meaning: 'Attivazione lineare a tratti non saturante sul semiasse positivo: derivata costante $1$ per $x>0$.',
-        notationHint: 'Pro: no vanishing ($x>0$), veloce, sparsità. Contro: Dying ReLU ($\\mathrm{net}<0$ sempre).',
+        notationHint: 'Pro: no vanishing ($x>0$), veloce, sparsità. Contro: Dying ReLU ($\\mathrm{net}\\lt 0$ sempre).',
         tokens: ['f(x)', '=', '\\max(0, x)', ',\\quad', 'f\'(x)=1 \\text{ per } x>0'],
         distractors: ['\\min(0, x)', 'f\'(x) = x'],
         cloze: {
@@ -714,7 +714,7 @@ window.DUO_UNITS_2 = [
     symbols: [
       { left: 'Equivarianza (Conv)', right: 'Traslare input $\\implies$ feature map traslata uguale' },
       { left: 'Invarianza locale (Pooling)', right: 'Piccoli shift nella finestra non cambiano l’uscita' },
-      { left: 'Dying ReLU', right: 'Neurone bloccato con $\\mathrm{net}<0$ e gradiente sempre $0$' },
+      { left: 'Dying ReLU', right: 'Neurone bloccato con $\\mathrm{net}\\lt 0$ e gradiente sempre $0$' },
       { left: 'Rapp. Distribuite', right: '$k$ unità distinguono fino a $O(2^k)$ regioni' },
       { left: 'Rapp. Locali', right: '$k$ unità/prototipi distinguono solo $O(k)$ regioni' }
     ],
@@ -967,7 +967,7 @@ window.DUO_UNITS_2 = [
           '\\rho(W_{\\mathrm{out}}) < 1, \\qquad \\mathbf{y}(t) = W_{\\mathrm{out}}\\mathbf{x}(t)',
           '\\rho(W_{\\mathrm{in}}) = 1, \\qquad \\mathbf{y}(t) = \\hat{W}\\mathbf{x}(t)'
         ],
-        meaning: 'Reservoir ricorrente casuale fisso con raggio spettrale $<1$ affinché l’effetto di $\\mathbf{x}(0)$ decada (ESP).',
+        meaning: 'Reservoir ricorrente casuale fisso con raggio spettrale $\\lt 1$ affinché l’effetto di $\\mathbf{x}(0)$ decada (ESP).',
         notationHint: 'Readout lineare chiuso: $W_{\\mathrm{out}} = Y_{\\mathrm{target}} X^T(X X^T + \\lambda I)^{-1}$.',
         tokens: ['\\rho(\\hat{W})', '<', '1', ',\\quad', '\\mathbf{y}(t) = W_{\\mathrm{out}}\\mathbf{x}(t)'],
         distractors: ['\\rho(\\hat{W}) > 1', '\\rho(W_{\\mathrm{out}}) < 1'],
@@ -1040,13 +1040,13 @@ window.DUO_UNITS_2 = [
           prompt: 'Individua l’operatore sbagliato nel bound di over-squashing:',
           options: ['\\sum_{l=1}^L (è un PRODOTTO \\prod_{l=1}^L degli strati!)', '(A^L)_{u,v}', '\\|W^{(l)}\\|', '\\le'],
           correctIndex: 0,
-          explanation: 'Per la chain rule lungo $L$ strati c’è il PRODOTTO $\\prod_{l=1}^L \\|W^{(l)}\\|$ (se $<1$, decade esponenzialmente!).'
+          explanation: 'Per la chain rule lungo $L$ strati c’è il PRODOTTO $\\prod_{l=1}^L \\|W^{(l)}\\|$ (se $\\lt 1$, decade esponenzialmente!).'
         }
       }
     ],
     symbols: [
       { left: 'Causalità, Stazionarietà, Adattività', right: 'Le 3 assunzioni fondanti della Simple RNN' },
-      { left: 'ESP ($\\rho(\\hat{W})<1$)', right: 'Stato ESN dipende solo dalla storia input, non da $\\mathbf{x}(0)$' },
+      { left: 'ESP ($\\rho(\\hat{W})\\lt 1$)', right: 'Stato ESN dipende solo dalla storia input, non da $\\mathbf{x}(0)$' },
       { left: 'Layered (NN4G/GCN) vs Recursive (GNN)', right: 'Pesi distinti $W^{(l)}$ vs stessi pesi a punto fisso contrattivo' },
       { left: 'Over-smoothing', right: 'Stati dei nodi collassano in vettori indistinguibili' },
       { left: 'Over-squashing', right: 'Vicinato $L$-hop esponenziale compresso in vettore fisso' }

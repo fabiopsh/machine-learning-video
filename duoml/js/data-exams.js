@@ -61,7 +61,7 @@ window.DUO_EXAMS = [
               'Causalità, stazionarietà (stessi pesi a ogni $t$) e adattività (pesi appresi dai dati).',
               'Convessità, sparsità $L_1$ e invarianza alle traslazioni.',
               'Indipendenza i.i.d. nel tempo, finestra fissa e pesi casuali fissi.',
-              'Contrattività $\\rho<1$, pooling locale e margini canonici.'
+              'Contrattività $\\rho\\lt 1$, pooling locale e margini canonici.'
             ],
             correctIndex: 0,
             explanation: 'Causalità (no futuro), stazionarietà (pesi condivisi $W, \\hat{W}$ per lunghezza arbitraria) e adattività.'
@@ -360,7 +360,7 @@ window.DUO_EXAMS = [
           { fromFormula: 'u11_vanishing', kind: 'cloze' }
         ],
         writtenSolution: `
-          <p><strong>Causa:</strong> $\\frac{\\partial F}{\\partial w_l} = \\prod_{i=l+1}^M \\frac{\\partial F_i}{\\partial \\mathbf{h}_{i-1}}\\cdot\\frac{\\partial F_l}{\\partial w_l}$. Con sigmoidi ($f\'\\le 0.25$) il prodotto di molti fattori $<1$ decade esponenzialmente con la profondità.</p>
+          <p><strong>Causa:</strong> $\\frac{\\partial F}{\\partial w_l} = \\prod_{i=l+1}^M \\frac{\\partial F_i}{\\partial \\mathbf{h}_{i-1}}\\cdot\\frac{\\partial F_l}{\\partial w_l}$. Con sigmoidi ($f\'\\le 0.25$) il prodotto di molti fattori $\\lt 1$ decade esponenzialmente con la profondità.</p>
           <p><strong>Mitigazioni:</strong> ReLU ($f\'=1$ per $x>0$), ResNet skip connections ($\\mathbf{h}_l = \\mathbf{h}_{l-1}+\\mathcal{F}$), Batch Normalization, init Xavier/He (e Gradient Clipping per exploding).</p>`,
         checklist: ['Prodotto di Jacobiani (chain rule) e $f\'\\le 0.25$', 'Decadimento esponenziale negli strati iniziali', 'Almeno 3 mitigazioni (ReLU, ResNet, BatchNorm, Xavier/He)']
       },
@@ -432,12 +432,12 @@ window.DUO_EXAMS = [
               'Esattamente sull’origine.'
             ],
             correctIndex: 0,
-            explanation: 'Tre regimi: $\\xi_i=0$ fuori/sul margine; $0<\\xi_i<1$ nel margine corretto; $\\xi_i>1$ errato.'
+            explanation: 'Tre regimi: $\\xi_i=0$ fuori/sul margine; $0\\lt \\xi_i\\lt 1$ nel margine corretto; $\\xi_i>1$ errato.'
           }
         ],
         writtenSolution: `
           <p>$$\\min_{\\mathbf{w},b,\\boldsymbol{\\xi}} \\frac{1}{2}\\mathbf{w}^T\\mathbf{w} + C\\sum_{i=1}^N \\xi_i \\quad \\text{s.t. } d_i(\\mathbf{w}^T\\mathbf{x}_i+b)\\ge 1-\\xi_i,\\; \\xi_i\\ge 0$$</p>
-          <p>$\\xi_i=0$: corretto fuori/sul margine; $0<\\xi_i<1$: nel margine corretto; $\\xi_i>1$: errato. $C$ piccolo $\\to$ margine largo (underfitting); $C$ grande $\\to$ poche violazioni (overfitting).</p>`,
+          <p>$\\xi_i=0$: corretto fuori/sul margine; $0\\lt \\xi_i\\lt 1$: nel margine corretto; $\\xi_i>1$: errato. $C$ piccolo $\\to$ margine largo (underfitting); $C$ grande $\\to$ poche violazioni (overfitting).</p>`,
         checklist: ['Primale con $+C\\sum\\xi_i$ e vincoli $1-\\xi_i, \\xi_i\\ge 0$', 'I 3 regimi di $\\xi_i$', 'Ruolo di $C$ (piccolo vs grande)']
       },
       {
@@ -548,7 +548,7 @@ window.DUO_EXAMS = [
         writtenSolution: `
           <p>$\\mathbf{x}(t)=f(W_{\\mathrm{in}}\\mathbf{u}(t)+\\hat{W}\\mathbf{x}(t-1))$ (reservoir casuale fisso); $\\mathbf{y}(t)=W_{\\mathrm{out}}\\mathbf{x}(t)$ (unico strato addestrato in forma chiusa Ridge).</p>
           <p><strong>ESP:</strong> lo stato dipende asintoticamente solo dalla storia input e non da $\\mathbf{x}(0)$; condizione pratica: raggio spettrale $\\rho(\\hat{W}) < 1$. <strong>Vantaggio:</strong> training convesso rapidissimo, niente BPTT né vanishing.</p>`,
-        checklist: ['Schema ed equazioni (fisso vs readout)', 'Definizione ESP e $\\rho(\\hat{W})<1$', 'Vantaggio computazionale (no BPTT)']
+        checklist: ['Schema ed equazioni (fisso vs readout)', 'Definizione ESP e $\\rho(\\hat{W})\\lt 1$', 'Vantaggio computazionale (no BPTT)']
       },
       {
         qNum: 'Q4', part: 2, module: 'Mod. 8 · Bias–Varianza',
@@ -698,8 +698,8 @@ window.DUO_EXAMS = [
           { fromFormula: 'u11_relu', kind: 'bug' }
         ],
         writtenSolution: `
-          <p>$f(x)=\\max(0,x)$, $f\'(x)=0$ ($x<0$), $1$ ($x>0$). <strong>Vantaggi:</strong> mitiga vanishing gradient ($f\'=1$ su $x>0$), veloce (no esponenziali), attivazioni sparse. <strong>Svantaggio:</strong> Dying ReLU (mitigato da Leaky ReLU/ELU).</p>`,
-        checklist: ['Equazione e derivata a tratti', 'Grafico 0 per $x<0$ e bisettrice per $x\\ge 0$', '3 vantaggi + Dying ReLU']
+          <p>$f(x)=\\max(0,x)$, $f\'(x)=0$ ($x\\lt 0$), $1$ ($x>0$). <strong>Vantaggi:</strong> mitiga vanishing gradient ($f\'=1$ su $x>0$), veloce (no esponenziali), attivazioni sparse. <strong>Svantaggio:</strong> Dying ReLU (mitigato da Leaky ReLU/ELU).</p>`,
+        checklist: ['Equazione e derivata a tratti', 'Grafico 0 per $x\\lt 0$ e bisettrice per $x\\ge 0$', '3 vantaggi + Dying ReLU']
       },
       {
         qNum: 'Q2', part: 1, module: 'Mod. 13 · Simple RNN',
@@ -777,7 +777,7 @@ window.DUO_EXAMS = [
           }
         ],
         writtenSolution: `
-          <p><strong>XOR:</strong> $(0,0),(1,1)\\mapsto 0$; $(0,1),(1,0)\\mapsto 1$. Le disuguaglianze $w_0<0, w_1+w_0\\ge 0, w_2+w_0\\ge 0$ implicano $w_1+w_2+w_0>0$ (contraddizione in $(1,1)$).</p>
+          <p><strong>XOR:</strong> $(0,0),(1,1)\\mapsto 0$; $(0,1),(1,0)\\mapsto 1$. Le disuguaglianze $w_0\\lt 0, w_1+w_0\\ge 0, w_2+w_0\\ge 0$ implicano $w_1+w_2+w_0>0$ (contraddizione in $(1,1)$).</p>
           <p><strong>Soluzioni:</strong> mappa fissa $\\Phi(x_1,x_2)=(x_1,x_2,x_1 x_2)$ (piano $x_1+x_2-2x_1 x_2=0.5$) oppure MLP con $h_1=\\mathrm{AND}, h_2=\\mathrm{OR}$.</p>`,
         checklist: ['Disegno/contraddizione XOR', 'Mappa non lineare $\\Phi(x_1,x_2)=(x_1,x_2,x_1x_2)$', 'Soluzione MLP con 2 unità nascoste']
       },

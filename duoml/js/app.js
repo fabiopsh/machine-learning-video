@@ -776,6 +776,7 @@
             ${ico('upload', 17)} Importa JSON
             <input type="file" accept="application/json" id="prof-import" class="hidden" />
           </label>
+          <button class="btn btn-outline btn-sm" id="prof-update">${ico('repeat', 17)} Aggiorna App</button>
           <button class="btn btn-danger btn-sm" id="prof-reset">${ico('trash', 17)} Azzera Progressi</button>
         </div>
         <p style="font-size:12.5px;color:var(--text-muted);font-weight:700;margin:12px 0 0;">
@@ -821,6 +822,22 @@
         }
       };
       reader.readAsText(file);
+    });
+
+    $('#prof-update', view).addEventListener('click', async () => {
+      window.DuoAudio.tap();
+      showToast('Controllo aggiornamenti (progressi al sicuro)...');
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter(k => k.startsWith('duoml-app') || k.startsWith('duoml-cache')).map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        }
+      } catch (e) {}
+      window.location.reload();
     });
 
     $('#prof-reset', view).addEventListener('click', () => {
@@ -1169,14 +1186,14 @@
 
     if (ex.type === 'cloze') {
       const chosen = s.selectedOption !== null ? ex.options[s.selectedOption] : null;
-      const slotHtml = chosen
-        ? `<span class="cloze-slot filled">${katexHTML(chosen)}</span>`
-        : `<span class="cloze-slot">?</span>`;
-      const beforeHtml = ex.before ? katexHTML(ex.before) : '';
-      const afterHtml = ex.after ? katexHTML(ex.after) : '';
+      const slotColor = s.checked ? (s.lastCorrect ? '#46A302' : '#EA2B2B') : '#1899D6';
+      const slotTex = chosen
+        ? `\\boxed{\\color{${slotColor}}{\\;${chosen}\\;}}`
+        : `\\boxed{\\color{#1CB0F6}{\\;\\text{?}\\;}}`;
+      const fullClozeTex = `${ex.before || ''}${slotTex}${ex.after || ''}`;
       bodyHtml = `
-        <div class="formula-display-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;">
-          ${beforeHtml}${slotHtml}${afterHtml}
+        <div class="formula-display-box">
+          ${katexHTML(fullClozeTex, true)}
         </div>
         <div class="options-grid two-col">
           ${ex.options.map((opt, i) => {
@@ -1750,7 +1767,13 @@
     if (muteBtn) muteBtn.addEventListener('click', toggleMute);
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(reg => {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+        })
+        .catch(() => {});
     }
 
     renderAll();

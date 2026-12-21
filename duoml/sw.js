@@ -1,11 +1,29 @@
-// DuoML — Offline-First Service Worker (caches app shell + local KaTeX + all math fonts)
-const CACHE_NAME = 'duoml-cache-v6';
+// DuoML — Smart Hybrid Service Worker
+// - App Shell (HTML/CSS/JS/manifest): Network-First (auto-updates on every deploy without clearing cache!) -> Offline Cache Fallback
+// - Immutable Assets (local KaTeX + math fonts + icons): Cache-First (instant offline speed)
+// Progress in localStorage is NEVER touched by Service Worker updates.
+const APP_CACHE = 'duoml-app-v8';
+const VENDOR_CACHE = 'duoml-vendor-v1';
 
 const APP_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/style.css',
+  './js/icons.js',
+  './js/audio.js',
+  './js/state.js',
+  './js/mascot.js',
+  './js/data-units-1.js',
+  './js/data-units-2.js',
+  './js/data-deepening.js',
+  './js/plots.js',
+  './js/data-exams.js',
+  './js/exercises.js',
+  './js/app.js'
+];
+
+const VENDOR_ASSETS = [
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/auto-render.min.js',
@@ -29,17 +47,6 @@ const APP_ASSETS = [
   './vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
   './vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
   './vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
-  './js/icons.js',
-  './js/audio.js',
-  './js/state.js',
-  './js/mascot.js',
-  './js/data-units-1.js',
-  './js/data-units-2.js',
-  './js/data-deepening.js',
-  './js/plots.js',
-  './js/data-exams.js',
-  './js/exercises.js',
-  './js/app.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
@@ -47,32 +54,54 @@ const APP_ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_ASSETS)).then(() => self.skipWaiting())
+    Promise.all([
+      caches.open(APP_CACHE).then(c => c.addAll(APP_ASSETS)),
+      caches.open(VENDOR_CACHE).then(c => c.addAll(VENDOR_ASSETS))
+    ]).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
+  const keep = new Set([APP_CACHE, VENDOR_CACHE]);
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => !keep.has(k)).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+
+  // Immutable vendor / icons / Google Fonts: Cache-First
+  const isImmutable = url.pathname.includes('/vendor/') ||
+    url.pathname.includes('/icons/') ||
+    url.hostname.includes('fonts.gstatic.com');
+
+  if (isImmutable) {
+    event.respondWith(
+      caches.match(event.request).then(cached => cached || fetch(event.request).then(res => {
+        if (res && (res.status === 200 || res.type === 'opaque')) {
+          const copy = res.clone();
+          caches.open(VENDOR_CACHE).then(c => c.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  // App Shell (HTML, CSS, JS, manifest): Network-First so deploys apply immediately!
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      const networkFetch = fetch(event.request)
-        .then(res => {
-          if (res && (res.status === 200 || res.type === 'opaque')) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request, { cache: 'no-cache' })
+      .then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(APP_CACHE).then(c => c.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
   );
 });

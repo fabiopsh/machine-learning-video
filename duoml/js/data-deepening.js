@@ -18,7 +18,7 @@
           ],
           meaning: 'Frazione totale di predizioni corrette (positivi e negativi) sull’intero insieme di valutazione.',
           notationHint: 'Può ingannare su dataset sbilanciati o con costi asimmetrici tra FP e FN.',
-          tokens: ['\\frac{TP + TN}{', 'TP + TN', '+', 'FP + FN', '}'],
+          tokens: ['(TP + TN)', '\\div', '(', 'TP + TN', '+', 'FP + FN', ')'],
           distractors: ['TP + FP', 'FP + FN'],
           cloze: {
             before: '\\frac{',
@@ -47,8 +47,8 @@
           ],
           meaning: 'Media armonica tra Precision ($P$) e Recall ($R$): penalizza fortemente se una delle due è bassa.',
           notationHint: 'Molto più informativa dell’Accuracy su classi sbilanciate.',
-          tokens: ['F_1', '=', '\\frac{2 \\cdot P \\cdot R}{', 'P + R', '}'],
-          distractors: ['\\frac{P + R}{2}', 'P - R'],
+          tokens: ['F_1', '=', '2 \\cdot P \\cdot R', '\\div', '(P + R)'],
+          distractors: ['\\frac{P + R}{2}', '(P - R)'],
           cloze: {
             before: 'F_1 = \\frac{',
             after: '}{P + R}',
@@ -246,8 +246,8 @@
           ],
           meaning: 'Porta ogni feature a media $0$ e deviazione standard $1$ (essenziale per K-NN e SVM affinché scale diverse non falsino la distanza).',
           notationHint: '$\\mu_j$ e $\\sigma_j$ vanno calcolati SOLO sul Training Set $TR$ (mai su $TS$, per evitare data leakage!).',
-          tokens: ['x\'_j', '=', '\\frac{x_j - \\mu_j}{', '\\sigma_j', '}'],
-          distractors: ['\\sigma_j^2', '+ \\mu_j'],
+          tokens: ['x\'_j', '=', '(x_j - \\mu_j)', '\\div', '\\sigma_j'],
+          distractors: ['\\sigma_j^2', '(x_j + \\mu_j)'],
           cloze: {
             before: 'x\'_j = \\frac{x_j - \\mu_j}{',
             after: '}',
@@ -476,8 +476,8 @@
           ],
           meaning: 'Numero massimo finito di aggiornamenti $q$ del Perceptron su dati linearmente separabili con margine $\\alpha$ e norma max $\\beta = \\max_i\\|\\mathbf{x}_i\\|^2$.',
           notationHint: 'Margine $\\alpha$ più grande $\\implies$ convergenza molto più rapida!',
-          tokens: ['q', '\\le', '\\frac{\\beta\\,\\|\\mathbf{w}^*\\|^2}{', '\\alpha^2', '}'],
-          distractors: ['\\ge', '\\frac{\\alpha^2}{\\beta}'],
+          tokens: ['q', '\\le', '\\beta\\,\\|\\mathbf{w}^*\\|^2', '\\div', '\\alpha^2'],
+          distractors: ['\\ge', '\\alpha'],
           cloze: {
             before: 'q \\le \\frac{\\beta\\,\\|\\mathbf{w}^*\\|^2}{',
             after: '}',
@@ -538,7 +538,7 @@
           ],
           meaning: 'Trasforma un vettore di punteggi reali in una distribuzione di probabilità sulle $C$ classi (tutte $>0$ e somma $1$).',
           notationHint: 'Abbinata tipicamente alla Cross-Entropy loss in classificazione multiclasse.',
-          tokens: ['o_k', '=', '\\frac{e^{\\mathrm{net}_k}}{', '\\sum_{j=1}^{C} e^{\\mathrm{net}_j}', '}'],
+          tokens: ['o_k', '=', 'e^{\\mathrm{net}_k}', '\\div', '\\sum_{j=1}^{C} e^{\\mathrm{net}_j}'],
           distractors: ['1 + e^{-\\mathrm{net}_k}', '\\mathrm{net}_k'],
           cloze: {
             before: 'o_k = \\frac{e^{\\mathrm{net}_k}}{',
@@ -667,7 +667,7 @@
           ],
           meaning: 'Distanza totale tra i due iperpiani di margine $\\mathbf{w}^T\\mathbf{x}+b = +1$ e $-1$ (il doppio di $1/\\|\\mathbf{w}\\|$).',
           notationHint: 'Massimizzare $\\rho = 2/\\|\\mathbf{w}\\|$ equivale a minimizzare $\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}$.',
-          tokens: ['\\rho', '=', '\\frac{2}{', '\\|\\mathbf{w}\\|', '}'],
+          tokens: ['\\rho', '=', '2', '\\div', '\\|\\mathbf{w}\\|'],
           distractors: ['\\|\\mathbf{w}\\|^2', '\\frac{1}{2}'],
           cloze: {
             before: '\\rho = \\frac{',

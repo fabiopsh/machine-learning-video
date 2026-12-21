@@ -11,15 +11,17 @@
 
   function fitWideFormulas(root) {
     if (!root) return;
-    const boxes = root.querySelectorAll('.formula-display-box, .opt-content');
+    const boxes = root.querySelectorAll('.formula-display-box, .opt-content, .solution-body .katex-display, .modal-content .katex-display');
     boxes.forEach(box => {
-      const katexEl = box.querySelector('.katex-display > .katex, .katex');
+      const katexEl = box.classList.contains('katex-display')
+        ? box.querySelector(':scope > .katex')
+        : box.querySelector('.katex-display > .katex, .katex');
       if (!katexEl) return;
       katexEl.style.fontSize = '';
       const avail = box.clientWidth - 8;
       const needed = katexEl.scrollWidth;
       if (avail > 80 && needed > avail) {
-        const scale = Math.max(0.72, avail / needed);
+        const scale = Math.max(0.66, avail / needed);
         katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
       }
     });
