@@ -118,9 +118,9 @@ varianza}, perché vincolano di più il modello.
 \label{sec:ensemble}
 
 I metodi \termine{ensemble} combinano più modelli di base $h_1,\dots,h_K$ in un unico predittore per ridurre
-l'errore di generalizzazione (per la disuguaglianza di Jensen, su una loss convessa come l'MSE la media di un comitato
-non è mai peggiore dell'errore medio dei suoi membri). Le due famiglie principali agiscono su componenti diverse
-della decomposizione bias--varianza (\figrif{fig:bagging-boosting} e Tabella~\ref{tab:bag-boost}).
+l'errore di generalizzazione (in regressione, mediare le predizioni di più modelli non è mai peggiore dell'errore medio
+dei singoli membri). Le due famiglie principali agiscono su componenti diverse della decomposizione bias--varianza
+(\figrif{fig:bagging-boosting} e Tabella~\ref{tab:bag-boost}).
 
 \subsection{Bagging (\ingl{Bootstrap Aggregating})}
 \begin{itemize}

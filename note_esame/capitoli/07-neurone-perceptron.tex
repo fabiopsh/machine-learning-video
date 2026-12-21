@@ -93,10 +93,12 @@ separatore (errore di training zero) in un \textbf{numero finito di passi}, qual
 (per ogni $\eta > 0$). La soluzione non è unica e dipende da $\w(0)$.
 \end{teorema}
 \begin{proof}[Dimostrazione per $\w(0)=\vv{0}$ e $\eta=1$]
-1) \textbf{Riduzione a esempi positivi}: per la separabilità lineare esiste $\w^*$ con $d_i({\w^*}\T\x_i)\ge\alpha>0$ per
-ogni $i$, dove $\alpha = \min_i d_i({\w^*}\T\x_i)$. Ponendo $\x'_i = d_i\x_i$, l'algoritmo fa esattamente gli stessi
-errori ($\w\T\x'_i\le 0$) e gli stessi aggiornamenti ($\w+\x'_i$) di prima. Con $\w(0)=\vv{0}$, cambiare $\eta>0$ scala
-tutti i pesi senza mutarne i segni, quindi basta $\eta=1$. Sia $\beta = \max_i\norm{\x'_i}^2$.
+1) \textbf{Riduzione a esempi positivi}: poiché i dati sono linearmente separabili, esiste un vettore separatore $\w^*$
+tale che $d_i({\w^*}\T\x_i) > 0$ per ogni esempio; sia $\alpha = \min_i d_i({\w^*}\T\x_i) > 0$ il margine minimo di
+separazione. Ponendo $\x'_i = d_i\x_i$ (ribaltando il segno degli esempi negativi), tutti gli esempi diventano
+``positivi'': si ha errore quando $\w\T\x'_i \le 0$ e l'aggiornamento diventa sempre $\w + \eta\x'_i$. Inoltre, partendo
+da $\w(0)=\vv{0}$, moltiplicare $\eta>0$ scala tutti i pesi dello stesso fattore senza cambiare mai il segno di
+$\w\T\x'_i$: si può quindi fissare $\eta=1$ senza perdita di generalità. Sia $\beta = \max_i\norm{\x'_i}^2$.
 
 2) \textbf{Pesi dopo $q$ errori}: se $i_1,\dots,i_q$ sono gli indici degli esempi sbagliati, $\w(q) = \sum_{j=1}^q \x'_{i_j}$.
 
@@ -119,8 +121,8 @@ $q \le \beta\norm{\w^*}^2/\alpha^2$. Gli errori sono limitati superiormente: l'a
 
 \subsection{Confronto: Perceptron vs LMS (Delta Rule)}
 
-Le due regole si scrivono entrambe $\w_{\mathrm{new}} = \w + \eta'\,\delta\,\x$, ma differiscono in modo sostanziale
-(Tabella~\ref{tab:perc-lms} e \figrif{fig:lms-perceptron}):
+Le due regole hanno forma simile, $\w_{\mathrm{new}} = \w + \eta'\,(d - \text{uscita})\,\x$, ma differiscono in modo
+sostanziale (Tabella~\ref{tab:perc-lms} e \figrif{fig:lms-perceptron}):
 \begin{itemize}
   \item \textbf{Output usato nell'errore}: il Perceptron usa l'uscita \textbf{discreta con soglia} $o = \sign(\w\T\x)$
         (aggiorna solo sugli errori); l'LMS usa l'uscita \textbf{lineare continua} $\net = \w\T\x$ (vera discesa del

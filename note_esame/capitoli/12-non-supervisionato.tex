@@ -31,10 +31,10 @@ dove $\delta_{\mathrm{winner}}(i, j) = 1$ se $j = i^*(\x_i)$ e $0$ altrimenti.
 \subsection{K-Means on-line (WTA) e K-Means batch (algoritmo di Lloyd)}
 
 \begin{itemize}
-  \item \textbf{K-Means on-line (\ingl{Competitive Learning / Winner-Take-All}, WTA)}: si applica la discesa stocastica
-        del gradiente su $E$ (dentro ciascuna cella di Voronoi vale $\partial E_i/\partial\w_j = -2(\x_i-\w_j)\delta_{\mathrm{winner}}(i,j)$).
-        Per ogni pattern estratto $\x_i$, si individua il vincitore $i^* = \argmin_k\norm{\x_i-\w_k}^2$ e si aggiorna
-        \textbf{solo il prototipo vincitore}:
+  \item \textbf{K-Means on-line (\ingl{Competitive Learning / Winner-Take-All}, WTA)}: per ogni pattern estratto $\x_i$
+        si individua il prototipo vincitore $i^* = \argmin_k\norm{\x_i-\w_k}^2$. Poiché la derivata di
+        $\norm{\x_i-\w_{i^*}}^2$ rispetto a $\w_{i^*}$ è $-2(\x_i-\w_{i^*})$, un passo di discesa stocastica del
+        gradiente sposta \textbf{solo il prototipo vincitore} verso $\x_i$:
         \begin{equation}\label{eq:kmeans-online}
         \boxed{\;\w_{i^*}^{\mathrm{new}} = \w_{i^*} + \eta\,(\x_i - \w_{i^*}).\;}
         \end{equation}

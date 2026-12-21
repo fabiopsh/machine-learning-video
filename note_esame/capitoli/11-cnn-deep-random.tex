@@ -29,11 +29,12 @@ Le CNN incorporano nell'architettura sei proprietà chiave adatte a segnali e im
         feature map dipende \textbf{solo dalla dimensione del filtro} (es.\ $3\times 3 + 1 = 10$ pesi) e \textbf{non
         dalla risoluzione dell'immagine} (a differenza di un MLP denso dove i pesi scalano come
         $\text{pixel}\times\text{unità nascoste}$). Ciò abbatte drasticamente overfitting e costo computazionale.
-  \item \textbf{Equivarianza alle traslazioni (convoluzione)}: traslare l'input produce la stessa traslazione nella
-        feature map risultante.
+  \item \textbf{Equivarianza alle traslazioni (convoluzione)}: spostare un pattern nell'input (es.\ un oggetto
+        spostato a destra nell'immagine) produce esattamente lo stesso spostamento della sua attivazione nella feature
+        map.
   \item \textbf{Invarianza locale alle traslazioni e subsampling (pooling)}: gli strati di pooling aggregano finestre
-        locali, riducendo la dimensione spaziale e rendendo le rappresentazioni robuste a piccoli spostamenti o
-        distorsioni.
+        locali (es.\ prendendo il massimo su una finestra $2\times 2$): piccoli spostamenti di un pixel dentro la
+        finestra lasciano invariato il risultato, riducendo al contempo la dimensione spaziale.
   \item \textbf{Estrazione gerarchica delle feature}: impilando strati convoluzionali e di pooling si costruisce
         automaticamente una gerarchia da feature locali di basso livello (bordi, texture) a parti e oggetti di alto
         livello, seguita da strati densi per la classificazione (\figrif{fig:cnn}).
@@ -179,7 +180,8 @@ nascosto''} è \textbf{FALSA}. Per il Teorema di Approssimazione Universale (\ri
 basta già ad approssimare qualunque funzione continua su compatti. Il vero vantaggio della profondità è
 l'\textbf{efficienza rappresentativa e statistica (compattezza)}: molte funzioni composizionali richiedono un numero
 \textbf{esponenziale} di unità in una rete shallow e solo un numero \textbf{polinomiale} in una rete deep (teoremi di
-\ingl{no-flattening}), riducendo il numero di parametri e di esempi necessari per generalizzare.
+\ingl{no-flattening}: non si può ``appiattire'' una rete profonda in un solo strato senza un'esplosione esponenziale di
+unità), riducendo il numero di parametri e di esempi necessari per generalizzare.
 \end{attenzione}
 
 \begin{esempio}[La parità di $n$ bit]
@@ -265,7 +267,7 @@ $O(2^k)$ combinazioni di attributi condivisi con generalizzazione combinatoria.
 
 Si consideri una rete profonda di $M$ strati, $F = F_M \circ \dots \circ F_1$ con $\h_i = F_i(\h_{i-1})$. Per la regola
 della catena, il gradiente rispetto a un peso $w_l$ in uno strato iniziale $l$ è un \textbf{prodotto di $M-l$ matrici
-Jacobiane}:
+Jacobiane} (le matrici delle derivate parziali $\partial F_i/\partial\h_{i-1}$ di ciascuno strato):
 \begin{equation}\label{eq:vanishing}
 \boxed{\;\frac{\partial F}{\partial w_l} = \frac{\partial F_M}{\partial \h_{M-1}}\cdot\frac{\partial F_{M-1}}{\partial \h_{M-2}}\cdots\frac{\partial F_{l+1}}{\partial \h_l}\cdot\frac{\partial F_l}{\partial w_l}.\;}
 \end{equation}
@@ -284,8 +286,9 @@ crescere esponenzialmente il gradiente (\termine{exploding gradient}).
         agli strati iniziali (\figrif{fig:resnet}).
   \item \textbf{Batch Normalization}: normalizza le pre-attivazioni di ogni mini-batch a media zero e varianza unitaria,
         prevenendo la saturazione e stabilizzando la scala dei gradienti.
-  \item \textbf{Inizializzazione adeguata dei pesi (Xavier/Glorot, He)}: scala la varianza iniziale con il
-        \ingl{fan-in} per mantenere di ordine $1$ le varianze forward e backward attraverso gli strati.
+  \item \textbf{Inizializzazione adeguata dei pesi (Xavier/Glorot, He)}: riduce la varianza dei pesi iniziali in
+        proporzione al \ingl{fan-in} (numero di ingressi di ciascun neurone) così che il segnale e i gradienti mantengano
+        ampiezza stabile da uno strato all'altro.
   \item \textbf{Per l'exploding gradient --- Gradient Clipping}: se $\norm{\mathbf{g}} > v$, si riscala il gradiente
         $\mathbf{g} \leftarrow v\,\mathbf{g}/\norm{\mathbf{g}}$ preservandone la direzione (e \textbf{LSTM/gate} nelle
         RNN).
@@ -356,8 +359,8 @@ f'(x) = \begin{cases} 0 & x < 0 \\ 1 & x > 0\end{cases}
 Una \termine{rete feedforward randomizzata} (es.\ \ingl{Random Vector Functional Link}, RVFL, o \ingl{Extreme Learning
 Machine}, ELM) possiede uno strato nascosto ampio i cui pesi $W$ sono estratti \textbf{casualmente e lasciati fissi
 (non addestrati)}; si addestra \textbf{solo il readout lineare} $W^{\mathrm{out}}$ (\figrif{fig:rete-random}). Per il
-\textbf{Teorema di Cover}, una proiezione non lineare casuale in uno spazio ad alta dimensione aumenta la probabilità
-che il problema diventi linearmente separabile.
+\textbf{Teorema di Cover}, proiettare i dati in modo non lineare in uno spazio di dimensione molto più alta rende molto
+più probabile che le classi diventino separabili da un semplice iperpiano.
 
 \begin{figure}[H]
 \centering
@@ -386,8 +389,8 @@ essenziale visto l'alto numero di unità $n_h$):
 \begin{equation}\label{eq:rvfl-ridge}
 \boxed{\;\w^{\mathrm{out}} = H^+\dd \qquad\text{oppure (Ridge $L_2$):}\qquad \w^{\mathrm{out}} = (H\T H + \lambda I)^{-1} H\T \dd.\;}
 \end{equation}
-(Per $m$ uscite, $\dd$ diventa la matrice $D\in\R^{l\times m}$ e si traspone la soluzione in $W^{\mathrm{out}}\in\R^{m\times n_h}$;
-se invece si dispongono gli esempi \emph{per colonne} come nelle ESN del \rif{sec:esn}, la stessa formula si scrive
+(Nel caso a $m$ uscite, $\dd$ è sostituito dalla matrice dei target $D\in\R^{l\times m}$; se invece gli esempi sono
+disposti \emph{per colonne} come nelle ESN del \rif{sec:esn}, la stessa formula diventa
 $W^{\mathrm{out}} = D H\T(H H\T + \lambda I)^{-1}$.)
 
 \textbf{Vantaggi e svantaggi rispetto a un MLP standard con backpropagation:}

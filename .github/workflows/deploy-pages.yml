@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "videolezioni/**"
+      - "duoml/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -52,6 +53,8 @@ jobs:
             --out "_site" \
             --transcode-mp3 \
             --require-ffmpeg
+          rm -rf "_site/duoml"
+          cp -R "duoml" "_site/duoml"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

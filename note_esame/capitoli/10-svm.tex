@@ -21,8 +21,9 @@ con indice $i=1,\dots,N$, secondo la notazione classica di Haykin usata nelle si
 
 Dato un training set linearmente separabile $\{(\x_i, d_i)\}_{i=1}^{N}$ con $d_i\in\{-1,+1\}$, si cerca l'iperpiano
 $g(\x) = \w\T\x + b = 0$ che massimizza il \termine{margine di separazione} $\rho$ (il doppio della distanza tra
-l'iperpiano e il punto più vicino). Sfruttando la libertà di scala si impone la \textbf{rappresentazione canonica}
-(margini a $\pm 1$):
+l'iperpiano e il punto più vicino). Poiché moltiplicare $(\w, b)$ per qualunque costante positiva non cambia l'iperpiano
+$g(\x)=0$, si può fissare la scala imponendo che sui punti più vicini valga esattamente $\abs{\w\T\x_i + b} = 1$
+(\textbf{rappresentazione canonica}):
 \[
 d_i(\w\T\x_i + b) \ge 1 \qquad \forall i = 1,\dots,N.
 \]
@@ -74,13 +75,15 @@ $\rho=2/\norm{\w}$ e Support Vector cerchiati.}
 
 \subsection{Problema Duale, Support Vector e funzione di decisione \simrif{T02 Q3}}
 
-Introducendo i moltiplicatori di Lagrange $\alpha_i\ge 0$, la Lagrangiana è
+Passare al \textbf{problema duale} ha due vantaggi decisivi: trasforma i vincoli in una forma più semplice e fa
+comparire i dati di training \textbf{solo attraverso prodotti scalari $\x_i\T\x_j$}, aprendo la strada al Kernel Trick
+(\rif{sec:kernel}). Introducendo i moltiplicatori di Lagrange $\alpha_i\ge 0$, la Lagrangiana è
 $J(\w,b,\balpha) = \frac12\w\T\w - \sum_{i=1}^N \alpha_i[d_i(\w\T\x_i+b)-1]$. Imponendo le condizioni di ottimalità
 $\partial J/\partial\w = \vv{0}$ e $\partial J/\partial b = 0$ si ricava:
 \[
 \w = \sum_{i=1}^{N} \alpha_i d_i \x_i, \qquad \sum_{i=1}^{N} \alpha_i d_i = 0.
 \]
-Sostituendo queste due relazioni nella Lagrangiana si elimina $(\w,b)$ e si ottiene il \textbf{problema duale}.
+Sostituendo queste due relazioni nella Lagrangiana si elimina $(\w,b)$ e si ottiene il problema duale.
 
 \begin{definizione}[Problema Duale Hard-Margin \simrif{T02 Q3}]
 Trovare i moltiplicatori $\balpha = (\alpha_1,\dots,\alpha_N)$ che \textbf{massimizzano}:
@@ -97,10 +100,10 @@ Trovare i moltiplicatori $\balpha = (\alpha_1,\dots,\alpha_N)$ che \textbf{massi
 \[
 \alpha_i\big[d_i(\w\T\x_i + b) - 1\big] = 0 \qquad \forall i=1,\dots,N.
 \]
-Ne segue che i \textbf{Support Vector} sono esattamente i pattern di training con \textbf{$\alpha_i > 0$}: giacciono
-sugli iperpiani di margine $d_i(\w\T\x_i+b)=1$ e determinano da soli la soluzione
-($\w_o = \sum_{i\in SV} \alpha_{o,i} d_i \x_i$). Tutti gli altri pattern hanno $\alpha_i = 0$ e non influenzano
-l'iperpiano.
+Poiché un prodotto è nullo solo se almeno uno dei due fattori è nullo, ogni punto strettamente fuori dal margine (dove
+$d_i(\w\T\x_i+b) > 1$) ha necessariamente $\alpha_i = 0$ e non contribuisce alla somma per $\w_o$. I \textbf{Support
+Vector} sono quindi esattamente i pattern di training con \textbf{$\alpha_i > 0$}: giacciono sugli iperpiani di margine
+$d_i(\w\T\x_i+b)=1$ e determinano da soli la soluzione ($\w_o = \sum_{i\in SV} \alpha_{o,i} d_i \x_i$).
 
 \textbf{Funzione di decisione.} Sostituendo $\w_o$, la classificazione usa solo prodotti scalari con i support vector:
 \begin{equation}\label{eq:svm-decision}
@@ -232,9 +235,9 @@ un piano separatore in $\R^3$.}
 \end{figure}
 
 \begin{teorema}[Condizione di validità --- Teorema di Mercer]
-Una funzione $k(\x,\x')$ corrisponde a un prodotto interno in uno spazio di Hilbert se e solo se è \textbf{simmetrica}
-e, per ogni insieme finito di punti $\{\x_1,\dots,\x_N\}$, la \termine{matrice di Gram (o matrice kernel)}
-$K_{ij} = k(\x_i,\x_j)$ è \textbf{semidefinita positiva (PSD)}:
+Una funzione $k(\x,\x')$ corrisponde a un prodotto interno in uno spazio delle feature (spazio di Hilbert) se e solo se
+è \textbf{simmetrica} e, per ogni insieme finito di punti $\{\x_1,\dots,\x_N\}$, la \termine{matrice di Gram (o matrice
+kernel)} $K_{ij} = k(\x_i,\x_j)$ è \textbf{semidefinita positiva (PSD)}:
 \[
 \vv{c}\T K\,\vv{c} \ge 0 \qquad \forall \vv{c}\in\R^N.
 \]
@@ -256,8 +259,10 @@ $K_{ij} = k(\x_i,\x_j)$ è \textbf{semidefinita positiva (PSD)}:
 \section[Support Vector Regression (SVR)]{Support Vector Regression (SVR) \simrif{T11 Q3}}
 \label{sec:svr}
 
-Per estendere le SVM alla regressione ($d_i\in\R$) preservando la sparsità dei support vector si usa la \termine{loss
-$\eps$-insensitive} (\figrif{fig:eps}):
+Per estendere le SVM alla regressione ($d_i\in\R$), usare la loss quadratica (MSE) distruggerebbe la sparsità: anche
+errori minuscoli produrrebbero moltiplicatori non nulli e quasi tutti i dati diventerebbero support vector. Per
+mantenere una soluzione sparsa si tollera un errore fino a $\eps$ introducendo la \termine{loss $\eps$-insensitive}
+(\figrif{fig:eps}):
 \begin{equation}\label{eq:eps-loss}
 \boxed{\;L_\eps(d, y) = \begin{cases} 0 & \text{se }\abs{d - y} \le \eps\\ \abs{d - y} - \eps & \text{se }\abs{d - y} > \eps.\end{cases}\;}
 \end{equation}
@@ -265,8 +270,9 @@ In funzione dell'errore $e = d - y$, la loss è piatta a $0$ in $[-\eps, +\eps]$
 fuori dall'intervallo (una V a fondo piatto).
 
 \begin{definizione}[Problema Primale SVR \simrif{T11 Q3}]
-Introducendo due insiemi di variabili slack non negative --- $\xi_i$ per gli errori sopra il tubo e $\xi'_i$ per quelli
-sotto il tubo --- si minimizza:
+Poiché un punto può cadere fuori dal tubo in due direzioni opposte, si introducono due insiemi di variabili slack non
+negative --- $\xi_i$ per lo sforamento \emph{sopra} il tubo (oltre $+\eps$) e $\xi'_i$ per quello \emph{sotto} il tubo
+(sotto $-\eps$) --- e si minimizza:
 \begin{equation}\label{eq:svr-primale}
 \boxed{\;
 \min_{\w,b,\bxi,\bxi'}\;\Psi(\w,\bxi,\bxi') = \frac{1}{2}\,\w\T\w + C\sum_{i=1}^{N}(\xi_i + \xi'_i)

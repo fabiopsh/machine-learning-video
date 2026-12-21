@@ -2,62 +2,44 @@
 \label{cap:knn}
 
 \begin{inbreve}
-Il K-Nearest Neighbors (K-NN) è un metodo \emph{lazy} e locale, opposto al modello lineare globale. Il capitolo
-presenta le regole di predizione per classificazione e regressione (anche pesate con la distanza), la tassellazione di
-Voronoi per 1-NN, l'effetto dell'iperparametro $K$ e la maledizione della dimensionalità.
+Il K-Nearest Neighbors (K-NN) è l'opposto del modello lineare: non costruisce una formula globale su tutto lo spazio,
+ma per ogni nuovo punto risponde guardando gli esempi di training più vicini. Il capitolo parte dal caso più semplice
+(1-NN e tassellazione di Voronoi), estende poi la regola a $K$ vicini (anche pesati con la distanza) e analizza
+l'effetto di $K$ e la maledizione della dimensionalità.
 \emph{Simulazioni coperte: T07 Q1, T07 Q4 (parte $K$).}
 \end{inbreve}
 
-\section[Apprendimento lazy e regole K-NN]{Apprendimento lazy e regole di predizione \simrif{T07 Q1}}
-\label{sec:knn-regole}
-
-A differenza dei modelli \termine{eager} (che costruiscono un'ipotesi globale durante il training), il K-NN è un metodo
-\termine{lazy} (\ingl{instance-based}): memorizza l'intero training set $\{(\x_i, d_i)\}_{i=1}^{l}$ e calcola una stima
-locale solo quando arriva un punto di query $\x_q$.
-
-Sia $N_K(\x_q)$ l'insieme dei $K$ esempi di training più vicini a $\x_q$ secondo una metrica di distanza
-$d(\x_q, \x_i)$ (tipicamente la distanza euclidea $\norm{\x_q - \x_i}_2$). Indichiamo con $f(\x_i) = d_i$ il target
-dell'esempio $\x_i$ e con $\delta(v, d_i)$ la funzione indicatrice che vale $1$ se $v = d_i$ e $0$ altrimenti.
-
-\begin{definizione}[Regole di predizione del K-NN]
-\begin{itemize}
-  \item \textbf{Classificazione (voto di maggioranza)}:
-        \begin{equation}\label{eq:knn-class}
-        \boxed{\;\hat f(\x_q) = \argmax_{v\in V}\sum_{i\in N_K(\x_q)} \delta\big(v, f(\x_i)\big).\;}
-        \end{equation}
-  \item \textbf{Regressione (media locale)}:
-        \begin{equation}\label{eq:knn-reg}
-        \boxed{\;\hat f(\x_q) = \frac{1}{K}\sum_{i\in N_K(\x_q)} f(\x_i).\;}
-        \end{equation}
-  \item \textbf{Versione pesata con la distanza} (pesi $w_i = \dfrac{1}{d(\x_q,\x_i)^2}$, che danno più peso ai vicini
-        più prossimi; se $d(\x_q,\x_i)=0$ si restituisce direttamente $f(\x_i)$):
-        \begin{equation}\label{eq:knn-weighted}
-        \boxed{\;
-        \hat f(\x_q) = \argmax_{v\in V}\sum_{i\in N_K(\x_q)} w_i\,\delta\big(v, f(\x_i)\big) \;\text{(class.)}, \qquad
-        \hat f(\x_q) = \frac{\sum_{i\in N_K(\x_q)} w_i\,f(\x_i)}{\sum_{i\in N_K(\x_q)} w_i} \;\text{(regr.)}.
-        \;}
-        \end{equation}
-\end{itemize}
-\end{definizione}
-
-\section[Tassellazione di Voronoi per 1-NN]{Tassellazione di Voronoi per 1-NN \simrif{T07 Q1}}
+\section[Apprendimento lazy e 1-NN (Voronoi)]{Apprendimento lazy, 1-NN e tassellazione di Voronoi \simrif{T07 Q1}}
 \label{sec:voronoi}
 
-Con $K=1$ (1-NN) ogni punto dello spazio eredita l'etichetta del singolo esempio di training più vicino. L'insieme dei
-punti più vicini a un esempio $\x_i$ che a qualsiasi altro forma una cella poligonale convessa, delimitata dagli assi
-dei segmenti tra punti adiacenti. Questa partizione dello spazio è la \termine{tassellazione di Voronoi}
-(\figrif{fig:voronoi}).
+Rispetto al momento in cui avviene il calcolo dell'ipotesi si distinguono due approcci:
 \begin{itemize}
-  \item Il \textbf{confine di decisione del 1-NN} è l'unione lineare a tratti dei lati che separano celle appartenenti
-        a classi diverse.
-  \item Sul training set il 1-NN commette sempre \textbf{errore zero}, perché ogni esempio è il vicino più prossimo di
-        se stesso.
+  \item \termine{eager} (``avido''): durante il training analizza i dati e costruisce subito un'\textbf{ipotesi globale}
+        (come il vettore dei pesi $\w$ nel modello lineare); poi può dimenticare il training set;
+  \item \termine{lazy} (``pigro'', \ingl{instance-based}): durante il training si limita a \textbf{memorizzare gli
+        esempi} $\{(\x_i, d_i)\}_{i=1}^{l}$. Solo quando arriva un nuovo punto da predire (punto di \emph{query}
+        $\x_q$) costruisce una stima locale usando gli esempi più vicini a $\x_q$.
+\end{itemize}
+
+Il caso più semplice è il \textbf{1-Nearest Neighbor (1-NN)}: dato un nuovo punto $\x_q$, si cerca l'unico esempio di
+training $\x_{i^*}$ a distanza minima da $\x_q$ (tipicamente con la distanza euclidea
+$\mathrm{dist}(\x_q,\x_i) = \norm{\x_q - \x_i}_2$) e si copia la sua etichetta $d_{i^*}$.
+
+Geometricamente, lo spazio viene suddiviso in regioni poligonali convesse, una per ciascun esempio di training $\x_i$:
+ogni cella raccoglie tutti i punti dello spazio più vicini a $\x_i$ che a qualunque altro esempio, e i lati tra due
+celle sono formati dai punti equidistanti dai due esempi. Questa partizione è la \termine{tassellazione (o diagramma) di
+Voronoi} (\figrif{fig:voronoi}).
+\begin{itemize}
+  \item Il \textbf{confine di decisione del 1-NN} è l'unione (lineare a tratti) dei lati che separano celle di classi
+        diverse.
+  \item Sul training set il 1-NN commette sempre \textbf{errore zero}, perché ogni esempio di training è il vicino più
+        prossimo di se stesso. Il confine però è molto frastagliato e sensibile anche a un singolo dato rumoroso.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[nudo, width=6.2cm, height=6.2cm, xmin=0, xmax=1, ymin=0, ymax=1, axis equal image]
+\begin{axis}[nudo, width=5.8cm, height=5.8cm, xmin=0, xmax=1, ymin=0, ymax=1, axis equal image]
 \draw[grigio] (axis cs:0,0) rectangle (axis cs:1,1);
 \addplot[grigio!80, thin] table {dati/vor_celle.dat};
 \addplot[inchiostro, very thick] table {dati/vor_confine.dat};
@@ -65,29 +47,90 @@ dei segmenti tra punti adiacenti. Questa partizione dello spazio è la \termine{
 \addplot[only marks, mark=o, mark size=1.9pt, rosso, thick] table[x=x, y=y, restrict expr to domain={\thisrow{c}}{0:0}] {dati/vor_punti.dat};
 \end{axis}
 \end{tikzpicture}
-\caption{Tassellazione di Voronoi per 1-NN: celle poligonali convesse attorno ai punti di training (grigio) e confine
-di decisione lineare a tratti tra celle di classi opposte (nero).}
+\caption{Tassellazione di Voronoi per 1-NN: in grigio i lati tra celle della stessa classe, in nero i lati tra celle di
+classi opposte, che formano il confine di decisione.}
 \label{fig:voronoi}
 \end{figure}
+
+\section[Regole di predizione del K-NN]{Estensione a $K$ vicini e regole di predizione \simrif{T07 Q1}}
+\label{sec:knn-regole}
+
+Per rendere la predizione meno sensibile al rumore, invece di guardare un solo esempio si considerano i \textbf{$K$
+esempi di training più vicini} a $\x_q$ (\figrif{fig:knn-query}), il cui insieme si indica con $N_K(\x_q)$:
+\begin{itemize}
+  \item in \textbf{classificazione} si assegna la classe che compare più volte tra i $K$ vicini (\textbf{voto di
+        maggioranza});
+  \item in \textbf{regressione} si restituisce la \textbf{media} dei loro target numerici.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[grigio, densely dashed] (0,0) circle (1.05);
+\fill[inchiostro] (0,0) circle (1.6pt) node[below left, font=\small] {$\x_q$};
+\node[font=\small, blu] at (0.35,0.28) {$+$};
+\foreach \p in {(-0.55,0.55),(0.75,-0.35),(-0.65,-0.5),(0.15,-0.85)} \node[font=\small, rosso] at \p {$-$};
+\foreach \p in {(1.5,0.85),(-1.4,0.95),(1.7,-0.55),(-1.55,-0.4),(0.4,1.35)} \node[font=\small, blu] at \p {$+$};
+\foreach \p in {(-1.1,-1.15),(1.2,-1.15)} \node[font=\small, rosso] at \p {$-$};
+\end{tikzpicture}
+\caption{Il vicino più prossimo di $\x_q$ è ``$+$'' (quindi il 1-NN risponde ``$+$''), ma tra i $K=5$ vicini nel cerchio
+prevalgono i ``$-$'' (4 contro 1), quindi il 5-NN risponde ``$-$''.}
+\label{fig:knn-query}
+\end{figure}
+
+Formalmente, sia $V$ l'insieme finito delle classi possibili (in classificazione), sia $d_i$ il target dell'esempio
+$\x_i$ (spesso scritto $f(\x_i)$ nei testi d'esame), e sia $\delta(v, d_i)$ la funzione indicatrice che vale $1$ se
+$d_i = v$ e $0$ altrimenti (conta cioè quanti vicini appartengono alla classe $v$).
+
+\begin{definizione}[Regole di predizione del K-NN]
+\begin{itemize}
+  \item \textbf{Classificazione (voto di maggioranza)}: sceglie la classe $v\in V$ con il maggior numero di voti in
+        $N_K(\x_q)$:
+        \begin{equation}\label{eq:knn-class}
+        \boxed{\;\hat f(\x_q) = \argmax_{v\in V}\sum_{i\in N_K(\x_q)} \delta(v, d_i).\;}
+        \end{equation}
+  \item \textbf{Regressione (media locale)}:
+        \begin{equation}\label{eq:knn-reg}
+        \boxed{\;\hat f(\x_q) = \frac{1}{K}\sum_{i\in N_K(\x_q)} d_i.\;}
+        \end{equation}
+  \item \textbf{Versione pesata con la distanza}: per dare più peso ai vicini più prossimi a $\x_q$, si associa a ogni
+        vicino il peso $w_i = \dfrac{1}{\mathrm{dist}(\x_q,\x_i)^2}$ (se $\mathrm{dist}(\x_q,\x_i)=0$, cioè $\x_q$
+        coincide con un esempio di training $\x_i$, si restituisce direttamente $d_i$):
+        \begin{equation}\label{eq:knn-weighted}
+        \boxed{\;
+        \hat f(\x_q) = \argmax_{v\in V}\sum_{i\in N_K(\x_q)} w_i\,\delta(v, d_i) \;\text{(class.)}, \qquad
+        \hat f(\x_q) = \frac{\sum_{i\in N_K(\x_q)} w_i\,d_i}{\sum_{i\in N_K(\x_q)} w_i} \;\text{(regr.)}.
+        \;}
+        \end{equation}
+\end{itemize}
+\end{definizione}
+(Nella variante pesata si può anche estendere la somma a tutti gli $l$ esempi di training, poiché i punti lontani
+ricevono comunque peso trascurabile.)
 
 \section[Effetto di K e curse of dimensionality]{Effetto di $K$ e maledizione della dimensionalità \simrif{T07 Q1, T07 Q4}}
 \label{sec:knn-k-curse}
 
 \subsection{Il compromesso governato da $K$}
 
-L'iperparametro $K$ regola direttamente la complessità effettiva del modello (che ha circa $l/K$ parametri effettivi):
+L'iperparametro $K$ controlla direttamente la flessibilità del modello. Anche se $K$ è un solo numero, il K-NN si
+comporta come un modello con circa \textbf{$l/K$ parametri effettivi}: è infatti come se partizionasse lo spazio in
+$l/K$ regioni locali disgiunte, stimando una media (o un voto) indipendente su ciascuna.
 \begin{itemize}
-  \item \textbf{$K$ piccolo (es.\ $K=1$)}: confini molto irregolari, errore di training nullo, \textbf{basso bias e
-        alta varianza} (molto sensibile al rumore $\implies$ rischio di \textbf{overfitting}).
-  \item \textbf{$K$ grande}: media su un vicinato ampio, confini più lisci, \textbf{alto bias e bassa varianza}
-        (sfoca le variazioni locali della funzione target $\implies$ rischio di \textbf{underfitting}). Al limite
-        $K=l$, il modello è costante e predice sempre la classe di maggioranza (o la media globale).
+  \item \textbf{$K$ piccolo (es.\ $K=1$)}: modello \textbf{molto flessibile} ($l$ parametri effettivi); errore di
+        training nullo, confini frastagliati, altissima sensibilità al rumore del campione $\implies$ rischio di
+        \textbf{overfitting} (nel linguaggio del Capitolo~\ref{cap:bv}: basso bias, alta varianza).
+  \item \textbf{$K$ grande}: modello \textbf{rigido}; mediare su molti vicini ``liscia'' i confini e smorza il rumore,
+        ma sfoca le variazioni locali della funzione target $\implies$ rischio di \textbf{underfitting} (alto bias,
+        bassa varianza). Al limite $K=l$, il modello ha $1$ solo parametro effettivo: è costante e predice sempre la
+        classe di maggioranza (o la media globale) di $TR$.
 \end{itemize}
+Come mostra la \figrif{fig:knn-curse} (sinistra), al decrescere di $K$ (da rigido a flessibile) l'errore di training
+scende fino a zero, mentre l'errore di test descrive una curva a U con un minimo intermedio.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[stile, width=7.2cm, height=4.7cm, xmode=log, x dir=reverse, xmin=0.85, xmax=230, ymin=0, ymax=0.52,
+\begin{axis}[stile, width=7.2cm, height=4.4cm, xmode=log, x dir=reverse, xmin=0.85, xmax=230, ymin=0, ymax=0.52,
   xlabel={$K$ (scala logaritmica, complessità crescente $\to$)}, ylabel={errore},
   xtick={200,101,45,21,9,3,1}, xticklabels={$200$,$101$,$45$,$21$,$9$,$3$,$1$},
   ytick={0,0.2,0.4}, yticklabels={$0$,$0{,}2$,$0{,}4$}, legend pos=north east]
@@ -96,7 +139,7 @@ L'iperparametro $K$ regola direttamente la complessità effettiva del modello (c
 \end{axis}
 \end{tikzpicture}\hspace{0.4cm}
 \begin{tikzpicture}
-\begin{axis}[stile, width=5.8cm, height=4.7cm, domain=0.0001:0.6, samples=200, xmin=0, xmax=0.72, ymin=0, ymax=1.08,
+\begin{axis}[stile, width=5.8cm, height=4.4cm, domain=0.0001:0.6, samples=200, xmin=0, xmax=0.72, ymin=0, ymax=1.08,
   clip=false, xlabel={frazione di volume $r$}, ylabel={lato $r^{1/n}$}, xtick={0,0.2,0.4,0.6},
   xticklabels={$0$,$0{,}2$,$0{,}4$,$0{,}6$}, ytick={0,0.2,0.4,0.6,0.8,1}, yticklabels={$0$,$0{,}2$,$0{,}4$,$0{,}6$,$0{,}8$,$1$}]
 \addplot[thick, blu] {x} node[pos=1, right=1pt, font=\footnotesize] {$n=1$};
@@ -113,23 +156,28 @@ destra). A destra: lato $r^{1/n}$ del sottocubo necessario per catturare una fra
 
 \subsection{Maledizione della dimensionalità (\ingl{Curse of Dimensionality})}
 
-Il K-NN presuppone un campionamento denso affinché i $K$ vicini siano davvero ``locali''. Quando la dimensione $n$
-dello spazio cresce, il metodo degrada rapidamente per tre motivi (\figrif{fig:knn-curse}, destra):
+Il K-NN si basa sull'idea che i $K$ vicini più prossimi siano davvero \emph{simili} al punto $\x_q$. Questo richiede
+un campionamento denso dello spazio, che crolla rapidamente al crescere del numero di feature $n$ (\figrif{fig:knn-curse},
+destra):
 \begin{enumerate}
-  \item \textbf{I vicinati non sono più locali}: per catturare una frazione $r$ del volume di un ipercubo unitario in
-        $\R^n$ serve un sottocubo di lato $r^{1/n}$. Già con $n=10$, catturare il $10\%$ dei dati richiede il $0{,}1^{1/10}
-        \approx 80\%$ del range di ogni coordinata.
-  \item \textbf{Crescita esponenziale dei dati richiesti}: la densità di campionamento scala come $l^{1/n}$; mantenere
-        vicinati locali richiede un numero di esempi esponenziale in $n$, e le distanze tra tutte le coppie di punti
-        tendono a diventare simili.
-  \item \textbf{Attributi irrilevanti}: molte feature non informative dominano il calcolo della distanza euclidea e
-        rendono i ``vicini'' trovati non realmente simili rispetto al target.
+  \item \textbf{I vicinati non sono più locali}: si immaginino dati distribuiti uniformemente nel cubo unitario di
+        $\R^n$. Un sottocubo di lato $s$ ha volume $s^n$; per racchiudere una frazione $r$ dei dati deve valere
+        $s^n = r$, cioè $\text{lato} = r^{1/n}$. Per raccogliere il $10\%$ dei dati ($r=0{,}1$) in 2D basta il
+        $0{,}1^{1/2}\approx 32\%$ del range di ogni coordinata, ma già in 10D serve il $0{,}1^{1/10}\approx
+        \mathbf{80\%}$ di ogni coordinata: i ``vicini'' sono in realtà lontanissimi.
+  \item \textbf{Crescita esponenziale dei dati richiesti}: la densità di campionamento per asse scala come $l^{1/n}$. Se
+        $100$ esempi bastano a coprire bene una variabile in $\R^1$, mantenere la stessa densità in $\R^{10}$ richiede
+        $100^{10} = 10^{20}$ esempi. Inoltre in alta dimensione le distanze tra tutte le coppie di punti tendono a
+        diventare molto simili tra loro.
+  \item \textbf{Feature irrilevanti}: se il target dipende solo da poche variabili (es.\ $2$ su $20$), le restanti
+        feature irrilevanti dominano la somma nella distanza euclidea e fanno scegliere come ``vicini'' punti che non
+        hanno nulla in comune rispetto al target.
 \end{enumerate}
 
 \begin{domande}
 \begin{itemize}
   \item \textbf{T07 Q1}: regole K-NN (classificazione, regressione, pesate con distanza), disegno Voronoi 1-NN, effetto
-        di $K$ e curse of dimensionality (\rif{sec:knn-regole}--\rif{sec:knn-k-curse}).
+        di $K$ e curse of dimensionality (\rif{sec:voronoi}--\rif{sec:knn-k-curse}).
   \item \textbf{T07 Q4} (parte $K$): aumentare $K$ aumenta il bias e riduce la varianza (\rif{sec:knn-k-curse} e Cap.~\ref{cap:bv}).
 \end{itemize}
 \end{domande}

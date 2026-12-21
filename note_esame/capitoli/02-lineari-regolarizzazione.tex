@@ -50,8 +50,10 @@ dove $X^+ = (X\T X)^{-1} X\T$ è la \termine{pseudoinversa di Moore-Penrose}.
 
 La formula $(X\T X)^{-1}X\T\dd$ non può essere applicata direttamente (o è numericamente instabile) in tre casi:
 \begin{itemize}
-  \item \textbf{feature collineari o linearmente dipendenti}: le colonne di $X$ non hanno rango pieno, quindi $X\T X$ è
-        \textbf{singolare} (non invertibile) o \textbf{mal condizionata};
+  \item \textbf{feature collineari o linearmente dipendenti}: quando una feature è combinazione lineare di altre,
+        esistono infinite scelte equivalenti dei pesi; le colonne di $X$ non hanno rango pieno e $X\T X$ risulta
+        \textbf{singolare} (non invertibile) o \textbf{mal condizionata} (i pesi esplodono per piccole perturbazioni
+        nei dati);
   \item \textbf{pochi esempi rispetto ai parametri ($l < n+1$)}: il sistema è sottodeterminato e $X\T X$ ha rango al
         più $l < n+1$, quindi è singolare;
   \item \textbf{costo computazionale}: invertire una matrice $(n+1)\times(n+1)$ costa $O(n^3)$, proibitivo quando il
@@ -89,7 +91,8 @@ Imponendo $\nabla_\w E_{\mathrm{reg}}(\w) = -2X\T(\dd-X\w) + 2\lambda\w = \vv{0}
 \begin{equation}\label{eq:ridge-chiusa}
 \boxed{\;\w = (X\T X + \lambda I)^{-1} X\T \dd.\;}
 \end{equation}
-Per ogni $\lambda > 0$, la matrice $X\T X + \lambda I$ è \textbf{strettamente definita positiva} e quindi \textbf{sempre
+Per ogni $\lambda > 0$, la matrice $X\T X + \lambda I$ è \textbf{strettamente definita positiva}
+($\vv{v}\T M\vv{v}>0$ per ogni $\vv{v}\neq\vv{0}$, quindi tutti gli autovalori sono $>0$) ed è perciò \textbf{sempre
 invertibile}.
 \end{proprieta}
 \begin{proof}
@@ -111,11 +114,11 @@ dove $\Delta\w_{\mathrm{data}} = -\nabla E_{\mathrm{data}}(\w)$ è il passo sul 
 
 \begin{itemize}
   \item \textbf{Compromesso adattamento / complessità}: $\lambda$ bilancia l'errore sul training e la norma dei pesi;
-        pesi più piccoli producono funzioni più lisce (minore varianza).
+        pesi più piccoli producono funzioni più lisce e meno sensibili al rumore del campione.
   \item \textbf{Beneficio numerico}: con $\lambda>0$ rende $X\T X+\lambda I$ ben condizionata e invertibile anche con
         feature collineari o $l<n+1$.
   \item \textbf{Estremi}: per $\lambda\to 0$ si torna all'LMS non regolarizzato (rischio di \textbf{overfitting}); per
-        $\lambda$ troppo grande i pesi vengono schiacciati verso $\vv{0}$ (alto bias, \textbf{underfitting}).
+        $\lambda$ troppo grande i pesi vengono schiacciati verso $\vv{0}$ (modello troppo rigido, \textbf{underfitting}).
 \end{itemize}
 
 \section[Regolarizzazione L2 vs L1 (Lasso)]{Regolarizzazione $L_2$ vs $L_1$ (Lasso) e sparsità \simrif{T12 Q3}}
@@ -133,10 +136,12 @@ La differenza fondamentale è che \textbf{$L_1$ induce sparsità} (porta alcuni 
 
 \subsection{Interpretazione geometrica 2D}
 
-Minimizzare la loss regolarizzata equivale a minimizzare $E_{\mathrm{data}}(\w)$ soggetto a un vincolo sulla norma:
-$\norm{\w}_2^2 \le t$ (per $L_2$) oppure $\norm{\w}_1 \le t$ (per $L_1$). Le curve di livello dell'errore quadratico
-$E_{\mathrm{data}}(\w)$ sono \textbf{ellissi} centrate nel minimo non regolarizzato $\hat\w$. La soluzione ottima è il
-\textbf{primo punto di tangenza} tra le ellissi che si espandono e la regione ammissibile (\figrif{fig:l1-l2}):
+Per il metodo dei moltiplicatori di Lagrange, minimizzare la loss con penalità $+\lambda\norm{\w}$ equivale a
+minimizzare $E_{\mathrm{data}}(\w)$ dentro una regione vincolata sulla norma: $\norm{\w}_2^2 \le t$ (per $L_2$) oppure
+$\norm{\w}_1 \le t$ (per $L_1$), tanto più stretta quanto più grande è $\lambda$. Le curve di livello dell'errore
+quadratico $E_{\mathrm{data}}(\w)$ sono \textbf{ellissi} centrate nel minimo non regolarizzato $\hat\w$. La soluzione
+ottima è il \textbf{primo punto di tangenza} tra le ellissi che si espandono e la regione ammissibile
+(\figrif{fig:l1-l2}):
 \begin{itemize}
   \item \textbf{Regione $L_2$ (cerchio $w_1^2+w_2^2\le t$)}: ha contorno liscio, senza spigoli; la tangenza cade in
         genere fuori dagli assi coordinati ($w_1, w_2 \neq 0$).
@@ -146,7 +151,8 @@ $E_{\mathrm{data}}(\w)$ sono \textbf{ellissi} centrate nel minimo non regolarizz
 \end{itemize}
 
 Anche analiticamente il motivo è trasparente: la spinta di $L_2$ verso zero è $2\lambda w_j$, che si attenua quando
-$w_j\to 0$; il subgradiente di $L_1$ è $\lambda\sign(w_j)$, una spinta \textbf{costante} che porta il peso fino a $0$.
+$w_j\to 0$; per $L_1$ la derivata di $\abs{w_j}$ fuori dallo zero (subgradiente) è $\lambda\sign(w_j)$, una spinta
+\textbf{costante} che porta il peso fino a $0$.
 
 \begin{figure}[H]
 \centering

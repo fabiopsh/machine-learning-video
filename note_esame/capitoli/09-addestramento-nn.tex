@@ -16,8 +16,8 @@ La superficie della loss di un MLP è \textbf{non convessa} e il punto di parten
 
 \begin{idea}[Inizializzazione corretta: casuale e piccola]
 I pesi di un MLP vanno inizializzati a \textbf{valori casuali piccoli centrati attorno allo zero} (ad esempio in un
-piccolo intervallo uniforme $[-a, +a]$, oppure scalati con il \ingl{fan-in} come Glorot/Xavier $[-1/\sqrt{\text{fan-in}},
-+1/\sqrt{\text{fan-in}}]$):
+piccolo intervallo uniforme $[-a, +a]$, oppure scalati con il \ingl{fan-in}, cioè il numero di ingressi del neurone,
+come in Glorot/Xavier $[-1/\sqrt{\text{fan-in}}, +1/\sqrt{\text{fan-in}}]$):
 \begin{itemize}
   \item \textbf{casuali} per \textbf{rompere la simmetria} (\ingl{symmetry breaking}) tra le unità dello stesso strato;
   \item \textbf{piccoli} per mantenere le attivazioni sigmoidali nella zona quasi lineare non satura, dove le derivate
@@ -120,8 +120,9 @@ Hardware / scala & Lento/pesante per $l$ grande & Scarso uso GPU; ottimo streami
 
 \subsection{Discesa del gradiente con Momentum}
 
-Il \termine{Momentum} aggiunge un termine di inerzia (media mobile esponenziale degli aggiornamenti passati) alla
-discesa del gradiente:
+Il \termine{Momentum} aggiunge un termine di inerzia alla discesa del gradiente: ogni passo ricorda una frazione
+$\alpha$ dell'aggiornamento precedente, accumulando così i gradienti passati con peso decrescente ($\alpha, \alpha^2,
+\dots$):
 \begin{equation}\label{eq:momentum}
 \boxed{\;\Delta\w_{\mathrm{new}} = -\eta\,\nabla E(\w) + \alpha\,\Delta\w_{\mathrm{old}}, \qquad \w_{\mathrm{new}} = \w + \Delta\w_{\mathrm{new}},\;}
 \end{equation}
@@ -133,7 +134,7 @@ dove $\eta > 0$ è il learning rate e $\alpha \in [0, 1)$ è il coefficiente di 
   \item \textbf{Valli strette (oscillazioni)}: le componenti del gradiente con segno alterno tra le pareti ripide si
         cancellano a vicenda, \textbf{smorzando le oscillazioni}.
   \item \textbf{Direzioni coerenti e plateau piatti}: le componenti con lo stesso segno si sommano e \textbf{accelerano
-        la convergenza} (fino a un fattore $\approx \frac{1}{1-\alpha}$).
+        la convergenza} (per un gradiente costante il passo cresce di un fattore $1+\alpha+\alpha^2+\dots = \frac{1}{1-\alpha}$).
   \item \textbf{Minimi locali e selle}: l'inerzia accumulata può aiutare a \textbf{superare piccoli minimi locali o
         punti di sella}.
 \end{itemize}

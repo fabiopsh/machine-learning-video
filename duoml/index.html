@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>DuoML — Machine Learning Quest (654AA)</title>
+  <meta name="description" content="Impara a memoria formule, concetti e simulazioni d'esame di Machine Learning in stile Duolingo." />
+
+  <!-- PWA & iOS Home Screen Support -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#58CC02" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DuoML" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+
+  <!-- Rounded Duolingo-like Fonts (graceful offline fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Local KaTeX for 100% offline crisp math formulas on iPhone & PC -->
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script defer src="./vendor/katex/katex.min.js"></script>
+  <script defer src="./vendor/katex/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Mobile Top Bar -->
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="brand-logo" style="font-size:22px;">DuoML</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;" id="mobile-stats"></div>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">DuoML</span>
+        <span class="brand-tag">654AA</span>
+      </div>
+
+      <button class="nav-item active" data-tab="path">
+        <span class="nav-icon" data-ico="path"></span>
+        <span>Percorso</span>
+      </button>
+      <button class="nav-item" data-tab="exams">
+        <span class="nav-icon" data-ico="exams"></span>
+        <span>Simulazioni</span>
+      </button>
+      <button class="nav-item" data-tab="practice">
+        <span class="nav-icon" data-ico="practice"></span>
+        <span>Ripasso</span>
+        <span class="nav-badge hidden" id="nav-mistakes-badge">0</span>
+      </button>
+      <button class="nav-item" data-tab="shop">
+        <span class="nav-icon" data-ico="shop"></span>
+        <span>Negozio</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-icon" data-ico="profile"></span>
+        <span>Profilo</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="btn-toggle-theme">
+          <span class="nav-icon" id="theme-icon"></span>
+          <span id="theme-label">Tema Scuro</span>
+        </button>
+        <button class="nav-item" id="btn-toggle-mute">
+          <span class="nav-icon" id="mute-icon"></span>
+          <span id="mute-label">Suoni ON</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <section class="center-col" id="main-view"></section>
+      <aside class="right-rail" id="right-rail"></aside>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottomnav">
+    <button class="mobile-nav-btn active" data-tab="path">
+      <span class="nav-icon" data-ico="path"></span>
+      <span>Percorso</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="exams">
+      <span class="nav-icon" data-ico="exams"></span>
+      <span>Esami</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="practice">
+      <span class="nav-icon" data-ico="practice"></span>
+      <span>Ripasso</span>
+      <span class="mobile-nav-dot hidden" id="mobile-mistakes-dot"></span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="shop">
+      <span class="nav-icon" data-ico="shop"></span>
+      <span>Shop</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="profile">
+      <span class="nav-icon" data-ico="profile"></span>
+      <span>Profilo</span>
+    </button>
+  </nav>
+
+  <!-- Full-Screen Lesson / Exam Player -->
+  <div class="lesson-overlay hidden" id="lesson-overlay"></div>
+
+  <!-- Reusable Modal (Cheat Sheet / Settings) -->
+  <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+
+  <!-- Scripts (ordered, zero build step) -->
+  <script src="./js/icons.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/mascot.js"></script>
+  <script src="./js/data-units-1.js"></script>
+  <script src="./js/data-units-2.js"></script>
+  <script src="./js/data-deepening.js"></script>
+  <script src="./js/plots.js"></script>
+  <script src="./js/data-exams.js"></script>
+  <script src="./js/exercises.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

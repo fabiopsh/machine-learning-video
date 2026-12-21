@@ -36,9 +36,9 @@ Minimization (ERM)} sceglie l'ipotesi che minimizza $\Remp(h)$ sui dati osservat
 \begin{idea}[Perché minimizzare $\Remp$ da solo non basta]
 Si osserva solo un campione finito di taglia $l$. Se lo spazio delle ipotesi $H$ ha \textbf{capacità (VC-dimension)
 troppo elevata} rispetto a $l$, l'ERM sceglie facilmente un'ipotesi con $\Remp(h)\approx 0$ che \textbf{memorizza i
-dati di training e il loro rumore (overfitting)}, ottenendo un rischio vero $R(h)$ molto alto. Per garantire una
-buona generalizzazione (convergenza uniforme di $\Remp$ a $R$) occorre controllare \textbf{sia} $\Remp(h)$ \textbf{sia}
-la capacità di $H$: è l'idea della Structural Risk Minimization (\rif{sec:srm}).
+dati di training e il loro rumore (overfitting)}, ottenendo un rischio vero $R(h)$ molto alto. Per garantire che
+$\Remp(h)$ resti vicino a $R(h)$ per \emph{tutte} le ipotesi in $H$ (buona generalizzazione), occorre controllare
+\textbf{sia} $\Remp(h)$ \textbf{sia} la capacità di $H$: è l'idea della Structural Risk Minimization (\rif{sec:srm}).
 \end{idea}
 
 \section[Shattering e VC-Dimension]{Shattering e VC-Dimension \simrif{T06 Q1}}
@@ -169,8 +169,8 @@ capacità combinatoria di shattering della famiglia funzionale, non il conteggio
         h_\alpha(x) = \sign\big(\sin(\alpha x)\big).
         \]
         Scegliendo $\alpha$ abbastanza grande (alta frequenza di oscillazione), la sinusoide può cambiare segno in modo
-        arbitrario e \textbf{frammentare insiemi di cardinalità arbitrariamente grande} (per posizionamenti opportuni
-        dei punti, es.\ $x_i = 10^{-i}$): quindi $\VC(H) = \infty$ con un solo parametro (\figrif{fig:sin-alpha}).
+        arbitrario e \textbf{frammentare insiemi di cardinalità arbitrariamente grande} (scegliendo opportunamente le
+        posizioni dei punti sull'asse $x$): quindi $\VC(H) = \infty$ con un solo parametro (\figrif{fig:sin-alpha}).
         Anche il 1-NN ha $\VC = \infty$ (classifica senza errori qualsiasi etichettatura del training set).
   \item \textbf{Molti parametri, VC-dimension piccola (caso opposto)}: un modello con parametri ridondanti o vincolati
         ha capacità effettiva molto inferiore al conteggio grezzo dei parametri. Un esempio fondamentale sono le

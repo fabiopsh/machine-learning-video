@@ -22,7 +22,8 @@ lo stato del reservoir è $\x(t)$ e l'uscita $\y(t)$; nei \textbf{grafi} l'etich
 \subsection{Equazioni come sistema dinamico}
 
 Una \termine{Simple RNN (rete di Elman)} modella sequenze di lunghezza arbitraria come un sistema dinamico a
-transizione di stato (\figrif{fig:unita-ricorrente}), con stato iniziale $\x(0) = \vv{0}$:
+transizione di stato (\figrif{fig:unita-ricorrente}, dove $q^{-1}$ è l'operatore di \emph{ritardo unitario} che
+restituisce lo stato $\x(t-1)$ del passo precedente), partendo da uno stato iniziale $\x(0) = \vv{0}$:
 \begin{equation}\label{eq:rnn-sistema}
 \boxed{\;
 \begin{cases}
@@ -65,20 +66,20 @@ $\hat W$.}
 
 \begin{itemize}
   \item \textbf{Stato interno continuo e memoria adattiva}: grazie alle connessioni di feedback $\hat W$, lo stato
-        $\x(t)$ codifica l'intera storia passata di lunghezza arbitraria (un contesto appreso dai dati). Ad esempio
-        $x(t) = l(t) + x(t-1)$ conta gli ``1'' in sequenze di lunghezza arbitraria, cosa impossibile per una rete a
-        finestra fissa (IDNN).
+        $\x(t)$ riassume l'intera storia passata di lunghezza arbitraria (un contesto appreso dai dati). Ad esempio
+        $x(t) = l(t) + x(t-1)$ conta gli ``1'' in sequenze lunghe a piacere, cosa impossibile per una rete feedforward a
+        finestra temporale fissa (es.\ IDNN).
   \item \textbf{Tre assunzioni fondanti}:
         \begin{enumerate}
-          \item \textbf{Causalità}: l'uscita al tempo $t_0$ dipende solo dagli input per $t\le t_0$ (condizione
-                necessaria e sufficiente per avere uno stato interno).
+          \item \textbf{Causalità}: l'uscita al tempo $t_0$ dipende solo dagli input passati e presenti ($t\le t_0$),
+                mai da quelli futuri; è ciò che permette di riassumere la storia passata in uno stato interno.
           \item \textbf{Stazionarietà}: la stessa funzione di transizione $\tau$ (stessi pesi $W, \hat W$) è applicata
                 a ogni istante, consentendo di trattare sequenze di lunghezza variabile con un numero fisso di
                 parametri.
           \item \textbf{Adattività}: le matrici dei pesi sono apprese direttamente dai dati.
         \end{enumerate}
   \item \textbf{Potere espressivo}: è un \textbf{approssimatore universale} di sistemi dinamici non lineari ed è
-        \textbf{Turing-equivalente}.
+        \textbf{Turing-equivalente} (può simulare qualunque macchina di Turing).
   \item \textbf{Addestramento e limite}: si addestra srotolando la rete nel tempo (BPTT), ma soffre nel catturare
         \textbf{dipendenze a lungo termine}.
 \end{itemize}
@@ -172,15 +173,18 @@ corrispondenti; alternativamente $W_{\mathrm{out}} = Y_{\mathrm{target}} X^+$).
 \begin{definizione}[Echo State Property (ESP) e condizione matematica]
 \begin{itemize}
   \item \textbf{Definizione}: lo stato del reservoir $\x(t)$ dipende asintoticamente \textbf{solo dalla storia degli
-        input} (come un'eco che svanisce nel tempo) e \textbf{non dallo stato iniziale $\x(0)$}. In altre parole il
-        reservoir è un sistema dinamico stabile/\textbf{contrattivo} (che organizza le sequenze in modo markoviano per
-        suffisso comune).
-  \item \textbf{Condizione matematica}: contrattività della mappa di transizione di stato; in pratica si impone
-        scalando il \textbf{raggio spettrale} della matrice ricorrente:
+        input} (come un'eco che svanisce nel tempo) e \textbf{non dallo stato iniziale $\x(0)$}: sequenze con la stessa
+        storia recente finiscono in stati vicini, indipendentemente da come era stato inizializzato il reservoir.
+  \item \textbf{Condizione matematica}: la dinamica del reservoir deve essere stabile/\textbf{contrattiva}, così che
+        l'effetto di $\x(0)$ decada esponenzialmente a zero col passare del tempo. In pratica si riscala la matrice
+        ricorrente in modo che il suo \textbf{raggio spettrale} $\rho(\hat W) = \max_i\abs{\lambda_i(\hat W)}$ (il
+        massimo modulo dei suoi autovalori) soddisfi:
         \begin{equation}\label{eq:esp}
-        \boxed{\;\rho(\hat W) < 1\;}
+        \boxed{\;\rho(\hat W) < 1.\;}
         \end{equation}
-        (condizione necessaria per $\tanh$ con input nullo; $\norm{\hat W}_2 < 1$ è condizione sufficiente).
+        (Per attivazione $\tanh$ con input nullo, $\rho(\hat W)<1$ è condizione necessaria affinché $\hat W^t\x(0)\to\vv{0}$;
+        imporre la norma spettrale $\norm{\hat W}_2 < 1$, cioè il massimo fattore di allungamento della matrice, è invece
+        condizione sufficiente.)
 \end{itemize}
 \end{definizione}
 
@@ -223,11 +227,16 @@ alle permutazioni} (es.\ somma o media); (3) $v$ aggiorna il proprio stato trami
 \begin{equation}\label{eq:dgn}
 \boxed{\;\h_v^{(l)} = \mathrm{AGG}_{W^{(l)}}\!\Big(\mathbf{L}_v,\;\h_v^{(l-1)},\;\big\{\h_u^{(l-1)} : u\in\mathcal{N}(v)\big\}\Big).\;}
 \end{equation}
-Un'istanza concreta a livello di nodo è
-$\h_v^{(l)} = f\!\big(W_{\mathrm{self}}^{(l)}\h_v^{(l-1)} + \sum_{u\in\mathcal{N}(v)} W_{\mathrm{neigh}}^{(l)}\h_u^{(l-1)}\big)$,
-o in forma matriciale (GCN, con una riga per nodo e adiacenza normalizzata $\hat A$):
-$H^{(l)} = \mathrm{ReLU}(\hat A H^{(l-1)} W^{(l)})$. Per task a livello di grafo, un \textbf{global pooling}
-invariante alle permutazioni (somma/media) aggrega gli $\h_v$ in $\h_g$.
+\begin{itemize}
+  \item \textbf{Esempio concreto e forma matriciale (GCN)}: a livello di singolo nodo si può scrivere
+        $\h_v^{(l)} = f\!\big(W_{\mathrm{self}}^{(l)}\h_v^{(l-1)} + \sum_{u\in\mathcal{N}(v)} W_{\mathrm{neigh}}^{(l)}\h_u^{(l-1)}\big)$.
+        Impilando tutti gli stati dei nodi come righe di una matrice $H^{(l)}$, uno strato di \emph{Graph Convolutional
+        Network} (GCN) diventa $H^{(l)} = \mathrm{ReLU}(\hat A H^{(l-1)} W^{(l)})$, dove $\hat A$ è la matrice di
+        adiacenza normalizzata (inclusi gli auto-archi per considerare anche il nodo stesso).
+  \item \textbf{Task a livello di nodo vs di grafo}: per predire una proprietà di ogni nodo si legge direttamente
+        $\h_v^{(L)}$; per classificare l'intero grafo si applica un \textbf{global pooling} invariante alle permutazioni
+        (somma o media su tutti i nodi) per ottenere un unico vettore $\h_g$.
+\end{itemize}
 
 \textbf{Analogia con le CNN} (\figrif{fig:cnn-vs-gnn}): il message passing generalizza la convoluzione spaziale da
 griglie regolari di pixel (vicinati \textbf{fissi e ordinati}) a \textbf{vicinati irregolari, di taglia variabile e non
@@ -300,9 +309,10 @@ Le DGN si dividono in due famiglie architetturali (\figrif{fig:layered-rec}):
         addestrano end-to-end; \textbf{NN4G} costruisce gli strati uno alla volta in modo incrementale (evitando il
         vanishing gradient tra strati).
   \item \textbf{Approccio ricorsivo / a punto fisso (GNN, GraphESN)}: applica iterativamente \textbf{gli stessi pesi
-        condivisi} fino alla convergenza dello stato a un \textbf{punto fisso} $\h^*$. Richiede la \textbf{contrattività}
-        della mappa di transizione (analoga alla ESP nelle ESN). Nella GNN i pesi sono addestrati; nella
-        \textbf{GraphESN} il reservoir su grafo è casuale fisso
+        condivisi} finché gli stati non smettono di cambiare, convergendo a un \textbf{punto fisso} unico $\h^*$. Per
+        garantire tale convergenza (indipendentemente dallo stato iniziale) la mappa di transizione deve essere
+        \textbf{contrattiva}, cioè avvicinare sempre due stati diversi a ogni iterazione (analogo alla ESP nelle ESN).
+        Nella GNN i pesi sono addestrati; nella \textbf{GraphESN} il reservoir su grafo è casuale fisso
         $\h_v^{(l)} = \tanh\big(W_{\mathrm{in}}\x_v + \sum_{u\in\mathcal{N}(v)}\hat W\h_u^{(l-1)}\big)$ con readout
         lineare addestrato.
 \end{itemize}
@@ -344,14 +354,17 @@ iterati con dinamica contrattiva fino al punto fisso $\h^*$).}
         vettori indistinguibili}, perdendo potere discriminativo.
   \item \termine{Over-squashing}: il vicinato a $L$-hop cresce \textbf{esponenzialmente} con $L$, costringendo una
         quantità esponenziale di informazione proveniente da nodi lontani a venire \textbf{compressa in un vettore
-        embedding di dimensione fissa} (collo di bottiglia informativo). La sensibilità dello stato di $v$ all'input di
-        un nodo lontano $u$ soddisfa il limite superiore dello Jacobiano:
+        embedding di dimensione fissa} (collo di bottiglia informativo). Quanto lo stato finale di $v$ riesce a
+        ``sentire'' l'input di un nodo lontano $u$ è misurato dalla norma dello Jacobiano (matrice delle derivate
+        parziali), che soddisfa il limite superiore:
         \begin{equation}\label{eq:oversquashing}
-        \boxed{\;\left\lVert\frac{\partial \h_v^{(L)}}{\partial \x_u}\right\rVert \;\le\; \prod_{l=1}^{L}\norm{W^{(l)}}\cdot\big(A^L\big)_{u,v}.\;}
+        \boxed{\;\left\lVert\frac{\partial \h_v^{(L)}}{\partial \x_u}\right\rVert \;\le\; \prod_{l=1}^{L}\norm{W^{(l)}}\cdot\big(A^L\big)_{u,v},\;}
         \end{equation}
-        Quando $\norm{W^{(l)}}<1$, la sensibilità è costretta a decadere esponenzialmente con $L$ (evidenziando la
-        tensione strutturale con la contrattività richiesta dagli approcci ricorsivi). Insieme, over-smoothing e
-        over-squashing causano \emph{under-reaching} sulle interazioni a lungo raggio.
+        dove $(A^L)_{u,v}$ conta il numero di cammini di lunghezza $L$ tra $u$ e $v$ (e scende drasticamente attraverso
+        colli di bottiglia topologici). Inoltre, quando $\norm{W^{(l)}}<1$, il prodotto decresce esponenzialmente con
+        $L$, evidenziando la tensione tra propagare segnali lontani e mantenere la contrattività richiesta dagli
+        approcci ricorsivi. Insieme, over-smoothing e over-squashing causano \emph{under-reaching} sulle interazioni a
+        lungo raggio.
 \end{itemize}
 
 \begin{domande}
