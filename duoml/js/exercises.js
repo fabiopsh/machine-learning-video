@@ -594,6 +594,15 @@
     return out;
   }
 
+  // Re-fit wide KaTeX formulas on viewport resize / iPad orientation change
+  let resizeFitTimer = null;
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeFitTimer);
+      resizeFitTimer = setTimeout(() => fitWideFormulas(document.body), 120);
+    });
+  }
+
   window.DuoExercises = {
     shuffle,
     renderMath,

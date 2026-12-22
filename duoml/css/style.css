@@ -207,6 +207,8 @@ button {
 .app-shell {
   display: flex;
   min-height: 100dvh;
+  width: 100%;
+  min-width: 0;
 }
 
 .sidebar {
@@ -221,6 +223,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 40;
 }
 
@@ -320,22 +324,28 @@ button {
 /* Main Content + Right Side Rail */
 .main-area {
   margin-left: var(--sidebar-w);
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
   padding: 24px 24px 80px;
-  gap: 32px;
+  gap: 28px;
+  width: calc(100% - var(--sidebar-w));
   max-width: calc(100% - var(--sidebar-w));
 }
 
 .center-col {
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
   max-width: 640px;
 }
 
 .right-rail {
-  width: 320px;
+  width: 310px;
   flex-shrink: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -430,6 +440,8 @@ button {
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-title {
@@ -1026,6 +1038,8 @@ button {
   padding: 20px 16px;
   margin: 4px 0 18px;
   text-align: center;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -1317,12 +1331,15 @@ button {
   flex-direction: column;
   gap: 10px;
   box-shadow: 0 4px 0 var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 .exam-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .exam-code {
   font-size: 12px;
@@ -1477,6 +1494,9 @@ button {
   border-radius: var(--radius-md);
   padding: 14px 16px;
   margin-bottom: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 .atlas-top {
   display: flex;
@@ -1484,6 +1504,10 @@ button {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.atlas-top > div {
+  min-width: 0;
 }
 .mastery-dots {
   display: flex;
@@ -1921,9 +1945,22 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Mobile / iPhone Layout
+   Responsive Tablet (iPad Landscape/Portrait) & Mobile / iPhone Layout
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
+  :root {
+    --sidebar-w: 214px;
+  }
+  .main-area {
+    gap: 20px;
+    padding: 20px 18px 80px;
+  }
+  .right-rail {
+    width: 272px;
+  }
+}
+
+@media (max-width: 1060px) {
   .right-rail { display: none; }
   .main-area { padding: 18px 18px 90px; }
 }
@@ -1934,6 +1971,7 @@ button {
   .mobile-bottomnav { display: flex; }
   .main-area {
     margin-left: 0;
+    width: 100%;
     max-width: 100%;
     padding: 14px 14px calc(var(--bottomnav-h) + 28px + env(safe-area-inset-bottom));
   }
