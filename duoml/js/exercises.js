@@ -81,13 +81,103 @@
     return getAllFormulas().find(f => f.id === id);
   }
 
-  // Pick 3 distractor formulas (prefer same unit, then neighbors)
+  const RECENT_KEY = 'duoml_recent_variants_v1';
+  const MAX_RECENT = 80;
+  let recentCache = null;
+
+  function loadRecent() {
+    if (recentCache) return recentCache;
+    try {
+      const raw = localStorage.getItem(RECENT_KEY);
+      recentCache = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(recentCache)) recentCache = [];
+    } catch (e) {
+      recentCache = [];
+    }
+    return recentCache;
+  }
+
+  function recordRecent(key) {
+    const arr = loadRecent();
+    const idx = arr.indexOf(key);
+    if (idx >= 0) arr.splice(idx, 1);
+    arr.push(key);
+    if (arr.length > MAX_RECENT) arr.splice(0, arr.length - MAX_RECENT);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  // Pick a random item among those NOT recently seen; if all seen, pick the oldest seen!
+  function pickLeastRecent(items, prefix) {
+    if (!items || items.length === 0) return null;
+    if (items.length === 1) return items[0];
+    const recent = loadRecent();
+    const unseen = [];
+    items.forEach((item, idx) => {
+      const k = `${prefix}:${idx}`;
+      if (!recent.includes(k)) unseen.push({ item, idx, k });
+    });
+    let chosen;
+    if (unseen.length > 0) {
+      chosen = unseen[Math.floor(Math.random() * unseen.length)];
+    } else {
+      // Pick the oldest entry in recent history
+      let oldestPos = Infinity;
+      items.forEach((item, idx) => {
+        const k = `${prefix}:${idx}`;
+        const pos = recent.indexOf(k);
+        if (pos < oldestPos) { oldestPos = pos; chosen = { item, idx, k }; }
+      });
+    }
+    if (chosen) {
+      recordRecent(chosen.k);
+      return chosen.item;
+    }
+    return items[0];
+  }
+
+  const NEAR_FAMILIES = {
+    confusion_metrics: ['regression_errors', 'validation'],
+    regression_errors: ['regularization', 'confusion_metrics', 'bias_variance'],
+    linear_closed_form: ['regularization', 'gd_updates'],
+    regularization: ['linear_closed_form', 'gd_updates', 'svm_objectives'],
+    knn_rules: ['unsupervised_vq_som', 'bias_variance'],
+    risk_vc: ['svm_objectives', 'validation'],
+    bias_variance: ['regression_errors', 'risk_vc'],
+    validation: ['risk_vc', 'bias_variance'],
+    activations: ['backprop_deltas', 'cnn_deep'],
+    gd_updates: ['backprop_deltas', 'regularization', 'linear_closed_form'],
+    backprop_deltas: ['gd_updates', 'activations'],
+    svm_objectives: ['kernels', 'regularization', 'risk_vc'],
+    kernels: ['svm_objectives', 'unsupervised_vq_som'],
+    cnn_deep: ['activations', 'rnn_gnn'],
+    unsupervised_vq_som: ['knn_rules', 'kernels'],
+    rnn_gnn: ['cnn_deep', 'backprop_deltas']
+  };
+
+  // Pick 3 surgical distractor formulas from the SAME semantic family first, then near families
   function pickDistractorFormulas(target, count = 3) {
     const all = getAllFormulas().filter(f => f.id !== target.id);
-    const sameUnit = shuffle(all.filter(f => f.unitId === target.unitId));
-    const others = shuffle(all.filter(f => f.unitId !== target.unitId));
-    return sameUnit.concat(others).slice(0, count);
+    const sameFamily = target.family ? shuffle(all.filter(f => f.family === target.family)) : [];
+    const nearList = NEAR_FAMILIES[target.family] || [];
+    const nearFamily = nearList.length > 0
+      ? shuffle(all.filter(f => f.family !== target.family && nearList.includes(f.family)))
+      : [];
+    const sameUnit = shuffle(all.filter(f => f.unitId === target.unitId && f.family !== target.family && !nearList.includes(f.family)));
+    const others = shuffle(all.filter(f => f.unitId !== target.unitId && f.family !== target.family && !nearList.includes(f.family)));
+    return sameFamily.concat(nearFamily, sameUnit, others).slice(0, count);
   }
+
+  const MCQ_NAME_PROMPTS = [
+    'Quale formula o regola corrisponde a questa espressione?',
+    'A quale definizione degli appunti corrisponde questa espressione?',
+    'Identifica esattamente il concetto descritto da questa formula:'
+  ];
+
+  const MCQ_FORMULA_PROMPTS = [
+    name => `Scegli la formula esatta per: ${name}`,
+    name => `Quale variante è la formulazione corretta di: ${name}?`,
+    name => `Distingui l’espressione esatta (occhio a segni e indici) per: ${name}`
+  ];
 
   function makeExerciseFromFormula(formula, kind, unit, opts = {}) {
     const base = {
@@ -104,11 +194,12 @@
         { label: formula.name, sub: formula.meaning, isCorrect: true },
         ...distractors.map(d => ({ label: d.name, sub: d.meaning, isCorrect: false }))
       ]);
+      const promptTxt = pickLeastRecent(MCQ_NAME_PROMPTS, `p_name:${formula.id}`);
       return {
         ...base,
         type: 'mcq',
         badge: 'Riconosci Formula',
-        prompt: 'Quale formula o regola corrisponde a questa espressione?',
+        prompt: promptTxt,
         displayLatex: formula.blindLatex || formula.latex,
         options: rawOpts.map(o => o.label),
         correctIndex: rawOpts.findIndex(o => o.isCorrect),
@@ -126,11 +217,12 @@
         { tex: correctTex, isCorrect: true },
         ...nearMisses.map(tex => ({ tex, isCorrect: false }))
       ]);
+      const promptFn = pickLeastRecent(MCQ_FORMULA_PROMPTS, `p_form:${formula.id}`);
       return {
         ...base,
         type: 'mcq',
         badge: 'Distingui Formula',
-        prompt: `Scegli la formula esatta per: ${formula.name}`,
+        prompt: promptFn(formula.name),
         subtitle: formula.meaning,
         options: rawOpts.map(o => `$${o.tex}$`),
         correctIndex: rawOpts.findIndex(o => o.isCorrect),
@@ -138,17 +230,39 @@
       };
     }
 
-    if (kind === 'cloze' && formula.cloze) {
-      const shuffledOpts = shuffle(formula.cloze.options);
+    if (kind === 'scenario' && formula.scenario) {
+      const correctTex = formula.blindLatex || formula.latex;
+      const nearMisses = (formula.confusables && formula.confusables.length >= 3)
+        ? shuffle(formula.confusables).slice(0, 3)
+        : pickDistractorFormulas(formula, 3).map(d => d.blindLatex || d.latex);
+      const rawOpts = shuffle([
+        { tex: correctTex, isCorrect: true },
+        ...nearMisses.map(tex => ({ tex, isCorrect: false }))
+      ]);
+      return {
+        ...base,
+        type: 'mcq',
+        badge: 'Scenario d’Esame',
+        prompt: formula.scenario,
+        options: rawOpts.map(o => `$${o.tex}$`),
+        correctIndex: rawOpts.findIndex(o => o.isCorrect),
+        explanation: `<strong>${formula.name}</strong>: $${formula.latex}$`
+      };
+    }
+
+    if (kind === 'cloze' && (formula.cloze || (formula.extraClozes && formula.extraClozes.length > 0))) {
+      const allClozes = [formula.cloze, ...(formula.extraClozes || [])].filter(Boolean);
+      const pickedCloze = opts.isExam ? allClozes[0] : pickLeastRecent(allClozes, `cloze:${formula.id}`);
+      const shuffledOpts = shuffle(pickedCloze.options);
       return {
         ...base,
         type: 'cloze',
         badge: 'Riempi lo Spazio',
         prompt: `Completa la formula: ${formula.name}`,
         subtitle: formula.meaning,
-        before: formula.cloze.before,
-        after: formula.cloze.after,
-        answer: formula.cloze.answer,
+        before: pickedCloze.before,
+        after: pickedCloze.after,
+        answer: pickedCloze.answer,
         options: shuffledOpts,
         explanation: `Formula completa: $${formula.latex}$`
       };
@@ -171,18 +285,20 @@
       };
     }
 
-    if (kind === 'bug' && formula.bug) {
-      const indexed = formula.bug.options.map((text, idx) => ({
+    if (kind === 'bug' && (formula.bug || (formula.extraBugs && formula.extraBugs.length > 0))) {
+      const allBugs = [formula.bug, ...(formula.extraBugs || [])].filter(Boolean);
+      const pickedBug = opts.isExam ? allBugs[0] : pickLeastRecent(allBugs, `bug:${formula.id}`);
+      const indexed = pickedBug.options.map((text, idx) => ({
         text,
-        isCorrect: idx === formula.bug.correctIndex
+        isCorrect: idx === pickedBug.correctIndex
       }));
       const shuffled = shuffle(indexed);
       return {
         ...base,
         type: 'bug',
         badge: 'Trova l’Errore',
-        prompt: formula.bug.prompt,
-        displayLatex: formula.bug.wrongLatex,
+        prompt: pickedBug.prompt,
+        displayLatex: pickedBug.wrongLatex,
         options: shuffled.map(x => {
           // Prose choices already use explicit $...$ for any inline math; pure TeX tokens get wrapped cleanly in $...$
           const txt = String(x.text || '').trim();
@@ -191,7 +307,7 @@
           return looksProse ? txt : `$${txt}$`;
         }),
         correctIndex: shuffled.findIndex(x => x.isCorrect),
-        explanation: formula.bug.explanation
+        explanation: pickedBug.explanation
       };
     }
 
@@ -282,7 +398,51 @@
     };
   }
 
-  function makeTrapExercise(trap, unit) {
+  function makeTrapExercise(trap, unit, opts = {}) {
+    // Polar Vero/Falso (50/50 balanced True & False statements with anti-repeat memory; official exam uses falseVersion to match writtenSolution)
+    if (trap.type === 'polar_tf') {
+      const ver = opts.isExam
+        ? trap.falseVersion
+        : pickLeastRecent([trap.trueVersion, trap.falseVersion], `ptf:${trap.id || unit.id}`);
+      const indexed = ver.reasons.map((r, i) => ({ text: r, isCorrect: i === ver.correctReason }));
+      const shuf = shuffle(indexed);
+      return {
+        type: 'tf',
+        unitId: unit.id,
+        examTag: trap.examTag || null,
+        badge: 'Vero / Falso d’Esame',
+        statement: ver.statement,
+        isTrue: !!ver.isTrue,
+        reasonPrompt: ver.reasonPrompt || 'Scegli la motivazione d’esame corretta:',
+        reasons: shuf.map(x => x.text),
+        correctReason: shuf.findIndex(x => x.isCorrect),
+        explanation: ver.explanation,
+        mistakeKey: `ptf:${unit.id}:${trap.id || trap.examTag}`
+      };
+    }
+
+    // Combinatorial Concept Card (rotates prompts + correct paraphrases + 3 of 5 plausible exam distractors!)
+    if (trap.type === 'concept_card') {
+      const promptTxt = pickLeastRecent(trap.prompts, `cc_p:${trap.id}`);
+      const correctTxt = pickLeastRecent(trap.correctVariants, `cc_c:${trap.id}`);
+      const distPool = shuffle(trap.plausibleDistractors || []).slice(0, 3);
+      const rawOpts = shuffle([
+        { text: correctTxt, isCorrect: true },
+        ...distPool.map(d => ({ text: d, isCorrect: false }))
+      ]);
+      return {
+        type: 'mcq',
+        unitId: unit.id,
+        examTag: trap.examTag || null,
+        badge: 'Ragionamento d’Esame',
+        prompt: promptTxt,
+        options: rawOpts.map(x => x.text),
+        correctIndex: rawOpts.findIndex(x => x.isCorrect),
+        explanation: trap.explanation,
+        mistakeKey: `cc:${unit.id}:${trap.id}`
+      };
+    }
+
     if (trap.type === 'tf') {
       const indexed = trap.reasons.map((r, i) => ({ text: r, isCorrect: i === trap.correctReason }));
       const shuf = shuffle(indexed);
@@ -316,15 +476,28 @@
     };
   }
 
-  // Generate a reshuffled variant of the SAME formula when the student makes a mistake!
+  // Generate a reshuffled variant of the SAME formula (or concept!) when the student makes a mistake!
   function reshuffleForRetry(ex) {
     if (ex.formulaId) {
       const f = getFormulaById(ex.formulaId);
       const u = getUnitById(ex.unitId);
       if (f && u) {
-        const altKinds = ['cloze', 'build', 'mcq_formula', 'mcq_name', 'bug'].filter(k => k !== ex.type);
-        const picked = altKinds[Math.floor(Math.random() * altKinds.length)];
+        const altKinds = ['cloze', 'build', 'mcq_formula', 'mcq_name', 'bug'];
+        if (f.scenario) altKinds.push('scenario');
+        const filtered = altKinds.filter(k => k !== ex.type);
+        const picked = filtered[Math.floor(Math.random() * filtered.length)];
         const alt = makeExerciseFromFormula(f, picked, u, { hard: false });
+        alt.isRetry = true;
+        return alt;
+      }
+    }
+    // If it was a concept_card or polar_tf, regenerate a fresh variant/polarity instead of repeating verbatim!
+    if (ex.mistakeKey && (ex.mistakeKey.startsWith('cc:') || ex.mistakeKey.startsWith('ptf:'))) {
+      const u = getUnitById(ex.unitId);
+      const trapId = ex.mistakeKey.split(':')[2];
+      const trap = u && (u.traps || []).find(t => t.id === trapId);
+      if (u && trap) {
+        const alt = makeTrapExercise(trap, u);
         alt.isRetry = true;
         return alt;
       }
@@ -404,8 +577,10 @@
         }
         return list.slice(0, 5);
       } else {
-        // STEP 2 (2/2): Reshuffle the SAME 2-3 formulas harder! (confusable mcq_formula, build + distractors, bug, derivation, trap)
-        if (stageFormulas[0]) list.push(makeExerciseFromFormula(stageFormulas[0], 'mcq_formula', unit));
+        // STEP 2 (2/2): Reshuffle the SAME 2-3 formulas harder! (scenario / confusable mcq_formula, build + distractors, bug, derivation, trap)
+        if (stageFormulas[0]) {
+          list.push(makeExerciseFromFormula(stageFormulas[0], stageFormulas[0].scenario ? 'scenario' : 'mcq_formula', unit));
+        }
         if (stageFormulas[1]) list.push(makeExerciseFromFormula(stageFormulas[1], 'build', unit, { hard: true }));
         else if (stageFormulas[0]) list.push(makeExerciseFromFormula(stageFormulas[0], 'build', unit, { hard: true }));
 
@@ -418,7 +593,7 @@
         if (stageTraps.length > 0) {
           list.push(makeTrapExercise(stageTraps[stageTraps.length - 1], unit));
         } else if (stageFormulas.length >= 3) {
-          list.push(makeExerciseFromFormula(stageFormulas[2], 'mcq_formula', unit));
+          list.push(makeExerciseFromFormula(stageFormulas[2], stageFormulas[2].scenario ? 'scenario' : 'mcq_formula', unit));
         } else if (stageFormulas[1]) {
           list.push(makeExerciseFromFormula(stageFormulas[1], 'bug', unit));
         }
@@ -446,9 +621,10 @@
         return (ma.level - mb.level) || ((mb.wrong || 0) - (ma.wrong || 0));
       });
       const list = [];
-      const kinds = ['mcq_formula', 'cloze', 'bug', 'build'];
+      const kinds = ['scenario', 'cloze', 'bug', 'build'];
       sortedWeak.slice(0, 4).forEach((f, i) => {
-        list.push(makeExerciseFromFormula(f, kinds[i % kinds.length], unit, { hard: i >= 2 }));
+        const k = (kinds[i % kinds.length] === 'scenario' && !f.scenario) ? 'mcq_formula' : kinds[i % kinds.length];
+        list.push(makeExerciseFromFormula(f, k, unit, { hard: i >= 2 }));
       });
       if (allUnitTraps.length > 0) {
         list.push(makeTrapExercise(shuffle(allUnitTraps)[0], unit));
@@ -556,12 +732,12 @@
           const f = getFormulaById(step.fromFormula);
           const u = f ? getUnitById(f.unitId) : null;
           if (f && u) {
-            ex = makeExerciseFromFormula(f, step.kind || 'cloze', u, { hard: true, hideHint: true });
+            ex = makeExerciseFromFormula(f, step.kind || 'cloze', u, { hard: true, hideHint: true, isExam: true });
           }
         } else if (step.fromTrap) {
           const u = getUnitById(step.fromTrap.unitId);
           const trap = u && u.traps ? u.traps[step.fromTrap.trapIndex] : null;
-          if (u && trap) ex = makeTrapExercise(trap, u);
+          if (u && trap) ex = makeTrapExercise(trap, u, { isExam: true });
         } else {
           // Inline mcq
           const indexed = step.options.map((o, i) => ({ text: o, isCorrect: i === step.correctIndex }));
