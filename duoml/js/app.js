@@ -1,6 +1,6 @@
 // DuoML — Main Application Controller (SPA Tabs, Serpentine Path, Interactive Player, Exam Simulator, Shop, Profile)
 (function () {
-  const { renderMath, katexHTML, getUnitById, getAllFormulas } = window.DuoExercises;
+  const { renderMath, katexHTML, getUnitById, getAllFormulas, getFormulaById } = window.DuoExercises;
   const ico = (name, size = 18) => window.DuoIcons.icon(name, size);
 
   let currentTab = 'path';
@@ -8,6 +8,7 @@
   let examTimerInterval = null;
   let savedScrollY = 0;
   let openPopoverKey = null;
+  let atlasUnitFilter = 0;
 
   function lockBodyScroll() {
     if (document.body.classList.contains('scroll-locked')) return;
@@ -296,11 +297,13 @@
     pop.className = 'node-popover';
     pop.style.background = bgColor;
     pop.style.boxShadow = `0 6px 0 ${darkColor}, 0 12px 26px rgba(0,0,0,0.22)`;
+    const showPreStudy = !locked && !isChest;
     pop.innerHTML = `
       <div class="node-popover-arrow" style="border-bottom-color:${bgColor};"></div>
       <div class="node-popover-title">${stage.title}</div>
       <div class="node-popover-sub">${subtitle}</div>
       ${ctaLabel ? `<button class="node-popover-btn" style="color:${darkColor};" data-launch-stage="1">${ctaLabel}</button>` : ''}
+      ${showPreStudy ? `<button class="node-popover-ghost" data-prestudy-stage="1">${ico('book', 15)} Ripassa prima (30s)</button>` : ''}
     `;
 
     // Anchor to the parent path-row (centered cleanly so it never overflows 390px iPhone!)
@@ -337,6 +340,17 @@
           const nextStepIdx = isComplete ? Math.floor(Math.random() * stepsTotal) : stepsDone;
           startStageLesson(unit.id, stageIdx, nextStepIdx, false);
         }
+      });
+    }
+
+    const preStudyBtn = $('[data-prestudy-stage]', pop);
+    if (preStudyBtn) {
+      preStudyBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        closeNodePopover();
+        window.DuoAudio.reveal();
+        const nextStepIdx = isComplete ? Math.floor(Math.random() * stepsTotal) : stepsDone;
+        openStagePreStudyModal(unit, stage, stageIdx, nextStepIdx);
       });
     }
 
@@ -562,6 +576,222 @@
     });
   }
 
+  // Shared Formula Anatomy renderer (Simboli & Dimensioni + Ipotesi/Validità + Fonte & Simulazioni)
+  function renderAnatomyBlock(formula, opts = {}) {
+    const an = formula && formula.anatomy;
+    if (!an) return '';
+    const inner = `
+      <div class="anatomy-body">
+        ${(an.symbols && an.symbols.length > 0) ? `
+          <div class="anatomy-sec-label">Simboli e dimensioni</div>
+          <div class="anatomy-sym-grid">
+            ${an.symbols.map(s => `
+              <div class="anatomy-sym-row">
+                <span class="anatomy-sym-pill">${s.sym}</span>
+                <span class="anatomy-sym-desc">${s.desc}</span>
+              </div>`).join('')}
+          </div>` : ''}
+        ${an.validity ? `
+          <div class="anatomy-sec-label" style="margin-top:10px;">Ipotesi e quando fallisce</div>
+          <div class="anatomy-validity">${an.validity}</div>` : ''}
+        <div class="anatomy-meta-row">
+          ${an.sourceRef ? `<span class="anatomy-source">${ico('book', 13)} ${an.sourceRef}</span>` : ''}
+          ${opts.showExamLinks !== false && an.examIds && an.examIds.length > 0
+            ? an.examIds.map(eid => `<button class="anatomy-exam-pill" data-jump-exam="${eid}">${ico('exams', 13)} Simulazione ${eid}</button>`).join('')
+            : ''}
+        </div>
+      </div>`;
+
+    if (opts.collapsible === false) return inner;
+    return `
+      <details class="anatomy-details" ${opts.open ? 'open' : ''}>
+        <summary class="anatomy-summary">
+          <span>Anatomia: simboli, validità, appunti</span>
+          <span class="anatomy-chevron" aria-hidden="true">▾</span>
+        </summary>
+        ${inner}
+      </details>`;
+  }
+
+  function bindExamJumpLinks(root) {
+    $$('[data-jump-exam]', root).forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const examId = btn.dataset.jumpExam;
+        const exam = (window.DUO_EXAMS || []).find(x => x.id === examId);
+        if (!exam) return;
+        closeModal();
+        if (activeSession) closeSession();
+        window.DuoAudio.lessonStart();
+        startExamSession(exam);
+      });
+    });
+  }
+
+  // TIER 1 (#1): Pre-Lesson 30s Micro-Sheet Modal (focused ONLY on the tapped stage's 2-3 formulas!)
+  function openStagePreStudyModal(unit, stage, stageIdx, nextStepIdx) {
+    const allUnitFormulas = unit.formulas || [];
+    let stageFormulas = [];
+    if (stage.formulaIds && stage.formulaIds.length > 0) {
+      stageFormulas = stage.formulaIds.map(id => allUnitFormulas.find(f => f.id === id)).filter(Boolean);
+    } else if (stage.kind === 'review') {
+      const mastery = (window.DuoState && window.DuoState.get().formulaMastery) || {};
+      stageFormulas = allUnitFormulas.slice().sort((a, b) => {
+        const ma = mastery[a.id] || { level: 0, wrong: 0 };
+        const mb = mastery[b.id] || { level: 0, wrong: 0 };
+        return (ma.level - mb.level) || ((mb.wrong || 0) - (ma.wrong || 0));
+      }).slice(0, 3);
+    } else {
+      stageFormulas = allUnitFormulas.slice(0, 4);
+    }
+
+    const stagePlots = (stage.plotIds || []).map(pid => window.DuoPlots && window.DuoPlots.get(pid)).filter(Boolean);
+    const backdrop = $('#modal-backdrop');
+    backdrop.innerHTML = `
+      <div class="modal-panel">
+        <div class="modal-head" style="background:${unit.color};color:#fff;">
+          <div style="min-width:0;">
+            <div style="font-size:11px;font-weight:900;text-transform:uppercase;opacity:0.9;letter-spacing:0.7px;">
+              Micro-Scheda Pre-Lezione · Unità ${unit.id}
+            </div>
+            <h3 style="display:flex;align-items:center;gap:8px;margin-top:2px;">${ico('book', 19)} ${stage.title}</h3>
+          </div>
+          <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
+        </div>
+        <div class="modal-content">
+          <p style="margin:0 0 14px;font-size:13.5px;font-weight:700;color:var(--text-muted);">
+            Ripassa queste <strong>${stageFormulas.length} formule chiave</strong> e i loro simboli in 30 secondi prima di iniziare la tappa.
+          </p>
+          ${stageFormulas.map(f => `
+            <div class="atlas-card">
+              <div class="atlas-top">
+                <strong style="color:var(--text-strong);font-size:15px;">${f.name}</strong>
+                ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
+              </div>
+              <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${f.latex}$$</div>
+              <div style="font-size:13.5px;color:var(--text-strong);font-weight:700;margin-bottom:8px;">${f.meaning}</div>
+              ${renderAnatomyBlock(f, { collapsible: false, showExamLinks: false })}
+            </div>`).join('')}
+
+          ${stagePlots.length > 0 ? stagePlots.map(pl => `
+            <div class="exam-plot-wrap" style="margin-top:12px;">
+              ${pl.svg}
+              <div class="exam-plot-caption">${pl.title} (${pl.examTag})</div>
+            </div>`).join('') : ''}
+
+          ${(unit.summaryPoints && unit.summaryPoints.length > 0) ? `
+            <div class="prestudy-notes-box">
+              <div class="anatomy-sec-label" style="margin-bottom:6px;">Concetti chiave d’esame (Unità ${unit.id})</div>
+              <ul style="padding-left:18px;margin:0;">
+                ${unit.summaryPoints.slice(0, 3).map(p => `<li style="margin-bottom:5px;font-weight:700;font-size:13.5px;">${p}</li>`).join('')}
+              </ul>
+            </div>` : ''}
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-primary btn-block" id="btn-prestudy-start">
+            ${ico('rocket', 18)} Ho capito — Inizia Lezione
+          </button>
+        </div>
+      </div>`;
+
+    backdrop.classList.remove('hidden');
+    lockBodyScroll();
+    renderMath(backdrop);
+    $('#close-modal', backdrop).addEventListener('click', closeModal);
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+    $('#btn-prestudy-start', backdrop).addEventListener('click', () => {
+      closeModal();
+      window.DuoAudio.lessonStart();
+      startStageLesson(unit.id, stageIdx, nextStepIdx, false);
+    });
+  }
+
+  // TIER 1 (#2): Layered Deep Feedback + Error Diagnosis Modal during a lesson
+  function openDeepFeedbackModal(ex, session) {
+    const formula = ex.formulaId ? getFormulaById(ex.formulaId) : null;
+    const unit = getUnitById(ex.unitId || (formula && formula.unitId));
+
+    // Build concrete Error Diagnosis contrasting what the user chose vs the exact right answer
+    let diagHtml = '';
+    if (!session.lastCorrect) {
+      let userChoice = '';
+      let rightChoice = '';
+      if ((ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'plot') && session.selectedOption !== null) {
+        userChoice = ex.options[session.selectedOption] || '';
+        rightChoice = ex.options[ex.correctIndex] || '';
+      } else if (ex.type === 'cloze' && session.selectedOption !== null) {
+        userChoice = `$${ex.options[session.selectedOption]}$`;
+        rightChoice = `$${ex.answer}$`;
+      } else if (ex.type === 'tf') {
+        userChoice = `${session.tfChoice ? 'VERO' : 'FALSO'} — ${ex.reasons[session.tfReason] || ''}`;
+        rightChoice = `${ex.isTrue ? 'VERO' : 'FALSO'} — ${ex.reasons[ex.correctReason] || ''}`;
+      }
+      if (userChoice && rightChoice) {
+        diagHtml = `
+          <div class="diag-compare-grid">
+            <div class="diag-box wrong">
+              <div class="diag-label">${ico('cross', 14)} La tua scelta</div>
+              <div class="diag-val">${userChoice}</div>
+            </div>
+            <div class="diag-box right">
+              <div class="diag-label">${ico('check', 14)} Risposta esatta</div>
+              <div class="diag-val">${rightChoice}</div>
+            </div>
+          </div>`;
+      }
+    }
+
+    const backdrop = $('#modal-backdrop');
+    backdrop.innerHTML = `
+      <div class="modal-panel">
+        <div class="modal-head" style="background:${session.lastCorrect ? 'var(--green)' : 'var(--red)'};color:#fff;">
+          <h3 style="display:flex;align-items:center;gap:8px;">
+            ${ico('book', 19)} ${session.lastCorrect ? 'Approfondimento dagli Appunti' : 'Diagnosi Errore & Appunti'}
+          </h3>
+          <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
+        </div>
+        <div class="modal-content">
+          ${diagHtml}
+          ${ex.explanation ? `
+            <div class="deep-explain-callout">
+              <div class="anatomy-sec-label">Spiegazione</div>
+              <div style="font-size:14.5px;font-weight:700;color:var(--text-strong);margin-top:4px;line-height:1.48;">${ex.explanation}</div>
+            </div>` : ''}
+          ${formula ? `
+            <div class="atlas-card" style="margin-top:12px;">
+              <div class="atlas-top">
+                <strong style="font-size:15.5px;color:var(--text-strong);">${formula.name}</strong>
+                ${formula.examTag ? `<span class="ex-exam-tag">${formula.examTag}</span>` : ''}
+              </div>
+              <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${formula.latex}$$</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">${formula.meaning}</div>
+              ${renderAnatomyBlock(formula, { collapsible: false, showExamLinks: false })}
+            </div>` : (unit && unit.summaryPoints ? `
+            <div class="prestudy-notes-box" style="margin-top:12px;">
+              <div class="anatomy-sec-label" style="margin-bottom:6px;">Richiamo dagli appunti · Unità ${unit.id}: ${unit.title}</div>
+              <ul style="padding-left:18px;margin:0;">
+                ${unit.summaryPoints.map(p => `<li style="margin-bottom:6px;font-weight:700;font-size:13.5px;">${p}</li>`).join('')}
+              </ul>
+            </div>` : '')}
+        </div>
+        <div class="modal-foot">
+          <button class="btn ${session.lastCorrect ? 'btn-primary' : 'btn-blue'} btn-block" id="btn-close-deep">
+            Torna alla lezione
+          </button>
+        </div>
+      </div>`;
+
+    backdrop.classList.remove('hidden');
+    lockBodyScroll();
+    renderMath(backdrop);
+    $('#close-modal', backdrop).addEventListener('click', closeModal);
+    $('#btn-close-deep', backdrop).addEventListener('click', () => {
+      window.DuoAudio.tap();
+      closeModal();
+    });
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+  }
+
   function openUnitGuideModal(unitId) {
     const unit = getUnitById(unitId);
     if (!unit) return;
@@ -599,7 +829,7 @@
                 </div>
                 <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${f.latex}$$</div>
                 <div style="font-size:13.5px;color:var(--text-muted);font-weight:700;">${f.meaning}</div>
-                ${f.notationHint ? `<div style="font-size:12.5px;color:var(--blue-dark);margin-top:4px;font-weight:800;">Nota: ${f.notationHint}</div>` : ''}
+                ${renderAnatomyBlock(f, { open: false, showExamLinks: true })}
               </div>`).join('')}
           </div>
         </div>
@@ -607,6 +837,7 @@
     backdrop.classList.remove('hidden');
     lockBodyScroll();
     renderMath(backdrop);
+    bindExamJumpLinks(backdrop);
     $('#close-modal', backdrop).addEventListener('click', closeModal);
     backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
   }
@@ -714,11 +945,17 @@
         </div>
       </div>
 
-      <h3 style="font-weight:900;margin:0 0 12px;display:flex;align-items:center;gap:8px;">
-        ${ico('sigma', 20)} Atlante Formule (${formulas.length})
+      <h3 style="font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:8px;">
+        ${ico('sigma', 20)} Atlante Formule Ragionato (${atlasUnitFilter === 0 ? formulas.length : formulas.filter(f => f.unitId === atlasUnitFilter).length})
       </h3>
+      <div class="atlas-filter-bar">
+        <button class="atlas-filter-pill ${atlasUnitFilter === 0 ? 'active' : ''}" data-atlas-unit="0">Tutte (${formulas.length})</button>
+        ${(window.DUO_UNITS || []).map(u => `
+          <button class="atlas-filter-pill ${atlasUnitFilter === u.id ? 'active' : ''}" data-atlas-unit="${u.id}">U${u.id}</button>
+        `).join('')}
+      </div>
       <div>
-        ${formulas.map(f => {
+        ${formulas.filter(f => atlasUnitFilter === 0 || f.unitId === atlasUnitFilter).map(f => {
           const m = st.formulaMastery[f.id] || { level: 0, nextReviewAt: 0 };
           const dots = [1, 2, 3, 4].map(lvl =>
             `<span class="mastery-dot ${m.level >= lvl ? (m.level === 4 ? 'gold' : 'on') : ''}"></span>`
@@ -745,11 +982,21 @@
               </div>
               <div class="formula-display-box" style="margin:6px 0;padding:10px;font-size:1rem;">$$${f.latex}$$</div>
               <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${f.meaning}</div>
+              ${renderAnatomyBlock(f, { open: false, showExamLinks: true })}
             </div>`;
         }).join('')}
       </div>`;
 
     renderMath(view);
+    bindExamJumpLinks(view);
+
+    $$('[data-atlas-unit]', view).forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        atlasUnitFilter = Number(btn.dataset.atlasUnit);
+        renderPracticeView();
+      });
+    });
 
     $('#btn-practice-recall', view).addEventListener('click', () => {
       window.DuoAudio.lessonStart();
@@ -1517,12 +1764,16 @@
     }
 
     const footerClass = s.checked ? (s.lastCorrect ? 'correct' : 'wrong') : '';
+    const canDeepStudy = s.checked && (ex.formulaId || ex.unitId);
     const feedbackHtml = s.checked ? `
       <div class="feedback-block">
-        <div class="feedback-heading">
-          ${s.lastCorrect
-            ? (s.combo >= 3 ? `${ico('flame', 20)} Combo ${s.combo}x! Perfetto!` : `${ico('check', 20)} Esatto!`)
-            : `${ico('cross', 20)} Quasi! Rivedi questa formula`}
+        <div class="feedback-heading-row">
+          <div class="feedback-heading">
+            ${s.lastCorrect
+              ? (s.combo >= 3 ? `${ico('flame', 20)} Combo ${s.combo}x! Perfetto!` : `${ico('check', 20)} Esatto!`)
+              : `${ico('cross', 20)} Quasi! Rivedi questa formula`}
+          </div>
+          ${canDeepStudy ? `<button class="btn-deep-study" id="btn-deep-feedback">${ico('book', 14)} Approfondisci</button>` : ''}
         </div>
         <p class="feedback-explain">${ex.explanation || ''}</p>
       </div>` : (ex.notationHint ? `
@@ -1633,6 +1884,14 @@
 
     const nextBtn = $('#btn-next-ex', ov);
     if (nextBtn) nextBtn.addEventListener('click', advanceExercise);
+
+    const deepBtn = $('#btn-deep-feedback', ov);
+    if (deepBtn) {
+      deepBtn.addEventListener('click', () => {
+        window.DuoAudio.reveal();
+        openDeepFeedbackModal(ex, s);
+      });
+    }
   }
 
   function handleMatchClick(side, id, ex) {

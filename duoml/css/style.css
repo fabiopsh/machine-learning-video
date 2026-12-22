@@ -829,6 +829,25 @@ button {
   transform: translateY(3px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
 }
+.node-popover-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  transition: background 0.12s ease;
+}
+.node-popover-ghost:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
 
 .jump-ahead-card {
   display: flex;
@@ -1272,14 +1291,44 @@ button {
 
 .feedback-block {
   flex: 1;
+  min-width: 0;
+}
+.feedback-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
 }
 .feedback-heading {
   font-size: 18px;
   font-weight: 900;
-  margin: 0 0 4px;
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.btn-deep-study {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: var(--surface);
+  color: var(--text-strong);
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+.btn-deep-study:hover { filter: brightness(0.97); }
+.btn-deep-study:active { transform: translateY(1px); box-shadow: none; }
+[data-theme="dark"] .btn-deep-study {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 .lesson-footer.correct .feedback-heading { color: var(--green-text); }
 .lesson-footer.wrong .feedback-heading { color: var(--red-dark); }
@@ -1609,6 +1658,204 @@ button {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.modal-foot {
+  padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Tier 1 Study Components: Formula Anatomy, Pre-Lesson Sheet, Deep Diagnosis
+   ========================================================================== */
+.atlas-filter-bar {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 12px;
+  margin-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.atlas-filter-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+}
+.atlas-filter-pill:hover { background: var(--surface-hover); color: var(--text-strong); }
+.atlas-filter-pill.active {
+  background: var(--blue-bg);
+  border-color: var(--blue);
+  color: var(--blue-dark);
+}
+[data-theme="dark"] .atlas-filter-pill.active { color: var(--blue); }
+
+.anatomy-details {
+  margin-top: 10px;
+  border-top: 2px dashed var(--border);
+  padding-top: 8px;
+}
+.anatomy-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  color: var(--blue-dark);
+  padding: 4px 2px;
+  user-select: none;
+}
+[data-theme="dark"] .anatomy-summary { color: var(--blue); }
+.anatomy-summary::-webkit-details-marker { display: none; }
+.anatomy-chevron {
+  transition: transform 0.18s ease;
+  font-size: 14px;
+}
+.anatomy-details[open] .anatomy-chevron { transform: rotate(180deg); }
+
+.anatomy-body {
+  padding-top: 8px;
+}
+.anatomy-sec-label {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.anatomy-sym-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.anatomy-sym-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.anatomy-sym-pill {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-weight: 800;
+  color: var(--text-strong);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.anatomy-sym-desc {
+  color: var(--text);
+  font-weight: 700;
+  min-width: 0;
+}
+.anatomy-validity {
+  background: var(--orange-bg);
+  border-left: 4px solid var(--orange);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.45;
+}
+.anatomy-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.anatomy-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.anatomy-exam-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-bg);
+  color: var(--blue-dark);
+  border: 1.5px solid var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+}
+.anatomy-exam-pill:hover { filter: brightness(0.95); }
+[data-theme="dark"] .anatomy-exam-pill { color: var(--blue); }
+
+.prestudy-notes-box {
+  background: var(--bg-subtle);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.diag-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.diag-box {
+  border-radius: 14px;
+  padding: 11px 13px;
+  border: 2px solid var(--border);
+  min-width: 0;
+  overflow-x: auto;
+}
+.diag-box.wrong {
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+.diag-box.right {
+  background: var(--green-bg);
+  border-color: var(--green);
+}
+.diag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.diag-box.wrong .diag-label { color: var(--red-dark); }
+.diag-box.right .diag-label { color: var(--green-text); }
+[data-theme="dark"] .diag-box.wrong .diag-label { color: #ff8585; }
+.diag-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.4;
+}
+.deep-explain-callout {
+  background: var(--blue-bg);
+  border: 2px solid var(--blue);
+  border-radius: 14px;
+  padding: 11px 13px;
 }
 
 /* Confetti & Floating Toast */
