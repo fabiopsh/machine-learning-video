@@ -333,6 +333,7 @@
             renderAll();
           }
         } else {
+          window.DuoAudio.lessonStart();
           const nextStepIdx = isComplete ? Math.floor(Math.random() * stepsTotal) : stepsDone;
           startStageLesson(unit.id, stageIdx, nextStepIdx, false);
         }
@@ -516,7 +517,8 @@
         const unit = getUnitById(unitId);
         const stage = unit && unit.stages ? unit.stages[stageIdx] : null;
         if (!unit || !stage) return;
-        window.DuoAudio.tap();
+        if (locked) window.DuoAudio.locked();
+        else window.DuoAudio.nodeTap();
         openNodePopover(unit, stage, stageIdx, btn.closest('.node-wrap'), locked);
       });
     });
@@ -658,7 +660,7 @@
 
     $$('[data-start-exam]', view).forEach(btn => {
       btn.addEventListener('click', () => {
-        window.DuoAudio.tap();
+        window.DuoAudio.lessonStart();
         const exam = (window.DUO_EXAMS || []).find(e => e.id === btn.dataset.startExam);
         if (exam) startExamSession(exam);
       });
@@ -750,15 +752,15 @@
     renderMath(view);
 
     $('#btn-practice-recall', view).addEventListener('click', () => {
-      window.DuoAudio.tap();
+      window.DuoAudio.lessonStart();
       startActiveRecallSession();
     });
     $('#btn-practice-mistakes', view).addEventListener('click', () => {
-      window.DuoAudio.tap();
+      window.DuoAudio.lessonStart();
       startPracticeSession('mistakes');
     });
     $('#btn-practice-blitz', view).addEventListener('click', () => {
-      window.DuoAudio.tap();
+      window.DuoAudio.lessonStart();
       startPracticeSession('blitz');
     });
   }
@@ -833,7 +835,7 @@
       btn.addEventListener('click', () => {
         const res = window.DuoState.buyItem(btn.dataset.buyItem);
         if (res.ok) {
-          window.DuoAudio.chest();
+          window.DuoAudio.buy();
           burstConfetti(22);
           showToast(res.msg);
           renderAll();
@@ -1161,7 +1163,7 @@
     const revBtn = $('#btn-reveal-recall', ov);
     if (revBtn) {
       revBtn.addEventListener('click', () => {
-        window.DuoAudio.tap();
+        window.DuoAudio.reveal();
         s.revealed = true;
         renderRecallCard();
       });
@@ -1590,7 +1592,7 @@
 
     $$('[data-bank-idx]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
-        window.DuoAudio.tap();
+        window.DuoAudio.chipAdd(s.builtIndices.length);
         s.builtIndices.push(Number(btn.dataset.bankIdx));
         renderActiveExercise();
       });
@@ -1973,7 +1975,7 @@
     applySettings();
     $$('[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        window.DuoAudio.tap();
+        window.DuoAudio.tabSwitch();
         switchTab(btn.dataset.tab);
       });
     });

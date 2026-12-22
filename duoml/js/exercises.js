@@ -184,9 +184,11 @@
         prompt: formula.bug.prompt,
         displayLatex: formula.bug.wrongLatex,
         options: shuffled.map(x => {
-          // If it looks like plain Italian explanation, render inline math only; if raw TeX, wrap in $
-          const isProse = /[a-zA-Z]{4,}\s+[a-zA-Z]{2,}/.test(x.text) || x.text.includes('$');
-          return isProse ? x.text : `$${x.text}$`;
+          // Prose choices already use explicit $...$ for any inline math; pure TeX tokens get wrapped cleanly in $...$
+          const txt = String(x.text || '').trim();
+          if (txt.includes('$')) return txt;
+          const looksProse = /^[A-ZÀ-Ü][a-zà-ü’']{2,}\s+[a-zà-üA-ZÀ-Ü’']/.test(txt);
+          return looksProse ? txt : `$${txt}$`;
         }),
         correctIndex: shuffled.findIndex(x => x.isCorrect),
         explanation: formula.bug.explanation

@@ -41,7 +41,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'o(\\mathbf{x}) = \\sum_{j=1}^{H} w_{o,j}\\left(w_{j,0} + \\sum_{i=1}^{n} w_{j,i} x_i\\right)',
           prompt: 'Cosa manca di essenziale in questa equazione di un MLP non lineare?',
-          options: ['Mancano le attivazioni non lineari $f_h$ (collassa a un modello lineare!)', 'Manca $1/H$', 'Manca la norma $L_2$', 'Nulla'],
+          options: ['Mancano le attivazioni non lineari $f_h$', 'Manca il fattore $1/H$ davanti alla somma', 'Manca la penalità di norma $L_2$', 'Manca il termine di bias $w_{j,0}$'],
           correctIndex: 0,
           explanation: 'Senza $f_h$ non lineare, la composizione di combinazioni lineari collassa in un singolo strato lineare.'
         }
@@ -70,7 +70,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\Delta_p w_{tu} = \\delta_u \\, o_t',
           prompt: 'Gli indici di questa regola di Backpropagation sono invertiti! Qual è la forma corretta?',
-          options: ['\\delta_t \\, o_u (errore del destinatario t × uscita della sorgente u)', '\\delta_t \\, o_t', '\\delta_u \\, o_u', '-\\delta_u \\, o_t'],
+          options: ['\\delta_t \\, o_u', '\\delta_t \\, o_t', '\\delta_u \\, o_u', '-\\delta_u \\, o_t'],
           correctIndex: 0,
           explanation: 'Il peso $w_{tu}$ va da sorgente $u$ a destinazione $t$: $\\frac{\\partial \\mathrm{net}_t}{\\partial w_{tu}} = o_u$, quindi $\\Delta_p w_{tu} = \\delta_t o_u$.'
         }
@@ -99,7 +99,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\delta_k = (d_k - o_k)\\, f_k(\\mathrm{net}_k)',
           prompt: 'Individua il simbolo mancante/errato nel segnale d’errore di uscita $\\delta_k$:',
-          options: ['f_k(\\mathrm{net}_k) (deve essere la derivata f\'_k)', '(d_k - o_k)', '\\delta_k', '='],
+          options: ['f_k(\\mathrm{net}_k)', '(d_k - o_k)', '\\delta_k', 'd_k'],
           correctIndex: 0,
           explanation: 'Dalla regola della catena $\\frac{\\partial o_k}{\\partial \\mathrm{net}_k} = f\'_k(\\mathrm{net}_k)$, la DERIVATA dell’attivazione!'
         }
@@ -128,7 +128,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\delta_j = f\'_j(\\mathrm{net}_j) \\sum_k o_k w_{kj}',
           prompt: 'Quale termine dentro la sommatoria di $\\delta_j$ è sbagliato?',
-          options: ['o_k (deve essere \\delta_k, l’errore dello strato a valle)', 'w_{kj}', 'f\'_j(\\mathrm{net}_j)', '\\sum_k'],
+          options: ['o_k', 'w_{kj}', 'f\'_j(\\mathrm{net}_j)', '\\sum_k'],
           correctIndex: 0,
           explanation: 'Si retropropaga l’ERRORE $\\delta_k$ attraverso i pesi $w_{kj}$, non l’uscita $o_k$!'
         }
@@ -213,7 +213,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\Delta \\mathbf{w}_{\\mathrm{new}} = -\\eta\\,\\nabla E(\\mathbf{w}) + \\alpha\\,\\mathbf{w}_{\\mathrm{old}}',
           prompt: 'Individua l’errore sottile in questa equazione del Momentum:',
-          options: ['\\alpha\\,\\mathbf{w}_{\\mathrm{old}} (deve essere \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}!)', '-\\eta\\,\\nabla E(\\mathbf{w})', '\\Delta \\mathbf{w}_{\\mathrm{new}}', '='],
+          options: ['\\alpha\\,\\mathbf{w}_{\\mathrm{old}}', '-\\eta\\,\\nabla E(\\mathbf{w})', '\\Delta \\mathbf{w}_{\\mathrm{new}}', '\\eta'],
           correctIndex: 0,
           explanation: 'Il momentum accumula l’AGGIORNAMENTO precedente $\\Delta\\mathbf{w}_{\\mathrm{old}}$, non il vettore dei pesi $\\mathbf{w}_{\\mathrm{old}}$!'
         }
@@ -242,7 +242,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{w}_{\\mathrm{new}} = (1 + 2\\lambda)\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}',
           prompt: 'Quale segno trasforma il Weight Decay in esplosione dei pesi?',
-          options: ['(1 + 2\\lambda) (deve essere 1 - 2\\lambda)', '+ \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}', '\\mathbf{w}_{\\mathrm{new}}', '='],
+          options: ['(1 + 2\\lambda)', '+\\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}', '\\mathbf{w}_{\\mathrm{new}}', '\\mathbf{w}'],
           correctIndex: 0,
           explanation: 'Derivando $+\\lambda\\|\\mathbf{w}\\|^2$ e andando lungo il gradiente NEGATIVO si ottiene $-2\\lambda\\mathbf{w}$, cioè $(1 - 2\\lambda)\\mathbf{w}$.'
         }
@@ -271,7 +271,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\eta\' = \\eta \\cdot l \\quad (\\text{in batch LMS})',
           prompt: 'Perché moltiplicare $\\eta$ per $l$ in batch LMS è sbagliato?',
-          options: ['Va DIVISO per $l$ ($\\eta/l$), perché il gradiente batch cresce già linearmente con $l$', 'Va diviso per $n$', 'Va elevato al quadrato', 'Nulla'],
+          options: ['Va diviso per $l$ ($\\eta / l$)', 'Va diviso per $n$ ($\\eta / n$)', 'Va elevato al quadrato ($\\eta^2$)', 'Va moltiplicato per $1 - \\alpha$'],
           correctIndex: 0,
           explanation: 'In batch $E_{\\mathrm{tot}} = \\sum_{p=1}^l E_p$ scala con $l$: dividere $\\eta$ per $l$ rende il passo indipendente dalla taglia del dataset.'
         }
@@ -300,7 +300,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '1 + \\alpha + \\alpha^2 + \\dots = \\frac{1}{1 + \\alpha}',
           prompt: 'Qual è l’errore nella serie geometrica del Momentum?',
-          options: ['1 + \\alpha al denominatore (deve essere 1 - \\alpha)', '1 al numeratore', '\\alpha^2', 'Nulla'],
+          options: ['1 + \\alpha', '1', '\\alpha^2', '\\alpha'],
           correctIndex: 0,
           explanation: 'Per $|\\alpha|\\lt 1$, $\\sum_{k=0}^\\infty \\alpha^k = \\frac{1}{1-\\alpha}$ (con $\\alpha=0.9$ vale $10$, non $0.52$!).'
         }
@@ -386,7 +386,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\max_{\\mathbf{w}, b}\\; \\frac{1}{2}\\mathbf{w}^T\\mathbf{w} \\quad \\text{s.t.} \\quad d_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1',
           prompt: 'Quale operatore rende errato il problema primale SVM hard-margin?',
-          options: ['\\max_{\\mathbf{w}, b} (si MINIMIZZA \\frac{1}{2}\\mathbf{w}^T\\mathbf{w} per massimizzare \\rho=2/\\|\\mathbf{w}\\|)', 'd_i(\\mathbf{w}^T\\mathbf{x}_i + b)', '\\ge 1', '\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}'],
+          options: ['\\max_{\\mathbf{w}, b}', 'd_i(\\mathbf{w}^T\\mathbf{x}_i + b)', '\\ge 1', '\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}'],
           correctIndex: 0,
           explanation: 'Poiché il margine è $\\rho = 2/\\|\\mathbf{w}\\|$, massimizzare $\\rho$ equivale a MINIMIZZARE $\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}$!'
         }
@@ -415,7 +415,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\max_{\\boldsymbol{\\alpha}}\\; \\sum_i \\alpha_i + \\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j d_i d_j \\mathbf{x}_i^T\\mathbf{x}_j',
           prompt: 'Trova il segno errato nell’obiettivo duale della SVM:',
-          options: ['+ \\frac{1}{2} (deve essere MENO \\frac{1}{2}!)', '\\max_{\\boldsymbol{\\alpha}}', '\\sum_i \\alpha_i', 'd_i d_j \\mathbf{x}_i^T\\mathbf{x}_j'],
+          options: ['+ \\frac{1}{2}', '\\max_{\\boldsymbol{\\alpha}}', '\\sum_i \\alpha_i', 'd_i d_j \\mathbf{x}_i^T\\mathbf{x}_j'],
           correctIndex: 0,
           explanation: 'Nel duale da massimizzare il termine quadratico ha segno MENO: $\\sum \\alpha_i - \\frac{1}{2}\\sum\\sum \\alpha_i\\alpha_j d_i d_j \\mathbf{x}_i^T\\mathbf{x}_j$.'
         }
@@ -444,7 +444,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'd_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1 + \\xi_i, \\quad \\xi_i \\ge 0',
           prompt: 'Perché questo vincolo soft-margin è sbagliato?',
-          options: ['1 + \\xi_i (deve essere 1 - \\xi_i per rilassare il margine!)', '\\xi_i \\ge 0', 'd_i(\\mathbf{w}^T\\mathbf{x}_i + b)', '\\ge'],
+          options: ['1 + \\xi_i', '\\xi_i \\ge 0', 'd_i(\\mathbf{w}^T\\mathbf{x}_i + b)', '\\ge'],
           correctIndex: 0,
           explanation: 'Le slack $\\xi_i \\ge 0$ RILASSANO il vincolo: serve $1 - \\xi_i$ (con $+\\xi_i$ diventerebbe più restrittivo!).'
         }
@@ -473,7 +473,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathrm{VC}(H) \\le \\min\\!\\left(\\frac{\\rho^2}{D^2}, m_0\\right) + 1',
           prompt: 'Quale frazione è capovolta nel bound di Vapnik sul margine?',
-          options: ['\\rho^2 / D^2 (deve essere D^2 / \\rho^2: margine grande \\Rightarrow VC piccola!)', 'm_0', '+ 1', '\\min'],
+          options: ['\\frac{\\rho^2}{D^2}', 'm_0', '+ 1', '\\min'],
           correctIndex: 0,
           explanation: 'Più grande è il margine $\\rho$, più PICCOLA è la VC-dimension: quindi $\\rho^2$ sta al denominatore ($D^2/\\rho^2$)!'
         }
@@ -502,7 +502,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'k(\\mathbf{x}, \\mathbf{x}\') = \\exp\\!\\left(+\\frac{\\|\\mathbf{x}-\\mathbf{x}\'\\|^2}{2\\sigma^2}\\right)',
           prompt: 'Quale segno distrugge questo kernel Gaussiano RBF?',
-          options: ['Segno $+$ nell’esponente (serve $-$ così punti vicini hanno similarità alta)', '2\\sigma^2', '\\|\\mathbf{x}-\\mathbf{x}\'\\|^2', '\\exp'],
+          options: ['Il segno $+$ nell’esponente', 'Il fattore $2\\sigma^2$ al denominatore', 'La norma quadra $\\|\\mathbf{x}-\\mathbf{x}\'\\|^2$', 'La funzione $\\exp(\\cdot)$'],
           correctIndex: 0,
           explanation: 'Serve il segno MENO: per $\\mathbf{x}=\\mathbf{x}\'$ vale $1$, e decresce verso $0$ al crescere della distanza.'
         }
@@ -531,7 +531,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\Psi(\\mathbf{w}, \\boldsymbol{\\xi}, \\boldsymbol{\\xi}\') = \\frac{1}{2}\\mathbf{w}^T\\mathbf{w} + C\\sum_{i=1}^N (\\xi_i - \\xi\'_i)',
           prompt: 'Individua l’errore nella funzione obiettivo primale della SVR:',
-          options: ['(\\xi_i - \\xi\'_i) (entrambe le slack non negative vanno SOMMATE: \\xi_i + \\xi\'_i)', 'C\\sum_{i=1}^N', '\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}', 'Nulla'],
+          options: ['(\\xi_i - \\xi\'_i)', 'C\\sum_{i=1}^N', '\\frac{1}{2}\\mathbf{w}^T\\mathbf{w}', '\\xi_i'],
           correctIndex: 0,
           explanation: 'Sia gli sforamenti sopra ($\\xi_i\\ge 0$) sia quelli sotto ($\\xi\'_i\\ge 0$) vanno penalizzati positivamente: $+C\\sum(\\xi_i+\\xi\'_i)$.'
         }
@@ -618,7 +618,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathrm{out}_t = w_{t,1} x_{t-1} + w_{t,2} x_t + w_{t,3} x_{t+1}',
           prompt: 'Quale proprietà chiave delle CNN viene violata dagli indici $w_{t,i}$?',
-          options: ['Weight sharing: i pesi del filtro devono essere uguali ($w_1,w_2,w_3$) per ogni posizione $t$', 'Località spaziale', 'Non linearità', 'Nulla'],
+          options: ['Weight sharing (pesi del filtro condivisi)', 'Località del campo recettivo', 'Invarianza al pooling', 'Non linearità dell’attivazione'],
           correctIndex: 0,
           explanation: 'Nel weight sharing lo stesso filtro $(w_1,w_2,w_3)$ scorre su tutte le posizioni $t$ senza dipendere da $t$!'
         }
@@ -647,7 +647,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\frac{\\partial F}{\\partial w_l} = \\sum_{i=l+1}^{M} \\frac{\\partial F_i}{\\partial \\mathbf{h}_{i-1}}',
           prompt: 'Perché questa formula non spiega il decadimento esponenziale del vanishing gradient?',
-          options: ['Usa una SOMMA invece del PRODOTTO di Jacobiani della chain rule', 'Manca $1/M$', 'Manca $w_0$', 'Nulla'],
+          options: ['Usa una somma invece del prodotto di Jacobiani', 'Manca il fattore di scala $1/M$', 'Manca il termine di bias $w_0$', 'Deriva rispetto a $w_M$ invece di $w_l$'],
           correctIndex: 0,
           explanation: 'È il PRODOTTO di $M-l$ fattori $\\lt 1$ (chain rule) a causare il decadimento esponenziale negli strati iniziali!'
         }
@@ -676,7 +676,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'f(x) = \\max(0, x) \\implies f\'(x) = x \\text{ per } x > 0',
           prompt: 'Individua l’errore nella derivata della ReLU per $x > 0$:',
-          options: ['f\'(x) = x (la derivata di x è la costante 1!)', '\\max(0, x)', 'x > 0', 'Nulla'],
+          options: ['f\'(x) = x', '\\max(0, x)', 'x > 0', 'f(x)'],
           correctIndex: 0,
           explanation: 'Per $x > 0$ vale $f(x) = x$, quindi la derivata è costante $f\'(x) = 1$ (proprio questo mitiga il vanishing gradient!).'
         }
@@ -705,7 +705,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{w}^{\\mathrm{out}} = (W^T W + \\lambda I)^{-1} W^T \\mathbf{d}',
           prompt: 'Quale matrice è sbagliata nella formula chiusa del readout RVFL/ELM?',
-          options: ['Usa $W$ invece della matrice delle attivazioni nascoste $H$', 'Usa $+\\lambda I$', 'Usa $\\mathbf{d}$', 'Nulla'],
+          options: ['Usa $W$ invece delle attivazioni nascoste $H$', 'Usa $+\\lambda I$ invece di $-\\lambda I$', 'Usa il target $\\mathbf{d}$ invece di $\\mathbf{x}$', 'Manca la trasposta su $H$'],
           correctIndex: 0,
           explanation: 'Il readout opera sulle rappresentazioni nascoste $\\mathbf{h}(\\mathbf{x}_p) = f(W\\mathbf{x}_p)$ raccolte nella matrice $H$!'
         }
@@ -791,7 +791,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'E = \\sum_{i=1}^{l}\\sum_{j=1}^{K} \\|\\mathbf{r}_i - \\mathbf{r}_j\\|^2 \\delta_{\\mathrm{winner}}(i,j)',
           prompt: 'Quale distanza è errata nell’errore di quantizzazione?',
-          options: ['\\|\\mathbf{r}_i - \\mathbf{r}_j\\|^2 (serve \\|\\mathbf{x}_i - \\mathbf{w}_j\\|^2 nello spazio dei dati!)', '\\delta_{\\mathrm{winner}}(i,j)', '\\sum_{i=1}^l', 'E ='],
+          options: ['\\|\\mathbf{r}_i - \\mathbf{r}_j\\|^2', '\\delta_{\\mathrm{winner}}(i,j)', '\\sum_{i=1}^l', '\\sum_{j=1}^K'],
           correctIndex: 0,
           explanation: 'La distorsione misura la distanza tra pattern $\\mathbf{x}_i$ e prototipo $\\mathbf{w}_j$ nello spazio di input!'
         }
@@ -820,7 +820,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{w}_{i^*}^{\\mathrm{new}} = \\mathbf{w}_{i^*} + \\eta(\\mathbf{w}_{i^*} - \\mathbf{x}_i)',
           prompt: 'Perché questa regola WTA spinge il centroide nella direzione sbagliata?',
-          options: ['(\\mathbf{w}_{i^*} - \\mathbf{x}_i) allontana il centroide da \\mathbf{x}_i: serve (\\mathbf{x}_i - \\mathbf{w}_{i^*})', '\\eta', '\\mathbf{w}_{i^*}', 'Nulla'],
+          options: ['(\\mathbf{w}_{i^*} - \\mathbf{x}_i)', '\\eta', '\\mathbf{w}_{i^*}', '\\mathbf{w}_{i^*}^{\\mathrm{new}}'],
           correctIndex: 0,
           explanation: 'Il vettore che punta da $\\mathbf{w}_{i^*}$ verso $\\mathbf{x}_i$ è $(\\mathbf{x}_i - \\mathbf{w}_{i^*})$!'
         }
@@ -849,7 +849,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{w}_i(t+1) = \\mathbf{w}_i(t) + \\eta(t)\\, \\delta_{i, i^*}[\\mathbf{x} - \\mathbf{w}_i(t)]',
           prompt: 'Cosa manca qui affinché sia una SOM cooperativa e non semplice K-Means WTA?',
-          options: ['\\delta_{i, i^*} aggiorna solo il vincitore: serve il vicinato topologico h_{i, i^*}(t)', '\\eta(t)', '[\\mathbf{x} - \\mathbf{w}_i(t)]', 'Nulla'],
+          options: ['\\delta_{i, i^*}', '\\eta(t)', '[\\mathbf{x} - \\mathbf{w}_i(t)]', '\\mathbf{w}_i(t)'],
           correctIndex: 0,
           explanation: 'Senza la funzione di vicinato $h_{i,i^*}(t)$ sulla griglia, la SOM collassa nel K-Means on-line WTA!'
         }
@@ -878,7 +878,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: 'h_{i, i^*}(t) = \\exp\\!\\left(-\\frac{\\|\\mathbf{x} - \\mathbf{w}_i\\|^2}{2\\sigma^2(t)}\\right)',
           prompt: 'Individua l’errore concettuale gravissimo (trappola d’esame T10 Q4) in questa $h_{i,i^*}$:',
-          options: ['Usa \\|\\mathbf{x}-\\mathbf{w}_i\\|^2 (spazio input) invece di \\|\\mathbf{r}_i-\\mathbf{r}_{i^*}\\|^2 (griglia mappa!)', 'Usa \\exp', 'Usa 2\\sigma^2(t)', 'Nulla'],
+          options: ['\\|\\mathbf{x} - \\mathbf{w}_i\\|^2', '\\exp', '2\\sigma^2(t)', '-'],
           correctIndex: 0,
           explanation: 'È esattamente la trappola di T10 Q4: la SOM usa le coordinate della GRIGLIA $\\mathbf{r}_i$, generando ordine topologico!'
         }
@@ -951,7 +951,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{x}(t) = f\\big(W\\mathbf{l}(t) + \\hat{W}\\mathbf{x}(t+1) + \\boldsymbol{\\theta}\\big)',
           prompt: 'Quale termine viola l’assunzione di causalità della Simple RNN?',
-          options: ['\\mathbf{x}(t+1) (usa il futuro! Deve essere \\mathbf{x}(t-1))', 'W\\mathbf{l}(t)', '\\boldsymbol{\\theta}', 'f'],
+          options: ['\\mathbf{x}(t+1)', 'W\\mathbf{l}(t)', '\\boldsymbol{\\theta}', 'f'],
           correctIndex: 0,
           explanation: 'Per causalità lo stato al tempo $t$ dipende dallo stato passato $\\mathbf{x}(t-1)$ (ritardo $q^{-1}$), mai dal futuro!'
         }
@@ -980,7 +980,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\rho(\\hat{W}) > 1',
           prompt: 'Cosa rende instabile (non contrattivo) questo reservoir ESN?',
-          options: ['> 1 (serve \\rho(\\hat{W}) < 1 affinché l’eco di \\mathbf{x}(0) decada a zero!)', '\\rho', '\\hat{W}', 'Nulla'],
+          options: ['> 1', '\\rho', '\\hat{W}', '\\rho(\\hat{W})'],
           correctIndex: 0,
           explanation: 'Con $\\rho(\\hat{W}) > 1$ le potenze $\\hat{W}^t$ esplodono; per l’ESP serve dinamica contrattiva $\\rho(\\hat{W}) < 1$.'
         }
@@ -1009,7 +1009,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\mathbf{h}_v^{(l)} = \\mathrm{AGG}_{W^{(l)}}(\\mathbf{L}_v, \\mathbf{h}_v^{(l-1)}, \\{\\mathbf{h}_u^{(l+1)} : u \\in \\mathcal{N}(v)\\})',
           prompt: 'Individua l’indice di livello sbagliato nell’equazione DGN:',
-          options: ['\\mathbf{h}_u^{(l+1)} (deve usare lo strato precedente l-1!)', '\\mathbf{L}_v', 'u \\in \\mathcal{N}(v)', 'W^{(l)}'],
+          options: ['\\mathbf{h}_u^{(l+1)}', '\\mathbf{L}_v', 'u \\in \\mathcal{N}(v)', 'W^{(l)}'],
           correctIndex: 0,
           explanation: 'Al livello $l$ si aggregano gli stati dei vicini calcolati al livello precedente $(l-1)$.'
         }
@@ -1038,7 +1038,7 @@ window.DUO_UNITS_2 = [
         bug: {
           wrongLatex: '\\left\\|\\frac{\\partial \\mathbf{h}_v^{(L)}}{\\partial \\mathbf{x}_u}\\right\\| \\le \\sum_{l=1}^{L}\\|W^{(l)}\\| \\cdot (A^L)_{u,v}',
           prompt: 'Individua l’operatore sbagliato nel bound di over-squashing:',
-          options: ['\\sum_{l=1}^L (è un PRODOTTO \\prod_{l=1}^L degli strati!)', '(A^L)_{u,v}', '\\|W^{(l)}\\|', '\\le'],
+          options: ['\\sum_{l=1}^L', '(A^L)_{u,v}', '\\|W^{(l)}\\|', '\\le'],
           correctIndex: 0,
           explanation: 'Per la chain rule lungo $L$ strati c’è il PRODOTTO $\\prod_{l=1}^L \\|W^{(l)}\\|$ (se $\\lt 1$, decade esponenzialmente!).'
         }

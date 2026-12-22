@@ -29,7 +29,7 @@
           bug: {
             wrongLatex: '\\frac{FP + FN}{TP + TN + FP + FN}',
             prompt: 'Questa frazione viene presentata come Accuracy, ma calcola l’errore. Qual è il numeratore sbagliato?',
-            options: ['FP + FN (questo è l’errore! Serve TP + TN)', 'TP + TN + FP + FN', '\\text{Serve solo } TP', 'Nulla'],
+            options: ['FP + FN', 'TP + TN + FP + FN', 'TP', 'FP'],
             correctIndex: 0,
             explanation: '$(FP+FN)/Tot$ è il tasso d’errore; l’Accuracy somma i casi corretti $TP + TN$.'
           }
@@ -58,7 +58,7 @@
           bug: {
             wrongLatex: '\\frac{TN}{FN + TN}',
             prompt: 'Individua il denominatore errato in questa formula della Specificità (TNR):',
-            options: ['FN + TN (i negativi reali sono FP + TN!)', 'TN', '\\text{Serve } FP \\text{ al numeratore}', 'Nulla'],
+            options: ['FN + TN', 'TN', 'FP', 'TP + FN'],
             correctIndex: 0,
             explanation: 'I negativi reali nella matrice di confusione sono $FP + TN$: quindi $\\mathrm{Specificit\\grave{a}} = \\frac{TN}{FP+TN}$.'
           }
@@ -87,7 +87,7 @@
           bug: {
             wrongLatex: 'E_{\\mathrm{RMS}} = \\frac{1}{l}\\sum_{p=1}^{l}\\big(d_p - h_{\\mathbf{w}^*}(\\mathbf{x}_p)\\big)^2',
             prompt: 'Cosa manca affinché questa sia $E_{\\mathrm{RMS}}$ e non MSE?',
-            options: ['Manca la radice quadrata $\\sqrt{\\cdot}$ sull’intera media!', 'Manca il valore assoluto', 'Manca $\\lambda$', 'Nulla'],
+            options: ['Manca la radice quadrata $\\sqrt{\\cdot}$', 'Manca il valore assoluto $|\\cdot|$', 'Manca il termine $+\\lambda\\|\\mathbf{w}\\|^2$', 'Manca il fattore $1/2$'],
             correctIndex: 0,
             explanation: '$E_{\\mathrm{RMS}}$ (Root-Mean-Square) è la radice quadrata dell’MSE: $\\sqrt{\\mathrm{MSE}}$.'
           }
@@ -116,7 +116,7 @@
           bug: {
             wrongLatex: '\\mathrm{MAE} = \\max_{p=1,\\dots,l} |d_p - o_p|',
             prompt: 'Questa formula viene presentata come MAE (Errore Assoluto Medio): cosa calcola invece?',
-            options: ['L’errore assoluto MASSIMO: per il MAE serve la media $\\frac{1}{l}\\sum_p |d_p - o_p|$!', 'L’MSE', 'L’Accuracy', 'Nulla'],
+            options: ['L’errore assoluto massimo', 'Il Mean Squared Error (MSE)', 'Il Root-Mean-Square Error', 'L’Accuracy binaria'],
             correctIndex: 0,
             explanation: 'MAE = $\\mathrm{mean}_p[|e_p|] = \\frac{1}{l}\\sum_p |d_p - o_p|$; $\\max_p |e_p|$ è l’errore assoluto massimo.'
           }
@@ -145,7 +145,7 @@
           bug: {
             wrongLatex: '|H_{\\text{congiuntive}}| = 2^n + 1',
             prompt: 'Perché su $n$ variabili binarie le regole congiuntive semanticamente distinte non sono $2^n+1$?',
-            options: ['Ogni variabile ha 3 stati (positiva, negata, indifferente): serve $3^n + 1$', 'Serve $n!$', 'Serve $2^{2^n}$', 'Nulla'],
+            options: ['Ogni attributo ha $3$ scelte, quindi $3^n + 1$', 'Le regole congiuntive sono $n!$', 'Le regole congiuntive sono $2^{2^n}$', 'Ogni attributo ha $n$ scelte, quindi $n^2 + 1$'],
             correctIndex: 0,
             explanation: 'Tre scelte per ciascuna delle $n$ variabili più la regola sempre falsa: $3^n + 1$ (molto minore di $2^{2^n}$).'
           }
@@ -195,7 +195,7 @@
           bug: {
             wrongLatex: '\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} - \\eta \\sum_{p=1}^{l} (d_p - \\mathbf{w}^T\\mathbf{x}_p)\\mathbf{x}_p',
             prompt: 'Quale segno trasforma la discesa LMS in ascesa del gradiente?',
-            options: ['- \\eta (poiché \\nabla E ha già un segno meno, serve +\\eta(d_p - \\mathbf{w}^T\\mathbf{x}_p))', '\\sum_{p=1}^l', '\\mathbf{x}_p', '\\mathbf{w}'],
+            options: ['-\\eta', '\\sum_{p=1}^l', '\\mathbf{x}_p', '\\mathbf{w}'],
             correctIndex: 0,
             explanation: '$\\nabla E(\\mathbf{w}) = -2\\sum(d_p - \\mathbf{w}^T\\mathbf{x}_p)\\mathbf{x}_p$, quindi $-\\nabla E$ ha segno $+$!'
           }
@@ -224,7 +224,7 @@
           bug: {
             wrongLatex: 'h_{\\mathbf{w}}(\\mathbf{x}) = \\sum_{k=0}^{K} \\phi_k(w_k \\mathbf{x})',
             prompt: 'Perché questa formula non è una Linear Basis Expansion lineare nei pesi?',
-            options: ['Il peso $w_k$ sta dentro la funzione non lineare $\\phi_k$ (non è più lineare in $\\mathbf{w}$!)', 'Usa la somma da $0$ a $K$', 'Dipende da $\\mathbf{x}$', 'Nulla'],
+            options: ['Il peso $w_k$ sta dentro la non linearità $\\phi_k$', 'La somma parte da $k = 0$ fino a $K$', 'Le basi $\\phi_k$ dipendono da $\\mathbf{x}$', 'Manca il termine di regolarizzazione $\\lambda$'],
             correctIndex: 0,
             explanation: 'Nella Linear Basis Expansion i pesi moltiplicano le basi fisse dall’esterno: $\\sum_k w_k \\phi_k(\\mathbf{x})$.'
           }
@@ -286,7 +286,7 @@
           bug: {
             wrongLatex: 'h(\\mathbf{x}) = \\arg\\max_v P(\\mathbf{x} \\mid v)',
             prompt: 'Quale probabilità è sbagliata nella definizione del classificatore ottimo di Bayes?',
-            options: ['P(\\mathbf{x} \\mid v) (serve la probabilità condizionata della classe dato l’input: P(v \\mid \\mathbf{x})!)', '\\arg\\max_v', 'h(\\mathbf{x})', 'Nulla'],
+            options: ['P(\\mathbf{x} \\mid v)', '\\arg\\max_v', 'h(\\mathbf{x})', 'v'],
             correctIndex: 0,
             explanation: 'La scelta ottima di Bayes massimizza la probabilità a posteriori della classe $v$ dato $\\mathbf{x}$: $P(v \\mid \\mathbf{x})$.'
           }
@@ -342,7 +342,7 @@
           bug: {
             wrongLatex: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\ge \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
             prompt: 'Quale segno capovolge la disuguaglianza di Jensen per gli ensemble?',
-            options: ['\\ge (la loss della media è MINORE O UGUALE alla media delle loss: \\le!)', '\\mathbb{E}_i[h_i]', '\\mathrm{loss}', 'Nulla'],
+            options: ['\\ge', '\\mathbb{E}_i[h_i]', '\\mathrm{loss}', 'h_i'],
             correctIndex: 0,
             explanation: 'Per convessità della loss quadratica vale $\\mathrm{loss}(\\mathbb{E}_i[h_i]) \\le \\mathbb{E}_i[\\mathrm{loss}(h_i)]$.'
           }
@@ -424,7 +424,7 @@
           bug: {
             wrongLatex: '\\mathrm{net}_i(\\mathbf{x}) = \\sum_{j} w_{ji}\\, x_j \\quad (\\text{convenzione corso})',
             prompt: 'Quale convenzione degli indici è violata in questa formula?',
-            options: ['w_{ji} è invertito: nel corso il primo indice è il DESTINATARIO (serve w_{ij})', 'x_j', '\\sum_j', 'Nulla'],
+            options: ['w_{ji}', 'x_j', '\\sum_j', '\\mathrm{net}_i(\\mathbf{x})'],
             correctIndex: 0,
             explanation: 'Ricorda sempre la regola del corso: $w_{\\text{dest},\\text{sorg}}$, quindi da input $j$ a neurone $i$ si scrive $w_{ij}$.'
           }
@@ -453,7 +453,7 @@
           bug: {
             wrongLatex: 'q \\le \\frac{\\alpha^2}{\\beta\\,\\|\\mathbf{w}^*\\|^2}',
             prompt: 'Perché questa frazione per il limite agli errori $q$ è capovolta?',
-            options: ['Con margine $\\alpha$ più grande gli errori devono DIMINUIRE: $\\alpha^2$ va al denominatore!', 'Manca $\\eta$', 'Serve $\\ge$', 'Nulla'],
+            options: ['$\\alpha^2$ deve stare al denominatore', 'Manca il learning rate $\\eta$', 'Il verso deve essere $\\ge$', 'Manca il fattore $1/2$'],
             correctIndex: 0,
             explanation: 'Dall’unione di $q\\beta \\ge \\|\\mathbf{w}(q)\\|^2 \\ge (q\\alpha)^2/\\|\\mathbf{w}^*\\|^2$ segue $q \\le \\beta\\|\\mathbf{w}^*\\|^2 / \\alpha^2$.'
           }
@@ -515,7 +515,7 @@
           bug: {
             wrongLatex: 'o_k(\\mathbf{x}) = \\frac{\\mathrm{net}_k}{\\sum_{j=1}^{K} \\mathrm{net}_j}',
             prompt: 'Perché questa normalizzazione lineare non è una Softmax valida?',
-            options: ['Mancano gli esponenziali $e^{\\mathrm{net}}$ (punteggi negativi rompono le probabilità!)', 'Manca $1/K$', 'Serve il quadrato', 'Nulla'],
+            options: ['Mancano gli esponenziali $e^{\\mathrm{net}}$', 'Manca il fattore $1/K$', 'Manca il quadrato sul numeratore', 'Manca il segno meno davanti'],
             correctIndex: 0,
             explanation: 'Gli esponenziali garantiscono uscite strettamente positive che sommano esattamente a $1$.'
           }
@@ -532,7 +532,7 @@
             '\\frac{1}{2}\\sum_{p=1}^{l} \\big(d_p - \\mathrm{out}(\\mathbf{x}_p)\\big)^2'
           ],
           meaning: 'Loss alternativa all’MSE per classificazione binaria (Cap. 12), derivata dalla stima di massima verosimiglianza.',
-          notationHint: 'Notazione esatta di `note_migliorate` Cap. 12.',
+          notationHint: 'Notazione usata negli appunti del corso (Cap. 12).',
           tokens: ['-\\sum_{p=1}^l', '\\big\\{ d_p \\log(\\mathrm{out}(\\mathbf{x}_p))', '+ (1-d_p)\\log(1-\\mathrm{out}(\\mathbf{x}_p)) \\big\\}'],
           distractors: ['+\\sum_{p=1}^l', '(d_p - o_p)^2'],
           cloze: {
@@ -544,7 +544,7 @@
           bug: {
             wrongLatex: '+\\sum_{p=1}^{l} \\{d_p \\log(\\mathrm{out}(\\mathbf{x}_p)) + (1 - d_p)\\log(1 - \\mathrm{out}(\\mathbf{x}_p))\\}',
             prompt: 'Quale segno è sbagliato in questa Cross-Entropy?',
-            options: ['Segno $+$ davanti alla somma (poiché $\\log(\\mathrm{out}) \\le 0$, serve il segno $-$ per avere loss $\\ge 0$!)', 'd_p \\log(\\mathrm{out})', '(1 - d_p)', 'Nulla'],
+            options: ['+\\sum_{p=1}^{l}', 'd_p \\log(\\mathrm{out}(\\mathbf{x}_p))', '(1 - d_p)', '\\log(1 - \\mathrm{out}(\\mathbf{x}_p))'],
             correctIndex: 0,
             explanation: 'Con $\\mathrm{out} \\in (0,1)$ i logaritmi sono negativi: serve il segno MENO davanti affinché la loss sia positiva!'
           }
@@ -593,7 +593,7 @@
           bug: {
             wrongLatex: '\\Delta w_{tu} = \\eta\\,\\delta_t\\, o_u + \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
             prompt: 'Trova il segno errato nella regola combinata Momentum + Weight Decay:',
-            options: ['+ \\lambda\\, w_{tu} (il weight decay deve SOTTRARRE -\\lambda w_{tu}!)', '+ \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\eta\\,\\delta_t o_u', 'Nulla'],
+            options: ['+\\lambda\\, w_{tu}', '+\\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\eta\\,\\delta_t o_u', '\\Delta w_{tu}'],
             correctIndex: 0,
             explanation: 'Il termine di weight decay riduce la norma del peso verso zero, quindi va SOTTRATTO ($-\\lambda w_{tu}$).'
           }
@@ -644,7 +644,7 @@
           bug: {
             wrongLatex: '\\rho = \\frac{1}{\\|\\mathbf{w}\\|} \\quad (\\text{margine totale tra } +1 \\text{ e } -1)',
             prompt: 'Cosa manca in questa formula per il margine totale $\\rho$ tra i due iperpiani $\\pm 1$?',
-            options: ['Manca il fattore 2: $1/\\|\\mathbf{w}\\|$ è solo metà margine, il margine totale è $2/\\|\\mathbf{w}\\|$', 'Serve $\\|\\mathbf{w}\\|^2$', 'Serve $b$', 'Nulla'],
+            options: ['Manca il fattore $2$ al numeratore', 'Serve $\\|\\mathbf{w}\\|^2$ al denominatore', 'Manca il bias $b$ al numeratore', 'Serve il segno meno davanti'],
             correctIndex: 0,
             explanation: 'Ogni Support Vector dista $1/\\|\\mathbf{w}\\|$ dall’iperpiano separatore; tra i due lati il margine totale è $\\rho = 2/\\|\\mathbf{w}\\|$.'
           }
@@ -673,7 +673,7 @@
           bug: {
             wrongLatex: 'k(\\mathbf{x}, \\mathbf{x}\') = (\\|\\mathbf{x} - \\mathbf{x}\'\\|^2 + c)^p',
             prompt: 'Quale operazione interna è sbagliata in questo Kernel Polinomiale?',
-            options: ['\\|\\mathbf{x} - \\mathbf{x}\'\\|^2 (il kernel polinomiale usa il prodotto scalare \\mathbf{x}^T\\mathbf{x}\'!)', '+ c', '^p', 'Nulla'],
+            options: ['\\|\\mathbf{x} - \\mathbf{x}\'\\|^2', '+ c', '^p', 'k(\\mathbf{x}, \\mathbf{x}\')'],
             correctIndex: 0,
             explanation: 'La distanza $\\|\\mathbf{x}-\\mathbf{x}\'\\|^2$ compare nel kernel RBF; il kernel polinomiale usa il prodotto scalare $(\\mathbf{x}^T\\mathbf{x}\' + c)^p$.'
           }
@@ -723,7 +723,7 @@
           bug: {
             wrongLatex: 'H_{\\mathrm{out}} = \\left\\lfloor \\frac{H + p - k}{s} \\right\\rfloor + 1',
             prompt: 'Quale fattore manca nel numeratore della formula della dimensione convoluzionale?',
-            options: ['p (il padding si aggiunge su ENTRAMBI i bordi: serve 2p!)', '- k', '/ s', '+ 1'],
+            options: ['p', '- k', '/ s', '+ 1'],
             correctIndex: 0,
             explanation: 'Il padding $p$ viene aggiunto sia a sinistra sia a destra, quindi allarga l’ingresso di $2p$!'
           }
@@ -787,7 +787,7 @@
           bug: {
             wrongLatex: '\\mathbf{w}_k = \\frac{1}{l} \\sum_{\\mathbf{x}_i \\in C_k} \\mathbf{x}_i',
             prompt: 'Quale denominatore rende errato il ricalcolo del centroide nel K-Means batch?',
-            options: ['\\frac{1}{l} (devi dividere per la taglia del cluster |C_k|, non per tutti gli l dati!)', '\\sum_{\\mathbf{x}_i \\in C_k}', '\\mathbf{x}_i', 'Nulla'],
+            options: ['\\frac{1}{l}', '\\sum_{\\mathbf{x}_i \\in C_k}', '\\mathbf{x}_i', '\\mathbf{w}_k'],
             correctIndex: 0,
             explanation: 'Ogni centroide è la media dei soli punti appartenenti a quel cluster: si divide per $|C_k|$.'
           }
@@ -816,7 +816,7 @@
           bug: {
             wrongLatex: 'i^*(\\mathbf{x}) = \\arg\\min_i \\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|',
             prompt: 'Quale spazio viene confuso in questa fase competitiva della SOM?',
-            options: ['Usa le coordinate griglia $\\mathbf{r}_i$: la BMU si cerca nello spazio di INPUT $\\|\\mathbf{x}-\\mathbf{w}_i\\|$!', '\\arg\\min_i', 'i^*(\\mathbf{x})', 'Nulla'],
+            options: ['\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|', '\\arg\\min_i', 'i^*(\\mathbf{x})', '\\mathbf{x}'],
             correctIndex: 0,
             explanation: 'Fase competitiva = distanza in spazio INPUT ($\\|\\mathbf{x}-\\mathbf{w}_i\\|$); fase cooperativa ($h_{i,i^*}$) = distanza sulla GRIGLIA ($\\|\\mathbf{r}_i-\\mathbf{r}_{i^*}\\|$)!'
           }
@@ -851,7 +851,7 @@
           bug: {
             wrongLatex: 'H^{(l)} = \\mathrm{ReLU}\\big(H^{(l-1)}\\, W^{(l)}\\big) \\quad (\\text{strato GCN})',
             prompt: 'Cosa manca affinché questo strato sia una Graph Convolutional Network e non un MLP per nodo?',
-            options: ['Manca la matrice di adiacenza normalizzata $\\hat{A}$ che aggrega i vicini!', 'Manca ReLU', 'Manca $W^{(l)}$', 'Nulla'],
+            options: ['Manca la matrice di adiacenza $\\hat{A}$', 'Manca l’attivazione $\\mathrm{ReLU}$', 'Manca la matrice dei pesi $W^{(l)}$', 'Manca lo stato $H^{(l-1)}$'],
             correctIndex: 0,
             explanation: 'Senza $\\hat{A}$ non c’è alcun scambio di messaggi tra nodi adiacenti!'
           }

@@ -99,7 +99,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\frac{TP}{TP + FN}',
           prompt: 'Questa formula viene presentata come Precision, ma è sbagliata. Qual è il pezzo errato?',
-          options: ['TP + FN', 'TP', '\\text{Il numeratore deve essere } FP', '\\text{Manca } + TN'],
+          options: ['TP + FN', 'TP', 'FP', 'TP + TN'],
           correctIndex: 0,
           explanation: '$\\frac{TP}{TP+FN}$ è la Recall (TPR)! La Precision ha $TP + FP$ al denominatore.'
         }
@@ -128,7 +128,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\frac{TP}{TP + FP}',
           prompt: 'Questa formula viene presentata come Recall (TPR): qual è la parte sbagliata?',
-          options: ['TP + FP', 'TP', '\\text{Serve } FP \\text{ al numeratore}', '\\text{Serve } - FN'],
+          options: ['TP + FP', 'TP', 'FP', 'FN'],
           correctIndex: 0,
           explanation: 'Al denominatore della Recall vanno tutti i reali positivi: $TP + FN$.'
         }
@@ -157,7 +157,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\frac{FP}{TP + FP}',
           prompt: 'Quale termine rende errata questa espressione del False Positive Rate (FPR)?',
-          options: ['TP + FP', 'FP', '\\text{Serve } TN \\text{ al numeratore}', '\\text{Serve } - TN'],
+          options: ['TP + FP', 'FP', 'TN', 'FN'],
           correctIndex: 0,
           explanation: 'Il denominatore dell’FPR è il totale dei negativi reali: $FP + TN$.'
         }
@@ -540,7 +540,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'w_i = \\mathrm{dist}(\\mathbf{x}_q, \\mathbf{x}_i)^2',
           prompt: 'Cosa non funziona in questo peso per il K-NN distance-weighted?',
-          options: ['Manca l’inverso: deve essere $1 / \\mathrm{dist}^2$', 'Manca il segno meno davanti', 'Deve usare $\\sum d_i$', 'Nulla, è corretta'],
+          options: ['Manca il reciproco $1 / \\mathrm{dist}^2$', 'Manca il segno meno davanti', 'Serve la somma $\\sum d_i$', 'Serve il fattore $1/K$'],
           correctIndex: 0,
           explanation: 'I punti più VICINI devono pesare di PIÙ: quindi $w_i = 1 / \\mathrm{dist}(\\mathbf{x}_q, \\mathbf{x}_i)^2$.'
         }
@@ -569,7 +569,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 's = r^n',
           prompt: 'Per racchiudere una frazione $r$ di volume nel cubo unitario $n$-dimensionale, cosa è sbagliato qui?',
-          options: ['r^n', 's', '=', 'Nulla'],
+          options: ['r^n', 's', 'r', 'n'],
           correctIndex: 0,
           explanation: 'Il volume è $s^n = r$, quindi il lato è la radice $n$-esima $s = r^{1/n}$ (cresce verso 1 con $n$!).'
         }
@@ -653,7 +653,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'R(h) = \\frac{1}{l}\\sum_{p=1}^{l} L(d_p, h(\\mathbf{x}_p))',
           prompt: 'Questa è etichettata come Rischio Atteso $R(h)$, ma cosa è sbagliato?',
-          options: ['È la formula del Rischio Empirico $R_{\\mathrm{emp}}(h)$, non di $R(h)$', 'Manca $\\lambda$', 'Il fattore deve essere $1/n$', 'Nulla'],
+          options: ['Descrive il rischio empirico $R_{\\mathrm{emp}}(h)$', 'Manca il termine di regolarizzazione $\\lambda$', 'Il denominatore deve essere $n$', 'Manca il quadrato sulla loss $L$'],
           correctIndex: 0,
           explanation: 'La media finita su $l$ esempi è $R_{\\mathrm{emp}}(h)$; il rischio atteso $R(h)$ è l’integrale su $dP(\\mathbf{x}, d)$.'
         }
@@ -682,7 +682,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'R_{\\mathrm{emp}}(h) = \\int L(d, h(\\mathbf{x}))\\, dP(\\mathbf{x}, d)',
           prompt: 'Qual è l’errore nell’etichetta di questa formula?',
-          options: ['Descrive il rischio atteso $R(h)$, non il rischio empirico', 'Manca il quadrato sulla loss', 'Manca $1/2$', 'Nulla'],
+          options: ['Descrive il rischio atteso $R(h)$', 'Manca il quadrato sulla loss $L$', 'Manca il fattore $1/2$', 'Manca la regolarizzazione $\\lambda$'],
           correctIndex: 0,
           explanation: 'Il rischio empirico è una somma finita $\\frac{1}{l}\\sum_{p=1}^l L(d_p, h(\\mathbf{x}_p))$ sui dati osservati.'
         }
@@ -711,7 +711,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\mathrm{VC}(\\text{iperpiani in } \\mathbb{R}^n) = n',
           prompt: 'Cosa manca in questa formula per la VC-dimension degli iperpiani in $\\mathbb{R}^n$?',
-          options: ['Manca $+ 1$ (dovuto al bias $w_0$)', 'Deve essere $2n$', 'Deve essere $n^2$', 'Nulla'],
+          options: ['Manca il termine $+ 1$', 'Deve essere $2n$', 'Deve essere $n^2$', 'Deve essere $n - 1$'],
           correctIndex: 0,
           explanation: 'In $\\mathbb{R}^2$ le rette frammentano $3$ punti non allineati: in generale $\\mathrm{VC}(H) = n + 1$.'
         }
@@ -769,7 +769,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'h_\\alpha(x) = \\mathrm{sign}(\\alpha x) \\implies \\mathrm{VC} = \\infty',
           prompt: 'Questo controesempio non ha $VC = \\infty$. Qual è il termine errato?',
-          options: ['\\alpha x (serve \\sin(\\alpha x))', '\\mathrm{sign}', 'h_\\alpha(x)', 'Nulla'],
+          options: ['\\alpha x', '\\mathrm{sign}', 'h_\\alpha(x)', '\\infty'],
           correctIndex: 0,
           explanation: 'Una retta $\\mathrm{sign}(\\alpha x)$ ha $VC$ finita; serve la frequenza oscillante $\\sin(\\alpha x)$ per avere $VC = \\infty$!'
         }
@@ -854,7 +854,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\mathrm{Bias}^2 = \\mathbb{E}_P[(h(\\mathbf{x}) - \\bar{h}(\\mathbf{x}))^2]',
           prompt: 'Questa definizione etichettata come $\\mathrm{Bias}^2$ contiene un errore. Quale?',
-          options: ['Quella è la Varianza! Il $\\mathrm{Bias}^2$ è $(\\bar{h}(\\mathbf{x}) - f(\\mathbf{x}))^2$', 'Manca $\\sigma^2$', 'Serve il segno meno', 'Nulla'],
+          options: ['Calcola la Varianza invece del $\\mathrm{Bias}^2$', 'Manca il rumore irriducibile $\\sigma^2$', 'Serve il segno meno davanti', 'Manca il fattore $1/2$'],
           correctIndex: 0,
           explanation: 'Varianza = scarto tra $h(\\mathbf{x})$ e la sua media $\\bar{h}(\\mathbf{x})$; Bias² = scarto tra media $\\bar{h}(\\mathbf{x})$ e target vero $f(\\mathbf{x})$.'
         }
@@ -883,7 +883,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\bar{h}(\\mathbf{x}) = f(\\mathbf{x}) + \\varepsilon',
           prompt: 'Perché questa formula per $\\bar{h}(\\mathbf{x})$ è sbagliata?',
-          options: ['$f(\\mathbf{x}) + \\varepsilon$ è il target rumoroso $y$, non la predizione media $\\mathbb{E}_D[h(\\mathbf{x})]$', 'Manca il quadrato', 'Manca $\\lambda$', 'Nulla'],
+          options: ['Descrive il target rumoroso $y$', 'Manca il quadrato sull’errore', 'Manca il peso $\\lambda$', 'Descrive la varianza $\\mathrm{Var}[h]$'],
           correctIndex: 0,
           explanation: '$y = f(\\mathbf{x}) + \\varepsilon$ è il modello generatore dei dati; $\\bar{h}(\\mathbf{x}) = \\mathbb{E}_D[h(\\mathbf{x})]$.'
         }
@@ -912,7 +912,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\mathbb{E}_P[(y - f(\\mathbf{x}))^2]',
           prompt: 'Questa formula viene indicata come Varianza del modello: cosa calcola in realtà?',
-          options: ['Il rumore irriducibile $\\sigma^2$, non la varianza del modello', 'Il $\\mathrm{Bias}^2$', 'L’errore totale', 'La varianza esatta'],
+          options: ['Il rumore irriducibile $\\sigma^2$', 'Il termine $\\mathrm{Bias}^2$', 'L’errore quadratico totale', 'La varianza $\\mathrm{Var}[h]$'],
           correctIndex: 0,
           explanation: '$\\mathbb{E}_P[(y - f(\\mathbf{x}))^2] = \\mathbb{E}[\\varepsilon^2] = \\sigma^2$ è il rumore irriducibile!'
         }
@@ -941,7 +941,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\big(\\bar{h}(\\mathbf{x}) - y\\big)^2',
           prompt: 'Quale simbolo è errato in questa espressione del $\\mathrm{Bias}^2$?',
-          options: ['y (serve la funzione vera senza rumore f(\\mathbf{x})!)', '\\bar{h}(\\mathbf{x})', '(\\cdot)^2', '-'],
+          options: ['y', '\\bar{h}(\\mathbf{x})', '(\\cdot)^2', '-'],
           correctIndex: 0,
           explanation: 'Il Bias confronta il modello medio $\\bar{h}(\\mathbf{x})$ con la funzione target vera $f(\\mathbf{x})$, non con il target rumoroso $y$.'
         }
@@ -1026,7 +1026,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'm^* = \\arg\\min_{m \\in \\mathcal{M}} R_{\\mathrm{emp}}(h_m, TS)',
           prompt: 'Quale grave errore metodologico contiene questa formula di model selection?',
-          options: ['Usa $TS$ invece di $VL$ (data leakage sul Test Set!)', 'Usa $\\arg\\min$ invece di $\\arg\\max$', 'Manca $1/l$', 'Nulla'],
+          options: ['Usa $TS$ invece di $VL$', 'Usa $\\arg\\min$ invece di $\\arg\\max$', 'Manca il fattore $1/l$', 'Usa $h_m$ invece di $\\mathbf{w}$'],
           correctIndex: 0,
           explanation: 'Regola d’oro: il Test Set ($TS$) non va MAI usato per scegliere iperparametri, altrimenti diventa un Validation Set!'
         }
@@ -1055,7 +1055,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\hat{R}_{TS} = \\min_{k=1,\\dots,K_{\\mathrm{out}}} e_k',
           prompt: 'Cosa è sbagliato in questa aggregazione finale della Double CV?',
-          options: ['Prende il minimo invece della media $\\frac{1}{K_{\\mathrm{out}}}\\sum e_k$', 'Usa $K_{\\mathrm{out}}$', 'Usa $e_k$', 'Nulla'],
+          options: ['Usa $\\min$ invece della media $\\frac{1}{K_{\\mathrm{out}}}\\sum e_k$', 'Usa $K_{\\mathrm{out}}$ invece di $K_{\\mathrm{in}}$', 'Somma su $e_k$ invece di $e_k^2$', 'Manca il termine $+\\lambda$'],
           correctIndex: 0,
           explanation: 'Prendere il minimo introdurrebbe distorsione ottimistica: si calcola la MEDIA sugli $K_{\\mathrm{out}}$ fold esterni.'
         }
@@ -1084,7 +1084,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: '\\text{Model Assessment: valutare } h_{m^*} \\text{ su } VL \\cup TS',
           prompt: 'Qual è l’errore in questo passo di Model Assessment?',
-          options: ['Include $VL$ nella valutazione finale (stima distorta!)', 'Valuta $h_{m^*}$', 'Usa $TS$', 'Nulla'],
+          options: ['Include $VL$ nella valutazione finale', 'Valuta $h_{m^*}$ invece di $h_m$', 'Include $TS$ nella valutazione', 'Manca il riaddestramento su $TS$'],
           correctIndex: 0,
           explanation: '$VL$ è stato usato per scegliere $m^*$: la stima finale imparziale si fa SOLO su $TS$!'
         }
@@ -1227,7 +1227,7 @@ window.DUO_UNITS_1 = [
         bug: {
           wrongLatex: 'o = \\frac{e^{\\mathrm{net}} + e^{-\\mathrm{net}}}{e^{\\mathrm{net}} - e^{-\\mathrm{net}}}',
           prompt: 'Cosa è invertito in questa definizione di $\\tanh(\\mathrm{net})$?',
-          options: ['Segni invertiti: $-$ al numeratore e $+$ al denominatore', 'Manca $1/2$', 'Serve $e^{2\\mathrm{net}}$ al denominatore', 'Nulla'],
+          options: ['Segni $+$ e $-$ invertiti tra numeratore e denominatore', 'Manca il fattore $1/2$ davanti', 'Serve $e^{2\\mathrm{net}}$ al denominatore', 'Manca il segno meno davanti alla frazione'],
           correctIndex: 0,
           explanation: '$\\tanh(x) = \\frac{\\sinh x}{\\cosh x} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$: meno sopra, più sotto!'
         }
