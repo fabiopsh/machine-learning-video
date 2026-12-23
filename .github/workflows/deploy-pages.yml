@@ -22,37 +22,61 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (sparse: duoml + videolezioni)
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            duoml
+            videolezioni
+          sparse-checkout-cone-mode: true
 
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Cache built videolezioni bundle
+        id: videolezioni-cache
+        uses: actions/cache@v4
+        with:
+          path: _videolezioni_site
+          key: videolezioni-pages-v1-${{ hashFiles('videolezioni/**') }}
+
       - name: Setup Python
+        if: steps.videolezioni-cache.outputs.cache-hit != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install build dependencies (Pillow, ffmpeg, DejaVu fonts)
+        if: steps.videolezioni-cache.outputs.cache-hit != 'true'
         run: |
-          python -m pip install --upgrade pip pillow
-          if ! command -v ffmpeg >/dev/null 2>&1 || [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          python -m pip install --quiet pillow
+          NEED_APT=""
+          command -v ffmpeg >/dev/null 2>&1 || NEED_APT="$NEED_APT ffmpeg"
+          [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || NEED_APT="$NEED_APT fonts-dejavu-core"
+          if [ -n "$NEED_APT" ]; then
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 update -qq
+            sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 install -y -qq --no-install-recommends $NEED_APT
           fi
 
-      - name: Build static Pages bundle (clean URLs, OG covers, MP3 audio)
+      - name: Build videolezioni static bundle (clean URLs, OG covers, MP3 audio)
+        if: steps.videolezioni-cache.outputs.cache-hit != 'true'
         run: |
           BASE_URL="${{ steps.pages.outputs.base_url }}"
           if [ -z "$BASE_URL" ]; then
             BASE_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           fi
+          rm -rf "_videolezioni_site"
           python videolezioni/scripts/build_pages.py \
             --base-url "$BASE_URL" \
-            --out "_site" \
+            --out "_videolezioni_site" \
             --transcode-mp3 \
             --require-ffmpeg
+
+      - name: Assemble final Pages bundle (videolezioni + duoml)
+        run: |
+          rm -rf "_site"
+          cp -a "_videolezioni_site" "_site"
           rm -rf "_site/duoml"
           cp -R "duoml" "_site/duoml"
 
