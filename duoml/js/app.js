@@ -53,24 +53,29 @@
     return base * (unitIdx % 2 === 0 ? 1 : -1);
   }
 
-  // Render crisp segmented circular SVG progress ring around a stage node
+  // Render Duolingo-style perspective-matched elliptical SVG progress ring around 3D stage node
   function renderNodeRingSvg(completedSteps, stepsTotal, color, isLegendary) {
     if (!stepsTotal || stepsTotal <= 1) return '';
-    const r = 42;
-    const cx = 48, cy = 48;
-    const circ = 2 * Math.PI * r;
-    const gap = 10;
-    const segLen = (circ - gap * stepsTotal) / stepsTotal;
     const activeColor = isLegendary ? '#FFC800' : color;
-    const arcs = [];
+    // Perspective-foreshortened ellipse (rx=48, ry=41) matching the 74x62 3D button + 7px bevel
+    // Path starts at 12 o'clock (56, 9) with normalized pathLength=100 for exact equal segments
+    const d = 'M 56,9 A 48,41 0 1,1 55.99,9 Z';
+    const gap = 7;
+    const segLen = (100 - gap * stepsTotal) / stepsTotal;
+    const trackArcs = [];
+    const fillArcs = [];
     for (let i = 0; i < stepsTotal; i++) {
-      const done = i < completedSteps;
-      const offset = -i * (segLen + gap) - gap / 2;
-      arcs.push(
-        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${done ? activeColor : 'var(--border-strong)'}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(1)} ${(circ - segLen).toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" opacity="${done ? '1' : '0.45'}"/>`
+      const offset = -(i * (segLen + gap) + gap / 2);
+      trackArcs.push(
+        `<path d="${d}" pathLength="100" fill="none" stroke="var(--border-strong)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(2)} ${(100 - segLen).toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" opacity="0.42"/>`
       );
+      if (i < completedSteps) {
+        fillArcs.push(
+          `<path d="${d}" pathLength="100" fill="none" stroke="${activeColor}" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(2)} ${(100 - segLen).toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>`
+        );
+      }
     }
-    return `<svg class="node-ring-svg" viewBox="0 0 96 96" aria-hidden="true">${arcs.join('')}</svg>`;
+    return `<svg class="node-ring-svg" viewBox="0 0 112 100" aria-hidden="true">${trackArcs.join('')}${fillArcs.join('')}</svg>`;
   }
 
   function $(sel, root = document) { return root.querySelector(sel); }
@@ -1069,7 +1074,7 @@
           <div style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin:4px 0 8px;display:flex;align-items:center;gap:5px;">
             Congela-Streak disponibili: ${ico('freeze', 16)} <strong>${st.streakFreezes}/3</strong>
           </div>
-          ${st.equipped.skin !== 'classic' ? `<button class="btn btn-outline btn-sm" id="btn-classic-skin">Torna a Volpe Classica</button>` : ''}
+          ${st.equipped.skin !== 'classic' ? `<button class="btn btn-outline btn-sm" id="btn-classic-skin">Torna a Gatto Classico</button>` : ''}
         </div>
       </div>
 

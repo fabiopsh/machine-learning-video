@@ -1,55 +1,70 @@
-// DuoML — "Grad" v2: Chibi-Duo Geometric Fox Mascot (60fps pure CSS animations on SVG layers)
-// + 13 unique flat-vector ML Unit Props for the serpentine path!
+// DuoML — "Grad" v3: Sleek Chibi Tuxedo Cat Mascot (modeled on approved Nano Banana concept)
+// 60fps gentle CSS animations on SVG layers + all 5 skins & 5 shop accessories + 13 ML Unit Props!
 (function () {
   const SKINS = {
     classic: {
-      fur: '#FF9600',
-      furDark: '#E07A00',
-      furDeep: '#B85D00',
-      furLight: '#FFB83D',
-      belly: '#FFF6E8',
-      earInner: '#FFD99B',
-      cheek: '#FF7B7B',
+      fur: '#282C3C',
+      furDark: '#1C1F2D',
+      furLight: '#3C4259',
+      belly: '#FFF9EE',
+      chinShade: '#EFE4D2',
+      earInner: '#FF7B93',
+      earInnerDark: '#EB5E79',
+      eyeIris: '#16C172',
+      eyePupil: '#141923',
+      nose: '#FF6B8B',
       accent: '#58CC02'
     },
     duoGreen: {
       fur: '#58CC02',
-      furDark: '#46A302',
-      furDeep: '#2F7500',
-      furLight: '#82E62E',
-      belly: '#EEFFDF',
-      earInner: '#C9FA9F',
-      cheek: '#FF8585',
+      furDark: '#439E00',
+      furLight: '#7EE32D',
+      belly: '#F4FFE8',
+      chinShade: '#DFF5C6',
+      earInner: '#FFD166',
+      earInnerDark: '#F2B632',
+      eyeIris: '#1CB0F6',
+      eyePupil: '#142029',
+      nose: '#FF7B93',
       accent: '#FFC800'
     },
     cyber: {
-      fur: '#1CB0F6',
-      furDark: '#1285C4',
-      furDeep: '#0B5D8C',
-      furLight: '#66D1FF',
-      belly: '#EAF8FF',
-      earInner: '#B8EAFF',
-      cheek: '#FF7EB6',
+      fur: '#1A9AE8',
+      furDark: '#1174B5',
+      furLight: '#56C4FF',
+      belly: '#EEF9FF',
+      chinShade: '#D3EEFF',
+      earInner: '#CE82FF',
+      earInnerDark: '#AC5EE0',
+      eyeIris: '#00E5B0',
+      eyePupil: '#101B29',
+      nose: '#FF7EB6',
       accent: '#CE82FF'
     },
     golden: {
-      fur: '#FFC800',
-      furDark: '#E5A200',
-      furDeep: '#A87400',
-      furLight: '#FFE36E',
-      belly: '#FFFCEB',
-      earInner: '#FFF0AD',
-      cheek: '#FF8A65',
+      fur: '#F5B700',
+      furDark: '#CC9400',
+      furLight: '#FFD95A',
+      belly: '#FFFDF0',
+      chinShade: '#F5E8BD',
+      earInner: '#FF8A65',
+      earInnerDark: '#E66B45',
+      eyeIris: '#16C172',
+      eyePupil: '#241B0A',
+      nose: '#FF7066',
       accent: '#FF9600'
     },
     midnight: {
-      fur: '#8465FF',
-      furDark: '#6242E6',
-      furDeep: '#4225B5',
-      furLight: '#B09BFF',
-      belly: '#F3EFFF',
-      earInner: '#DBD0FF',
-      cheek: '#FF80AB',
+      fur: '#684AE0',
+      furDark: '#4B30BA',
+      furLight: '#8E73FF',
+      belly: '#F4F0FF',
+      chinShade: '#DFD6FA',
+      earInner: '#FF80AB',
+      earInnerDark: '#E65E8C',
+      eyeIris: '#00E5B0',
+      eyePupil: '#18112E',
+      nose: '#FF80AB',
       accent: '#00CD9C'
     }
   };
@@ -58,41 +73,41 @@
     switch (accId) {
       case 'glasses':
         return `
-          <g class="grad-acc" stroke="#22303C" stroke-width="3.4" fill="rgba(255,255,255,0.22)">
-            <rect x="33" y="54" width="23" height="20" rx="8"/>
-            <rect x="64" y="54" width="23" height="20" rx="8"/>
-            <path d="M56 63 H64" fill="none" stroke-linecap="round"/>
-            <path d="M27 61 L33 62 M87 62 L93 61" fill="none" stroke-linecap="round"/>
+          <g class="grad-acc" stroke="#18202B" stroke-width="3.2" fill="rgba(255,255,255,0.22)">
+            <circle cx="43.5" cy="54.5" r="11.5"/>
+            <circle cx="76.5" cy="54.5" r="11.5"/>
+            <path d="M55 54 H65" fill="none" stroke-linecap="round"/>
+            <path d="M27 52 L32 53.5 M88 53.5 L93 52" fill="none" stroke-linecap="round"/>
           </g>`;
       case 'gradcap':
         return `
           <g class="grad-acc">
-            <polygon points="60,8 94,20 60,31 26,20" fill="#263645" stroke="#16202A" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M41,25 L41,34 C41,38 79,38 79,34 L79,25 Z" fill="#1D2A36"/>
-            <path d="M87,22 L91,37" stroke="#FFC800" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="91" cy="39" r="3.6" fill="#FFC800"/>
+            <polygon points="60,5 94,16 60,26 26,16" fill="#1E2B38" stroke="#111820" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M41,21 L41,29 C41,33 79,33 79,29 L79,21 Z" fill="#16212C"/>
+            <path d="M87,18 L91,33" stroke="#FFC800" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="91" cy="35" r="3.4" fill="#FFC800"/>
           </g>`;
       case 'crown':
         return `
           <g class="grad-acc">
-            <path d="M40,32 L43,15 L52,24 L60,11 L68,24 L77,15 L80,32 Z" fill="#FFC800" stroke="#C98E00" stroke-width="2.2" stroke-linejoin="round"/>
-            <circle cx="60" cy="24" r="2.8" fill="#FF4B4B"/>
-            <circle cx="49" cy="26.5" r="2.1" fill="#1CB0F6"/>
-            <circle cx="71" cy="26.5" r="2.1" fill="#58CC02"/>
+            <path d="M42,27 L44.5,11 L52.5,19.5 L60,7.5 L67.5,19.5 L75.5,11 L78,27 Z" fill="#FFC800" stroke="#C98E00" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="60" cy="20" r="2.6" fill="#FF4B4B"/>
+            <circle cx="50" cy="22" r="2" fill="#1CB0F6"/>
+            <circle cx="70" cy="22" r="2" fill="#58CC02"/>
           </g>`;
       case 'headphones':
         return `
           <g class="grad-acc">
-            <path d="M25,62 C25,24 95,24 95,62" fill="none" stroke="#1CB0F6" stroke-width="6" stroke-linecap="round"/>
-            <rect x="17" y="52" width="12" height="24" rx="6" fill="#1899D6" stroke="#116C99" stroke-width="2"/>
-            <rect x="91" y="52" width="12" height="24" rx="6" fill="#1899D6" stroke="#116C99" stroke-width="2"/>
+            <path d="M25,53 C25,18 95,18 95,53" fill="none" stroke="#1CB0F6" stroke-width="5.6" stroke-linecap="round"/>
+            <rect x="17" y="44" width="11.5" height="22" rx="5.5" fill="#1899D6" stroke="#116C99" stroke-width="1.8"/>
+            <rect x="91.5" y="44" width="11.5" height="22" rx="5.5" fill="#1899D6" stroke="#116C99" stroke-width="1.8"/>
           </g>`;
       case 'scarf':
         return `
           <g class="grad-acc">
-            <path d="M34,88 Q60,98 86,88 L88,99 Q60,108 32,99 Z" fill="#FF4B4B" stroke="#CC2929" stroke-width="2"/>
-            <rect x="69" y="94" width="12" height="17" rx="4.5" fill="#FF4B4B" stroke="#CC2929" stroke-width="2"/>
-            <line x1="71.5" y1="103" x2="78.5" y2="103" stroke="#FFC800" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M37,75 Q60,84 83,75 L85,84.5 Q60,92 35,84.5 Z" fill="#FF4B4B" stroke="#CC2929" stroke-width="1.8"/>
+            <rect x="68" y="80.5" width="11" height="16.5" rx="4.2" fill="#FF4B4B" stroke="#CC2929" stroke-width="1.8"/>
+            <line x1="70.5" y1="89.5" x2="76.5" y2="89.5" stroke="#FFC800" stroke-width="2.4" stroke-linecap="round"/>
           </g>`;
       default:
         return '';
@@ -102,88 +117,96 @@
   function renderFace(mood, p) {
     if (mood === 'happy' || mood === 'legendary') {
       return `
-        <!-- Joyful Duo-style curved eyes -->
-        <path d="M36,64 Q44,54 52,64" fill="none" stroke="#1B2631" stroke-width="4.6" stroke-linecap="round"/>
-        <path d="M68,64 Q76,54 84,64" fill="none" stroke="#1B2631" stroke-width="4.6" stroke-linecap="round"/>
-        <ellipse cx="33" cy="72" rx="6.2" ry="3.4" fill="${p.cheek}" opacity="0.55"/>
-        <ellipse cx="87" cy="72" rx="6.2" ry="3.4" fill="${p.cheek}" opacity="0.55"/>
-        <!-- Cute button nose + open smile -->
-        <path d="M55,71 Q60,68 65,71 Q60,77 55,71 Z" fill="#1B2631"/>
-        <path d="M51,78 Q60,89 69,78 Z" fill="#232F3E"/>
-        <path d="M55,83.5 Q60,87.5 65,83.5 Q60,81 55,83.5 Z" fill="#FF6B81"/>
+        <!-- Joyful curved cat eyes -->
+        <path d="M36,54.5 Q43.5,45.5 51,54.5" fill="none" stroke="${p.eyeIris}" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M69,54.5 Q76.5,45.5 84,54.5" fill="none" stroke="${p.eyeIris}" stroke-width="4.4" stroke-linecap="round"/>
+        <ellipse cx="34" cy="61.5" rx="5" ry="2.6" fill="${p.earInner}" opacity="0.45"/>
+        <ellipse cx="86" cy="61.5" rx="5" ry="2.6" fill="${p.earInner}" opacity="0.45"/>
+        <!-- Cute pink nose + open cat smile -->
+        <path d="M56.5,60.5 Q60,59 63.5,60.5 Q60,64.8 56.5,60.5 Z" fill="${p.nose}"/>
+        <path d="M51.5,65.5 Q55.8,69.8 60,65.2 Q64.2,69.8 68.5,65.5" fill="none" stroke="#222836" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M55.5,68.2 Q60,74 64.5,68.2 Q60,67.2 55.5,68.2 Z" fill="#FF7B93"/>
         ${mood === 'legendary' ? `
           <g class="grad-sparkles">
-            <path d="M16,32 L18.8,25 L21.6,32 L28.5,34.8 L21.6,37.6 L18.8,44.5 L16,37.6 L9,34.8 Z" fill="#FFC800"/>
-            <path d="M101,26 L103,20.5 L105,26 L110.5,28 L105,30 L103,35.5 L101,30 L95.5,28 Z" fill="#FFC800"/>
+            <path d="M14,27 L16.6,20.5 L19.2,27 L25.5,29.6 L19.2,32.2 L16.6,38.5 L14,32.2 L7.5,29.6 Z" fill="#FFC800"/>
+            <path d="M103,23 L105,17.8 L107,23 L112,25 L107,27 L105,32.2 L103,27 L98,25 Z" fill="#FFC800"/>
           </g>` : ''}`;
     }
 
     if (mood === 'oops') {
       return `
-        <!-- Glossy surprised kawaii eyes -->
-        <ellipse cx="44" cy="64" rx="7.2" ry="8" fill="#1B2631"/>
-        <ellipse cx="76" cy="64" rx="7.2" ry="8" fill="#1B2631"/>
-        <circle cx="46.4" cy="61.2" r="2.7" fill="#FFFFFF"/>
-        <circle cx="78.4" cy="61.2" r="2.7" fill="#FFFFFF"/>
-        <circle cx="41.8" cy="66.8" r="1.3" fill="#FFFFFF" opacity="0.85"/>
-        <circle cx="73.8" cy="66.8" r="1.3" fill="#FFFFFF" opacity="0.85"/>
-        <!-- Worried eyebrows -->
-        <path d="M35,52 Q43,49 50,53.5" fill="none" stroke="${p.furDeep}" stroke-width="3" stroke-linecap="round"/>
-        <path d="M85,52 Q77,49 70,53.5" fill="none" stroke="${p.furDeep}" stroke-width="3" stroke-linecap="round"/>
-        <!-- Nose & wavy oops mouth -->
-        <path d="M55,72 Q60,69 65,72 Q60,77 55,72 Z" fill="#1B2631"/>
-        <path d="M53,82 Q56.5,78 60,81.5 Q63.5,85 67,80.5" fill="none" stroke="#1B2631" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Wide surprised emerald eyes -->
+        <circle cx="43.5" cy="54.5" r="8.8" fill="${p.eyeIris}"/>
+        <circle cx="76.5" cy="54.5" r="8.8" fill="${p.eyeIris}"/>
+        <circle cx="43.5" cy="54.5" r="5.4" fill="${p.eyePupil}"/>
+        <circle cx="76.5" cy="54.5" r="5.4" fill="${p.eyePupil}"/>
+        <circle cx="41.2" cy="51.8" r="2.2" fill="#FFFFFF"/>
+        <circle cx="74.2" cy="51.8" r="2.2" fill="#FFFFFF"/>
+        <!-- Tiny pink nose + wavy oops mouth -->
+        <path d="M56.5,61 Q60,59.5 63.5,61 Q60,65 56.5,61 Z" fill="${p.nose}"/>
+        <path d="M54,69 Q57,66 60,68.6 Q63,71.2 66,68" fill="none" stroke="#222836" stroke-width="2.6" stroke-linecap="round"/>
         <!-- Animated sweat drop -->
-        <path class="grad-sweat" d="M95,43 C95,43 101,51 101,55 C101,58.3 98.3,61 95,61 C91.7,61 89,58.3 89,55 C89,51 95,43 95,43 Z" fill="#1CB0F6"/>`;
+        <path class="grad-sweat" d="M93,34 C93,34 98.5,41 98.5,44.6 C98.5,47.6 96,50 93,50 C90,50 87.5,47.6 87.5,44.6 C87.5,41 93,34 93,34 Z" fill="#1CB0F6"/>`;
     }
 
     if (mood === 'thinking') {
       return `
-        <!-- Curious glancing glossy eyes -->
-        <ellipse cx="44" cy="63" rx="7.4" ry="8.2" fill="#1B2631"/>
-        <ellipse cx="76" cy="63" rx="7.4" ry="8.2" fill="#1B2631"/>
-        <circle cx="47.2" cy="59.8" r="2.9" fill="#FFFFFF"/>
-        <circle cx="79.2" cy="59.8" r="2.9" fill="#FFFFFF"/>
-        <circle cx="42.5" cy="66" r="1.3" fill="#FFFFFF" opacity="0.8"/>
-        <circle cx="74.5" cy="66" r="1.3" fill="#FFFFFF" opacity="0.8"/>
-        <path d="M36,51 L51,53" stroke="${p.furDeep}" stroke-width="3" stroke-linecap="round"/>
-        <path d="M69,50.5 Q77,47 85,51" fill="none" stroke="${p.furDeep}" stroke-width="3" stroke-linecap="round"/>
-        <path d="M55,71.5 Q60,68.5 65,71.5 Q60,77 55,71.5 Z" fill="#1B2631"/>
-        <path d="M54,80.5 Q60,82 66.5,79" fill="none" stroke="#1B2631" stroke-width="3.2" stroke-linecap="round"/>`;
+        <!-- Curious glancing emerald eyes -->
+        <circle cx="43.5" cy="54" r="9.2" fill="${p.eyeIris}"/>
+        <circle cx="76.5" cy="54" r="9.2" fill="${p.eyeIris}"/>
+        <circle cx="45.2" cy="53" r="6.3" fill="${p.eyePupil}"/>
+        <circle cx="78.2" cy="53" r="6.3" fill="${p.eyePupil}"/>
+        <circle cx="43.2" cy="50.5" r="2.4" fill="#FFFFFF"/>
+        <circle cx="76.2" cy="50.5" r="2.4" fill="#FFFFFF"/>
+        <!-- Pink nose + thoughtful cat mouth -->
+        <path d="M56.5,60.5 Q60,59 63.5,60.5 Q60,64.8 56.5,60.5 Z" fill="${p.nose}"/>
+        <path d="M55,67.5 Q60,68.8 65.5,66.2" fill="none" stroke="#222836" stroke-width="2.6" stroke-linecap="round"/>`;
     }
 
-    // Default idle: big glossy Duo-style eyes with CSS blink animation!
+    // Default idle: iconic big emerald-green Tuxedo Cat eyes with natural CSS blink!
     return `
       <g class="grad-eyes-blink">
-        <ellipse cx="44" cy="63.5" rx="7.6" ry="8.6" fill="#1B2631"/>
-        <ellipse cx="76" cy="63.5" rx="7.6" ry="8.6" fill="#1B2631"/>
-        <circle cx="46.5" cy="60.2" r="3" fill="#FFFFFF"/>
-        <circle cx="78.5" cy="60.2" r="3" fill="#FFFFFF"/>
-        <circle cx="41.8" cy="66.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
-        <circle cx="73.8" cy="66.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="43.5" cy="54.2" r="9.4" fill="${p.eyeIris}"/>
+        <circle cx="76.5" cy="54.2" r="9.4" fill="${p.eyeIris}"/>
+        <circle cx="43.5" cy="54.2" r="6.6" fill="${p.eyePupil}"/>
+        <circle cx="76.5" cy="54.2" r="6.6" fill="${p.eyePupil}"/>
+        <circle cx="41" cy="51.2" r="2.6" fill="#FFFFFF"/>
+        <circle cx="74" cy="51.2" r="2.6" fill="#FFFFFF"/>
+        <circle cx="46.2" cy="57" r="1.2" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="79.2" cy="57" r="1.2" fill="#FFFFFF" opacity="0.8"/>
       </g>
-      <ellipse cx="33" cy="72" rx="5.5" ry="3" fill="${p.cheek}" opacity="0.48"/>
-      <ellipse cx="87" cy="72" rx="5.5" ry="3" fill="${p.cheek}" opacity="0.48"/>
-      <path d="M55,71.5 Q60,68.5 65,71.5 Q60,77 55,71.5 Z" fill="#1B2631"/>
-      <path d="M52,79 Q60,86 68,79" fill="none" stroke="#1B2631" stroke-width="3.4" stroke-linecap="round"/>`;
+      <!-- Cute pink nose + classic :3 cat smile -->
+      <path d="M56.3,60.6 Q60,59 63.7,60.6 Q60,65 56.3,60.6 Z" fill="${p.nose}"/>
+      <path d="M60,64.2 V65.8 M52.5,66.2 Q56.2,70.2 60,65.8 Q63.8,70.2 67.5,66.2" fill="none" stroke="#222836" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 
-  function renderPaws(mood, p) {
+  function renderArms(mood, p) {
     if (mood === 'happy' || mood === 'legendary') {
       return `
-        <!-- Raised celebrating paws -->
-        <ellipse cx="26" cy="84" rx="9" ry="7.5" transform="rotate(-28 26 84)" fill="${p.furDark}"/>
-        <ellipse cx="94" cy="84" rx="9" ry="7.5" transform="rotate(28 94 84)" fill="${p.furDark}"/>`;
+        <!-- Raised celebrating cat paws (clearly visible outside cheeks) -->
+        <g class="grad-arm-l">
+          <path d="M40,82 C29,78 21,72 19,65 C17.5,61 23,58.5 27,63 C31,67 36,72 42,76 Z" fill="${p.fur}"/>
+          <circle cx="22.5" cy="63.5" r="4.8" fill="${p.belly}"/>
+        </g>
+        <g class="grad-arm-r">
+          <path d="M80,82 C91,78 99,72 101,65 C102.5,61 97,58.5 93,63 C89,67 84,72 78,76 Z" fill="${p.fur}"/>
+          <circle cx="97.5" cy="63.5" r="4.8" fill="${p.belly}"/>
+        </g>`;
     }
     if (mood === 'thinking') {
       return `
-        <ellipse cx="36" cy="100" rx="8.5" ry="6.5" fill="${p.furDark}"/>
-        <!-- Right paw raised near chin -->
-        <ellipse cx="76" cy="86" rx="8" ry="6.8" transform="rotate(-18 76 86)" fill="${p.furDark}"/>`;
+        <path d="M41,80 C34,85 31,91 32,96 C33,99 38,99 40,95 L44,86 Z" fill="${p.fur}"/>
+        <ellipse cx="35.5" cy="96.2" rx="4.4" ry="3.8" fill="${p.belly}"/>
+        <!-- Right paw raised out thoughtfully near lower cheek -->
+        <path d="M79,82 C88,82 95,77 94,71 C93,67 87,67 84,71 L77,77 Z" fill="${p.fur}"/>
+        <circle cx="90.5" cy="70.5" r="4.6" fill="${p.belly}"/>`;
     }
     return `
-      <ellipse cx="37" cy="99" rx="8.5" ry="6.5" fill="${p.furDark}"/>
-      <ellipse cx="83" cy="99" rx="8.5" ry="6.5" fill="${p.furDark}"/>`;
+      <!-- Relaxed cute arms matching reference -->
+      <path d="M41,79 C33,84 29,92 31,97 C32.5,100.5 38,100 40,95.5 L44,86 Z" fill="${p.fur}"/>
+      <ellipse cx="34.5" cy="96.5" rx="4.5" ry="4" fill="${p.belly}"/>
+      <path d="M79,79 C87,84 91,92 89,97 C87.5,100.5 82,100 80,95.5 L76,86 Z" fill="${p.fur}"/>
+      <ellipse cx="85.5" cy="96.5" rx="4.5" ry="4" fill="${p.belly}"/>`;
   }
 
   function renderGrad(options = {}) {
@@ -196,50 +219,52 @@
     const p = SKINS[skinKey] || SKINS.classic;
 
     return `
-      <svg class="grad-svg grad-mood-${mood}" width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Grad la volpe ML">
-        <!-- Soft shadow -->
-        <ellipse cx="60" cy="113" rx="30" ry="5" fill="rgba(0,0,0,0.1)"/>
+      <svg class="grad-svg grad-mood-${mood}" width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Grad il gatto ML">
+        <!-- Soft floor shadow -->
+        <ellipse cx="60" cy="113.5" rx="26" ry="4.2" fill="rgba(0,0,0,0.1)"/>
 
-        <!-- Animated fluffy tail behind body -->
+        <!-- Curled upright cat tail (gentle sinuous sway) -->
         <g class="grad-tail">
-          <path d="M80,96 C103,95 115,81 110,64 C101,67 93,74 84,81 Z" fill="${p.fur}"/>
-          <path d="M110,64 C112,71 108,79 101,82 C100,74 103,68 110,64 Z" fill="${p.belly}"/>
+          <path d="M77,100 C95,100 101,88 99,73 C98,64 102,59 107,60 C110,60.5 111,64 109,66.5 C106.5,69.5 106,74 106,80 C106,96 96,107 76,106 Z" fill="${p.fur}"/>
         </g>
 
-        <!-- Main animated body+head group (breathing / bounce / tilt) -->
+        <!-- Main animated body+head group (gentle breathe / celebrate bounce / thinking tilt) -->
         <g class="grad-body-group">
-          <!-- Rounded Chibi Ears -->
+          <!-- Compact Tuxedo Body -->
+          <path d="M40,76 C37,88 39,103 44,109 L54,109 L56,104 L64,104 L66,109 L76,109 C81,103 83,88 80,76 Z" fill="${p.fur}"/>
+          <!-- Crisp cream oval tuxedo belly -->
+          <ellipse cx="60" cy="92.5" rx="14.5" ry="13.5" fill="${p.belly}"/>
+          <!-- Soft chin shadow purely inside upper cream chest -->
+          <ellipse cx="60" cy="80.8" rx="10.8" ry="3.4" fill="${p.chinShade}" opacity="0.72"/>
+
+          <!-- Cute little cream paws at feet -->
+          <ellipse cx="48.5" cy="110.2" rx="7.2" ry="4.2" fill="${p.belly}"/>
+          <ellipse cx="71.5" cy="110.2" rx="7.2" ry="4.2" fill="${p.belly}"/>
+          <path d="M46.5,112.5 V109.5 M50.5,112.5 V109.5 M69.5,112.5 V109.5 M73.5,112.5 V109.5" stroke="${p.chinShade}" stroke-width="1.3" stroke-linecap="round"/>
+
+          <!-- Cat arms -->
+          ${renderArms(mood, p)}
+
+          <!-- Rounded Triangular Cat Ears with coral inner ear -->
           <g class="grad-ear-l">
-            <path d="M27,54 C21,36 22,19 29,17 C36,15 47,26 53,36 Z" fill="${p.furDark}"/>
-            <path d="M31,47 C27,35 28,25 32,23 C36,22 43,29 47,36 Z" fill="${p.earInner}"/>
+            <path d="M30,45 C26,31 27,18 32,16.5 C37,15 47,21 53,28 Z" fill="${p.fur}"/>
+            <path d="M33,40 C30.5,31 31.5,23 34.5,22 C37.5,21 44,25.5 48,30.5 Z" fill="${p.earInner}"/>
           </g>
           <g class="grad-ear-r">
-            <path d="M93,54 C99,36 98,19 91,17 C84,15 73,26 67,36 Z" fill="${p.furDark}"/>
-            <path d="M89,47 C93,35 92,25 88,23 C84,22 77,29 73,36 Z" fill="${p.earInner}"/>
+            <path d="M90,45 C94,31 93,18 88,16.5 C83,15 73,21 67,28 Z" fill="${p.fur}"/>
+            <path d="M87,40 C89.5,31 88.5,23 85.5,22 C82.5,21 76,25.5 72,30.5 Z" fill="${p.earInner}"/>
           </g>
 
-          <!-- Compact Duo-like Teardrop Body+Head fused silhouette -->
-          <path d="M23,68 C23,39 38,27 60,27 C82,27 97,39 97,68 C97,94 84,111 60,111 C36,111 23,94 23,68 Z" fill="${p.fur}"/>
+          <!-- Big Chibi Round Cat Head -->
+          <path d="M26,53 C26,33 41,24 60,24 C79,24 94,33 94,53 C94,69 80,78.5 60,78.5 C40,78.5 26,69 26,53 Z" fill="${p.fur}"/>
 
-          <!-- Forehead tuft & highlight -->
-          <path d="M51,28 Q60,18 65,27 Q70,22 69,30 Q60,36 51,28 Z" fill="${p.furLight}"/>
+          <!-- Iconic Tuxedo Cream Muzzle & Lower Cheeks (exact inverted-Y mask from reference!) -->
+          <path d="M28.5,61 C36,64 46,64 52,58 C55,54.5 57.5,46 60,46 C62.5,46 65,54.5 68,58 C74,64 84,64 91.5,61 C88,72.5 76,78.5 60,78.5 C44,78.5 32,72.5 28.5,61 Z" fill="${p.belly}"/>
+          <!-- Subtle chin contour -->
+          <path d="M35,71.5 Q60,79.5 85,71.5 Q76,78.5 60,78.5 Q44,78.5 35,71.5 Z" fill="${p.chinShade}" opacity="0.65"/>
 
-          <!-- Cream belly + iconic fox cheeks (clean W contour) -->
-          <path d="M24,69 C32,66 43,69 50,75 C55,79 65,79 70,75 C77,69 88,66 96,69 C95,93 82,110 60,110 C38,110 25,93 24,69 Z" fill="${p.belly}"/>
-
-          <!-- Little feet -->
-          <ellipse cx="44" cy="110" rx="10" ry="5" fill="${p.furDeep}"/>
-          <ellipse cx="76" cy="110" rx="10" ry="5" fill="${p.furDeep}"/>
-
-          <!-- Chest gradient badge -->
-          <circle cx="60" cy="98" r="8" fill="${p.accent}"/>
-          <text x="60" y="102" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="11" fill="#FFFFFF">∇</text>
-
-          <!-- Expressive face -->
+          <!-- Expressive cat face -->
           ${renderFace(mood, p)}
-
-          <!-- Chibi paws -->
-          ${renderPaws(mood, p)}
 
           <!-- Shop accessory -->
           ${renderAccessory(accessory)}

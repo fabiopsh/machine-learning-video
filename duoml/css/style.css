@@ -593,17 +593,22 @@ button {
 
 .node-ring-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Perspective-matched elliptical pulse halo aligned with the 3D button + bevel center */
 .node-ring-wrap.is-current::before {
   content: '';
   position: absolute;
-  inset: 4px;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 82px;
+  transform: translate(-50%, -50%) scale(0.98);
   border-radius: 50%;
   border: 4px solid var(--node-accent, var(--green));
   opacity: 0.45;
@@ -615,19 +620,17 @@ button {
 
 .node-ring-svg {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 96px;
-  height: 96px;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  inset: 0;
+  width: 112px;
+  height: 100px;
   pointer-events: none;
   z-index: 0;
 }
 
 .path-node {
-  width: 72px;
-  height: 64px;
-  margin-top: -4px;
+  width: 74px;
+  height: 62px;
+  margin-top: -7px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1926,26 +1929,26 @@ button {
 }
 .grad-tail {
   transform-box: fill-box;
-  transform-origin: 18% 82%;
-  animation: gradTailWag 2.6s ease-in-out infinite;
+  transform-origin: 12% 92%;
+  animation: gradTailWag 3.4s ease-in-out infinite;
 }
 .grad-ear-l {
   transform-box: fill-box;
   transform-origin: 72% 85%;
-  animation: gradEarTwitchL 5.6s ease-in-out infinite;
+  animation: gradEarTwitchL 6.8s ease-in-out infinite;
 }
 .grad-ear-r {
   transform-box: fill-box;
   transform-origin: 28% 85%;
-  animation: gradEarTwitchR 6.4s ease-in-out infinite;
+  animation: gradEarTwitchR 7.8s ease-in-out infinite;
 }
 .grad-mood-happy .grad-body-group,
 .grad-mood-legendary .grad-body-group {
-  animation: mascotBounce 0.7s ease infinite alternate;
+  animation: mascotBounce 0.85s ease infinite alternate;
 }
 .grad-mood-happy .grad-tail,
 .grad-mood-legendary .grad-tail {
-  animation: gradTailWagFast 0.45s ease-in-out infinite;
+  animation: gradTailWagFast 0.75s ease-in-out infinite;
 }
 .grad-mood-thinking .grad-body-group {
   animation: gradThinkTilt 2.8s ease-in-out infinite;
@@ -2182,9 +2185,9 @@ button {
 
 /* Keyframes */
 @keyframes pulseRing {
-  0% { transform: scale(0.96); opacity: 0.55; }
-  75% { transform: scale(1.2); opacity: 0; }
-  100% { transform: scale(1.2); opacity: 0; }
+  0% { transform: translate(-50%, -50%) scale(0.98); opacity: 0.52; }
+  78% { transform: translate(-50%, -50%) scale(1.18); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0; }
 }
 @keyframes floatBounce {
   0%, 100% { transform: translateY(0); }
