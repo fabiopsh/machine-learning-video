@@ -223,10 +223,9 @@
         type: 'mcq',
         badge: 'Distingui Formula',
         prompt: promptFn(formula.name),
-        subtitle: formula.meaning,
         options: rawOpts.map(o => `$${o.tex}$`),
         correctIndex: rawOpts.findIndex(o => o.isCorrect),
-        explanation: `${formula.name}: $${formula.latex}$`
+        explanation: `<strong>${formula.name}</strong>: $${formula.latex}$ — ${formula.meaning}`
       };
     }
 
@@ -259,12 +258,12 @@
         type: 'cloze',
         badge: 'Riempi lo Spazio',
         prompt: `Completa la formula: ${formula.name}`,
-        subtitle: formula.meaning,
+        subtitle: 'Scegli il termine matematico corretto per completare la formula.',
         before: pickedCloze.before,
         after: pickedCloze.after,
         answer: pickedCloze.answer,
         options: shuffledOpts,
-        explanation: `Formula completa: $${formula.latex}$`
+        explanation: `Formula completa: $${formula.latex}$ — ${formula.meaning}`
       };
     }
 
@@ -278,10 +277,10 @@
         type: 'build',
         badge: useDistractors ? 'Costruisci Formula (+ Distrattori)' : 'Costruisci Formula',
         prompt: `Metti in ordine i blocchi per: ${formula.name}`,
-        subtitle: formula.meaning,
+        subtitle: 'Tocca i blocchi nell’ordine corretto per ricostruire la formula.',
         targetTokens: formula.tokens.slice(),
         bankTokens: bank,
-        explanation: `Ordine corretto: $${formula.latex}$`
+        explanation: `Ordine corretto: $${formula.latex}$ — ${formula.meaning}`
       };
     }
 

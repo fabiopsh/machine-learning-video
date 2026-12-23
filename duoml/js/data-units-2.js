@@ -230,7 +230,7 @@ window.DUO_UNITS_2 = [
           '\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}} + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}'
         ],
         meaning: 'Fa decadere ogni peso verso zero proporzionalmente al suo valore; deriva dal gradiente della penalità $L_2$.',
-        notationHint: 'Nelle slide del corso $\\lambda$ nella regola assorbe $\\eta$ ($\\lambda_{\\mathrm{wd}} = \\eta\\lambda$).',
+        notationHint: 'In questa forma compatta $\\lambda$ assorbe il learning rate $\\eta$ ($\\lambda_{\\mathrm{wd}} = \\eta\\lambda$).',
         tokens: ['\\mathbf{w}_{\\mathrm{new}}', '=', '(1 - 2\\lambda)\\mathbf{w}', '+', '\\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}'],
         distractors: ['(1 + 2\\lambda)\\mathbf{w}', '+ \\alpha \\Delta \\mathbf{w}_{\\mathrm{old}}'],
         cloze: {
@@ -241,7 +241,7 @@ window.DUO_UNITS_2 = [
         },
         bug: {
           wrongLatex: '\\mathbf{w}_{\\mathrm{new}} = (1 + 2\\lambda)\\mathbf{w} + \\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}',
-          prompt: 'Quale segno trasforma il Weight Decay in esplosione dei pesi?',
+          prompt: 'Individua l’errore presente in questa regola di Weight Decay:',
           options: ['(1 + 2\\lambda)', '+\\eta\\,\\Delta \\mathbf{w}_{\\mathrm{data}}', '\\mathbf{w}_{\\mathrm{new}}', '\\mathbf{w}'],
           correctIndex: 0,
           explanation: 'Derivando $+\\lambda\\|\\mathbf{w}\\|^2$ e andando lungo il gradiente NEGATIVO si ottiene $-2\\lambda\\mathbf{w}$, cioè $(1 - 2\\lambda)\\mathbf{w}$.'
@@ -414,7 +414,7 @@ window.DUO_UNITS_2 = [
         },
         bug: {
           wrongLatex: '\\max_{\\boldsymbol{\\alpha}}\\; \\sum_i \\alpha_i + \\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j d_i d_j \\mathbf{x}_i^T\\mathbf{x}_j',
-          prompt: 'Trova il segno errato nell’obiettivo duale della SVM:',
+          prompt: 'Individua l’errore nell’obiettivo duale della SVM:',
           options: ['+ \\frac{1}{2}', '\\max_{\\boldsymbol{\\alpha}}', '\\sum_i \\alpha_i', 'd_i d_j \\mathbf{x}_i^T\\mathbf{x}_j'],
           correctIndex: 0,
           explanation: 'Nel duale da massimizzare il termine quadratico ha segno MENO: $\\sum \\alpha_i - \\frac{1}{2}\\sum\\sum \\alpha_i\\alpha_j d_i d_j \\mathbf{x}_i^T\\mathbf{x}_j$.'
@@ -501,7 +501,7 @@ window.DUO_UNITS_2 = [
         },
         bug: {
           wrongLatex: 'k(\\mathbf{x}, \\mathbf{x}\') = \\exp\\!\\left(+\\frac{\\|\\mathbf{x}-\\mathbf{x}\'\\|^2}{2\\sigma^2}\\right)',
-          prompt: 'Quale segno distrugge questo kernel Gaussiano RBF?',
+          prompt: 'Individua l’errore presente in questo kernel Gaussiano RBF:',
           options: ['Il segno $+$ nell’esponente', 'Il fattore $2\\sigma^2$ al denominatore', 'La norma quadra $\\|\\mathbf{x}-\\mathbf{x}\'\\|^2$', 'La funzione $\\exp(\\cdot)$'],
           correctIndex: 0,
           explanation: 'Serve il segno MENO: per $\\mathbf{x}=\\mathbf{x}\'$ vale $1$, e decresce verso $0$ al crescere della distanza.'
@@ -704,7 +704,7 @@ window.DUO_UNITS_2 = [
         },
         bug: {
           wrongLatex: '\\mathbf{w}^{\\mathrm{out}} = (W^T W + \\lambda I)^{-1} W^T \\mathbf{d}',
-          prompt: 'Quale matrice è sbagliata nella formula chiusa del readout RVFL/ELM?',
+          prompt: 'Individua l’errore nella formula chiusa del readout RVFL / ELM:',
           options: ['Usa $W$ invece delle attivazioni nascoste $H$', 'Usa $+\\lambda I$ invece di $-\\lambda I$', 'Usa il target $\\mathbf{d}$ invece di $\\mathbf{x}$', 'Manca la trasposta su $H$'],
           correctIndex: 0,
           explanation: 'Il readout opera sulle rappresentazioni nascoste $\\mathbf{h}(\\mathbf{x}_p) = f(W\\mathbf{x}_p)$ raccolte nella matrice $H$!'
@@ -1077,7 +1077,7 @@ window.DUO_UNITS_2 = [
           'L’approccio ricorsivo non condivide mai i pesi.'
         ],
         correctIndex: 0,
-        explanation: 'Ricorda l’analogia del corso: la contrattività del punto fisso nelle GNN/GraphESN corrisponde alla Echo State Property nelle ESN!'
+        explanation: 'Analogia fondamentale: la contrattività del punto fisso nelle GNN/GraphESN corrisponde alla Echo State Property nelle ESN!'
       }
     ]
   }

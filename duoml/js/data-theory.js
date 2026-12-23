@@ -1,5 +1,5 @@
-// DuoML — 26 Interactive Slide-Grounded Theory Cards (2 per unit, clickable on the Path borders!)
-// 100% grounded in Prof. Micheli's ML-24 & ML-26 slides (zero hallucinations).
+// DuoML — 26 Interactive Theory Cards (2 per unit, clickable on the Path borders!)
+// Unified, authoritative Machine Learning reference (Cap. 1–13).
 (function () {
   // Custom secondary flat-vector SVG art for the 2nd border theory icon of each unit
   function renderSecondaryArt(key, color = '#58CC02') {
@@ -28,8 +28,8 @@
         unitId: 1,
         badgeLabel: 'Bias & Self-Sup',
         artKey: 'u1_bias',
-        title: 'Inductive Bias, NFL & Self-Supervised (ML-26)',
-        sourceRef: 'Slide ML-24/26 Lect 2-3 (40–75)',
+        title: 'Inductive Bias, NFL & Self-Supervised Learning',
+        sourceRef: 'Cap. 1 · Fondamenti & Metriche',
         sections: [
           {
             heading: 'Perché un learner "unbiased" non generalizza',
@@ -40,7 +40,7 @@
             body: 'Il <strong>Language (Restriction) Bias</strong> elimina ipotesi a priori (es. regole congiuntive $|H| = 3^n + 1$); il <strong>Search (Preference) Bias</strong> mantiene $H$ ampio e guida la ricerca. Nel ML moderno si preferisce il Search Bias per non escludere la vera $f$. Per il <strong>No Free Lunch</strong> nessun algoritmo domina su tutte le distribuzioni senza assunzioni a priori.'
           },
           {
-            heading: 'Novità ML-26: Self-Supervised Learning & Encoding',
+            heading: 'Self-Supervised Learning & Codifica Categorica',
             body: 'Nel <strong>Self-Supervised Learning</strong> le etichette sono generate automaticamente dalla struttura dei dati (pre-training + fine-tuning): <em>next-word prediction</em> (GPT), <em>masking</em> (BERT), <em>masked autoencoders</em>. Per variabili categoriche non ordinali usare sempre codifica <strong>1-of-k (one-hot)</strong>, mai <code>1, 2, 3</code>.'
           }
         ],
@@ -53,7 +53,7 @@
         badgeLabel: 'Curva ROC',
         artKey: 'prop',
         title: 'Metriche, Curva ROC & Esplosione dei Pesi',
-        sourceRef: 'Slide ML-24/26 Lect 4 & Valid1',
+        sourceRef: 'Cap. 1 · Fondamenti & Metriche',
         plotId: 'roc',
         sections: [
           {
@@ -81,7 +81,7 @@
         badgeLabel: 'SVD & SGD',
         artKey: 'u2_svd',
         title: 'Equazioni Normali, SVD, LMS On-line e η',
-        sourceRef: 'Slide ML-24 Linear (23–57) · ML-26 Linear (28–66)',
+        sourceRef: 'Cap. 2 · Modelli Lineari & Regolarizzazione',
         plotId: 'lr_curves',
         sections: [
           {
@@ -97,7 +97,7 @@
             body: 'Con $K$ classi: <strong>OVA</strong> allena $K$ classificatori, <strong>AVA</strong> ne allena $K(K-1)/2$ (occhio al Masking in regressione <code>1-of-K</code>). Su 1 Gaussiana/classe (Scenario 1) il lineare è quasi Bayes-ottimo; su misture di 10 Gaussiane (Scenario 2) è troppo rigido.'
           }
         ],
-        trapCallout: 'Esercizio delle slide: da Tikhonov in poi $\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|^2$ (training) NON è più sinonimo di $E(\\mathbf{w})$ (errore sui dati)!',
+        trapCallout: 'Distinzione chiave: con la regolarizzazione di Tikhonov, $\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|^2$ (obiettivo di training) NON coincide più con $E(\\mathbf{w})$ (errore puro sui dati)!',
         formulaIds: ['u2_svd_pinv', 'u2_sse_grad', 'u2_lms_online']
       },
       {
@@ -106,7 +106,7 @@
         badgeLabel: 'Iperpiano',
         artKey: 'prop',
         title: 'Geometria Iperpiano, Ridge/Lasso & Critica LBE',
-        sourceRef: 'Slide ML-24 Linear (28, 68–80) · ML-26 (33, 77–92)',
+        sourceRef: 'Cap. 2 · Modelli Lineari & Regolarizzazione',
         plotId: 'l1_l2',
         sections: [
           {
@@ -134,7 +134,7 @@
         badgeLabel: 'Voronoi 1-NN',
         artKey: 'prop',
         title: 'K-NN, Bayes Optimal, Parametri l/K & Curva a U',
-        sourceRef: 'Slide ML-24 (96–111) · ML-26 K-NN (7–23)',
+        sourceRef: 'Cap. 3 · Apprendimento Basato su Istanze (K-NN)',
         plotId: 'knn_u_curve',
         sections: [
           {
@@ -142,7 +142,7 @@
             body: 'Il Bayes Optimal Classifier $\\arg\\max_v P(v\\mid\\mathbf{x})$ richiede la distribuzione vera. K-NN lo approssima con due rilassamenti: (1) passa dal punto $\\mathbf{x}$ all’intorno $N_k(\\mathbf{x})$; (2) stima le probabilità con le frequenze empiriche sul $TR$.'
           },
           {
-            heading: 'Novità ML-26: K-NN Behavior & Parametri Effettivi l/K',
+            heading: 'Comportamento del K-NN & Parametri Effettivi l/K',
             body: 'K-NN NON ha "1 solo parametro": i suoi parametri effettivi sono circa $l/K$. Con $K=l$ predice 1 media globale (come polinomio $M=0$, alto bias); con $K=1$ ha $l$ gradi di libertà, $E_{TR}=0$ e confini di Voronoi molto frastagliati (alta varianza).'
           },
           {
@@ -159,7 +159,7 @@
         badgeLabel: 'Curse & Costi',
         artKey: 'u3_curse',
         title: 'Curse of Dimensionality & Costo Lazy in Inferenza',
-        sourceRef: 'Slide ML-24 (113–124) · ML-26 K-NN (25–36)',
+        sourceRef: 'Cap. 3 · Apprendimento Basato su Istanze (K-NN)',
         plotId: 'voronoi',
         sections: [
           {
@@ -168,7 +168,7 @@
           },
           {
             heading: 'Lazy Learning: training gratis, inferenza O(l)',
-            body: 'K-NN memorizza tutto $TR$ ($O(l)$ memoria, scarsa interpretabilità) e calcola tutte le distanze a ogni query ($O(l)$ tempo). Rimedi pratici: indicizzazione / <strong>Approximate NN search (ML-26)</strong>, selezione di prototipi (clustering), <strong>feature weighting</strong> e <strong>feature selection</strong>.'
+            body: 'K-NN memorizza tutto $TR$ ($O(l)$ memoria, scarsa interpretabilità) e calcola tutte le distanze a ogni query ($O(l)$ tempo). Rimedi pratici: indicizzazione / <strong>Approximate NN search</strong>, selezione di prototipi (clustering), <strong>feature weighting</strong> e <strong>feature selection</strong>.'
           },
           {
             heading: 'Confronto Lineare vs K-NN (Fig. 2.4 HTF)',
@@ -187,7 +187,7 @@
         badgeLabel: 'Shattering VC',
         artKey: 'prop',
         title: 'Shattering, Quantificatore ∃ e Controesempi VC',
-        sourceRef: 'Slide ML-24 SLT1 (1–14)',
+        sourceRef: 'Cap. 4 · Statistical Learning Theory & VC-Dimension',
         sections: [
           {
             heading: 'Metodi Analitici vs Resampling',
@@ -211,7 +211,7 @@
         badgeLabel: 'Bound & SRM',
         artKey: 'u4_srm',
         title: 'Bound di Vapnik, Condizione VC < N & SRM',
-        sourceRef: 'Slide ML-24 SLT1 (15–22)',
+        sourceRef: 'Cap. 4 · Statistical Learning Theory & VC-Dimension',
         plotId: 'srm',
         sections: [
           {
@@ -239,7 +239,7 @@
         badgeLabel: 'Bias–Varianza',
         artKey: 'prop',
         title: 'Ipotesi, Lemma Varianza & Esperimento Bishop ln λ',
-        sourceRef: 'Slide ML-24 Bias-Variance (4–25)',
+        sourceRef: 'Cap. 5 · Decomposizione Bias–Varianza & Ensemble',
         plotId: 'bias_var',
         sections: [
           {
@@ -252,7 +252,7 @@
           },
           {
             heading: 'Il ponte verso il Bagging',
-            body: 'A $\\lambda$ molto piccolo i singoli modelli oscillano selvaggiamente, ma la loro media $\\bar{h}(\\mathbf{x})$ è quasi esatta! L’analogia dei Darts è intuitiva ma il docente avverte che non è perfetta per lo spazio delle funzioni.'
+            body: 'A $\\lambda$ molto piccolo i singoli modelli oscillano selvaggiamente, ma la loro media $\\bar{h}(\\mathbf{x})$ è quasi esatta! L’analogia dei bersagli (darts) è intuitiva ma approssimata, perché semplifica la geometria dello spazio delle funzioni.'
           }
         ],
         trapCallout: 'Nessun modello può scendere sotto il rumore irriducibile $\\sigma^2 = \\mathbb{E}_P[(y - f(\\mathbf{x}))^2]$!',
@@ -264,7 +264,7 @@
         badgeLabel: 'Ensemble & FS',
         artKey: 'u5_ens',
         title: 'Comitati, Bagging, Boosting, Stacking & FS Bias',
-        sourceRef: 'Slide ML-24 Bias-Variance (27–30)',
+        sourceRef: 'Cap. 5 · Decomposizione Bias–Varianza & Ensemble',
         sections: [
           {
             heading: 'Media, Voting, Stacking e Diversità',
@@ -291,7 +291,7 @@
         badgeLabel: 'Double CV',
         artKey: 'prop',
         title: 'Protocolli di Validazione, Schemi Merge & Retraining',
-        sourceRef: 'Slide ML-24 Valid1 & Valid2 (p. 2–14)',
+        sourceRef: 'Cap. 6 · Validazione, Model Selection & Assessment',
         sections: [
           {
             heading: '4 Protocolli completi (Selection + Assessment)',
@@ -314,8 +314,8 @@
         unitId: 6,
         badgeLabel: 'Leakage & FAQ',
         artKey: 'u6_leak',
-        title: 'Data Leakage, Grid Search & Tutte le FAQ Valid3',
-        sourceRef: 'Slide ML-24 Valid1 (12–17, 25) & Valid3 (7–17)',
+        title: 'Data Leakage, Grid Search & Casi Critici di Validazione',
+        sourceRef: 'Cap. 6 · Validazione, Model Selection & Assessment',
         sections: [
           {
             heading: 'Controesempio Feature Selection Leakage',
@@ -326,7 +326,7 @@
             body: 'La Grid Search costa $V^P$, ma fare <em>Sequential Selection</em> (1 iperparametro per volta) introduce bias ignorando i <strong>cross-effects</strong>. Usare griglie annidate <em>coarse-to-fine</em>, Random Search, Bayesian o Hyperband.'
           },
           {
-            heading: 'FAQ d’esame di Valid3 (ES, MLP, K-NN)',
+            heading: 'Casi Critici di Validazione (ES, MLP, K-NN)',
             body: '<strong>1) Solo VL</strong>: mai mediare TR e VL nella selezione. <strong>2) Early Stopping in CV</strong>: nel retraining fermarsi alla <em>media del TR error</em> al miglior VL dei fold (no # fisso epoche). <strong>3) MLP Random Init</strong>: media ± varianza sui trial; scegliere il migliore richiede un VL. <strong>4) K-NN + LOOCV</strong>: costo quasi gratis, curva <em>bumpy</em> $\\implies$ griglia esponenziale $K=1,2,4,8,\\dots$; in generale Hastie raccomanda 5 o 10 fold.'
           }
         ],
@@ -342,7 +342,7 @@
         badgeLabel: 'XOR 2 Strati',
         artKey: 'u7_xor',
         title: 'McCulloch–Pitts, XOR a 2 Strati & Perceptron vs LMS',
-        sourceRef: 'Slide ML-24 NN-part1 (9, 18–43)',
+        sourceRef: 'Cap. 7 · Reti Neurali I: Perceptron & Attivazioni',
         sections: [
           {
             heading: 'Da McCulloch–Pitts (1943) a Minsky–Papert (1969)',
@@ -366,7 +366,7 @@
         badgeLabel: 'Sigmoide',
         artKey: 'prop',
         title: 'Sigmoidi, Parametro a, Rejection Zone, RBF & Softplus',
-        sourceRef: 'Slide ML-24 NN-part1 (44–54)',
+        sourceRef: 'Cap. 7 · Reti Neurali I: Perceptron & Attivazioni',
         plotId: 'activations',
         sections: [
           {
@@ -379,7 +379,7 @@
           },
           {
             heading: 'RBF Gaussiana e Softplus',
-            body: 'Oltre a sigmoide/tanh, NN-part1 introduce la <strong>Gaussiana RBF</strong> $e^{-ax^2}$ (risposta locale radiale) e la <strong>Softplus</strong> $\\ln(1+e^x)$ (approssimazione liscia della ReLU la cui derivata è proprio la sigmoide).'
+            body: 'Oltre a sigmoide e $\\tanh$, sono fondamentali la <strong>Gaussiana RBF</strong> $e^{-ax^2}$ (risposta locale radiale) e la <strong>Softplus</strong> $\\ln(1+e^x)$ (approssimazione liscia della ReLU la cui derivata è proprio la sigmoide).'
           }
         ],
         trapCallout: 'Attenzione alle due derivate a memoria: logistica $f\' = o(1-o)$ (max $0.25$); tanh $f\' = 1 - o^2$ (max $1$, centrata in 0).',
@@ -394,7 +394,7 @@
         badgeLabel: 'Adaptive LBE',
         artKey: 'u8_lbe',
         title: 'MLP come Adaptive LBE, UAT, Smoothness & Loading Problem',
-        sourceRef: 'Slide ML-24 NN-part1 (68–84)',
+        sourceRef: 'Cap. 8 · Multi-Layer Perceptron & Backpropagation',
         sections: [
           {
             heading: 'MLP (Basi Adattive) vs LBE / SVM (Basi Fisse)',
@@ -418,7 +418,7 @@
         badgeLabel: 'MLP & Backprop',
         artKey: 'prop',
         title: 'Magic Factorization O(#W), Località & Softmax/CE',
-        sourceRef: 'Slide ML-24 NN-part1 (87) & Backprop Notes (p. 2–6)',
+        sourceRef: 'Cap. 8 · Multi-Layer Perceptron & Backpropagation',
         sections: [
           {
             heading: 'La "Magic Factorization": da O(#W²) a O(#W)',
@@ -445,7 +445,7 @@
         badgeLabel: 'Early Stopping',
         artKey: 'prop',
         title: 'Init Fan-in, SGD/MB, Momentum, Nesterov & Adaptive LR',
-        sourceRef: 'Slide ML-24 NN-part2 (12–41, 60–63)',
+        sourceRef: 'Cap. 9 · Addestramento & Regolarizzazione di Reti Neurali',
         plotId: 'early_stopping',
         sections: [
           {
@@ -470,7 +470,7 @@
         badgeLabel: 'Selle & Cascade',
         artKey: 'u9_saddle',
         title: 'Punti di Sella, Cascade Correlation, Minimi & XAI',
-        sourceRef: 'Slide ML-24 NN-part2 (14–15, 42–44, 65–72, 84–87)',
+        sourceRef: 'Cap. 9 · Addestramento & Regolarizzazione di Reti Neurali',
         sections: [
           {
             heading: 'Punti di Sella in Alta Dimensione vs Metodo di Newton',
@@ -497,12 +497,12 @@
         badgeLabel: 'Margine SVM',
         artKey: 'prop',
         title: 'Primale, Duale Kernel, KKT, Bias b₀ & SVR',
-        sourceRef: 'Slide ML-24 SVM (18–60)',
+        sourceRef: 'Cap. 10 · Support Vector Machines, Kernel & SVR',
         plotId: 'svr_eps',
         sections: [
           {
             heading: 'Duale Soft-Margin e Teorema di Cover',
-            body: 'Il <strong>Teorema di Cover</strong> (evidenziato in rosso nelle slide!) giustifica la proiezione non lineare in alta dimensione per facilitare la separabilità lineare. Nel duale Soft-Margin le slack $\\xi_i$ spariscono dalla funzione obiettivo e restano solo come box constraint <strong>$0 \\le \\alpha_i \\le C$</strong>, sostituendo $\\mathbf{x}_i^T\\mathbf{x}_j$ con $k(\\mathbf{x}_i,\\mathbf{x}_j)$.'
+            body: 'Il <strong>Teorema di Cover</strong> giustifica la proiezione non lineare in alta dimensione per facilitare la separabilità lineare. Nel duale Soft-Margin le slack $\\xi_i$ spariscono dalla funzione obiettivo e restano solo come box constraint <strong>$0 \\le \\alpha_i \\le C$</strong>, sostituendo $\\mathbf{x}_i^T\\mathbf{x}_j$ con $k(\\mathbf{x}_i,\\mathbf{x}_j)$.'
           },
           {
             heading: 'KKT e Tripartizione dei Punti di Training',
@@ -522,7 +522,7 @@
         badgeLabel: 'KKT & Folklore',
         artKey: 'u10_kkt',
         title: 'Folklore SVM, Interazione (C, γ), Kernelization & SVM vs NN',
-        sourceRef: 'Slide ML-24 SVM-other info (2–20)',
+        sourceRef: 'Cap. 10 · Support Vector Machines, Kernel & SVR',
         sections: [
           {
             heading: 'I 2 Miti del Folklore SVM da sfatare all’esame',
@@ -549,7 +549,7 @@
         badgeLabel: 'Convoluzione',
         artKey: 'prop',
         title: 'CNN (4 Pilastri), Vanishing/Exploding, ReLU, Dropout & Double Descent',
-        sourceRef: 'Slide ML-24 CNN (7–25) & Deep (32–34, 109–144)',
+        sourceRef: 'Cap. 11 · CNN, Deep Learning & Reti Randomizzate',
         plotId: 'double_descent',
         sections: [
           {
@@ -574,7 +574,7 @@
         badgeLabel: 'AE & Transfer',
         artKey: 'u11_ae',
         title: 'Autoencoder, Greedy Pretraining, Transfer Learning & RVFL',
-        sourceRef: 'Slide ML-24 Deep (62–77) & Rand (19–27)',
+        sourceRef: 'Cap. 11 · CNN, Deep Learning & Reti Randomizzate',
         sections: [
           {
             heading: 'Autoencoder & Greedy Layer-Wise Pretraining (Bengio)',
@@ -601,7 +601,7 @@
         badgeLabel: 'Griglia SOM',
         artKey: 'prop',
         title: 'VQ, Celle di Voronoi, Limiti K-Means & Derivazione Lloyd',
-        sourceRef: 'Slide ML-24 Unsupervised-SOM (7–24, 43, 45)',
+        sourceRef: 'Cap. 12 · Apprendimento Non Supervisionato: VQ, K-Means & SOM',
         plotId: 'voronoi',
         sections: [
           {
@@ -609,7 +609,7 @@
             body: 'La VQ partiziona lo spazio in poliedri <strong>convessi</strong> di Voronoi $V_i=\\{\\mathbf{x}:\\|\\mathbf{x}-\\mathbf{w}_i\\|\\le\\|\\mathbf{x}-\\mathbf{w}_j\\|\\;\\forall j\\}$ minimizzando la distorsione (continua $E=\\int\\|\\mathbf{x}-\\mathbf{w}_{i^*}\\|^2 p(\\mathbf{x})d\\mathbf{x}$ o discreta). Poiché l’ottimo globale è <strong>NP-completo</strong>, K-Means trova solo minimi locali dipendenti da init e $K$.'
           },
           {
-            heading: 'Ponte K-Means On-line → Batch di Lloyd (Exercise!)',
+            heading: 'Ponte K-Means On-line → Batch di Lloyd',
             body: 'Mediando la regola on-line $\\Delta\\mathbf{w}_k = \\eta(\\mathbf{x}_i-\\mathbf{w}_k)$ sui punti del cluster $k$ e ponendo $\\eta=1$, il vecchio $\\mathbf{w}_k$ si cancella lasciando esattamente il baricentro batch di Lloyd!'
           },
           {
@@ -617,7 +617,7 @@
             body: 'K-Means fallisce su <strong>cluster non ipersferici</strong> (per via della convessità di Voronoi) e soffre di <strong>metric dominance</strong>. Valutare il clustering minimizzando $E$ rispetto a $K$ è triviale ($E=0$ per $K=l$) e usare etichette di classe (<em>Purity</em>) NON è un criterio generale valido.'
           }
         ],
-        trapCallout: 'Trappola d’esame (slide 43): se disponi già delle etichette di classe, usa un classificatore supervisionato — la Purity non valida in generale un clustering!',
+        trapCallout: 'Trappola d’esame: se disponi già delle etichette di classe, usa un classificatore supervisionato — la Purity non valida in generale un clustering!',
         formulaIds: ['u12_vq_continuous', 'u12_voronoi_cell', 'u12_kmeans_batch']
       },
       {
@@ -626,7 +626,7 @@
         badgeLabel: 'U-Matrix & SOM',
         artKey: 'u12_umatrix',
         title: 'SOM: 2 Regimi, Lettura U-Matrix & Analogia Homunculus',
-        sourceRef: 'Slide ML-24 Unsupervised-SOM (27–42)',
+        sourceRef: 'Cap. 12 · Apprendimento Non Supervisionato: VQ, K-Means & SOM',
         sections: [
           {
             heading: 'Competizione nell’Input, Cooperazione sulla Griglia 2D',
@@ -653,7 +653,7 @@
         badgeLabel: 'LSTM & ESN',
         artKey: 'u13_lstm',
         title: 'Sequenze: Simple RNN, BPTT, LSTM/GRU, ESN & RecNN',
-        sourceRef: 'Slide ML-24 RNN (12–45)',
+        sourceRef: 'Cap. 13 · Sequenze, Alberi & Grafi',
         sections: [
           {
             heading: 'Trasduzioni, Simple RNN & Unfolding (BPTT vs RTRL)',
@@ -668,7 +668,7 @@
             body: 'Sotto ESP ($\\rho(\\hat{W})<1$) il reservoir organizza gli stati in modo <strong>Markoviano / suffix-based</strong> senza training; <strong>DeepESN</strong> crea gerarchie <strong>multi-time-scale</strong> (FFT). Le <strong>RecNN</strong> estendono la ricorrenza agli alberi radicati (encoding bottom-up, unfolding per singolo albero).'
           }
         ],
-        trapCallout: 'Avvertenza esplicita delle slide RNN (25): le LSTM sono progettate per dipendenze a lungo termine — NON sono adatte a serie brevi e non vanno usate acriticamente!',
+        trapCallout: 'Attenzione pratica: le LSTM sono progettate per dipendenze a lungo termine — non sono adatte a serie molto brevi e non vanno usate acriticamente!',
         formulaIds: ['u13_rnn_system', 'u13_rnn_state', 'u13_esn_esp']
       },
       {
@@ -677,7 +677,7 @@
         badgeLabel: 'Grafo GNN',
         artKey: 'prop',
         title: 'Grafi: NN4G, GESN, Over-smoothing, Eterofilia & Graph Kernels',
-        sourceRef: 'Slide ML-24 SDL-Intro (22–66, 94–97)',
+        sourceRef: 'Cap. 13 · Sequenze, Alberi & Grafi',
         sections: [
           {
             heading: 'Task su Grafi, Global Pooling & Perché le CNN Falliscono',

@@ -1,4 +1,4 @@
-// DuoML — 9 Crisp Vector SVG Exam Plots + Interactive Plot Questions (Prof. Micheli 654AA)
+// DuoML — 12 Crisp Vector SVG Exam Plots + Interactive Plot Questions
 (function () {
   const PLOTS = {
     roc: {
@@ -32,10 +32,10 @@
         {
           prompt: 'Osserva la curva ROC: cosa rappresentano il punto verde in alto a sinistra e la diagonale tratteggiata?',
           options: [
-            'Punto $(0,1)$ = classificatore ideale ($TPR=1, FPR=0, AUC=1$); diagonale = classificatore casuale ($AUC=0.5$).',
-            'Punto $(0,1)$ = classificatore casuale; diagonale = classificatore perfetto.',
-            'Punto $(0,1)$ = overfitting totale; diagonale = underfitting.',
-            'La curva ROC mostra l’errore di training in funzione del numero di epoche.'
+            'Punto $(0, 1)$ = classificatore ideale ($\\mathrm{TPR} = 1, \\mathrm{FPR} = 0$); diagonale = scelta casuale ($\\mathrm{AUC} = 0.5$).',
+            'Punto $(0, 1)$ = soglia a Precision unitaria ($\\mathrm{FPR} = 1, \\mathrm{TPR} = 0$); diagonale = classificatore Bayes-ottimo ($\\mathrm{AUC} = 0.5$).',
+            'Punto $(0, 1)$ = massimo compromesso tra Specificità e Accuracy; diagonale = classificatore con $\\mathrm{Recall} = 0.5$.',
+            'Punto $(0, 1)$ = regime di overfitting sul training set ($E_{TR} = 0$); diagonale = soglia fissa con $TP = FP$.'
           ],
           correctIndex: 0,
           explanation: 'Nella curva ROC (TPR su Y, FPR su X) ogni punto corrisponde a una soglia di decisione: più la curva si avvicina a $(0,1)$, maggiore è l’AUC.'
@@ -73,10 +73,10 @@
         {
           prompt: 'Nel grafico di fitting polinomiale qui sopra, cosa succede a destra ($M \\ge l - 1$) e come cambia la curva rossa aumentando $l$?',
           options: [
-            'La curva blu (TR) arriva a $0$ (interpolazione esatta), la rossa (TS) esplode; aumentare $l$ abbassa la risalita della curva rossa riducendo l’overfitting.',
-            'Entrambe le curve scendono a zero per $M$ grande.',
-            'Aumentare $l$ fa salire la curva rossa ancora prima.',
-            'La curva blu rappresenta l’errore di test e la rossa quello di training.'
+            'La curva blu ($TR$) scende a $0$ interpolando il rumore e la rossa ($TS$) risale; aumentando $l$ la risalita su $TS$ si attenua.',
+            'La curva blu ($TR$) si stabilizza su $\\sigma^2$ e la rossa ($TS$) scende; aumentando $l$ il grado ottimo $M^*$ si sposta a sinistra.',
+            'Entrambe le curve convergono a $0$ per $M \\ge l - 1$, mentre aumentare $l$ spinge il polinomio in underfitting su $TR$ e $TS$.',
+            'La curva blu ($TS$) azzera il bias mentre la rossa ($TR$) accumula varianza; aumentare $l$ anticipa il picco di errore.'
           ],
           correctIndex: 0,
           explanation: 'Con $M \\ge l - 1$ il polinomio interpola il rumore ($E_{TR}=0$, pesi enormi oscillanti); più esempi $l$ vincolano il polinomio e abbattono l’overfitting.'
@@ -120,10 +120,10 @@
         {
           prompt: 'Dal confronto geometrico 2D in figura, cosa rappresentano le ellissi arancioni e perché il punto rosso cade sull’asse a destra?',
           options: [
-            'Le ellissi sono le curve di livello dell’errore quadratico $E_{\\mathrm{data}}(\\mathbf{w})$; gli spigoli del rombo $L_1$ sugli assi vengono toccati per primi azzerando $w_1=0$.',
-            'Le ellissi rappresentano la penalità $L_2$ e il rombo rappresenta la loss sui dati.',
-            'Il cerchio $L_2$ ha sempre spigoli vivi sugli assi coordinati.',
-            'In entrambi i grafici la soluzione ottima si trova sempre all’origine $(0,0)$.'
+            'Le ellissi sono iso-livello di $E_{\\mathrm{data}}(\\mathbf{w})$; gli spigoli del rombo $L_1$ sugli assi annullano spesso $w_1 = 0$.',
+            'Le ellissi sono iso-livello della penalità $\\lambda\\|\\mathbf{w}\\|_2^2$; il rombo $L_1$ allinea i gradienti azzerando $w_1 = 0$.',
+            'Le ellissi rappresentano la varianza dei pesi $\\mathbf{w}$; la frontiera differenziabile $L_1$ forza la tangenza su $w_1 = 0$.',
+            'Le ellissi sono iso-livello di $E_{\\mathrm{data}}(\\mathbf{w})$; il cerchio $L_2$ non ammette tangenze con coordinate $w_j$ ridotte.'
           ],
           correctIndex: 0,
           explanation: 'La soluzione vincolata è il primo punto di tangenza tra le ellissi di $E_{\\mathrm{data}}$ e la palla di norma: il rombo $L_1$ sporge sugli assi!'
@@ -161,10 +161,10 @@
         {
           prompt: 'Nel diagramma di Voronoi del 1-NN mostrato sopra, come viene costruito il confine rosso di decisione?',
           options: [
-            'È l’unione lineare a tratti dei lati (assi dei segmenti) che separano celle di esempi appartenenti a classi diverse.',
-            'È sempre un’unica retta lineare globale.',
-            'Passa esattamente attraverso tutti i punti di training blu e arancioni.',
-            'Si ottiene calcolando la media di tutti gli esempi di training ($K = l$).'
+            'È l’unione lineare a tratti degli assi dei segmenti che separano celle di prototipi di classi diverse ($K = 1$).',
+            'È il singolo iperpiano a margine massimo che massimizza la distanza euclidea dai prototipi di confine ($\\rho = 2/\\|\\mathbf{w}\\|$).',
+            'È la spezzata continua che interpola direttamente i punti blu e arancioni minimizzando l’errore quadratico su $TR$.',
+            'È l’inviluppo convesso dei centroidi di classe stimati mediando i vicini entro il raggio locale $K = l/2$.'
           ],
           correctIndex: 0,
           explanation: 'Ogni cella di Voronoi è convessa (punti più vicini a quel prototipo); i lati tra celle di classi opposte formano il confine 1-NN (errore 0 su TR).'
@@ -200,10 +200,10 @@
         {
           prompt: 'Nel grafico della SRM, cosa seleziona esattamente il principio di Structural Risk Minimization?',
           options: [
-            'La classe $H^*$ nella struttura annidata che minimizza la curva rossa del rischio garantito $R_{\\mathrm{emp}} + \\varepsilon(VC, N, \\delta)$.',
-            'La classe con $VC$ massima così da portare la curva blu $R_{\\mathrm{emp}}$ esattamente a zero.',
-            'La classe con $VC = 0$ così da annullare la curva viola $\\varepsilon$.',
-            'Il punto in cui $R_{\\mathrm{emp}}$ supera la curva rossa.'
+            'La classe $H^*$ nella gerarchia annidata che minimizza la curva rossa del rischio garantito $R_{\\mathrm{emp}} + \\varepsilon$.',
+            'La classe $H_k$ di capacità $\\mathrm{VC}$ massima in cui la curva blu $R_{\\mathrm{emp}}$ annulla l’errore empirico sul campione.',
+            'Il punto di intersezione tra la curva blu $R_{\\mathrm{emp}}$ e la curva viola $\\varepsilon(\\mathrm{VC}, N, \\delta)$ di confidenza.',
+            'La classe più semplice a sinistra in cui la penalità $\\varepsilon(\\mathrm{VC}, N, \\delta)$ risulta minima su $TR$.'
           ],
           correctIndex: 0,
           explanation: 'A destra $R_{\\mathrm{emp}}$ scende ma la VC-confidence $\\varepsilon$ esplode (overfitting); la SRM minimizza la loro somma!'
@@ -240,10 +240,10 @@
         {
           prompt: 'Nel grafico Bias–Varianza, in che direzione ci spostiamo sull’asse orizzontale se AUMENTIAMO $\\lambda$ (Ridge) o AUMENTIAMO $K$ (K-NN)?',
           options: [
-            'Verso SINISTRA (minore complessità): la curva arancione (Varianza) scende e la blu (Bias²) sale.',
-            'Verso DESTRA (maggiore complessità): il Bias² scende e la Varianza esplode.',
-            'Si abbassa la linea tratteggiata del rumore irriducibile $\\sigma^2$.',
-            'Non cambia posizione sull’asse della complessità.'
+            'Verso sinistra (meno complessità): la curva arancione (Varianza) cala e la curva blu ($\\mathrm{Bias}^2$) cresce.',
+            'Verso destra (maggiore complessità effettiva): la curva blu ($\\mathrm{Bias}^2$) cala e l’arancione (Varianza) cresce.',
+            'Verso il basso lungo l’asse verticale: diminuisce la soglia tratteggiata del rumore irriducibile $\\sigma^2$ nei dati.',
+            'In direzioni opposte sull’asse: aumentare $\\lambda$ sposta il modello a sinistra, mentre aumentare $K$ lo sposta a destra.'
           ],
           correctIndex: 0,
           explanation: 'Sia $\\lambda$ alto sia $K$ grande irrigidiscono il modello (meno flessibilità $\\implies$ sinistra): Varianza $\\downarrow$, Bias $\\uparrow$!'
@@ -282,10 +282,10 @@
         {
           prompt: 'Confrontando le tre curve nel grafico, quale proprietà spiega perché la curva verde (ReLU) mitiga il vanishing gradient meglio di blu e arancione?',
           options: [
-            'Sul semiasse positivo ($x > 0$) la ReLU non satura mai e mantiene derivata costante $f\'(x) = 1$, mentre logistica ($f\'\\le 0.25$) e $\\tanh$ si appiattiscono.',
-            'La ReLU ha codominio $(-1, +1)$ centrato nell’origine.',
-            'La logistica ha pendenza massima $1$ mentre la ReLU ha pendenza massima $0.25$.',
-            'La ReLU non si annulla mai sul semiasse negativo.'
+            'Per $x > 0$ la ReLU non satura e mantiene $f\'(x) = 1$, mentre logistica ($f\' \\le 0.25$) e $\\tanh$ si appiattiscono sulle code.',
+            'La ReLU è dispari e centrata in $(0, 0)$ con derivata $f\'(x) = 1$ ovunque, mentre logistica e $\\tanh$ restano positive su $\\mathbb{R}$.',
+            'La ReLU limita le attivazioni nell’intervallo $[0, 1]$ evitando l’esplosione, mentre $\\tanh$ ha derivata massima $f\'(0) = 0.25$.',
+            'Sul semiasse $x < 0$ la ReLU conserva un gradiente piccolo costante, mentre logistica e $\\tanh$ azzerano subito $f\'(x)$.'
           ],
           correctIndex: 0,
           explanation: 'Logistica e $\\tanh$ saturano con derivata $\\approx 0$ nelle code; la ReLU resta lineare con $f\'=1$ per $x>0$ (unico rischio: Dying ReLU per $x\\lt 0$).'
@@ -319,10 +319,10 @@
         {
           prompt: 'Nel grafico di Early Stopping, quale insieme va usato per trovare l’epoca verde $t^*$ e perché fermarsi lì funge da regolarizzazione?',
           options: [
-            'Si usa obbligatoriamente il Validation Set ($VL$, mai $TS$); fermarsi in $t^*$ limita la crescita dei pesi da valori piccoli, prevenendo l’overtraining.',
-            'Si usa il Test Set ($TS$) al punto dove il TR error arriva a zero.',
-            'Si continua sempre oltre $t^*$ finché anche il VL error scende a zero.',
-            'L’Early Stopping richiede di inizializzare i pesi molto grandi.'
+            'Si monitora il Validation Set ($VL$): fermarsi in $t^*$ limita $\\|\\mathbf{w}\\|$ partita piccola, frenando l’overfitting.',
+            'Si monitora il Test Set ($TS$) fino all’epoca $t^*$ in cui l’errore $E_{TR}$ smette di scendere, salvando i pesi ottimi.',
+            'Si monitora la media tra $TR$ e $VL$: fermarsi in $t^*$ impone una penalità implicita $L_1$ che azzera i pesi ridondanti.',
+            'Si monitora il Validation Set ($VL$) partendo da pesi iniziali grandi, così che in $t^*$ le sigmoidi escano dalla saturazione.'
           ],
           correctIndex: 0,
           explanation: 'Dopo $t^*$ l’errore su $TR$ scende ancora ma quello su $VL$ risale (overfitting): si ripristinano i pesi dell’epoca $t^*$.'
@@ -357,10 +357,10 @@
         {
           prompt: 'Osserva il grafico della loss $\\varepsilon$-insensitive nella SVR: quali punti diventano Support Vector?',
           options: [
-            'Solo i punti sul bordo ($|d-y|=\\varepsilon$) o fuori dalla fascia verde ($|d-y|>\\varepsilon$): i punti strettamente dentro hanno loss e moltiplicatori nulli (sparsità).',
-            'Solo i punti strettamente dentro la fascia verde $[-\\varepsilon, +\\varepsilon]$.',
-            'Tutti gli $N$ punti del training set senza eccezioni.',
-            'Solo i punti con errore $e = 0$.'
+            'I punti sul bordo ($|d - y| = \\varepsilon$) o fuori dalla fascia ($|d - y| > \\varepsilon$): dentro i moltiplicatori sono nulli.',
+            'Solo i punti strettamente interni alla fascia verde ($|d - y| < \\varepsilon$), perché soddisfano il vincolo attivo del tubo.',
+            'Tutti i punti del training set con residuo non nullo ($|d - y| > 0$), come accade nella regressione Ridge con loss $L_2$.',
+            'Unicamente i punti con errore $|d - y| > 1$ oltre il margine unitario, analogamente alla classificazione soft-margin SVM.'
           ],
           correctIndex: 0,
           explanation: 'La fascia a loss nulla in $[-\\varepsilon, +\\varepsilon]$ (tubo $\\varepsilon$) garantisce una soluzione SVR sparsa, cosa che l’MSE non farebbe.'
@@ -371,7 +371,7 @@
     lr_curves: {
       id: 'lr_curves',
       unitId: 2,
-      examTag: 'Slide ML-26 Linear',
+      examTag: 'Cap. 2',
       title: 'Learning Curves (Errore vs Epoche al variare di η)',
       svg: `
         <svg viewBox="0 0 280 185" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
@@ -392,15 +392,15 @@
         </svg>`,
       questions: [
         {
-          prompt: 'Osserva le 3 learning curves dell’esercizio ML-26: cosa indicano la curva rossa oscillante, quella arancione lenta e quella verde?',
+          prompt: 'Osserva le 3 curve di apprendimento al variare di $\\eta$: cosa indicano la curva rossa oscillante, quella arancione lenta e quella verde?',
           options: [
-            'Rossa = $\\eta$ troppo grande (overshooting/divergenza); Arancione = $\\eta$ troppo piccolo (convergenza lentissima); Verde = $\\eta$ ben tarato.',
-            'Rossa = $\\eta$ troppo piccolo; Arancione = $\\eta$ troppo grande; Verde = $\\eta = 0$.',
-            'Rossa = errore di test; Arancione = errore di validazione; Verde = errore di training.',
-            'La curva rossa è sempre la migliore perché esplora più velocemente la superficie di errore.'
+            'Rossa = $\\eta$ troppo alto (overshooting e divergenza); Arancione = $\\eta$ troppo basso (discesa lenta); Verde = $\\eta$ ben tarato.',
+            'Rossa = $\\eta$ troppo basso (intrappolata in minimi locali); Arancione = $\\eta$ troppo alto (plateau piatto); Verde = $\\eta$ adattivo.',
+            'Rossa = errore su $TS$ in overfitting; Arancione = errore su $VL$ regolarizzato con $\\lambda$; Verde = errore empirico su $TR$.',
+            'Rossa = aggiornamento SGD rumoroso ma ottimo; Arancione = Batch GD con momentum $\\alpha \\to 1$; Verde = passo fisso $\\eta = 1$.'
           ],
           correctIndex: 0,
-          explanation: 'Slide ML-26 Linear (57): $\\eta$ troppo alto causa oscillazioni/divergenza, $\\eta$ troppo basso rallenta la discesa; spesso conviene far decadere $\\eta \\to 0$.'
+          explanation: 'Un passo $\\eta$ troppo alto causa oscillazioni e divergenza, mentre un $\\eta$ troppo basso rallenta la discesa; in pratica conviene spesso far decadere $\\eta \\to 0$.'
         }
       ]
     },
@@ -408,7 +408,7 @@
     knn_u_curve: {
       id: 'knn_u_curve',
       unitId: 3,
-      examTag: 'Slide ML-26 K-NN',
+      examTag: 'Cap. 3',
       title: 'K-NN Behavior: da K = l (M = 0) a K = 1 (Overfitting)',
       svg: `
         <svg viewBox="0 0 280 188" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
@@ -430,15 +430,15 @@
         </svg>`,
       questions: [
         {
-          prompt: 'Nel grafico ML-26 "K-NN Behavior", a quale polinomio corrisponde il limite sinistro $K = l$ e cosa succede al limite destro $K = 1$?',
+          prompt: 'Nel grafico sul comportamento del K-NN, a quale polinomio corrisponde il limite sinistro $K = l$ e cosa succede al limite destro $K = 1$?',
           options: [
-            '$K = l$ calcola una singola media globale (equivale al polinomio $M = 0$, underfitting); $K = 1$ ha $E_{TR} = 0$ e $l$ gradi di libertà (overfitting).',
-            '$K = l$ corrisponde a overfitting con $E_{TR} = 0$; $K = 1$ calcola la media globale dell’intero dataset.',
-            'Sia a $K = l$ sia a $K = 1$ l’errore di test coincide sempre con zero.',
-            'La complessità effettiva $l/K$ diminuisce al diminuire di $K$.'
+            '$K = l$ dà una media globale costante (analogo a $M = 0$, alto bias); $K = 1$ ha $E_{TR} = 0$ e $l$ parametri effettivi (overfitting).',
+            '$K = l$ interpola tutti i punti con $E_{TR} = 0$ (analogo a $M = l - 1$, overfitting); $K = 1$ stima la media globale a minimo bias.',
+            'La complessità effettiva $l / K$ cresce verso sinistra con $K = l$, mentre a destra ($K = 1$) il classificatore riduce la varianza.',
+            '$K = l$ equivale a un modello lineare di grado $M = 1$ su $TR$, mentre $K = 1$ garantisce il minimo errore atteso su $TS$.'
           ],
           correctIndex: 0,
-          explanation: 'Slide ML-26 K-NN (13): $K=l$ predice una costante globale (come grado $M=0$); riducendo $K$ i parametri effettivi $l/K$ crescono fino all’interpolazione ($K=1$, $E_{TR}=0$).'
+          explanation: 'Per $K = l$ il K-NN predice una costante globale (come grado $M = 0$); riducendo $K$ i parametri effettivi $l/K$ crescono fino all’interpolazione ($K = 1$, $E_{TR} = 0$).'
         }
       ]
     },
@@ -446,7 +446,7 @@
     double_descent: {
       id: 'double_descent',
       unitId: 11,
-      examTag: 'Slide Deep',
+      examTag: 'Cap. 11',
       title: 'Deep Double Descent (Regime Classico vs Overparametrizzato)',
       svg: `
         <svg viewBox="0 0 284 188" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
@@ -468,15 +468,15 @@
         </svg>`,
       questions: [
         {
-          prompt: 'Nel fenomeno del Deep Double Descent mostrato nelle slide Deep, cosa succede all’errore di test (rosso) oltre la soglia di interpolazione?',
+          prompt: 'Nel fenomeno del Deep Double Descent mostrato in figura, cosa succede all’errore di test (curva rossa) oltre la soglia di interpolazione?',
           options: [
-            'Dopo il picco alla soglia di interpolazione ($E_{TR}=0$), nel regime overparametrizzato l’errore di test scende una seconda volta (favorito dalla regolarizzazione implicita di SGD).',
-            'Oltre la soglia di interpolazione l’errore di test cresce all’infinito senza mai poter scendere.',
-            'Alla soglia di interpolazione l’errore di test raggiunge sempre il minimo globale assoluto pari a zero.',
-            'La seconda discesa accade solo quando il training error risale sopra il 50%.'
+            'Dopo il picco alla soglia di interpolazione ($E_{TR} = 0$), nel regime overparametrizzato l’errore su $TS$ scende una seconda volta.',
+            'Oltre la soglia di interpolazione ($E_{TR} = 0$) l’errore su $TS$ cresce monotonicamente per l’aumento continuo della varianza.',
+            'Alla soglia di interpolazione ($E_{TR} = 0$) l’errore su $TS$ raggiunge il minimo globale, per poi risalire nel regime profondo.',
+            'La seconda discesa su $TS$ avviene soltanto quando l’errore empirico $E_{TR}$ torna a salire grazie al weight decay $\\lambda$.'
           ],
           correctIndex: 0,
-          explanation: 'Slide Deep (109–111): Deep Double Descent concilia la curva a U classica col comportamento delle reti profonde overparametrizzate (SGD seleziona soluzioni lisce/max-margin).'
+          explanation: 'Il Deep Double Descent concilia la curva a U classica col comportamento delle reti profonde overparametrizzate, dove SGD favorisce soluzioni lisce a norma minima.'
         }
       ]
     }

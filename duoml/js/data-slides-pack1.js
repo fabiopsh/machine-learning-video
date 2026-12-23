@@ -1,23 +1,23 @@
-// DuoML — Slide-Complete Expansion Pack 1 (Units 1–6)
-// 100% grounded in Prof. Micheli's ML-24 & ML-26 slides (zero hallucinations).
-// Adds missing formulas (with anatomy, surgical confusables, cloze, tokens, bug & scenario variants),
-// combinatorial Concept Cards, 50/50 Polar V/F traps, slide "Exercise" derivations & balanced stages.
+// DuoML — Complete Expansion Pack 1 (Units 1–6)
+// Grounded in the Machine Learning curriculum (Units 1–6).
+// Adds formulas (with anatomy, surgical confusables, cloze, tokens, bug & scenario variants),
+// combinatorial Concept Cards, 50/50 Polar V/F traps, step-by-step derivations & balanced stages.
 (function () {
   const PACK1 = {
     // =========================================================================
-    // UNIT 1 — Fondamenti, Bias Induttivo, Loss e Metriche (ML-24 & ML-26)
+    // UNIT 1 — Fondamenti, Bias Induttivo, Loss e Metriche
     // =========================================================================
     1: {
       extraSummaryPoints: [
         'Condizione formale di overfitting (Mitchell): esiste $h\' \\in H$ con $E\' > E$ sul training ma rischio vero $R\' < R$.',
         'Overfitting può verificarsi anche su dati privi di rumore per squilibrio tra complessità di $H$ e taglia $l$.',
-        'ML-26: nel Self-Supervised Learning le etichette si generano dalla struttura dei dati (GPT next-word, BERT masking, MAE).'
+        'Nel Self-Supervised Learning le etichette si generano dalla struttura dei dati (GPT next-word, BERT masking, MAE).'
       ],
       formulas: [
         {
           id: 'u1_overfit_def',
           name: 'Condizione formale di Overfitting (Mitchell)',
-          examTag: 'Slide Lect 4',
+          examTag: 'Esame T04',
           family: 'risk_vc',
           scenario: 'Vuoi enunciare formalmente quando un’ipotesi $h \\in H$ con errore empirico $E$ e rischio vero $R$ sta andando in overfitting:',
           latex: '\\exists\\, h\' \\in H \\text{ tale che } E\' > E \\;\\land\\; R\' < R',
@@ -28,7 +28,7 @@
             '\\forall\\, h\' \\in H :\\; E\' = E \\;\\land\\; R\' > R'
           ],
           meaning: 'Un’ipotesi $h$ fa overfitting se esiste un’altra ipotesi $h\' \\in H$ peggiore sul training ($E\' > E$) ma migliore sull’intera distribuzione ($R\' < R$).',
-          notationHint: 'Definizione rigorosa di Mitchell (Slide Lect 4): non richiede necessariamente $E = 0$.',
+          notationHint: 'Definizione rigorosa di Mitchell: non richiede necessariamente $E = 0$.',
           tokens: ['\\exists\\, h\' \\in H', ':', 'E\' > E', '\\land', 'R\' < R'],
           distractors: ['E\' < E', 'R\' > R'],
           cloze: {
@@ -42,7 +42,7 @@
           ],
           bug: {
             wrongLatex: '\\exists\\, h\' \\in H :\\; E\' < E \\;\\land\\; R\' < R',
-            prompt: 'Questa condizione non descrive l’overfitting di $h$, ma un’ipotesi $h\'$ semplicemente migliore ovunque. Qual è il verso errato?',
+            prompt: 'Individua l’errore nella definizione formale di overfitting di $h$:',
             options: ['E\' < E', 'R\' < R', 'h\' \\in H', '\\exists'],
             correctIndex: 0,
             explanation: 'Nell’overfitting l’ipotesi alternativa $h\'$ ha errore di training MAGGIORE ($E\' > E$) ma rischio vero MINORE ($R\' < R$).'
@@ -54,14 +54,14 @@
               { sym: '$R, R\'$', desc: 'Rischi veri (errori attesi sull’intera distribuzione) di $h$ e $h\'$' }
             ],
             validity: 'Definizione formale di Mitchell: cattura l’overfitting anche quando $E > 0$ e persino in assenza di rumore nei dati.',
-            sourceRef: 'Slide ML-24/26 Lect 4 (slide 6, 26)',
+            sourceRef: 'Cap. 1 · Fondamenti (Mitchell §3.7)',
             examIds: ['T04']
           }
         },
         {
           id: 'u1_nll_loss',
           name: 'Loss per Density Estimation (NLL)',
-          examTag: 'Slide Lect 2-3',
+          examTag: 'Cap. 1 · Fondamenti',
           family: 'regression_errors',
           scenario: 'Stai stimando una densità di probabilità $h(\\mathbf{x}_p)$ in apprendimento non supervisionato: quale loss penalizza densità basse sui dati osservati?',
           latex: 'L\\big(h(\\mathbf{x}_p)\\big) = -\\ln\\big(h(\\mathbf{x}_p)\\big)',
@@ -72,7 +72,7 @@
             '\\big|1 - h(\\mathbf{x}_p)\\big|'
           ],
           meaning: 'Negative Log-Likelihood sul pattern $\\mathbf{x}_p$: minimizzarla equivale a massimizzare la probabilità assegnata ai dati.',
-          notationHint: 'Quarta loss fondamentale introdotta in Lect 2-3 (accanto a 0/1, MSE e VQ).',
+          notationHint: 'Quarta loss fondamentale del corso, accanto a 0/1, MSE e VQ.',
           tokens: ['L(h(\\mathbf{x}_p))', '=', '-', '\\ln', '(h(\\mathbf{x}_p))'],
           distractors: ['+', 'd_p'],
           cloze: {
@@ -83,7 +83,7 @@
           },
           bug: {
             wrongLatex: 'L\\big(h(\\mathbf{x}_p)\\big) = +\\ln\\big(h(\\mathbf{x}_p)\\big)',
-            prompt: 'Con questa loss (minimizzata), il modello spingerebbe $h(\\mathbf{x}_p) \\to 0$ invece di massimizzarla. Cosa manca?',
+            prompt: 'Individua cosa manca in questa Negative Log-Likelihood:',
             options: ['Il segno meno $-$', 'Il quadrato $(\\cdot)^2$', 'Il target $d_p$', 'Il fattore $1/2$'],
             correctIndex: 0,
             explanation: 'Minimizzare $-\\ln(h(\\mathbf{x}_p))$ equivale a massimizzare la log-verosimiglianza $\\ln(h(\\mathbf{x}_p))$.'
@@ -94,14 +94,14 @@
               { sym: '$-\\ln(\\cdot)$', desc: 'Logaritmo naturale negativo (decrescente: più è alta la densità, minore è la loss)' }
             ],
             validity: 'Richiede $h(\\mathbf{x}_p) > 0$. Unifica la stima di densità (non supervisionata) nel framework di minimizzazione del rischio empirico.',
-            sourceRef: 'Slide ML-24 Lect 2-3 (75) · ML-26 (79)',
+            sourceRef: 'Cap. 1 · Fondamenti (Bishop §1.2)',
             examIds: []
           }
         },
         {
           id: 'u1_boolean_space',
           name: 'Spazio booleano completo e Consistenza su TR',
-          examTag: 'Slide Lect 2-3',
+          examTag: 'Esame T02',
           family: 'risk_vc',
           scenario: 'Senza alcun bias induttivo su $n$ attributi binari, quante funzioni booleane esistono e cosa significa essere consistenti su $TR$?',
           latex: '|H| = 2^{2^n}, \\qquad h(\\mathbf{x}) = d(\\mathbf{x})\\;\\forall \\langle \\mathbf{x}, d(\\mathbf{x})\\rangle \\in TR',
@@ -123,7 +123,7 @@
           },
           bug: {
             wrongLatex: '|H_{\\mathrm{unbiased}}| = 2^n',
-            prompt: 'Questa cardinalità conta le possibili istanze di input $\\mathbf{x}$, non tutte le funzioni booleane. Qual è la formula corretta?',
+            prompt: 'Questa espressione NON conta tutte le funzioni booleane su $n$ bit. Qual è la cardinalità corretta?',
             options: ['2^{2^n}', '3^n + 1', '2\\cdot n', 'n^2'],
             correctIndex: 0,
             explanation: 'Le istanze binarie sono $2^n$; poiché ciascuna può avere uscita $0$ o $1$, le funzioni booleane totali sono $2^{2^n}$.'
@@ -135,14 +135,14 @@
               { sym: '$h(\\mathbf{x})=d(\\mathbf{x})$', desc: 'Condizione di consistenza esatta su ogni esempio di $TR$' }
             ],
             validity: 'Con $|H|=2^{2^n}$, per ogni nuovo punto $\\mathbf{x} \\notin TR$ esattamente metà delle ipotesi consistenti predice $0$ e metà predice $1$.',
-            sourceRef: 'Slide ML-24 Lect 2-3 (60–62) · ML-26 (64–66)',
+            sourceRef: 'Cap. 1 · Fondamenti (Mitchell §2.7)',
             examIds: ['T02']
           }
         },
         {
           id: 'u1_norms',
           name: 'Norme vettoriali (L1, L2, L∞)',
-          examTag: 'Slide Lect 1',
+          examTag: 'Cap. 1 · Fondamenti',
           family: 'regularization',
           scenario: 'Devi confrontare le tre norme vettoriali usate nel corso per distanze e regolarizzazione ($L_1$, Euclidea $L_2$ e norma infinito):',
           latex: '\\|\\mathbf{x}\\|_2 = \\sqrt{\\mathbf{x}^T\\mathbf{x}}, \\quad \\|\\mathbf{x}\\|_1 = \\sum_i |x_i|, \\quad \\|\\mathbf{x}\\|_\\infty = \\max_i |x_i|',
@@ -164,8 +164,8 @@
           },
           bug: {
             wrongLatex: '\\|\\mathbf{x}\\|_2 = \\mathbf{x}^T\\mathbf{x}',
-            prompt: 'Questa espressione calcola il quadrato della norma Euclidea ($\\|\\mathbf{x}\\|_2^2$). Cosa manca per avere $\\|\\mathbf{x}\\|_2$?',
-            options: ['La radice quadrata $\\sqrt{\\cdot}$', 'Il valore assoluto $|\\cdot|$', 'Il fattore $1/n$', 'La trasposta sul secondo vettore'],
+            prompt: 'Individua cosa manca per ottenere la norma Euclidea $\\|\\mathbf{x}\\|_2$:',
+            options: ['La radice quadrata $\\sqrt{\\cdot}$', 'Il valore assoluto $|\\cdot|$', 'Il fattore $1/n$', 'La trasposta sul vettore'],
             correctIndex: 0,
             explanation: '$\\mathbf{x}^T\\mathbf{x} = \\sum_i x_i^2 = \\|\\mathbf{x}\\|_2^2$; per la norma $L_2$ serve la radice quadrata $\\sqrt{\\mathbf{x}^T\\mathbf{x}}$.'
           },
@@ -175,8 +175,8 @@
               { sym: '$\\|\\mathbf{x}\\|_1$', desc: 'Norma Manhattan: $\\sum_i |x_i|$ (base di Lasso)' },
               { sym: '$\\|\\mathbf{x}\\|_\\infty$', desc: 'Norma del massimo: $\\max_i |x_i|$' }
             ],
-            validity: 'Preliminare matematico di Lect 1: distinguere sempre $\\|\\mathbf{w}\\|_2$ da $\\|\\mathbf{w}\\|_2^2 = \\mathbf{w}^T\\mathbf{w}$.',
-            sourceRef: 'Slide ML-24 Lect 1 (60–61) · ML-26 (72–73)',
+            validity: 'Preliminare di algebra lineare: distinguere $\\|\\mathbf{w}\\|_2$ da $\\|\\mathbf{w}\\|_2^2 = \\mathbf{w}^T\\mathbf{w}$.',
+            sourceRef: 'Cap. 1 · Fondamenti (Algebra Lineare)',
             examIds: []
           }
         }
@@ -185,154 +185,154 @@
         {
           type: 'concept_card',
           id: 'cc_self_supervised',
-          examTag: 'Slide ML-26 Lect 2-3',
+          examTag: 'Cap. 1 · Fondamenti',
           prompts: [
-            'Come funziona il Self-Supervised Learning introdotto nelle slide ML-26 e quali esempi canonici riporta il docente?',
+            'Come funziona il Self-Supervised Learning e quali esempi canonici ne illustrano il meccanismo di pre-training?',
             'In che modo il Self-Supervised Learning costruisce segnali di supervisione senza etichettatura manuale?',
-            'Quale paradigma usa pre-training su etichette auto-generate dalla struttura dei dati seguito da fine-tuning?'
+            'Qual è il vantaggio pratico del Self-Supervised Learning rispetto al Supervised Learning su dataset poco etichettati?'
           ],
           correctVariants: [
-            'Genera automaticamente target dalla struttura stessa dei dati (pre-training + fine-tuning): es. next-word prediction (GPT), masking (BERT) e masked autoencoders.',
-            'Trasforma dati non etichettati in task supervisionati interni (predire parole/patch mascherate in GPT, BERT, MAE) per poi fare fine-tuning sul task finale.',
-            'Sfrutta relazioni intrinseche dei dati come pseudo-target durante il pre-training (next-word in GPT, token masking in BERT, masked image patches).'
+            'Ricava target dalla struttura dei dati (pre-training + fine-tuning): next-word (GPT), masking (BERT) e MAE.',
+            'Trasforma dati non etichettati in task predittivi interni (GPT, BERT, MAE) e adatta poi le feature con fine-tuning.',
+            'Usa parti dei dati come pseudo-target in pre-training (token successivi, patch mascherate) prima del fine-tuning finale.'
           ],
           plausibleDistractors: [
-            'Assegna etichette tramite un oracolo umano interattivo a ogni iterazione di gradient descent senza pre-training.',
-            'Massimizza una ricompensa scalare ritardata interagendo con un ambiente tramite azioni e stati (Reinforcement Learning).',
-            'Raggruppa i punti in $K$ celle di Voronoi minimizzando la distorsione Euclidea senza usare alcuna funzione obiettivo predittiva.',
-            'Calcola la soluzione chiusa $(X^TX)^{-1}X^T\\mathbf{d}$ su dati etichettati manualmente escludendo ogni fase di fine-tuning.',
-            'Sostituisce la validazione incrociata usando il test set per generare etichette sintetiche sui dati di training.'
+            'Combina una frazione etichettata e una non etichettata propagando le classi via grafo senza pretext task.',
+            'Interroga selettivamente un oracolo umano sui campioni più incerti vicino al confine decisionale per ridurre i costi di labeling.',
+            'Ottimizza una policy sequenziale massimizzando una ricompensa scalare ritardata dall’ambiente tramite esplorazione.',
+            'Stima una densità parametrica minimizzando la negative log-likelihood per generare campioni sintetici da unire al training set.',
+            'Allena un classificatore supervisionato su etichette rumorose e riutilizza le sue predizioni più confidenti come pseudo-label.'
           ],
-          explanation: 'Novità ML-26 (Lect 2-3 slide 40): Self-Supervised Learning = supervisione ricavata dalla struttura dei dati (GPT next-word, BERT masking, Masked Autoencoders).'
+          explanation: 'Nel Self-Supervised Learning la supervisione nasce dalla struttura intrinseca dei dati (GPT next-word, BERT token masking, Masked Autoencoders), seguita da fine-tuning.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_overfit_no_noise',
-          examTag: 'Slide Lect 4',
+          examTag: 'Cap. 1 · Fondamenti',
           trueVersion: {
             isTrue: true,
             statement: 'L’overfitting può verificarsi anche su un dataset completamente privo di rumore nei target.',
             reasons: [
-              'Nasce dallo squilibrio tra complessità di $H$ e taglia finita $l$: un’ipotesi troppo complessa oscilla tra punti puliti.',
-              'Perché in assenza di rumore la loss 0–1 non è mai calcolabile sul training set.',
-              'Perché senza rumore il modello lineare non ammette soluzione alle equazioni normali.'
+              'Nasce dallo squilibrio tra complessità di $H$ e taglia finita $l$: un modello troppo flessibile oscilla tra punti puliti.',
+              'Con rumore $\\sigma^2 = 0$, ogni ipotesi con $E = 0$ viola la disuguaglianza $R\' < R$ rendendo nullo il termine di bias.',
+              'In assenza di rumore nei target, la matrice $X^T X$ diventa singolare non appena la taglia del campione supera la dimensione $n$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Esercizio Lect 4 slide 26): il rumore aggrava l’overfitting, ma non è l’unica causa — troppa complessità su pochi punti puliti produce comunque overfitting.'
+            explanation: 'VERO: il rumore aggrava l’overfitting, ma non è l’unica causa — una complessità eccessiva di $H$ rispetto a $l$ fa oscillare il modello anche su dati puliti.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Se il dataset di training è completamente privo di rumore, l’overfitting è matematicamente impossibile.',
+            statement: 'Se il dataset di training è privo di rumore nei target, l’overfitting non può verificarsi per alcuna ipotesi $h \\in H$.',
             reasons: [
-              'Anche senza rumore, un modello troppo complesso rispetto a $l$ interpola $TR$ ma generalizza peggio di $h\'$ ($R\' < R$).',
-              'Perché senza rumore ogni modello raggiunge automaticamente errore di test pari a zero.',
-              'Perché l’assenza di rumore implica che lo spazio delle ipotesi $H$ abbia VC-dimension nulla.'
+              'Anche con $\\sigma^2 = 0$, un modello troppo flessibile rispetto a $l$ interpola $TR$ ma generalizza peggio di $h\'$ ($R\' < R$).',
+              'Con $\\sigma^2 = 0$, la condizione $E\' > E$ e $R\' < R$ vale solo se la taglia $l$ del training set eccede la capacità di $H$.',
+              'In assenza di rumore nei target, il rischio empirico $E$ coincide con il rischio atteso $R$ purché la funzione $f$ appartenga a $H$.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Lect 4 slide 26): anche su una curva pulita, un polinomio di grado troppo alto con pochi punti oscilla tra i campioni e fa overfitting.'
+            explanation: 'FALSO: anche su una curva pulita senza rumore, un polinomio di grado troppo alto con pochi campioni $l$ oscilla fra i punti e fa overfitting.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_poly_weight_explosion',
-          examTag: 'Slide Lect 4',
+          examTag: 'Cap. 1 · Fondamenti',
           prompts: [
-            'Nell’esperimento di fitting polinomiale delle slide, cosa accade ai pesi $w^*$ passando da $M=3$ a $M=9$?',
+            'Nel fitting polinomiale su pochi dati rumorosi, cosa accade ai pesi $w^*$ passando da grado $M=3$ a $M=9$?',
             'Qual è il sintomo numerico nei coefficienti $w_j^*$ che accompagna l’overfitting del polinomio di grado $M=9$?',
             'Perché l’andamento dei pesi $w^*$ nel caso $M=9$ motiva direttamente la regolarizzazione di Tikhonov?'
           ],
           correctVariants: [
-            'I coefficienti $w^*$ esplodono in modulo (fino a ordini di grandezza enormi con segni opposti) per compensarsi e oscillare passando esattamente per i punti rumorosi.',
-            'Passando da $M=3$ a $M=9$ i pesi crescono drasticamente in valore assoluto con segni alternati per forzare l’interpolazione, giustificando la penalità $\\lambda\\|\\mathbf{w}\\|^2$.',
-            'La norma $\\|\\mathbf{w}^*\\|$ esplode con termini positivi e negativi enormi che si cancellano sui punti di $TR$ ma fanno divergere il polinomio altrove.'
+            'I pesi $w_j^*$ esplodono in modulo con segni alternati per compensarsi sui dati di $TR$, motivando la penalità $\\lambda\\|\\mathbf{w}\\|^2$.',
+            'Da $M=3$ a $M=9$ la norma $\\|\\mathbf{w}^*\\|$ cresce di ordini di grandezza con cancellazioni fra termini opposti per interpolare il rumore.',
+            'I coefficienti $w_j^*$ assumono valori enormi di segno opposto che si bilanciano sui punti di $TR$ ma fanno oscillare il polinomio altrove.'
           ],
           plausibleDistractors: [
-            'Tutti i coefficienti $w^*$ si azzerano progressivamente tranne l’intercetta $w_0$, appiattendo la curva sulla media.',
-            'I pesi restano dell’ordine di $10^{-1}$ perché il grado $M=9$ riduce automaticamente la varianza della stima.',
-            'Il termine di bias $w_0$ diverge all’infinito mentre tutti i coefficienti di grado superiore restano identicamente nulli.',
-            'I pesi convergono esattamente ai coefficienti della serie di Taylor di $\\sin(2\\pi x)$ indipendentemente dal numero di dati $l$.',
-            'L’errore sul training set $E_{\\mathrm{RMS}}(TR)$ esplode verso infinito mentre i pesi restano limitati in $[-1, 1]$.'
+            'I pesi di grado alto $w_4^*,\\dots,w_9^*$ decadono verso zero mentre l’intercetta $w_0^*$ cresce per assorbire la varianza residua del rumore.',
+            'La norma $\\|\\mathbf{w}^*\\|_2$ resta stabile nell’intervallo $[0, 1]$ perché l’aumento di grado $M$ distribuisce il segnale su più coefficienti.',
+            'Il termine lineare $w_1^*$ diverge positivamente mentre i termini pari $w_{2k}^*$ si annullano per simmetria della base polinomiale su $[0, 1]$.',
+            'I coefficienti $w_j^*$ convergono ai termini della serie di Taylor di $f(x)$ con modulo decrescente $O(1/j!)$ al crescere del grado $M$.',
+            'L’errore empirico $E_{\\mathrm{RMS}}(TR)$ diverge con $M=9$ perché la soluzione $(X^T X)^{-1}X^T\\mathbf{y}$ limita superiormente $\\|\\mathbf{w}^*\\|_2$.'
           ],
-          explanation: 'Slide Lect 4 (slide 15): a $M=9$ i pesi esplodono in modulo per inseguire il rumore; limitare $\\|\\mathbf{w}\\|^2$ (Tikhonov) controlla direttamente le oscillazioni.'
+          explanation: 'A $M=9$ su pochi punti i pesi esplodono in modulo con segni opposti per interpolare il rumore; vincolare $\\|\\mathbf{w}\\|^2$ (Tikhonov) smorza direttamente le oscillazioni.'
         },
         {
           type: 'concept_card',
           id: 'cc_lang_vs_search_bias',
-          examTag: 'Slide Lect 2-3',
+          examTag: 'Cap. 1 · Fondamenti',
           prompts: [
             'Qual è la differenza tra Language (Restriction) Bias e Search (Preference) Bias, e quale approccio prevale nel ML moderno?',
-            'Perché nel Machine Learning moderno si tende a preferire il Search Bias rispetto a un rigido Language Bias?',
-            'Confrontando restriction bias e preference bias nelle slide del corso, quale vantaggio offre il secondo?'
+            'Perché nel Machine Learning moderno si preferisce il Search Bias rispetto a un rigido Language Bias?',
+            'Confrontando restriction bias e preference bias, quale vantaggio strutturale offre il secondo sullo spazio $H$?'
           ],
           correctVariants: [
-            'Language bias restringe a priori lo spazio $H$; Search bias ordina/guida la ricerca in un $H$ ampio (universale) senza escludere a priori la funzione target $f$.',
-            'Restriction bias elimina ipotesi da $H$ prima di vedere i dati; Preference bias mantiene $H$ flessibile controllando la complessità tramite la procedura di ricerca.',
-            'Il ML moderno preferisce il Search bias (es. regolarizzazione/early stopping su spazi ricchi) perché un Language bias rigido rischia di tagliare fuori la vera $f$.'
+            'Language bias restringe a priori $H$; Search bias ordina la ricerca in un $H$ ampio senza escludere a priori il target $f$.',
+            'Restriction bias taglia ipotesi da $H$ prima dei dati; Preference bias mantiene $H$ ricco controllando la complessità durante la ricerca.',
+            'Si preferisce il Search bias (es. regolarizzazione su $H$ espressivi) perché un Language bias rigido rischia di escludere la vera $f$.'
           ],
           plausibleDistractors: [
-            'Il Language bias modifica il learning rate $\\eta$ durante il training, mentre il Search bias fissa le metriche di confusione sul test set.',
-            'Il ML moderno preferisce il Language bias estremo perché ridurre $|H|$ a 2 ipotesi garantisce sempre errore di test pari a zero.',
-            'Il Search bias elimina la necessità di avere un training set, mentre il Language bias richiede sempre dati non etichettati.',
-            'Restriction bias e Preference bias sono sinonimi che indicano entrambi la presenza di rumore gaussiano nei dati.',
-            'Il Search bias impone di usare esclusivamente regole congiuntive booleane di cardinalità $3^n + 1$.'
+            'Language bias ordina le ipotesi in $H$ via $\\lambda\\|\\mathbf{w}\\|^2$, mentre Search bias elimina funzioni non lineari da $H$.',
+            'Restriction bias include la vera $f \\in H$ con errore nullo, mentre Preference bias riduce $|H|$ prima del training.',
+            'Search bias agisce selezionando la metrica di valutazione su $VL$, mentre Language bias fissa il learning rate $\\eta$ durante il gradient descent.',
+            'Nel ML moderno si preferisce il Language bias stretto perché ridurre $|H|$ minimizza il bias di approssimazione rispetto alla funzione vera $f$.',
+            'Preference bias vincola lo spazio $H$ a sole congiunzioni di letterali di taglia $3^n + 1$, mentre Restriction bias consente spazi continui in $\\mathbb{R}^n$.'
           ],
-          explanation: 'Slide Lect 2-3 (58, 67): meglio uno spazio $H$ espressivo guidato da preference/search bias che escludere a priori la funzione vera con un restriction bias troppo rigido.'
+          explanation: 'Un Language (restriction) bias rigido rischia di escludere $f$ da $H$; il ML moderno privilegia uno spazio $H$ espressivo guidato da Search (preference) bias (regolarizzazione, early stopping).'
         },
         {
           type: 'polar_tf',
           id: 'ptf_no_free_lunch',
-          examTag: 'Slide Lect 2-3',
+          examTag: 'Cap. 1 · Fondamenti',
           trueVersion: {
             isTrue: true,
             statement: 'Per il teorema No Free Lunch, senza assunzioni a priori sul problema non esiste un algoritmo di apprendimento universalmente migliore di tutti gli altri.',
             reasons: [
-              'Ogni algoritmo ha un bias induttivo che lo favorisce su certi task e lo penalizza su altri; differiscono però flessibilità e controllo.',
-              'Perché tutti gli algoritmi di Machine Learning convergono sempre alla stessa identica ipotesi su qualunque dataset.',
-              'Perché il teorema dimostra che l’errore di training non può mai essere ridotto sotto il 50%.'
+              'Ogni learner ha un bias induttivo che lo avvantaggia su certi compiti e lo penalizza su altri; variano però flessibilità e controllo.',
+              'Senza assunzioni sul dominio, ogni algoritmo supervisionato converge asintoticamente allo stesso errore empirico sul campione finito.',
+              'Il teorema dimostra che mediando su tutte le distribuzioni i modelli parametrici dominano quelli non parametrici per efficienza campionaria.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Lect 2-3 slide 50 / ML-26 slide 54): nessun algoritmo domina su tutti i problemi possibili senza prior; la scelta dipende dal dominio e dalla controllabilità del modello.'
+            explanation: 'VERO: senza assunzioni a priori nessun algoritmo domina su tutti i problemi possibili; la scelta dipende dal dominio e dalla controllabilità del bias.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Il teorema No Free Lunch dimostra che le reti neurali profonde sono matematicamente superiori a qualunque altro modello su qualsiasi distribuzione possibile.',
+            statement: 'Il teorema No Free Lunch dimostra che un modello universale come un MLP profondo supera qualsiasi altro learner su qualunque distribuzione di dati.',
             reasons: [
-              'Al contrario, il teorema afferma che senza assunzioni a priori nessun learner è universalmente superiore su tutte le possibili distribuzioni di problemi.',
-              'Perché il teorema riguarda esclusivamente l’algoritmo K-Means e non si applica ai modelli supervisionati.',
-              'Perché il teorema dimostra che solo i classificatori lineari possono generalizzare fuori dal training set.'
+              'Al contrario, senza assunzioni a priori nessun algoritmo è universalmente superiore mediando su tutte le possibili distribuzioni.',
+              'Il teorema garantisce superiorità universale solo per classificatori K-NN con metrica Euclidea adattata ai dati.',
+              'La proprietà di approssimazione universale degli MLP implica un rischio atteso minore di quello di Bayes sulle distribuzioni non lineari.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Lect 2-3 slide 50): il No Free Lunch esclude l’esistenza di un "super-modello" universale privo di assunzioni a priori.'
+            explanation: 'FALSO: il teorema No Free Lunch esclude l’esistenza di un learner universalmente ottimo in assenza di assunzioni a priori sul problema.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_encoding_1ofk',
-          examTag: 'Slide Lect 2-3',
+          examTag: 'Cap. 1 · Fondamenti',
           prompts: [
             'Perché codificare una variabile categorica non ordinale (es. 3 colori) con i numeri 1, 2, 3 è un errore e come si risolve?',
-            'Quale problema introduce la codifica scalare 1, 2, 3 per classi simboliche e quale rappresentazione raccomandano le slide?',
-            'Come vanno codificati gli attributi simbolici (in input e in output) secondo le slide di Data Representation?'
+            'Quale problema introduce la codifica scalare 1, 2, 3 per classi simboliche e quale rappresentazione va usata al suo posto?',
+            'Come vanno codificati gli attributi simbolici non ordinali in input e in output per modelli numerici?'
           ],
           correctVariants: [
-            'Codificare simboli con 1, 2, 3 introduce un ordinamento e una similitudine artificiali tra categorie; si usa invece la codifica binaria 1-of-k (one-hot).',
-            'I numeri 1, 2, 3 fanno apparire la classe 2 più vicina a 1 e 3 che non 1 a 3: va usata la rappresentazione 1-of-k (vettori ortogonali equidistanti).',
-            'Per evitare relazioni metriche fittizie fra simboli non ordinali, le slide prescrivono la codifica 1-of-k (one-hot) sia in input sia in output multi-classe.'
+            'Codificare con $1, 2, 3$ crea ordine e distanze fittizie fra simboli; la codifica $1$-of-$k$ (one-hot) in $\\mathbb{R}^k$ li rende equidistanti.',
+            'I codici scalari $1, 2, 3$ rendono la classe $2$ intermedia fra $1$ e $3$: serve la codifica $1$-of-$k$ con vettori ortogonali in $\\mathbb{R}^k$.',
+            'Per evitare relazioni metriche arbitrarie tra categorie nominali si usa la codifica $1$-of-$k$ (one-hot), sia in input sia in output multi-classe.'
           ],
           plausibleDistractors: [
-            'La codifica 1, 2, 3 è sempre preferibile perché riduce la dimensione dell’input e garantisce separabilità lineare immediata.',
-            'Bisogna sostituire i simboli con numeri casuali estratti da una distribuzione gaussiana a ogni epoca di training.',
-            'La codifica 1-of-k si usa solo nei problemi di regressione continua e mai nella classificazione multi-classe.',
-            'Assegnare 1, 2, 3 impedisce al modello di calcolare la derivata della funzione MSE rispetto ai pesi.',
-            'Per categorie simboliche non ordinali si deve usare la distanza di Mahalanobis senza codifica binaria.'
+            'La codifica $1, 2, 3$ è adeguata se standardizzata a media $0$ e varianza $1$, perché la normalizzazione elimina l’ordinamento tra categorie.',
+            'I codici scalari $1, 2, 3$ rendono singolare la matrice $X^T X$, mentre i vettori $1$-of-$k$ riducono la dimensione dello spazio a $k - 1$ feature.',
+            'La codifica $1$-of-$k$ trasforma l’output in probabilità calibrate a somma $1$, ma in input va sostituita da interi $0, 1, \\dots, k-1$ per evitare sparsità.',
+            'Assegnare $1, 2, 3$ introduce rumore additivo $\\sigma^2$ nei target; per categorie nominali conviene usare la norma $L_1$ sulla colonna intera.',
+            'La codifica $1$-of-$k$ serve a ordinare le classi per frequenza crescente in $\\mathbb{R}^k$ così che il confine lineare separi prima la classe maggioritaria.'
           ],
-          explanation: 'Slide Lect 2-3 (slide 23): la codifica 1, 2, 3 impone ordinamento e distanze inesistenti; 1-of-k (one-hot) rende le categorie equidistanti.'
+          explanation: 'La codifica scalare 1, 2, 3 impone ordinamento e distanze fittizie tra simboli non ordinali; la codifica 1-of-k (one-hot) colloca le categorie su vettori ortogonali equidistanti.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 2 — Modelli Lineari e Regolarizzazione (ML-24 & ML-26)
+    // UNIT 2 — Modelli Lineari e Regolarizzazione
     // =========================================================================
     2: {
       extraSummaryPoints: [
@@ -345,7 +345,7 @@
         {
           id: 'u2_svd_pinv',
           name: 'Pseudoinversa tramite SVD (Norma Minima)',
-          examTag: 'Slide Linear',
+          examTag: 'Esame T01',
           family: 'linear_closed_form',
           scenario: 'Vuoi risolvere il problema ai minimi quadrati anche quando $X^T X$ è singolare o mal condizionata, ottenendo la soluzione di norma minima:',
           latex: 'X = U\\Sigma V^T \\implies X^+ = V\\Sigma^+ U^T, \\qquad \\mathbf{w} = X^+\\mathbf{y}',
@@ -367,7 +367,7 @@
           },
           bug: {
             wrongLatex: 'X = U\\Sigma V^T \\implies X^+ = U\\Sigma^+ V^T',
-            prompt: 'In questa pseudoinversa via SVD i fattori ortogonali sono nell’ordine sbagliato. Qual è l’espressione corretta?',
+            prompt: 'Individua l’espressione esatta della pseudoinversa $X^+$ via SVD:',
             options: ['V\\Sigma^+ U^T', 'U^T\\Sigma^+ V', 'V\\Sigma U^T', '(U\\Sigma V^T)^{-1}'],
             correctIndex: 0,
             explanation: 'Poiché $(ABC)^{-1} = C^{-1}B^{-1}A^{-1}$ e $U, V$ sono ortogonali ($U^{-1}=U^T$), si ha $X^+ = V\\Sigma^+ U^T$.'
@@ -379,14 +379,14 @@
               { sym: '$\\mathbf{w}=X^+\\mathbf{y}$', desc: 'Soluzione ai minimi quadrati con norma euclidea minima' }
             ],
             validity: 'Funziona anche quando $X^T X$ non è invertibile (collinearità o $l < n+1$). Costo computazionale elevato per $n$ molto grande.',
-            sourceRef: 'Slide ML-24 Linear (37) · ML-26 Linear (43)',
+            sourceRef: 'Cap. 2 · Modelli Lineari (Algebra Lineare · HTF §3.2)',
             examIds: ['T01']
           }
         },
         {
           id: 'u2_sse_grad',
           name: 'Gradiente SSE e Sistema delle Equazioni Normali',
-          examTag: 'Slide Linear',
+          examTag: 'Esame T01',
           family: 'linear_closed_form',
           scenario: 'Devi calcolare la derivata parziale dell’errore quadratico rispetto al peso $w_j$ e porre il gradiente a zero in forma matriciale:',
           latex: '\\frac{\\partial E(\\mathbf{w})}{\\partial w_j} = -2\\sum_{p=1}^{l}(y_p - \\mathbf{x}_p^T\\mathbf{w})\\,x_{p,j}, \\qquad (X^T X)\\mathbf{w} = X^T\\mathbf{y}',
@@ -397,7 +397,7 @@
             '-2\\sum_{p=1}^{l}(y_p - \\mathbf{x}_p^T\\mathbf{w})^2\\,x_{p,j}, \\qquad (X^T X)\\mathbf{w} = X^T\\mathbf{y}'
           ],
           meaning: 'Annullare il gradiente della SSE porta al sistema lineare $(X^T X)\\mathbf{w} = X^T\\mathbf{y}$ (equazioni normali).',
-          notationHint: 'Esercizio esplicito delle slide ("Make as an Exercise !!!"); $\\Delta w_j = -\\frac{\\partial E}{\\partial w_j}$.',
+          notationHint: 'Derivazione diretta della regola delta: $\\Delta w_j = -\\frac{\\partial E}{\\partial w_j}$.',
           tokens: ['\\frac{\\partial E}{\\partial w_j}', '=', '-2\\sum_{p=1}^{l}', '(y_p - \\mathbf{x}_p^T\\mathbf{w})', 'x_{p,j}'],
           distractors: ['+2\\sum_{p=1}^{l}', 'y_p'],
           cloze: {
@@ -408,8 +408,8 @@
           },
           bug: {
             wrongLatex: '\\frac{\\partial E(\\mathbf{w})}{\\partial w_j} = +2\\sum_{p=1}^{l}(y_p - \\mathbf{x}_p^T\\mathbf{w})\\,x_{p,j}',
-            prompt: 'Quale segno è sbagliato in questa derivata parziale di $E(\\mathbf{w}) = \\sum_p (y_p - \\mathbf{x}_p^T\\mathbf{w})^2$?',
-            options: ['Il segno $+2$ (deve essere $-2$)', 'Il segno meno dentro $(y_p - \\mathbf{x}_p^T\\mathbf{w})$', 'L’indice $p$ della sommatoria', 'La variabile $x_{p,j}$'],
+            prompt: 'Individua l’errore in questa derivata parziale di $E(\\mathbf{w}) = \\sum_p (y_p - \\mathbf{x}_p^T\\mathbf{w})^2$:',
+            options: ['Il coefficiente $+2$', 'Il segno dentro $(y_p - \\mathbf{x}_p^T\\mathbf{w})$', 'L’indice $p$ della sommatoria', 'Il fattore $x_{p,j}$'],
             correctIndex: 0,
             explanation: 'Derivando $(y_p - \\mathbf{x}_p^T\\mathbf{w})^2$ rispetto a $w_j$ esce un fattore $-x_{p,j}$ per la regola della catena: quindi $-2\\sum_p (y_p - \\mathbf{x}_p^T\\mathbf{w})x_{p,j}$.'
           },
@@ -420,14 +420,14 @@
               { sym: '$(X^T X)\\mathbf{w} = X^T\\mathbf{y}$', desc: 'Sistema lineare delle Equazioni Normali ($n+1$ equazioni)' }
             ],
             validity: 'Funzione quadratica convessa: ogni punto con $\\nabla E(\\mathbf{w})=\\mathbf{0}$ è minimo globale.',
-            sourceRef: 'Slide ML-24 Linear (36–42) · ML-26 Linear (42–50)',
+            sourceRef: 'Cap. 2 · Modelli Lineari (Bishop §3.1)',
             examIds: ['T01', 'T12']
           }
         },
         {
           id: 'u2_lms_online',
           name: 'Regola LMS On-line / SGD (Widrow–Hoff)',
-          examTag: 'Slide Linear',
+          examTag: 'Esame T01',
           family: 'gd_updates',
           scenario: 'Aggiorni i pesi dopo ogni singolo pattern $p$ (anziché sommare su tutto il dataset $TR$) usando la discesa del gradiente stocastica:',
           latex: '\\Delta_p w_j = 2(y_p - \\mathbf{x}_p^T\\mathbf{w})\\,x_{p,j}, \\qquad \\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta_p\\mathbf{w}',
@@ -449,7 +449,7 @@
           },
           bug: {
             wrongLatex: '\\Delta_p w_j = -2(y_p - \\mathbf{x}_p^T\\mathbf{w})\\,x_{p,j}, \\quad \\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta_p\\mathbf{w}',
-            prompt: 'Con questo segno, l’aggiornamento $\\mathbf{w} + \\eta\\Delta_p\\mathbf{w}$ fa aumentare l’errore invece di ridurlo. Qual è il termine errato?',
+            prompt: 'Individua il termine errato in questa regola di aggiornamento LMS on-line:',
             options: ['-2', 'x_{p,j}', '\\eta', '\\mathbf{x}_p^T\\mathbf{w}'],
             correctIndex: 0,
             explanation: 'Poiché $\\Delta_p w_j = -\\partial E_p/\\partial w_j$ e la derivata porta già un segno meno, i due segni meno si cancellano: $+2(y_p - \\mathbf{x}_p^T\\mathbf{w})x_{p,j}$.'
@@ -461,14 +461,14 @@
               { sym: '$\\eta$', desc: 'Learning rate (piccolo e decrescente per convergenza stocastica)' }
             ],
             validity: 'Efficace su dataset molto grandi o in streaming; richiede shuffling dei pattern per evitare drift ciclici.',
-            sourceRef: 'Slide ML-24 Linear (48) · ML-26 Linear (55)',
+            sourceRef: 'Cap. 2 · Modelli Lineari (Widrow–Hoff · Bishop §3.1)',
             examIds: ['T01']
           }
         },
         {
           id: 'u2_ltu_threshold',
           name: 'Classificatore Lineare (LTU) e Soglia −w₀',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           family: 'linear_closed_form',
           scenario: 'Vuoi scrivere la regola di decisione di una Linear Threshold Unit evidenziando il ruolo del termine di bias $w_0$ come soglia:',
           latex: 'h(\\mathbf{x}) = \\mathrm{sign}(\\mathbf{w}^T\\mathbf{x} + w_0), \\qquad \\mathbf{w}^T\\mathbf{x} + w_0 \\ge 0 \\iff \\mathbf{w}^T\\mathbf{x} \\ge -w_0',
@@ -490,8 +490,8 @@
           },
           bug: {
             wrongLatex: '\\mathbf{w}^T\\mathbf{x} + w_0 \\ge 0 \\iff \\mathbf{w}^T\\mathbf{x} \\ge w_0',
-            prompt: 'Quale errore algebrico è presente nel passaggio dal bias alla soglia (threshold)?',
-            options: ['Manca il segno meno davanti a $w_0$ ($-w_0$)', 'Il verso deve essere $\\le$', 'Manca la norma $\\|\\mathbf{w}\\|$', 'Serve $\\mathbf{w}\\mathbf{x}^T$'],
+            prompt: 'Individua l’errore nel passaggio dal bias $w_0$ alla forma con soglia (threshold):',
+            options: ['Il segno di $w_0$ a destra', 'Il verso della disuguaglianza $\\ge$', 'La norma mancante $\\|\\mathbf{w}\\|$', 'Il prodotto scalare $\\mathbf{w}^T\\mathbf{x}$'],
             correctIndex: 0,
             explanation: 'Portando $+w_0$ a destra della disuguaglianza cambia segno: $\\mathbf{w}^T\\mathbf{x} \\ge -w_0$ (quindi $-w_0$ è la soglia).'
           },
@@ -502,14 +502,14 @@
               { sym: '$\\mathrm{sign}(\\cdot)$', desc: 'Funzione segno ($+1$ o $-1$)' }
             ],
             validity: 'Senza $w_0$ l’iperpiano è vincolato a passare per l’origine (es. non separa neanche semplici traslazioni).',
-            sourceRef: 'Slide ML-24 Linear (23–25) · ML-26 Linear (28–30)',
+            sourceRef: 'Cap. 2 · Modelli Lineari (LTU · Perceptron)',
             examIds: []
           }
         },
         {
           id: 'u2_hyperplane_ortho',
           name: 'Ortogonalità di w all’Iperpiano',
-          examTag: 'Slide Linear',
+          examTag: 'Esame T01',
           family: 'linear_closed_form',
           scenario: 'Dati due punti qualsiasi $\\mathbf{x}_a, \\mathbf{x}_b$ che giacciono sull’iperpiano separatore, quale relazione algebrica dimostra che $\\mathbf{w}$ è ortogonale al confine?',
           latex: '\\mathbf{w}^T\\mathbf{x}_a + w_0 = 0,\\; \\mathbf{w}^T\\mathbf{x}_b + w_0 = 0 \\implies \\mathbf{w}^T(\\mathbf{x}_a - \\mathbf{x}_b) = 0',
@@ -531,8 +531,8 @@
           },
           bug: {
             wrongLatex: '\\mathbf{w}^T(\\mathbf{x}_a - \\mathbf{x}_b) = w_0',
-            prompt: 'Sottraendo $\\mathbf{w}^T\\mathbf{x}_b + w_0 = 0$ da $\\mathbf{w}^T\\mathbf{x}_a + w_0 = 0$, cosa c’è di sbagliato a destra?',
-            options: ['Deve essere $0$ perché $w_0 - w_0 = 0$', 'Deve essere $2w_0$', 'Deve essere $\\|\\mathbf{w}\\|$', 'Deve essere $-w_0$'],
+            prompt: 'Individua il valore corretto a destra sottraendo le equazioni di due punti sull’iperpiano:',
+            options: ['Deve essere $0$', 'Deve essere $2w_0$', 'Deve essere $\\|\\mathbf{w}\\|$', 'Deve essere $-w_0$'],
             correctIndex: 0,
             explanation: 'Il bias $w_0$ si cancella nella sottrazione: $\\mathbf{w}^T(\\mathbf{x}_a - \\mathbf{x}_b) = 0 \\implies \\mathbf{w} \\perp (\\mathbf{x}_a - \\mathbf{x}_b)$.'
           },
@@ -542,14 +542,14 @@
               { sym: '$\\mathbf{x}_a - \\mathbf{x}_b$', desc: 'Vettore parallelo (giacente) sull’iperpiano' }
             ],
             validity: 'Vale in qualunque dimensione $\\mathbb{R}^n$ e permette di definire il versore normale $\\mathbf{w}/\\|\\mathbf{w}\\|$.',
-            sourceRef: 'Slide ML-24 Linear (28) · ML-26 Linear (33)',
+            sourceRef: 'Cap. 2 · Modelli Lineari (Geometria dell’Iperpiano)',
             examIds: ['T01']
           }
         },
         {
           id: 'u2_elastic_net',
           name: 'Regolarizzazione Elastic Net (L1 + L2)',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           family: 'regularization',
           scenario: 'Vuoi combinare la sparsità di Lasso ($L_1$) con la stabilità su feature correlate di Ridge ($L_2$) nella stessa funzione obiettivo:',
           latex: '\\mathrm{Loss}_{\\mathrm{EN}}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda_1\\|\\mathbf{w}\\|_1 + \\lambda_2\\|\\mathbf{w}\\|_2^2',
@@ -560,7 +560,7 @@
             'E(\\mathbf{w}) - \\lambda_1\\|\\mathbf{w}\\|_1 - \\lambda_2\\|\\mathbf{w}\\|_2^2'
           ],
           meaning: 'Elastic Net combina penalità $L_1$ e $L_2$ bilanciando selezione delle feature e shrinkage liscio.',
-          notationHint: 'Citata esplicitamente nelle slide di regolarizzazione accanto a Ridge e Lasso.',
+          notationHint: 'Interpola tra Ridge ($\\lambda_1=0$) e Lasso ($\\lambda_2=0$) in un unico obiettivo convesso.',
           tokens: ['E(\\mathbf{w})', '+', '\\lambda_1\\|\\mathbf{w}\\|_1', '+', '\\lambda_2\\|\\mathbf{w}\\|_2^2'],
           distractors: ['-', '\\|\\mathbf{w}\\|_\\infty'],
           cloze: {
@@ -571,8 +571,8 @@
           },
           bug: {
             wrongLatex: '\\mathrm{Loss}_{\\mathrm{EN}}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda_1\\|\\mathbf{w}\\|_1 - \\lambda_2\\|\\mathbf{w}\\|_2^2',
-            prompt: 'Quale segno distrugge l’effetto di penalizzazione $L_2$ in questa Elastic Net?',
-            options: ['Il segno meno $-\\lambda_2\\|\\mathbf{w}\\|_2^2$', 'Il segno $+\\lambda_1$', 'Il quadrato su $\\|\\mathbf{w}\\|_2^2$', 'Il termine $E(\\mathbf{w})$'],
+            prompt: 'Individua il termine errato in questa funzione obiettivo Elastic Net:',
+            options: ['$-\\lambda_2\\|\\mathbf{w}\\|_2^2$', '$+\\lambda_1\\|\\mathbf{w}\\|_1$', '$\\|\\mathbf{w}\\|_2^2$', '$E(\\mathbf{w})$'],
             correctIndex: 0,
             explanation: 'Entrambe le penalità $L_1$ e $L_2$ devono essere sommate con segno positivo ($+\\lambda_1\\|\\mathbf{w}\\|_1 + \\lambda_2\\|\\mathbf{w}\\|_2^2$).'
           },
@@ -582,7 +582,7 @@
               { sym: '$\\lambda_2\\|\\mathbf{w}\\|_2^2$', desc: 'Termine Ridge che stabilizza feature correlate' }
             ],
             validity: 'Combina i vantaggi di $L_1$ e $L_2$ al costo di gestire due iperparametri di regolarizzazione.',
-            sourceRef: 'Slide ML-24 Linear (80) · ML-26 Linear (92)',
+            sourceRef: 'Cap. 2 · Regolarizzazione (HTF §3.4 · Zou & Hastie)',
             examIds: []
           }
         }
@@ -590,188 +590,188 @@
       derivations: [
         {
           id: 'drv_lms_normal_eq',
-          examTag: 'Exercise Slide Linear',
-          prompt: 'Ordina i 4 passaggi della derivazione del gradiente SSE fino alle Equazioni Normali (esercizio esplicito delle slide):',
+          examTag: 'Cap. 2 · Lineari',
+          prompt: 'Ordina i 4 passaggi della derivazione del gradiente SSE fino alle Equazioni Normali:',
           steps: [
             'Scrivere la SSE: $E(\\mathbf{w}) = \\sum_{p=1}^{l}(y_p - \\mathbf{x}_p^T\\mathbf{w})^2 = \\|\\mathbf{y} - X\\mathbf{w}\\|^2$.',
             'Derivare rispetto a $w_j$: $\\frac{\\partial E}{\\partial w_j} = -2\\sum_{p=1}^{l}(y_p - \\mathbf{x}_p^T\\mathbf{w})x_{p,j}$.',
             'Porre il gradiente a zero in forma matriciale: $-2X^T(\\mathbf{y} - X\\mathbf{w}) = \\mathbf{0} \\iff (X^T X)\\mathbf{w} = X^T\\mathbf{y}$.',
             'Se $X^T X$ è invertibile ricavare $\\mathbf{w} = (X^T X)^{-1}X^T\\mathbf{y}$; altrimenti usare la pseudoinversa SVD $X^+ = V\\Sigma^+ U^T$.'
           ],
-          explanation: 'Esercizio chiave di ML-24/26 Linear: dalla derivata per componente si ottiene il sistema $(X^T X)\\mathbf{w} = X^T\\mathbf{y}$ e poi la soluzione chiusa o SVD.'
+          explanation: 'Dalla derivata parziale della SSE rispetto a ciascun $w_j$ si ottiene il sistema $(X^T X)\\mathbf{w} = X^T\\mathbf{y}$ e quindi la soluzione chiusa o via SVD.'
         },
         {
           id: 'drv_tikhonov_wd',
-          examTag: 'Exercise Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompt: 'Ordina i 4 passaggi per derivare la regola del Weight Decay dalla loss regolarizzata di Tikhonov:',
           steps: [
             'Definire la loss regolarizzata: $\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|_2^2$.',
             'Calcolare il gradiente separando data term e penalty term: $\\nabla\\mathrm{Loss}(\\mathbf{w}) = \\nabla E(\\mathbf{w}) + 2\\lambda\\mathbf{w}$.',
-            'Applicare la discesa del gradiente con passo $\\eta$: $\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{data}} - 2\\lambda' + '\\mathbf{w}$ (con $\\lambda$ che assorbe $\\eta$).',
+            'Applicare la discesa del gradiente con passo $\\eta$: $\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{data}} - 2\\lambda\\mathbf{w}$ (con $\\lambda$ che assorbe $\\eta$).',
             'Raccogliere $\\mathbf{w}$: $\\mathbf{w}_{\\mathrm{new}} = (1 - 2\\lambda)\\mathbf{w} + \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{data}}$, che riduce i pesi a ogni passo.'
           ],
-          explanation: 'Esercizio delle slide di Tikhonov: derivare $\\lambda\\|\\mathbf{w}\\|^2$ produce $-2\\lambda\\mathbf{w}$, cioè il fattore di decadimento $(1 - 2\\lambda)$ sui pesi.'
+          explanation: 'Derivando $\\lambda\\|\\mathbf{w}\\|^2$ compare il termine $-2\\lambda\\mathbf{w}$, che equivale a moltiplicare i pesi per il fattore di decadimento $(1 - 2\\lambda)$.'
         },
         {
           id: 'drv_ortho_hyperplane',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompt: 'Ordina i 3 passaggi che dimostrano l’ortogonalità del vettore dei pesi $\\mathbf{w}$ all’iperpiano separatore:',
           steps: [
             'Prendere due punti distinti $\\mathbf{x}_a, \\mathbf{x}_b$ sull’iperpiano: $\\mathbf{w}^T\\mathbf{x}_a + w_0 = 0$ e $\\mathbf{w}^T\\mathbf{x}_b + w_0 = 0$.',
             'Sottrarre le due equazioni membro a membro eliminando il bias $w_0$: $\\mathbf{w}^T(\\mathbf{x}_a - \\mathbf{x}_b) = 0$.',
             'Concludere che $\\mathbf{w}$ è perpendicolare a ogni vettore $(\\mathbf{x}_a - \\mathbf{x}_b)$ giacente sull’iperpiano.'
           ],
-          explanation: 'La dimostrazione in 3 righe delle slide prova che $\\mathbf{w}$ punta sempre ortogonalmente alla superficie di decisione.'
+          explanation: 'Sottraendo le equazioni di due punti sul confine si cancella $w_0$ e si dimostra che $\\mathbf{w}$ è ortogonale alla superficie di decisione.'
         }
       ],
       traps: [
         {
           type: 'polar_tf',
           id: 'ptf_lms_sign_loss',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           trueVersion: {
             isTrue: true,
             statement: 'Quando si addestra un classificatore lineare con LMS, la loss quadratica usa l’uscita lineare $\\mathbf{x}_p^T\\mathbf{w}$ e non la soglia discontinua $\\mathrm{sign}(\\mathbf{x}_p^T\\mathbf{w})$.',
             reasons: [
               'Usare $\\mathbf{x}_p^T\\mathbf{w}$ mantiene la loss liscia e convessa in training; $\\mathrm{sign}(\\cdot)$ si applica solo in predizione.',
-              'Perché la funzione $\\mathrm{sign}(\\cdot)$ restituisce numeri complessi incompatibili con i target binari.',
-              'Perché in classificazione binaria non è mai consentito applicare una soglia in fase di test.'
+              'Con $\\mathrm{sign}(\\mathbf{x}_p^T\\mathbf{w})$ la loss resta convessa ma raddoppia i parametri nelle equazioni normali.',
+              'Applicare $\\mathbf{x}_p^T\\mathbf{w}$ in training serve a rendere l’iperpiano invariante rispetto alla traslazione del termine di bias $w_0$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (ML-24 slide 34 / ML-26 slide 40): si minimizza $\\sum (y_p - \\mathbf{x}_p^T\\mathbf{w})^2$ per avere derivabilità, e si soglia con $\\mathrm{sign}$ solo per decidere la classe.'
+            explanation: 'VERO: minimizzare $\\sum (y_p - \\mathbf{x}_p^T\\mathbf{w})^2$ preserva derivabilità e convessità, applicando $\\mathrm{sign}(\\cdot)$ solo in fase di classificazione.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Nel training LMS di un classificatore lineare conviene inserire direttamente $\\mathrm{sign}(\\mathbf{x}_p^T\\mathbf{w})$ dentro la somma dei quadrati per ottimizzare col gradiente.',
             reasons: [
               '$\\mathrm{sign}(\\cdot)$ è discontinua con derivata nulla quasi ovunque: in LMS si minimizza su $\\mathbf{x}_p^T\\mathbf{w}$ e si soglia a test.',
-              'Perché $\\mathbf{x}_p^T\\mathbf{w}$ non è una funzione differenziabile rispetto ai pesi $\\mathbf{w}$.',
-              'Perché LMS può essere usato solo in regressione e mai per addestrare classificatori binari.'
+              'Inserire $\\mathrm{sign}(\\mathbf{x}_p^T\\mathbf{w})$ mantiene $\\nabla E(\\mathbf{w})$ continuo ma costringe la norma $\\|\\mathbf{w}\\|_2$ a restare unitaria.',
+              'La funzione $\\mathrm{sign}(\\cdot)$ impedisce di calcolare $(X^T X)^{-1}$ ma si può ottimizzare esattamente con SGD scegliendo $\\eta$ piccolo.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (ML-24 slide 34 / ML-26 slide 40): inserire $\\mathrm{sign}$ distrugge la differenziabilità; si usa l’uscita lineare in training.'
+            explanation: 'FALSO: inserire $\\mathrm{sign}(\\cdot)$ nella SSE distrugge la differenziabilità; in training si ottimizza sull’uscita lineare $\\mathbf{x}_p^T\\mathbf{w}$.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_loss_vs_error',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompts: [
-            'Da Tikhonov in poi nel corso, qual è la distinzione terminologica precisa tra $\\mathrm{Loss}(\\mathbf{w})$ ed $E(\\mathbf{w})$?',
-            'Perché dopo l’introduzione della regolarizzazione, "Loss" ed "Error" ($E$) non sono più sinonimi nelle slide?',
-            'Come si differenziano $\\mathrm{Loss}(\\mathbf{w})$ e il termine $E(\\mathbf{w})$ in un modello regolarizzato?'
+            'Introdotta la regolarizzazione di Tikhonov, qual è la distinzione terminologica precisa tra $\\mathrm{Loss}(\\mathbf{w})$ ed $E(\\mathbf{w})$?',
+            'Perché in presenza di regolarizzazione $\\mathrm{Loss}(\\mathbf{w})$ ed errore $E(\\mathbf{w})$ non sono più sinonimi?',
+            'Come si differenziano $\\mathrm{Loss}(\\mathbf{w})$ e il termine $E(\\mathbf{w})$ tra training e valutazione su VL/TS?'
           ],
           correctVariants: [
-            '$\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|^2$ è l’obiettivo di training regolarizzato, mentre $E(\\mathbf{w})$ misura il solo errore sui dati (usato in valutazione).',
-            'La Loss comprende sia il data term $E(\\mathbf{w})$ sia la penalità di regolarizzazione, mentre $E(\\mathbf{w})$ (Error/Risk) valuta solo lo scarto dalle etichette.',
-            'Durante il training si minimizza $\\mathrm{Loss}(\\mathbf{w})$ (con penalità $\\lambda$), mentre su VL e TS si confrontano i modelli tramite il solo errore $E(\\mathbf{w})$.'
+            '$\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|^2$ guida il training, mentre $E(\\mathbf{w})$ misura il solo errore sui dati in valutazione.',
+            'La Loss somma il data term $E(\\mathbf{w})$ e la penalità $\\lambda\\|\\mathbf{w}\\|^2$; in validazione e test si confronta invece solo $E(\\mathbf{w})$.',
+            'In training si minimizza $\\mathrm{Loss}(\\mathbf{w})$ con la penalità $\\lambda$, mentre su $VL$ e $TS$ si valuta il solo errore $E(\\mathbf{w})$.'
           ],
           plausibleDistractors: [
-            '$E(\\mathbf{w})$ include sempre la penalità $\\lambda\\|\\mathbf{w}\\|^2$, mentre $\\mathrm{Loss}(\\mathbf{w})$ indica esclusivamente la loss 0–1 sul test set.',
-            'Loss indica l’errore di regressione (MSE) mentre Error indica esclusivamente l’errore di classificazione (Accuracy).',
-            'Loss si calcola su un singolo pattern e Error si calcola sempre sull’intero test set dopo l’aggiunta di rumore.',
-            'Non esiste alcuna differenza: anche con Tikhonov si confrontano i modelli su Validation Set includendo $\\lambda\\|\\mathbf{w}\\|^2$.',
-            '$E(\\mathbf{w})$ è la norma dei pesi $\\|\\mathbf{w}\\|^2$, mentre $\\mathrm{Loss}(\\mathbf{w})$ è il learning rate $\\eta$.'
+            'Su $VL$ si confrontano modelli con $\\lambda$ diversi usando $\\mathrm{Loss}(\\mathbf{w}) = E(\\mathbf{w}) + \\lambda\\|\\mathbf{w}\\|^2$ per tenere conto della complessità.',
+            '$E(\\mathbf{w})$ include il termine $\\lambda\\|\\mathbf{w}\\|^2$ sul training set, mentre $\\mathrm{Loss}(\\mathbf{w})$ denota la media dell’errore quadratico sul test set.',
+            '$\\mathrm{Loss}(\\mathbf{w})$ indica l’errore per singolo esempio $L(y_p, h(\\mathbf{x}_p))$, mentre $E(\\mathbf{w})$ aggiunge la norma $\\|\\mathbf{w}\\|_1$ per la sparsità.',
+            'La distinzione riguarda il task: $\\mathrm{Loss}(\\mathbf{w})$ denota la cross-entropy in classificazione e $E(\\mathbf{w})$ la somma dei quadrati in regressione.',
+            'In training si minimizza $E(\\mathbf{w})$ sui dati senza penalità e si aggiunge $\\lambda\\|\\mathbf{w}\\|^2$ solo in fase di model selection su $VL$.'
           ],
-          explanation: 'Slide ML-24 Linear (69) / ML-26 (80): la Loss include la penalità di regolarizzazione per il training; l’errore/rischio $E$ misura la sola prestazione sui dati.'
+          explanation: 'La Loss regolarizzata include la penalità $\\lambda\\|\\mathbf{w}\\|^2$ per guidare il training; l’errore $E(\\mathbf{w})$ misura la sola aderenza ai dati per il confronto su VL e TS.'
         },
         {
           type: 'concept_card',
           id: 'cc_l1_nondiff',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompts: [
-            'Oltre alla forma geometrica a rombo, quale difficoltà algoritmica introduce la penalità $L_1$ (Lasso) rispetto a $L_2$ (Ridge)?',
+            'Oltre alla geometria a rombo del vincolo, quale difficoltà algoritmica introduce la penalità $L_1$ (Lasso) rispetto a $L_2$ (Ridge)?',
             'Perché Lasso ($\\lambda\\sum_j |w_j|$) non ammette la semplice soluzione chiusa né il gradiente classico di Ridge?',
-            'Qual è il principale limite analitico della norma $L_1$ evidenziato nelle slide di regolarizzazione?'
+            'Qual è il principale limite analitico della norma $L_1$ rispetto a $L_2$ in ottimizzazione?'
           ],
           correctVariants: [
-            '$|w_j|$ non è differenziabile in $w_j = 0$: manca una soluzione chiusa elementare e servono algoritmi di ottimizzazione dedicati.',
-            '$L_1$ non è liscia sugli assi coordinati (spigoli del rombo): manca la derivata in $0$ e servono metodi dedicati (es. subgradiente).',
-            'A differenza di $\\|\\mathbf{w}\\|_2^2$ (liscia e con forma chiusa), $\\|\\mathbf{w}\\|_1$ non è differenziabile in zero e richiede risolutori specifici.'
+            '$|w_j|$ non è differenziabile in $w_j = 0$: manca una forma chiusa elementare e servono metodi dedicati (subgradiente, coordinate descent).',
+            'La norma $\\|\\mathbf{w}\\|_1$ ha spigoli sugli assi ($w_j = 0$) dove il gradiente non esiste, richiedendo ottimizzatori specializzati.',
+            'Diversamente da $\\|\\mathbf{w}\\|_2^2$ (liscia, soluzione $(X^TX+\\lambda I)^{-1}X^T\\mathbf{y}$), $\\|\\mathbf{w}\\|_1$ non è derivabile in $0$ e richiede risolutori dedicati.'
           ],
           plausibleDistractors: [
-            'La penalità $L_1$ è non convessa e produce sempre un numero infinito di massimi locali.',
-            'La penalità $L_1$ costringe tutti i pesi a essere strettamente positivi impedendo la separazione di classi bilanciate.',
-            'La norma $L_1$ aumenta il numero di parametri effettivi rendendo la matrice $X^T X$ di dimensione $l \\times l$.',
-            'Lasso non funziona con più di 2 feature di ingresso perché il rombo esiste solo in $\\mathbb{R}^2$.',
-            'La penalità $L_1$ converge sempre più velocemente di Ridge tramite una singola inversione matriciale.'
+            'La penalità $\\lambda\\|\\mathbf{w}\\|_1$ rende la funzione obiettivo non convessa, generando numerosi minimi locali che bloccano la discesa del gradiente.',
+            'Aggiungendo $\\lambda\\|\\mathbf{w}\\|_1$ la matrice $X^TX + \\lambda I$ diventa non simmetrica e perde la garanzia di invertibilità per valori piccoli di $\\lambda$.',
+            'La norma $\\|\\mathbf{w}\\|_1$ richiede di valutare il determinante di $X^T X$ a ogni iterazione, portando il costo per passo da $O(n^2)$ a $O(l^3)$.',
+            'Poiché $|w_j|$ limita la norma euclidea a $\\|\\mathbf{w}\\|_2 \\le 1$, Lasso forza tutti i pesi non nulli a condividere lo stesso valore assoluto.',
+            'Il termine $\\lambda\\|\\mathbf{w}\\|_1$ è differenziabile in $w_j = 0$ ma ha derivata seconda nulla, rendendo inefficace qualsiasi schema iterativo del primo ordine.'
           ],
-          explanation: 'Slide ML-24 Linear (80) / ML-26 (92): il valore assoluto rende la loss $L_1$ non differenziabile in $w_j=0$, richiedendo ottimizzatori dedicati.'
+          explanation: 'La penalità $L_1$ resta convessa, ma $|w_j|$ non è differenziabile in $w_j = 0$: non esiste una formula chiusa come Ridge e occorrono risolutori dedicati.'
         },
         {
           type: 'concept_card',
           id: 'cc_lbe_critique',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompts: [
-            'Quali sono i due limiti strutturali della Linear Basis Expansion (LBE) evidenziati nelle slide rispetto alle Reti Neurali?',
-            'Perché le slide definiscono la LBE un "dictionary approach" e quale rischio comporta aumentare il numero di basi $K$?',
-            'Qual è la critica principale del corso alle espansioni lineari in funzioni di base fisse $\\phi_k(\\mathbf{x})$?'
+            'Quali sono i due limiti strutturali della Linear Basis Expansion (LBE) rispetto alle Reti Neurali (MLP)?',
+            'Perché la LBE è definita un "dictionary approach" e quale rischio comporta aumentare il numero di funzioni di base $K$?',
+            'Qual è la critica principale alle espansioni lineari in funzioni di base fisse $\\phi_k(\\mathbf{x})$?'
           ],
           correctVariants: [
-            'Le basi $\\phi_k$ sono fissate a priori (non adattive come nelle NN), e con $K > n$ crescono curse of dimensionality e overfitting.',
-            'LBE fissa le feature prima dei dati (non adattive); servono molte basi $K$, aumentando dimensionalità, costo e rischio overfitting.',
-            'Due limiti: (1) basi fisse non apprese dai dati (vs basi adattive MLP); (2) proliferazione di parametri e curse of dimensionality al crescere di $K$.'
+            'Le basi $\\phi_k$ sono fisse a priori (non adattive come nelle NN), e al crescere di $K > n$ aumentano dimensionalità e overfitting.',
+            'LBE usa un dizionario fisso non appreso dai dati; moltiplicare le basi $K$ innesca curse of dimensionality, costo alto e varianza.',
+            'Due limiti: basi $\\phi_k(\\mathbf{x})$ fissate prima dei dati (non adattive) e proliferazione di parametri in $\\mathbb{R}^K$ con rischio overfitting.'
           ],
           plausibleDistractors: [
-            'LBE rende il problema non lineare nei parametri $\\mathbf{w}$, impedendo l’uso delle equazioni normali e di Ridge.',
-            'LBE non può mai rappresentare funzioni non lineari nello spazio originale degli input $\\mathbf{x}$.',
-            'LBE richiede sempre di calcolare il prodotto scalare tra tutte le coppie di esempi del training set ($O(l^2)$).',
-            'LBE funziona esclusivamente su input booleani e non supporta variabili reali continue.',
-            'Le funzioni di base $\\phi_k$ vengono modificate via backpropagation a ogni epoca, causando vanishing gradient.'
+            'Introducendo funzioni $\\phi_k(\\mathbf{x})$ non lineari, la SSE perde la convessità in $\\mathbf{w}$ e non ammette più le equazioni normali.',
+            'Aumentare $K$ oltre la dimensione $n$ rende il modello più rigido, incrementando il bias di approssimazione a scapito della varianza.',
+            'In LBE i parametri interni delle basi $\\phi_k(\\mathbf{x})$ si aggiornano via backpropagation, ma restano vincolati a trasformazioni ortogonali.',
+            'Il modello $\\sum_{k=1}^K w_k\\phi_k(\\mathbf{x})$ può rappresentare solo superfici lineari nello spazio originale $\\mathbf{x} \\in \\mathbb{R}^n$ anche con $K > n$.',
+            'LBE impone di memorizzare l’intero training set di taglia $l$ per calcolare $\\phi_k(\\mathbf{x})$ a test, con costo d’inferenza $O(l\\cdot K)$.'
           ],
-          explanation: 'Slide ML-24 Linear (68) / ML-26 (77): LBE usa basi fisse (<em>dictionary approach</em>) e soffre l’esplosione dimensionale; le NN superano il limite apprendendo basi adattive.'
+          explanation: 'LBE resta lineare nei pesi $\\mathbf{w}$, ma adotta basi fisse (dictionary approach) che crescono rapidamente con $K$; le NN superano il limite apprendendo basi adattive.'
         },
         {
           type: 'concept_card',
           id: 'cc_multiclass_ova_ava',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompts: [
-            'Nel multi-classe con $K$ classi, quanti classificatori binari addestrano OVA (One-vs-All) e AVA (All-vs-All / One-vs-One), e cos’è il Masking?',
-            'Confrontando OVA e AVA per $K$ classi nelle slide sui modelli lineari, qual è il numero esatto di classificatori binari nei due schemi?',
-            'Quale difetto può colpire la regressione lineare 1-of-K su più classi e come si differenziano OVA ($K$) e AVA?'
+            'Nel multi-classe con $K$ classi, quanti classificatori binari addestrano OVA (One-vs-All) e AVA (All-vs-All), e cos’è il Masking?',
+            'Confrontando OVA e AVA per $K$ classi nei modelli lineari, qual è il numero esatto di classificatori binari nei due schemi?',
+            'Quale difetto colpisce la regressione lineare 1-of-K su più classi e quanti modelli binari richiedono OVA e AVA?'
           ],
           correctVariants: [
-            'OVA allena $K$ classificatori (1 vs resto), AVA $K(K-1)/2$ (a coppie); nel Masking una classe centrale viene oscurata dalle altre.',
-            'OVA usa $K$ binari e AVA usa $\\binom{K}{2} = K(K-1)/2$ coppie (non $K(K-1)$); in regressione lineare multi-classe una classe può essere "mascherata" dalle altre.',
-            'One-vs-All richiede $K$ modelli, All-vs-All richiede $K(K-1)/2$ modelli a coppie; il Masking nasconde una classe intermedia rendendola mai vincente.'
+            'OVA allena $K$ binari ($1$ vs resto), AVA $K(K-1)/2$ coppie; nel Masking una classe centrale viene oscurata dalle altre.',
+            'OVA usa $K$ modelli e AVA $\\binom{K}{2} = K(K-1)/2$ coppie; in regressione lineare $1$-of-$K$ una classe intermedia può subire Masking.',
+            'One-vs-All richiede $K$ iperpiani, All-vs-All $K(K-1)/2$ a coppie; il Masking impedisce a una classe intermedia di vincere il confronto.'
           ],
           plausibleDistractors: [
-            'OVA addestra $K(K-1)$ classificatori e AVA ne addestra esattamente $2^K$; il Masking è il dropout applicato ai pesi.',
-            'OVA usa sempre un solo iperpiano per tutte le $K$ classi, mentre AVA usa $K$ iperpiani paralleli tra loro.',
-            'AVA richiede $K^2$ classificatori e garantisce che non esistano mai zone di ambiguità tra i voti.',
-            'Il Masking è la tecnica di BERT che oscura token nel testo e non ha nulla a che fare coi modelli lineari.',
-            'OVA e AVA addestrano entrambi esattamente $K-1$ classificatori indipendentemente dal numero di classi.'
+            'OVA allena $K-1$ classificatori binari e AVA ne allena $K(K-1)$ ordinati; il Masking nasce quando due classi hanno identica prior.',
+            'OVA usa $K$ modelli su sottoinsiemi bilanciati e AVA usa $K^2$ coppie; il Masking si verifica quando si esclude il termine di bias $w_0$.',
+            'AVA richiede $K(K-1)/2$ classificatori ed elimina per costruzione ogni regione di ambiguità tra i voti, diversamente dallo schema OVA.',
+            'OVA allena $K(K-1)/2$ binari a coppie mentre AVA allena $K$ binari; il Masking è la sovrapposizione indotta da una penalità $\\lambda$ eccessiva.',
+            'Con $K$ classi la regressione lineare $1$-of-$K$ produce gli stessi confini di OVA e non soffre di Masking purché le classi siano $K \\ge 3$.'
           ],
-          explanation: 'Slide ML-24 Linear (83–84) / ML-26 (95–96): OVA = $K$, AVA = $K(K-1)/2$ (trabocchetto slide!); nella regressione lineare multi-classe una classe intermedia può subire Masking.'
+          explanation: 'OVA addestra $K$ classificatori e AVA $K(K-1)/2$ (a coppie); nella regressione lineare multi-classe una classe collocata tra altre due può subire Masking.'
         },
         {
           type: 'concept_card',
           id: 'cc_scenarios_lin',
-          examTag: 'Slide Linear',
+          examTag: 'Cap. 2 · Lineari',
           prompts: [
-            'Nel confronto Scenario 1 vs Scenario 2 (HTF nelle slide), quando il classificatore lineare ai minimi quadrati è quasi ottimo e quando è troppo rigido?',
-            'Come si comporta il modello lineare tra Scenario 1 (1 Gaussiana per classe) e Scenario 2 (mistura di 10 Gaussiane per classe)?',
+            'Nel confronto Scenario 1 vs Scenario 2 (HTF), quando il classificatore lineare ai minimi quadrati è quasi ottimo e quando è troppo rigido?',
+            'Come si comporta il classificatore lineare ai minimi quadrati tra Scenario 1 e Scenario 2 (HTF)?',
             'Perché il confine lineare fallisce nello Scenario 2 e cosa significa la "scaling freedom" ($K\\mathbf{w}$) di un iperpiano?'
           ],
           correctVariants: [
-            'Scenario 1 (1 Gaussiana/classe): confine lineare quasi ottimo; Scenario 2 (mistura 10 Gaussiane): alto bias. $K\\mathbf{w}$ ($K>0$) mantiene il confine.',
-            'Con 1 Gaussiana per classe il confine ottimo di Bayes è lineare (LS quasi ideale); con misture di Gaussiane il confine vero è non lineare e il modello lineare ha alto bias.',
-            'Scenario 1 favorisce i modelli lineari (bassa varianza, bias minimo); Scenario 2 richiede modelli flessibili (es. K-NN/MLP) perché il confine ottimo è curvo.'
+            'Scenario 1 ($1$ Gaussiana/classe): lineare quasi Bayes-ottimo; Scenario 2 ($10$ Gaussiane): alto bias. $K\\mathbf{w}$ ($K > 0$) preserva il confine.',
+            'Con $1$ Gaussiana/classe il confine di Bayes è lineare (LS quasi ideale); con mistura di $10$ Gaussiane è curvo e LS soffre alto bias.',
+            'Scenario 1 premia il lineare (bassa varianza, minimo bias); Scenario 2 richiede flessibilità; moltiplicare $(\\mathbf{w},w_0)$ per $K > 0$ non muta il confine.'
           ],
           plausibleDistractors: [
-            'Nello Scenario 1 il modello lineare va sempre in overfitting, mentre nello Scenario 2 raggiunge l’errore di Bayes esatto.',
-            'Moltiplicare $\\mathbf{w}$ e $w_0$ per una costante $K > 0$ ruota l’iperpiano di $90^\\circ$ cambiando tutte le predizioni.',
-            'In entrambi gli scenari il classificatore lineare raggiunge sempre errore $0$ grazie alla proprietà di massima verosimiglianza.',
-            'Nello Scenario 2 basta aumentare il learning rate $\\eta$ per curvare l’iperpiano lineare attorno alle 10 Gaussiane.',
-            'La scaling freedom implica che un modello lineare abbia $K$ parametri liberi aggiuntivi indipendenti da $n$.'
+            'Scenario 1 produce alto bias per il lineare a causa delle code gaussiane, mentre nello Scenario 2 la media delle $10$ componenti linearizza il confine.',
+            'Scalare $(\\mathbf{w}, w_0)$ per $K > 0$ riduce la varianza di un fattore $1/K^2$ spostando l’iperpiano lontano dall’origine lungo la normale.',
+            'Nello Scenario 2 il classificatore lineare soffre soprattutto di alta varianza ($n+1$ pesi) e migliora sensibilmente aumentando $\\lambda\\|\\mathbf{w}\\|^2$.',
+            'La scaling freedom indica che moltiplicare $\\mathbf{w}$ per $K > 0$ lascia invariata la distanza euclidea $y_p - \\mathbf{x}_p^T\\mathbf{w}$ nella loss LMS.',
+            'In entrambi gli scenari il classificatore lineare raggiunge l’errore di Bayes al crescere di $l$, perché LS è uno stimatore consistente in $\\mathbb{R}^n$.'
           ],
-          explanation: 'Slide ML-24 Linear (57, 106) / ML-26: 1 Gaussiana/classe $\\implies$ lineare quasi Bayes-ottimo; mistura di 10 Gaussiane $\\implies$ lineare troppo rigido (alto bias).'
+          explanation: 'Con 1 Gaussiana per classe (stessa covarianza) il confine ottimo di Bayes è lineare; con misture di 10 Gaussiane è curvo e il modello lineare ha alto bias. Scalare $(\\mathbf{w}, w_0)$ per $K > 0$ lascia invariato l’iperpiano.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 3 — K-Nearest Neighbors (ML-24 & ML-26)
+    // UNIT 3 — K-Nearest Neighbors
     // =========================================================================
     3: {
       extraSummaryPoints: [
@@ -784,9 +784,9 @@
         {
           id: 'u3_knn_weighted_class',
           name: 'K-NN Pesato con la distanza (Classificazione)',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           family: 'knn_rules',
-          scenario: 'Vuoi applicare la regola K-NN pesata con l’inverso del quadrato della distanza in un problema di CLASSIFICAZIONE (formula esatta delle slide):',
+          scenario: 'Vuoi applicare la regola K-NN pesata con l’inverso del quadrato della distanza in un problema di CLASSIFICAZIONE:',
           latex: 'h(\\mathbf{x}) = \\arg\\max_v \\sum_{\\mathbf{x}_i \\in N_k(\\mathbf{x})} 1_{v, y_i} \\cdot \\frac{1}{d(\\mathbf{x}, \\mathbf{x}_i)^2}',
           blindLatex: '\\arg\\max_v \\sum_{\\mathbf{x}_i \\in N_k(\\mathbf{x})} 1_{v, y_i} \\cdot \\frac{1}{d(\\mathbf{x}, \\mathbf{x}_i)^2}',
           confusables: [
@@ -806,8 +806,8 @@
           },
           bug: {
             wrongLatex: 'h(\\mathbf{x}) = \\arg\\max_v \\sum_{\\mathbf{x}_i \\in N_k(\\mathbf{x})} 1_{v, y_i} \\cdot d(\\mathbf{x}, \\mathbf{x}_i)^2',
-            prompt: 'Questo peso premia i punti più LONTANI invece dei più vicini. Quale fattore va invertito?',
-            options: ['d(\\mathbf{x}, \\mathbf{x}_i)^2 \\to \\frac{1}{d(\\mathbf{x}, \\mathbf{x}_i)^2}', '\\arg\\max_v \\to \\arg\\min_v', '1_{v, y_i} \\to y_i', 'N_k(\\mathbf{x}) \\to TR'],
+            prompt: 'Individua la correzione necessaria in questo K-NN pesato per la classificazione:',
+            options: ['d(\\mathbf{x}, \\mathbf{x}_i)^2 \\to d(\\mathbf{x}, \\mathbf{x}_i)^{-2}', '\\arg\\max_v \\to \\arg\\min_v', '1_{v, y_i} \\to d(\\mathbf{x}, \\mathbf{x}_i)', 'N_k(\\mathbf{x}) \\to D_{TR} \\setminus \\{\\mathbf{x}\\}'],
             correctIndex: 0,
             explanation: 'I vicini più prossimi devono pesare di più: il peso è l’inverso del quadrato della distanza $1/d(\\mathbf{x},\\mathbf{x}_i)^2$.'
           },
@@ -818,39 +818,39 @@
               { sym: 'Caso $d=0$', desc: 'Se $\\mathbf{x}$ coincide con un punto di $TR$, si restituisce direttamente $y_i$' }
             ],
             validity: 'Riduce la sensibilità alla scelta di $K$ (anche con $K=l$ globale i punti lontani pesano quasi zero — Shepard’s method).',
-            sourceRef: 'Slide ML-24 Linear-KNN (103) · ML-26 K-NN (15)',
+            sourceRef: 'Cap. 3 · K-NN (Mitchell §8.2 · Shepard)',
             examIds: []
           }
         },
         {
           id: 'u3_curse_density',
           name: 'Curse of Dimensionality: Densità Campionaria',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Esame T05',
           family: 'knn_rules',
-          scenario: 'Vuoi esprimere come varia la densità campionaria effettiva al crescere della dimensione $n$ (e perché 100 punti in $\\mathbb{R}^1$ diventano $100^{10}$ in $\\mathbb{R}^{10}$):',
-          latex: '\\mathrm{Sampling\\;density} \\propto l^{1/n}, \\qquad \\mathrm{vol}(s) = s^n',
+          scenario: 'Con $l$ dati in $\\mathbb{R}^n$, a quale legge è proporzionale la sampling density effettiva per dimensione (e qual è il volume di un sottocubo di lato $s$)?',
+          latex: '\\text{Sampling density } (l\\text{ dati in }\\mathbb{R}^n) \\text{ prop. a } l^{1/n}, \\qquad \\mathrm{vol}(s) = s^n',
           blindLatex: 'l^{1/n}, \\qquad \\mathrm{vol}(s) = s^n',
           confusables: [
             'l^{n}, \\qquad \\mathrm{vol}(s) = n\\cdot s',
             '\\frac{l}{n}, \\qquad \\mathrm{vol}(s) = s/n',
             'n^{1/l}, \\qquad \\mathrm{vol}(s) = n^s'
           ],
-          meaning: 'Per mantenere la stessa densità di 100 punti in 1D dentro uno spazio $n$-dimensionale servono $100^n$ esempi; un cubo di lato $s=0.3$ in 10D copre solo $(0.3)^{10} \\approx 0.0006\\%$ del volume.',
+          meaning: 'Con $l$ esempi in $\\mathbb{R}^n$, la densità campionaria per dimensione è proporzionale a $l^{1/n}$: per eguagliare $100$ punti in 1D ne servono $100^n$ in $n$D (e un cubo di lato $s=0.3$ in 10D copre solo $0.3^{10} \\approx 0.0006\\%$ del volume).',
           notationHint: 'Duale di $s = r^{1/n}$: la taglia campionaria necessaria cresce esponenzialmente con $n$.',
-          tokens: ['\\mathrm{density}', '\\propto', 'l^{1/n}', ',', '\\mathrm{vol}', '=', 's^n'],
+          tokens: ['\\text{Sampling density}', '\\text{prop. a}', 'l^{1/n}', ',', '\\mathrm{vol}(s)', '=', 's^n'],
           distractors: ['l^n', 'l/n'],
           cloze: {
-            before: '\\mathrm{Sampling\\;density} \\propto ',
-            after: '\\quad (\\text{es. } 100 \\text{ in } \\mathbb{R}^1 \\Rightarrow 100^{10} \\text{ in } \\mathbb{R}^{10})',
+            before: '\\text{Sampling density (}l\\text{ dati in }\\mathbb{R}^n\\text{) prop. a } ',
+            after: '',
             answer: 'l^{1/n}',
             options: ['l^{1/n}', 'l^n', '\\frac{l}{n}', 'n^{1/l}']
           },
           bug: {
-            wrongLatex: '\\mathrm{Sampling\\;density} \\propto \\frac{l}{n}',
-            prompt: 'Questa formula sottostima drasticamente la curse of dimensionality (crescita lineare invece che esponenziale in $n$). Qual è la legge corretta?',
-            options: ['l^{1/n}', 'l \\cdot n', 'n / l', '\\log(l)/n'],
+            wrongLatex: '\\text{Sampling density (}l\\text{ dati in }\\mathbb{R}^n\\text{) prop. a } \\frac{l}{n}',
+            prompt: 'Individua la correzione che rende esatta la legge sulla densità campionaria:',
+            options: ['\\frac{l}{n} \\to l^{1/n}', '\\frac{l}{n} \\to l \\cdot n', '\\frac{l}{n} \\to n / l', '\\frac{l}{n} \\to \\log(l)/n'],
             correctIndex: 0,
-            explanation: 'Il volume scala come $s^n$, quindi la densità lineare equivalente per dimensione scala come $l^{1/n}$ (servono $l_1^n$ punti in $\\mathbb{R}^n$).'
+            explanation: 'Il volume scala come $s^n$, quindi la densità campionaria effettiva per dimensione è proporzionale a $l^{1/n}$ (per mantenere $100$ punti/asse servono $100^n$ esempi in $\\mathbb{R}^n$).'
           },
           anatomy: {
             symbols: [
@@ -859,14 +859,14 @@
               { sym: '$s^n$', desc: 'Volume di un sottocubo di lato $s \\in (0,1)$ dentro $[0,1]^n$' }
             ],
             validity: 'In alta dimensione tutti i punti diventano quasi equidistanti e gli intorni $N_k$ non sono più locali, degradando K-NN.',
-            sourceRef: 'Slide ML-24 Linear-KNN (117–119) · ML-26 K-NN (29–31)',
+            sourceRef: 'Cap. 3 · K-NN (HTF §2.5)',
             examIds: ['T05']
           }
         },
         {
           id: 'u3_1nn_euclid',
           name: 'Regola 1-NN e Distanza Euclidea',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           family: 'knn_rules',
           scenario: 'Vuoi individuare l’indice $i(\\mathbf{x})$ del singolo vicino più prossimo usando la distanza Euclidea in $\\mathbb{R}^n$:',
           latex: 'i(\\mathbf{x}) = \\arg\\min_p d(\\mathbf{x}, \\mathbf{x}_p), \\qquad d(\\mathbf{x}, \\mathbf{x}_p) = \\sqrt{\\sum_{t=1}^{n}(x_t - x_{p,t})^2}',
@@ -888,7 +888,7 @@
           },
           bug: {
             wrongLatex: 'i(\\mathbf{x}) = \\arg\\max_p \\|\\mathbf{x} - \\mathbf{x}_p\\|_2',
-            prompt: 'Questa regola seleziona il punto più LONTANO anziché il più vicino. Quale operatore va corretto?',
+            prompt: 'Individua la correzione che rende esatta questa regola 1-NN:',
             options: ['\\arg\\max_p \\to \\arg\\min_p', '\\|\\cdot\\|_2 \\to \\|\\cdot\\|_1', '\\mathbf{x} - \\mathbf{x}_p \\to \\mathbf{x} + \\mathbf{x}_p', 'p \\to t'],
             correctIndex: 0,
             explanation: 'Per trovare il Nearest Neighbor si minimizza la distanza: $\\arg\\min_p d(\\mathbf{x}, \\mathbf{x}_p)$.'
@@ -899,7 +899,7 @@
               { sym: '$x_t, x_{p,t}$', desc: '$t$-esima coordinata della query e del $p$-esimo punto di training' }
             ],
             validity: 'Sensibile alle scale diverse tra feature (richiede standardizzazione/normalizzazione) e alle feature irrilevanti.',
-            sourceRef: 'Slide ML-24 Linear-KNN (96) · ML-26 K-NN (7)',
+            sourceRef: 'Cap. 3 · K-NN (HTF §2.3)',
             examIds: []
           }
         }
@@ -907,7 +907,7 @@
       derivations: [
         {
           id: 'drv_curse_cube',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           prompt: 'Ordina i 3 passaggi per ricavare il lato $s$ del sottocubo che racchiude una frazione $r$ dei dati in $[0,1]^n$:',
           steps: [
             'Assumere dati distribuiti uniformemente nell’ipercubo unitario $[0,1]^n$ (volume totale $= 1$).',
@@ -921,127 +921,127 @@
         {
           type: 'polar_tf',
           id: 'ptf_knn_eff_params',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           trueVersion: {
             isTrue: true,
-            statement: 'Anche se K-NN sembra dipendere dal solo iperparametro $K$, il suo numero effettivo di parametri è circa $l/K$, molto maggiore rispetto a un modello lineare quando $K$ è piccolo.',
+            statement: 'Anche se K-NN dipende dal solo iperparametro $K$, il suo numero effettivo di parametri è circa $l/K$, molto maggiore rispetto a un modello lineare quando $K$ è piccolo.',
             reasons: [
-              'Con $l/K$ intorni disgiunti si stima una media/classe ciascuno: al calare di $K$ i gradi di libertà crescono fino a $l$ ($K=1$).',
-              'Perché K-NN allena una matrice di pesi di dimensione $l \\times K$ tramite discesa del gradiente.',
-              'Perché $K$ è sempre un numero reale continuo che moltiplica la dimensione $n$ dello spazio.'
+              'Con $l/K$ intorni disgiunti si stima una media locale ciascuno: al calare di $K$ i gradi di libertà salgono fino a $l$ ($K=1$).',
+              'Il numero effettivo di parametri vale $K/l$, quindi cresce linearmente con $K$ fino a raggiungere $l$ quando $K$ eguaglia $l$.',
+              'In $\\mathbb{R}^n$ ogni vicino introduce $n$ pesi adattivi, portando i gradi di libertà effettivi di K-NN a $K(n+1)$ sul training set.'
             ],
             correctReason: 0,
-            explanation: 'VERO (ML-24 slide 106 / ML-26 slide 18): $l/K$ parametri effettivi! Con $K=l$ si ha 1 sola media globale (come polinomio $M=0$); con $K=1$ si hanno $l$ gradi di libertà (overfitting).'
+            explanation: 'VERO: i parametri effettivi sono $\\approx l/K$. Con $K=l$ si ottiene 1 media globale (come un polinomio di grado $M=0$); con $K=1$ si raggiungono $l$ gradi di libertà.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Poiché K-NN ha un unico iperparametro $K$, la sua complessità effettiva corrisponde sempre a 1 solo parametro, inferiore a quella di un modello lineare ($n+1$).',
+            statement: 'Poiché K-NN ha un unico iperparametro $K$, la sua complessità effettiva corrisponde a 1 solo parametro, inferiore a quella di un modello lineare ($n+1$).',
             reasons: [
-              'I parametri effettivi di K-NN sono $\\approx l/K$: per $K$ piccolo è molto più flessibile di un lineare (fino a $l$ per $K=1$).',
-              'Perché K-NN possiede esattamente $n \\cdot K$ pesi addestrati tramite le equazioni normali.',
-              'Perché il modello lineare ha sempre esattamente 1 parametro indipendentemente da $n$.'
+              'I parametri effettivi di K-NN sono $\\approx l/K$: per $K$ piccolo supera facilmente $n+1$ arrivando fino a $l$ con $K=1$.',
+              'La complessità effettiva di K-NN è pari a $K + 1$, quindi resta inferiore al modello lineare finché si sceglie $K < n$.',
+              'K-NN stima un vettore di $n$ pesi metrici per ciascuno dei $K$ vicini, per un totale di $K\\cdot n$ parametri effettivi.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Trappola esplicita delle slide "Does K-nn use 1 parameter?"): NO! I parametri effettivi sono $\\approx l/K$.'
+            explanation: 'FALSO: $K$ è un iperparametro, non il numero di parametri effettivi; K-NN ha $\\approx l/K$ gradi di libertà (crescenti al diminuire di $K$).'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_knn_inductive_bias',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           prompts: [
-            'Quali sono le due componenti fondamentali dell’Inductive Bias del K-NN, spesso sottovalutate nei manuali secondo il docente?',
+            'Quali sono le due componenti fondamentali dell’Inductive Bias del K-NN, spesso trascurate perché è un metodo non parametrico?',
             'In che senso anche un metodo "non parametrico" come K-NN possiede un preciso bias induttivo?',
-            'Quali assunzioni a priori governano le predizioni di K-NN e quale metrica si usa per stringhe/simboli?'
+            'Quali assunzioni a priori governano le predizioni di K-NN e quale metrica si usa per stringhe o simboli?'
           ],
           correctVariants: [
-            '(1) La metrica di distanza assunta (Euclidea, Manhattan, Hamming per stringhe/simboli) e (2) l’ipotesi di località (local smoothness: punti vicini hanno target simili).',
-            'Anche K-NN ha un forte bias induttivo: sceglie a priori una funzione di distanza (es. Hamming su simboli) e assume regolarità locale nello spazio delle feature.',
-            'Metrica di prossimità prefissata + prior di smoothness locale (in contrasto col bias distribuito/gerarchico del Deep Learning).'
+            'La metrica di distanza scelta (Euclidea, Manhattan, Hamming per simboli) e l’ipotesi di località (local smoothness dei target).',
+            'Anche K-NN ha un forte bias induttivo: prefissa una metrica di prossimità (es. Hamming su simboli) e assume regolarità locale.',
+            'Due assunzioni a priori: funzione di distanza fissata (Euclidea, Manhattan, Hamming) e prior di smoothness locale tra punti vicini.'
           ],
           plausibleDistractors: [
-            'K-NN è completamente privo di bias induttivo perché non assume alcuna forma parametrica per il confine di decisione.',
-            'L’inductive bias del K-NN consiste esclusivamente nell’assumere che le classi siano separabili da un singolo iperpiano.',
-            'K-NN assume che tutte le feature siano statisticamente indipendenti e distribuite normalmente con varianza unitaria.',
-            'L’unico bias di K-NN è la regolarizzazione $L_1$ sui pesi che azzera automaticamente le coordinate irrilevanti.',
-            'K-NN assume che la risposta dipenda solo dal massimo valore assoluto delle coordinate ($L_\\infty$) in ogni dominio.'
+            'K-NN è privo di bias induttivo perché non fissa alcuna forma parametrica, affidandosi solo ai campioni osservati.',
+            'Il bias di K-NN consiste nell’assumere separabilità lineare a tratti con regioni pari alla dimensione dello spazio.',
+            'K-NN presuppone indipendenza condizionata fra le feature data la classe, stimando densità gaussiane sferiche attorno a ciascun prototipo.',
+            'L’unico bias di K-NN deriva dalla penalizzazione implicita delle feature rumorose tramite shrinkage delle distanze lungo gli assi ad alta varianza.',
+            'K-NN impone un bias gerarchico distribuito che combina rappresentazioni latenti a strati successivi, analogo a quello del Deep Learning.'
           ],
-          explanation: 'Slide ML-24 (111, 124) / ML-26 K-NN (23, 36): il bias di K-NN è nella metrica scelta (Euclidea, Manhattan, Hamming) + local smoothness prior.'
+          explanation: 'Essere non parametrico non equivale a non avere bias: K-NN incorpora la metrica scelta (Euclidea, Manhattan, Hamming) e l’ipotesi di local smoothness.'
         },
         {
           type: 'concept_card',
           id: 'cc_knn_bayes_approx',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           prompts: [
             'Attraverso quali due approssimazioni pratiche il classificatore K-NN stima il Classificatore Ottimo di Bayes?',
             'Come passa K-NN dalla distribuzione teorica $P(v \\mid \\mathbf{x})$ alla regola del voto di maggioranza sui $K$ vicini?',
             'Quali due rilassamenti legano il Bayes Optimal Classifier $\\arg\\max_v P(v \\mid \\mathbf{x})$ alla regola K-NN?'
           ],
           correctVariants: [
-            'Rilassa $P(v\\mid\\mathbf{x})$ alla probabilità nell’intorno $N_k(\\mathbf{x})$ e la stima con le proporzioni empiriche sui $K$ vicini di $TR$.',
-            'Sostituisce il punto $\\mathbf{x}$ con un piccolo intorno $N_k(\\mathbf{x})$ e approssima le posteriori con le frequenze di classe in $N_k(\\mathbf{x})$.',
-            'Applica prima un’approssimazione locale su $N_k(\\mathbf{x})$ e poi una stima frequentista empirica basata sul campione finito $TR$.'
+            'Rilassa $P(v\\mid\\mathbf{x})$ alla probabilità nell’intorno $N_k(\\mathbf{x})$ e la stima con le frequenze empiriche sui $K$ vicini di $TR$.',
+            'Sostituisce il punto $\\mathbf{x}$ con un intorno $N_k(\\mathbf{x})$ e approssima le posteriori $P(v\\mid\\mathbf{x})$ con le proporzioni in $N_k(\\mathbf{x})$.',
+            'Applica un’approssimazione locale su $N_k(\\mathbf{x})$ e poi una stima frequentista empirica delle classi sul campione finito $TR$.'
           ],
           plausibleDistractors: [
-            'Assume che ogni classe segua una singola Gaussiana sferica e ne stima media e covarianza globale sull’intero $TR$.',
-            'Calcola esattamente $P(v\\mid\\mathbf{x})$ invertendo la matrice $X^TX$ con regolarizzazione di Tikhonov.',
-            'Massimizza il margine geometrico $2/\\|\\mathbf{w}\\|$ selezionando i $K$ support vector più vicini al confine.',
-            'Minimizza la cross-entropy con backpropagation finché la softmax non eguaglia esattamente $P(v\\mid\\mathbf{x})$.',
-            'Campiona $K$ ipotesi casuali da $H$ e applica la disuguaglianza di Jensen sulle loro probabilità.'
+            'Assume una densità gaussiana $P(\\mathbf{x}\\mid v)$ per ciascuna classe e stima media e covarianza globale sui punti di $TR$ tramite massima verosimiglianza.',
+            'Stima $P(v\\mid\\mathbf{x})$ con minimi quadrati $(X^T X)^{-1}X^T\\mathbf{y}$ e applica $\\arg\\max_v$ sulle uscite continue.',
+            'Approssima $P(v\\mid\\mathbf{x})$ con la prior $P(v)$ pesata dall’inverso di $\\|\\mathbf{x}\\|_2$ sui prototipi del training set.',
+            'Sostituisce la probabilità a posteriori $P(v\\mid\\mathbf{x})$ con il margine geometrico $2/\\|\\mathbf{w}\\|$ calcolato sui $K$ punti più prossimi al confine.',
+            'Calcola $P(v\\mid\\mathbf{x})$ su un intorno $N_k(\\mathbf{x})$ di raggio fisso assumendo che le $n$ coordinate di $\\mathbf{x}$ siano condizionatamente indipendenti.'
           ],
-          explanation: 'Slide ML-24 (109) / ML-26 K-NN (21): (1) probabilità puntuale $\\to$ probabilità in $N_k(\\mathbf{x})$; (2) stima con frequenze empiriche sul training set.'
+          explanation: 'K-NN approssima $\\arg\\max_v P(v\\mid\\mathbf{x})$ con due passi: (1) dalla probabilità puntuale a quella nell’intorno $N_k(\\mathbf{x})$; (2) stima con le frequenze empiriche su $TR$.'
         },
         {
           type: 'concept_card',
           id: 'cc_knn_inference_cost',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           prompts: [
-            'Qual è il prezzo computazionale del carattere "lazy" di K-NN in inferenza e quali rimedi indicano le slide (incluse ML-26)?',
+            'Qual è il prezzo computazionale del carattere "lazy" di K-NN in inferenza e quali rimedi tecnici lo mitigano?',
             'Perché K-NN ha training nullo ma inferenza costosa, e come si mitigano retrieval cost e feature irrilevanti?',
             'Quali svantaggi pratici presenta K-NN su grandi dataset e quali tecniche li riducono?'
           ],
           correctVariants: [
-            'Spazio e tempo di query $O(l)$ (memorizza $TR$); rimedi: indicizzazione / ANN, selezione prototipi, feature weighting e selection.',
-            'Lavoro differito alla query ($O(l)$ tempo/memoria); si mitiga con alberi/ANN, prototipi (clustering) e pesatura o selezione feature.',
-            'Non estrae una rappresentazione compatta: a ogni test calcola distanze su $TR$. Rimedi: ANN/indexing, riduzione a prototipi e feature weighting (stiramento assi).'
+            'Spazio e tempo di query $O(l)$ (memorizza $TR$); rimedi: indicizzazione/ANN, selezione prototipi, feature weighting e selection.',
+            'Lavoro differito alla query con costo $O(l)$ in memoria e tempo; si mitiga con alberi/ANN, prototipi e pesatura o selezione feature.',
+            'Nessun modello compatto: a test calcola distanze su $TR$ ($O(l)$). Rimedi: ANN/indexing, riduzione a prototipi e feature weighting.'
           ],
           plausibleDistractors: [
-            'Il training costa $O(l^3)$ per invertire la matrice delle distanze, mentre l’inferenza ha costo costante $O(1)$ indipendente da $l$.',
-            'K-NN memorizza soltanto i $K$ centroidi medi delle classi e può cancellare il training set subito dopo il fit.',
-            'Il costo di inferenza si azzera aumentando $K$ fino a $l$, perché così non occorre più calcolare le distanze.',
-            'L’unico rimedio possibile è sostituire la distanza Euclidea con la loss 0–1 durante il training.',
-            'K-NN soffre solo di tempo di training lento ma è il modello più compatto e interpretabile in memoria.'
+            'Il training costa $O(l^3)$ per costruire la matrice delle distanze a coppie, mentre la query in inferenza ha costo costante $O(1)$ per ogni $K$.',
+            'K-NN memorizza soltanto $K$ centroidi per classe (spazio $O(K\\cdot n)$), ma paga in inferenza il costo $O(n^3)$ dell’inversione della metrica.',
+            'Aumentare $K$ fino a $l$ riduce la query a $O(\\log l)$ evitando l’ordinamento parziale delle distanze sui vicini di $TR$.',
+            'L’indicizzazione spaziale (KD-tree) mantiene il costo di query esatto $O(\\log l)$ anche quando la dimensione $n$ supera alcune decine di feature.',
+            'La pesatura delle feature (feature weighting) azzera la complessità in memoria da $O(l)$ a $O(n)$ eliminando la necessità di conservare $TR$.'
           ],
-          explanation: 'Slide ML-24 (113–122) / ML-26 K-NN (25–34): lazy = costo $O(l)$ in spazio e query; rimedi: indexing/ANN, prototipi, feature weighting & feature selection.'
+          explanation: 'Il carattere lazy sposta il costo a inferenza ($O(l)$ in spazio e query); si mitiga con strutture di indexing/ANN, selezione di prototipi, feature weighting e feature selection.'
         },
         {
           type: 'concept_card',
           id: 'cc_knn_vs_linear',
-          examTag: 'Slide ML-26 K-NN',
+          examTag: 'Cap. 3 · K-NN',
           prompts: [
-            'Nel confronto strutturale tra Modello Lineare e K-NN (Fig. 2.4 HTF), quali proprietà opposte rappresentano i due estremi del corso?',
-            'Perché il docente affianca Modello Lineare e K-NN come i due poli opposti dello spettro bias–varianza?',
-            'Come si confrontano Modello Lineare e K-NN per natura (eager/lazy), parametri e forma del confine?'
+            'Nel confronto strutturale tra Modello Lineare e K-NN (HTF Fig. 2.4), quali proprietà opposte rappresentano i due estremi?',
+            'Perché Modello Lineare e K-NN incarnano i due poli opposti dello spettro bias–varianza?',
+            'Come si confrontano Modello Lineare e K-NN per natura (eager/lazy), numero di parametri e forma del confine?'
           ],
           correctVariants: [
-            'Lineare = eager, $n+1$ param., alto bias/bassa varianza; K-NN = lazy, $\\approx l/K$ param., confine flessibile (alta varianza se $K$ piccolo).',
-            'Il lineare stima $n+1$ pesi globali a bassa varianza; K-NN è lazy/locale con $\\approx l/K$ gradi di libertà, flessibile ma ad alta varianza.',
-            'Estremi opposti: rigido/parametrico/globale (Lineare) vs flessibile/non-parametrico/locale (K-NN), confrontati col limite di Bayes.'
+            'Lineare: eager, $n+1$ param., alto bias/bassa varianza; K-NN: lazy, $\\approx l/K$ param., confine flessibile e alta varianza per $K$ piccolo.',
+            'Il lineare stima $n+1$ pesi globali a bassa varianza; K-NN è lazy e locale con $\\approx l/K$ gradi di libertà, flessibile ma più sensibile al rumore.',
+            'Due poli opposti: rigido, parametrico e globale ($n+1$ pesi, Lineare) contro flessibile, non parametrico e locale ($\\approx l/K$, K-NN).'
           ],
           plausibleDistractors: [
-            'Il modello lineare è lazy con $l/K$ parametri, mentre K-NN è eager con $n+1$ parametri globali.',
-            'Entrambi i modelli hanno esattamente lo stesso numero di parametri effettivi e lo stesso confine lineare.',
-            'K-NN ha sempre bias più alto e varianza più bassa del modello lineare qualunque sia il valore di $K$.',
-            'Il modello lineare funziona solo in classificazione binaria, mentre K-NN funziona esclusivamente in regressione.',
-            'Solo il modello lineare soffre la curse of dimensionality, mentre K-NN ne è del tutto immune per ogni $n$.'
+            'Il modello lineare è lazy con $\\approx l/K$ gradi di libertà locali, mentre K-NN è eager con $n+1$ parametri globali stimati sul training set.',
+            'Per $K$ piccolo K-NN presenta alto bias e bassa varianza, mentre il modello lineare ha bassa distorsione e alta varianza quando $l \\gg n+1$.',
+            'Entrambi hanno $n+1$ parametri effettivi nello spazio $\\mathbb{R}^n$, ma differiscono perché K-NN usa la norma $L_1$ e il lineare usa la norma $L_2$.',
+            'Il modello lineare soffre la curse of dimensionality con tasso $l^{1/n}$ più severo di K-NN, perché impone un confine rigido in tutte le $n$ direzioni.',
+            'K-NN con $K=l$ produce un confine flessibile a bassa distorsione, mentre il lineare riduce i gradi di libertà a $1$ escludendo l’intercetta $w_0$.'
           ],
-          explanation: 'Slide ML-24 (106–107) / ML-26 K-NN (18–19): Lineare (rigido, eager, $n+1$) e K-NN (flessibile, lazy, $l/K$) incarnano i due estremi del compromesso bias–varianza.'
+          explanation: 'Modello Lineare (eager, globale, $n+1$ parametri, alto bias/bassa varianza) e K-NN (lazy, locale, $\\approx l/K$ parametri, flessibile) rappresentano i due estremi del compromesso bias–varianza.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 4 — SLT e VC-Dimension (ML-24-SLT1)
+    // UNIT 4 — Statistical Learning Theory e VC-Dimension
     // =========================================================================
     4: {
       extraSummaryPoints: [
@@ -1053,7 +1053,7 @@
         {
           id: 'u4_srm_nested',
           name: 'Struttura Annidata SRM e Monotonicità VC',
-          examTag: 'Slide SLT1',
+          examTag: 'Esame T04',
           family: 'risk_vc',
           scenario: 'Vuoi formalizzare la gerarchia di spazi di ipotesi su cui opera la Structural Risk Minimization (SRM):',
           latex: '\\mathcal{H}_1 \\subseteq \\mathcal{H}_2 \\subseteq \\cdots \\subseteq \\mathcal{H}_n, \\qquad \\mathrm{VC}(\\mathcal{H}_1) \\le \\cdots \\le \\mathrm{VC}(\\mathcal{H}_n)',
@@ -1080,7 +1080,7 @@
           },
           bug: {
             wrongLatex: '\\mathcal{H}_1 \\subseteq \\mathcal{H}_2 \\subseteq \\cdots \\implies R_{\\mathrm{emp}}(\\mathcal{H}_1) \\le R_{\\mathrm{emp}}(\\mathcal{H}_2)',
-            prompt: 'Con spazi annidati crescenti, l’errore empirico minimo NON cresce ma decresce! Cosa è invertito?',
+            prompt: 'Individua la relazione corretta per spazi di ipotesi annidati nella SRM:',
             options: ['R_{\\mathrm{emp}}(\\mathcal{H}_1) \\ge R_{\\mathrm{emp}}(\\mathcal{H}_2)', '\\mathcal{H}_1 \\supseteq \\mathcal{H}_2', '\\mathrm{VC}(\\mathcal{H}_1) \\ge \\mathrm{VC}(\\mathcal{H}_2)', 'R_{\\mathrm{emp}}(\\mathcal{H}_1) = R_{\\mathrm{emp}}(\\mathcal{H}_2)'],
             correctIndex: 0,
             explanation: 'Più lo spazio $\\mathcal{H}_k$ è grande, meglio fitta il training set ($R_{\\mathrm{emp}}$ decresce) mentre la VC-confidence cresce.'
@@ -1091,14 +1091,14 @@
               { sym: '$\\mathrm{VC}(\\mathcal{H}_k)$', desc: 'Capacità crescente di ogni livello della struttura' }
             ],
             validity: 'Base teorica della regolarizzazione (Tikhonov limita $\\|\\mathbf{w}\\|$) e dell’Early Stopping (NN come spazio a taglia crescente).',
-            sourceRef: 'Slide ML-24 SLT1 (17–18, 22)',
+            sourceRef: 'Cap. 4 · SLT & VC-Dim (Vapnik · Cherkassky §4)',
             examIds: ['T04', 'T06']
           }
         },
         {
           id: 'u4_guaranteed_risk',
           name: 'Guaranteed Risk e Condizione VC < N',
-          examTag: 'Slide SLT1',
+          examTag: 'Esame T04',
           family: 'risk_vc',
           scenario: 'Vuoi scrivere la forma generale del Guaranteed Risk di Vapnik esplicitando la condizione di validità tra $\\mathrm{VC}$ e $N$ e il livello di confidenza:',
           latex: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\varepsilon(\\mathrm{VC}, N, \\delta) \\quad \\text{con prob. } \\ge 1-\\delta,\\; \\mathrm{VC} < N',
@@ -1120,7 +1120,7 @@
           },
           bug: {
             wrongLatex: 'R[h] \\le R_{\\mathrm{emp}}[h] + \\varepsilon(\\mathrm{VC}, N, \\delta) \\quad \\text{valido per } \\mathrm{VC} > N',
-            prompt: 'Quale condizione di validità rende errato questo enunciato del Guaranteed Risk?',
+            prompt: 'Individua la correzione necessaria in questo enunciato del Guaranteed Risk:',
             options: ['\\mathrm{VC} > N \\to \\mathrm{VC} < N', 'R[h] \\le R_{\\mathrm{emp}}[h] \\to \\ge', '+\\varepsilon \\to -\\varepsilon', '1-\\delta \\to \\delta'],
             correctIndex: 0,
             explanation: 'Per avere una garanzia non banale sul rischio vero serve una capacità finita inferiore al numero di esempi: $\\mathrm{VC} < N$.'
@@ -1132,16 +1132,16 @@
               { sym: '$\\mathrm{VC} < N$', desc: 'Condizione necessaria affinché il bound sia significativo' }
             ],
             validity: 'La forma esplicita con radice quadrata vale per classificazione binaria con loss 0/1; è un bound worst-case valido per ogni distribuzione $P$.',
-            sourceRef: 'Slide ML-24 SLT1 (15, 18, 22)',
+            sourceRef: 'Cap. 4 · SLT & VC-Dim (Vapnik §3 · Cherkassky §4)',
             examIds: ['T04', 'T06']
           }
         },
         {
           id: 'u4_vc_circles',
           name: 'VC-Dim di Intervalli e Cerchi in 2D',
-          examTag: 'Slide SLT1',
+          examTag: 'Esame T04',
           family: 'risk_vc',
-          scenario: 'Devi ricordare i valori canonici di VC-dimension delle slide per intervalli in $\\mathbb{R}$ e cerchi in $\\mathbb{R}^2$ (incluso il controesempio del raggio fisso):',
+          scenario: 'Devi ricordare i valori canonici di VC-dimension per intervalli in $\\mathbb{R}$ e cerchi in $\\mathbb{R}^2$ (incluso il controesempio del raggio fisso):',
           latex: '\\mathrm{VC}(\\text{intervalli }\\mathbb{R})=2, \\; \\mathrm{VC}(\\text{cerchi origine})=1\\text{ o }2, \\; \\mathrm{VC}(\\text{cerchi }2\\text{D})=3',
           blindLatex: '\\mathrm{VC}(\\text{intervalli})=2, \\; \\mathrm{VC}(\\text{cerchi 2D raggio fisso o libero})=3',
           confusables: [
@@ -1161,10 +1161,10 @@
           },
           bug: {
             wrongLatex: '\\text{Cerchi 2D raggio fisso (2 param.)} \\implies \\mathrm{VC}(H) = 2',
-            prompt: 'Questo calcolo assume erroneamente $\\mathrm{VC} = \\#\\text{parametri}$. Qual è la vera VC-dim dei cerchi 2D a raggio fisso?',
+            prompt: 'Individua il valore corretto della VC-dimension per i cerchi 2D a raggio fisso:',
             options: ['3', '1', '4', '\\infty'],
             correctIndex: 0,
-            explanation: 'Slide SLT1 (13): anche fissando il raggio (solo 2 parametri per il centro), un cerchio 2D può comunque frammentare 3 punti $\\implies \\mathrm{VC} = 3$.'
+            explanation: 'Anche fissando il raggio (solo 2 parametri per il centro), un cerchio 2D può comunque frammentare 3 punti $\\implies \\mathrm{VC} = 3$.'
           },
           anatomy: {
             symbols: [
@@ -1173,7 +1173,7 @@
               { sym: 'Cerchi 2D', desc: '$\\mathrm{VC} = 3$ sia a raggio libero (3 param.) sia a raggio fisso (2 param.)' }
             ],
             validity: 'Prova concreta (insieme a $\\mathrm{sign}(\\sin(\\alpha x))$ e $1$-NN) che la VC-dimension NON coincide in generale con il numero di parametri liberi.',
-            sourceRef: 'Slide ML-24 SLT1 (13–14)',
+            sourceRef: 'Cap. 4 · SLT & VC-Dim (Vapnik · Cherkassky §4)',
             examIds: ['T04']
           }
         }
@@ -1182,145 +1182,145 @@
         {
           type: 'polar_tf',
           id: 'ptf_shattering_exists',
-          examTag: 'Slide SLT1',
+          examTag: 'Cap. 4 · SLT',
           trueVersion: {
             isTrue: true,
             statement: 'Per dimostrare che $\\mathrm{VC}(H) \\ge 3$ per le rette in $\\mathbb{R}^2$ basta trovare UNA configurazione di 3 punti frammentabile, anche se 3 punti allineati non lo sono.',
             reasons: [
-              'La VC-dim è esistenziale (basta UN insieme di $h$ punti frammentabile); solo per $\\mathrm{VC}<4$ vanno escluse tutte le configurazioni.',
-              'Perché le rette in $\\mathbb{R}^2$ riescono comunque a frammentare 3 punti allineati con etichette $(+1, -1, +1)$.',
-              'Perché la VC-dimension richiede che soltanto la metà delle $2^3$ dicotomie sia realizzabile.'
+              'La VC-dim è esistenziale (basta UN insieme di $h$ punti frammentabile); solo per $\\mathrm{VC} < 4$ si escludono tutte le quaterne.',
+              'Per $\\mathrm{VC}(H) \\ge 3$ occorre frammentare ogni terna in $\\mathbb{R}^2$, incluse terne collineari con $(+1,-1,+1)$.',
+              'La definizione di shattering richiede che esistano almeno $2^3 - 1$ dicotomie separabili su una terna arbitraria di punti in $\\mathbb{R}^2$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (SLT1 slide 10–11): per $\\mathrm{VC} \\ge p$ basta UNA configurazione di $p$ punti ($\\exists$); per $\\mathrm{VC} < p+1$ non deve esisterne NESSUNA di $p+1$ punti ($\\forall$).'
+            explanation: 'VERO: per $\\mathrm{VC} \\ge p$ basta UNA configurazione di $p$ punti ($\\exists$); per $\\mathrm{VC} < p + 1$ non deve esisterne NESSUNA di $p + 1$ punti ($\\forall$).'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Poiché 3 punti allineati nel piano non possono essere separati con etichette $(+1,-1,+1)$ da una retta, la VC-dimension delle rette in $\\mathbb{R}^2$ è strettamente minore di 3.',
             reasons: [
-              'Basta che esista ALMENO UNA terna frammentabile: 3 punti non allineati lo sono $\\implies \\mathrm{VC} = 3$.',
-              'Perché 3 punti allineati possono essere sempre frammentati da una retta aumentando il bias $w_0$.',
-              'Perché la VC-dimension delle rette in $\\mathbb{R}^2$ vale $2$, non $3$.'
+              'Basta che esista ALMENO UNA terna frammentabile: 3 punti non allineati realizzano tutte le $2^3 = 8$ dicotomie $\\implies \\mathrm{VC} = 3$.',
+              'Le rette in $\\mathbb{R}^2$ hanno $\\mathrm{VC} = 2$ (pari alla dimensione $n$), perché la collinearità impedisce la separazione di $(+1,-1,+1)$.',
+              'Il quantificatore $\\forall$ si applica al limite inferiore $\\mathrm{VC} \\ge 3$, mentre il bias $w_0$ permette di separare terne allineate.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (SLT1 slide 10–11): 3 punti non allineati realizzano tutte le $2^3=8$ dicotomie, quindi $\\mathrm{VC}(\\text{rette in }\\mathbb{R}^2) = 3$.'
+            explanation: 'FALSO: per $\\mathrm{VC} \\ge 3$ basta una singola terna non allineata che realizzi tutte le $2^3 = 8$ dicotomie, quindi $\\mathrm{VC}(\\text{rette in }\\mathbb{R}^2) = 3$.'
           }
         },
         {
           type: 'polar_tf',
           id: 'ptf_vc_loose_assessment',
-          examTag: 'Slide SLT1',
+          examTag: 'Cap. 4 · SLT',
           trueVersion: {
             isTrue: true,
             statement: 'Il bound di Vapnik è spesso troppo conservativo (loose) per stimare il valore esatto del rischio (Model Assessment), ma resta utile per confrontare modelli (Model Selection) e guidare la SRM.',
             reasons: [
-              'Essendo worst-case e distribution-free sovrastima molto l’errore reale, ma preserva spesso il ranking e giustifica Tikhonov/Early Stopping.',
-              'Perché il bound di Vapnik richiede di conoscere la distribuzione vera $P(\\mathbf{x}, d)$ prima di poter essere applicato.',
-              'Perché la VC-confidence può essere calcolata soltanto dopo aver misurato l’errore sul test set.'
+              'Essendo worst-case e distribution-free, $R_{\\mathrm{emp}} + \\varepsilon$ sovrastima $R[h]$ ma spesso preserva il ranking in SRM.',
+              'Il bound $R_{\\mathrm{emp}} + \\varepsilon(\\mathrm{VC}, N, \\delta)$ richiede la conoscenza esplicita di $P(\\mathbf{x}, y)$, limitandone l’uso al solo assessment.',
+              'La VC-confidence $\\varepsilon(\\mathrm{VC}, N, \\delta)$ usa il test set $TS$, risultando stretta ma inadatta alla SRM.'
             ],
             correctReason: 0,
-            explanation: 'VERO (SLT1 slide 15, 19–22): worst-case e a priori $\\implies$ stima numerica troppo larga per assessment, ma preziosa per ranking (selection) e SRM.'
+            explanation: 'VERO: il bound VC è worst-case e calcolabile a priori, quindi troppo largo per stimare il valore numerico di $R[h]$ (Assessment), ma utile per il confronto relativo (Selection/SRM).'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Il bound VC di Vapnik fornisce sempre una stima numerica stretta e accurata dell’errore di test, rendendo superfluo il resampling (Validation / Test set) per il Model Assessment.',
+            statement: 'Il bound VC di Vapnik fornisce una stima numerica stretta e accurata dell’errore di test, rendendo superfluo il resampling (Validation / Test set) per il Model Assessment.',
             reasons: [
-              'Bound worst-case troppo largo (molto sopra l’errore reale): inadatto al Model Assessment, dove si usa il resampling.',
-              'Perché il bound VC è sempre strettamente minore dell’errore empirico $R_{\\mathrm{emp}}[h]$.',
-              'Perché il bound VC si applica solo alle reti neurali profonde e non ai modelli lineari.'
+              'Essendo worst-case, $R_{\\mathrm{emp}} + \\varepsilon(\\mathrm{VC}, N, \\delta)$ è molto più largo del vero $R[h]$: per Assessment serve il resampling.',
+              'Il termine $\\varepsilon(\\mathrm{VC}, N, \\delta)$ sottrae complessità a $R_{\\mathrm{emp}}[h]$, producendo stime ottimistiche inadatte alla Model Selection.',
+              'Il bound VC resta accurato in Assessment finché $\\mathrm{VC} > N$, ma perde validità al crescere della dimensione del campione $N$.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (SLT1 slide 19–21): il bound è troppo conservativo per stimare il rischio assoluto; in pratica per l’assessment si usano hold-out / CV.'
+            explanation: 'FALSO: il bound di Vapnik è troppo conservativo per stimare il rischio assoluto; per il Model Assessment in pratica si usano hold-out e cross-validation.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_vc_counterexamples',
-          examTag: 'Slide SLT1',
+          examTag: 'Cap. 4 · SLT',
           prompts: [
-            'Quali controesempi riportano le slide SLT1 per dimostrare che $\\mathrm{VC}(H)$ NON coincide con il numero di parametri liberi?',
-            'Oltre a $\\mathrm{sign}(\\sin(\\alpha x))$, quali altri modelli mostrano che i parametri liberi non bastano a determinare la VC-dimension?',
-            'Come si comportano $1$-NN e i cerchi 2D a raggio fisso rispetto al mito "$\\mathrm{VC} = \\#\\text{parametri}$"?'
+            'Quali controesempi dimostrano che $\\mathrm{VC}(H)$ NON coincide in generale con il numero di parametri liberi del modello?',
+            'Quali modelli classici smentiscono l’idea che la VC-dimension coincida con il numero di parametri?',
+            'Come si comportano $1$-NN e i cerchi 2D a raggio fisso rispetto all’idea intuitiva "$\\mathrm{VC} = \\#\\text{parametri}$"?'
           ],
           correctVariants: [
-            '$\\mathrm{sign}(\\sin(\\alpha x))$ (1 param., $\\mathrm{VC}=\\infty$), $1$-NN (0 param., $\\mathrm{VC}=\\infty$), cerchi raggio fisso/libero (2 vs 3 param., $\\mathrm{VC}=3$).',
-            '$1$-NN ha $\\mathrm{VC}=\\infty$ senza pesi; cerchi 2D raggio fisso (2 param.) e libero (3 param.) hanno entrambi $\\mathrm{VC}=3$; $\\sin(\\alpha x)$ ha $\\mathrm{VC}=\\infty$.',
-            'VC e #parametri divergono: $\\mathrm{VC}\\gg\\#\\text{param}$ ($\\sin(\\alpha x)$, $1$-NN, cerchi raggio fisso) o $\\mathrm{VC}<\\#\\text{param}$ (pesi ridondanti, SVM).'
+            '$\\mathrm{sign}(\\sin(\\alpha x))$ ($1$ param., $\\mathrm{VC}=\\infty$), $1$-NN ($0$ param., $\\mathrm{VC}=\\infty$), cerchi raggio fisso/libero ($2$ vs $3$ param., $\\mathrm{VC}=3$).',
+            '$1$-NN ha $\\mathrm{VC}=\\infty$ con $0$ pesi; cerchi 2D raggio fisso ($2$ param.) e libero ($3$ param.) hanno $\\mathrm{VC}=3$; $\\sin(\\alpha x)$ ha $\\mathrm{VC}=\\infty$.',
+            'VC e #parametri divergono: $\\mathrm{VC} > \\#\\text{param}$ ($\\sin(\\alpha x)$, $1$-NN, cerchi raggio fisso) o $\\mathrm{VC} < \\#\\text{param}$ (pesi ridondanti, SVM).'
           ],
           plausibleDistractors: [
-            'Per qualunque modello parametrico vale esattamente l’identità $\\mathrm{VC}(H) = \\#\\text{parametri} + 1$ senza eccezioni.',
-            'Il solo controesempio esistente è il classificatore lineare in $\\mathbb{R}^n$, che ha $n+1$ parametri ma $\\mathrm{VC}=1$.',
-            '1-NN ha $\\mathrm{VC}=1$ perché guarda un solo vicino, mentre i cerchi 2D a raggio fisso hanno $\\mathrm{VC}=1$.',
-            'Aggiungere parametri ridondanti (es. due pesi sommati $w_1+w_2$) raddoppia sempre la VC-dimension dello spazio.',
-            'I polinomi di grado $M$ hanno sempre $\\mathrm{VC}=\\infty$ per ogni $M \\ge 2$.'
+            'Per i modelli parametrici vale l’identità $\\mathrm{VC}(H) = \\#\\text{param} + 1$, mentre l’unica eccezione riguarda i classificatori lineari con bias $w_0 = 0$.',
+            '$1$-NN ha $\\mathrm{VC} = 1$ perché consulta un solo prototipo per query, mentre i cerchi 2D a raggio fisso hanno $\\mathrm{VC} = 2$ pari alle coordinate del centro.',
+            'Introdurre parametri ridondanti come una somma $w_1 + w_2$ incrementa linearmente $\\mathrm{VC}(H)$ di un’unità per ciascun peso aggiuntivo nel vettore $\\mathbf{w}$.',
+            'La famiglia $\\mathrm{sign}(\\sin(\\alpha x))$ ha $\\mathrm{VC} = 2$ (uno per la frequenza $\\alpha$ e uno per il segno), mentre i polinomi di grado $M$ hanno $\\mathrm{VC} = \\infty$.',
+            'I cerchi 2D a raggio libero hanno $\\mathrm{VC} = 4$ perché separano quattro punti su una circonferenza, mentre quelli centrati nell’origine hanno $\\mathrm{VC} = 3$.'
           ],
-          explanation: 'Slide SLT1 (13–14): $\\sin(\\alpha x)$, $1$-NN ($\\mathrm{VC}=\\infty$), cerchi 2D a raggio fisso (2 param., $\\mathrm{VC}=3$) e parametri ridondanti smentiscono $\\mathrm{VC} = \\#\\text{param}$.'
+          explanation: '$\\mathrm{sign}(\\sin(\\alpha x))$, $1$-NN ($\\mathrm{VC}=\\infty$), cerchi 2D a raggio fisso ($2$ param., $\\mathrm{VC}=3$) e parametri ridondanti smentiscono l’uguaglianza $\\mathrm{VC} = \\#\\text{param}$.'
         },
         {
           type: 'concept_card',
           id: 'cc_error_est_taxonomy',
-          examTag: 'Slide SLT1',
+          examTag: 'Cap. 4 · SLT',
           prompts: [
-            'Come classifica la slide 3 di SLT1 i metodi per stimare l’errore di generalizzazione (analitici vs resampling)?',
-            'Quali limiti hanno i criteri analitici AIC e BIC rispetto a SRM/VC-dim e ai metodi di resampling?',
-            'Quali famiglie di metodi di stima dell’errore mette a confronto l’introduzione di SLT1?'
+            'Come si classificano i principali metodi per stimare l’errore di generalizzazione (analitici vs resampling)?',
+            'Quali limiti presentano i criteri analitici AIC e BIC rispetto a SRM/VC-dim e ai metodi di resampling?',
+            'Quali famiglie di metodi di stima del rischio mette a confronto la teoria della generalizzazione?'
           ],
           correctVariants: [
-            'Metodi analitici (AIC, BIC — lineari nei parametri — MDL, SRM/VC-dim) contro resampling sui dati (Cross-Validation, Bootstrap).',
-            'Distingue stime analitiche (AIC/BIC su modelli lineari nei parametri, MDL, bound VC/SRM) da stime empiriche per ricampionamento (hold-out, CV, bootstrap).',
-            'Analitici (AIC, BIC, MDL, SRM) usano penalità teoriche di complessità; Resampling (CV, Bootstrap) stima il rischio direttamente su partizioni dei dati.'
+            'Metodi analitici (AIC, BIC — lineari nei parametri — MDL, SRM/VC-dim) contro metodi di resampling (Cross-Validation, Bootstrap).',
+            'Stime analitiche (AIC/BIC per modelli lineari nei parametri, MDL, bound SRM/VC) contro stime empiriche per resampling (hold-out, CV, bootstrap).',
+            'Analitici (AIC, BIC, MDL, SRM) penalizzano l’errore con termini di complessità; Resampling (CV, Bootstrap) stima il rischio su partizioni dei dati.'
           ],
           plausibleDistractors: [
-            'AIC e BIC sono metodi di resampling basati su K-Fold cross-validation, mentre la VC-dim è un algoritmo di clustering.',
-            'AIC e BIC valgono esattamente per reti neurali profonde arbitrarie ma non per i modelli lineari.',
-            'Esistono solo metodi analitici: le slide escludono la cross-validation dalla stima dell’errore di generalizzazione.',
-            'Il resampling stima l’errore a priori senza usare dati, mentre SRM richiede sempre un test set separato.',
-            'MDL e Bootstrap sono entrambi sinonimi della regolarizzazione $L_1$ (Lasso).'
+            'AIC e BIC sono tecniche di resampling basate su CV ripetuta, mentre MDL e Bootstrap sono bound analitici asintotici.',
+            'AIC e BIC valgono con garanzie esatte per reti profonde non lineari, mentre la VC-dim vale solo per modelli lineari.',
+            'I metodi analitici stimano l’errore di test usando partizioni disgiunte dei dati, mentre il resampling richiede la forma chiusa della distribuzione vera.',
+            'SRM e Cross-Validation appartengono entrambi ai criteri analitici basati sul conteggio esatto dei parametri liberi, a differenza di Bootstrap e MDL.',
+            'AIC, BIC e SRM forniscono stime non distorte del rischio assoluto per il Model Assessment, rendendo il resampling utile solo per il feature scaling.'
           ],
-          explanation: 'Slide SLT1 (3): analitici (AIC, BIC limitati a modelli lineari nei parametri; MDL; SRM) vs resampling (CV, Bootstrap).'
+          explanation: 'La tassonomia distingue metodi analitici (AIC e BIC, validi per modelli lineari nei parametri; MDL; SRM/VC) e metodi di resampling empirico (Hold-out, CV, Bootstrap).'
         },
         {
           type: 'concept_card',
           id: 'cc_srm_examples',
-          examTag: 'Slide SLT1',
+          examTag: 'Cap. 4 · SLT',
           prompts: [
-            'Quali esempi concreti di strutture annidate SRM ($\\mathcal{H}_1 \\subseteq \\dots \\subseteq \\mathcal{H}_n$) riportano le slide SLT1?',
-            'Come si realizza concretamente la SRM nei polinomi, nelle reti neurali e nei modelli regolarizzati secondo le slide?',
-            'In che modo il numero di epoche di training o la norma $\\|\\mathbf{w}\\| < c$ costruiscono una struttura SRM?'
+            'Quali esempi concreti di strutture annidate SRM ($\\mathcal{H}_1 \\subseteq \\dots \\subseteq \\mathcal{H}_n$) si incontrano nei modelli di ML?',
+            'Come si realizza concretamente la SRM nei polinomi, nelle reti neurali e nei modelli regolarizzati?',
+            'Quali leve algoritmiche consentono di costruire concretamente una catena annidata SRM?'
           ],
           correctVariants: [
             'Polinomi di grado $M$, NN con # unità nascoste o # epoche (Early Stopping), regolarizzazione $\\|\\mathbf{w}\\| < c$ (via $\\lambda$), # nodi di un albero.',
-            'Catena annidata variando grado $M$, # hidden units, # epoche di training (NN come $H$ variabile), vincolo $\\|\\mathbf{w}\\| < c$ o taglia di un albero.',
-            'Sia la regolarizzazione di Tikhonov ($\\|\\mathbf{w}\\| < c$) sia l’Early Stopping (# epoche) implementano una SRM implicita lungo spazi di capacità crescente.'
+            'Catena annidata variando grado $M$, # hidden units, # epoche di training (NN a capacità crescente), vincolo $\\|\\mathbf{w}\\| < c$ o nodi di un albero.',
+            'Regolarizzazione di Tikhonov ($\\|\\mathbf{w}\\| < c$), Early Stopping (# epoche), grado polinomiale $M$ e taglia di un albero realizzano strutture SRM.'
           ],
           plausibleDistractors: [
-            'La SRM si applica soltanto cambiando il learning rate $\\eta$ mantenendo fisso lo spazio delle ipotesi $\\mathcal{H}$.',
-            'Le reti neurali non possono mai formare una struttura SRM perché il numero di epoche non altera la capacità effettiva.',
-            'La SRM richiede di diminuire il numero di esempi $N$ del training set a ogni livello $\\mathcal{H}_k$.',
-            'Una struttura SRM si costruisce prendendo spazi di ipotesi mutuamente disgiunti $\\mathcal{H}_i \\cap \\mathcal{H}_j = \\emptyset$.',
-            'Solo i classificatori K-NN con $K=1$ formano una struttura SRM a VC-dimension crescente.'
+            'Una struttura SRM si costruisce prendendo famiglie disgiunte $\\mathcal{H}_i \\cap \\mathcal{H}_j = \\emptyset$ con la stessa $\\mathrm{VC}$ e variando solo il learning rate $\\eta$.',
+            'L’Early Stopping non costruisce una struttura SRM perché il numero di pesi della rete resta fisso, mantenendo costante $\\mathrm{VC}(\\mathcal{H}_k)$ a ogni epoca.',
+            'In SRM si tiene fisso $\\mathcal{H}$ e si costruisce una catena annidata di dataset $D_1 \\subseteq \\dots \\subseteq D_n$ di taglia $N$ crescente.',
+            'Il vincolo $\\|\\mathbf{w}\\| < c$ realizza una SRM inversa in cui al crescere di $c$ calano insieme $\\mathrm{VC}(\\mathcal{H}_k)$ e $\\varepsilon$.',
+            'Solo i modelli lineari con penalità $L_1$ formano una gerarchia annidata $\\mathcal{H}_1 \\subseteq \\dots \\subseteq \\mathcal{H}_n$, mentre gli alberi e le NN ne sono esclusi.'
           ],
-          explanation: 'Slide SLT1 (17, 22): esempi concreti di SRM: grado $M$, # hidden units, # epoche (Early Stopping), $\\|\\mathbf{w}\\| < c$ (Tikhonov), # nodi decision tree.'
+          explanation: 'Esempi concreti di strutture annidate SRM: grado polinomiale $M$, # unità nascoste o # epoche (Early Stopping), vincolo $\\|\\mathbf{w}\\| < c$ (Tikhonov), # nodi di un albero.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 5 — Bias–Varianza ed Ensemble (ML-24-Bias-Variance)
+    // UNIT 5 — Bias–Varianza ed Ensemble
     // =========================================================================
     5: {
       extraSummaryPoints: [
         'Modello generativo della decomposizione: $y = f(\\mathbf{x}) + \\varepsilon$ con $\\varepsilon \\sim \\mathcal{N}(0,\\sigma)$ (loss $L_2$, dati i.i.d.) e Lemma $\\mathrm{Var}[Z] = E[Z^2] - \\bar{Z}^2$.',
         'Ensemble: media semplice $o(\\mathbf{x})=\\frac{1}{K}\\sum h_i(\\mathbf{x})$, Voting vs Stacking (combiner = modello ML), requisito chiave di diversità.',
-        'Bagging aumenta il margine ("In medio stat virtus"); Boosting/AdaBoost usa weak learner ($\\text{err}<1/2$) riducendo bias senza far esplodere varianza.'
+        'Bagging aumenta il margine ("In medio stat virtus"); Boosting/AdaBoost usa weak learner ($\\text{err} < 1/2$) riducendo bias senza far esplodere varianza.'
       ],
       formulas: [
         {
           id: 'u5_noise_model',
           name: 'Modello Generativo con Rumore Gaussiano',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Esame T02',
           family: 'bias_variance',
-          scenario: 'Quale ipotesi sul processo generativo dei target $y$ fa comparire esattamente il termine irriducibile $\\sigma^2$ nella decomposizione Bias–Varianza?',
+          scenario: 'Quale ipotesi sul processo generativo dei target $y$ introduce il termine di rumore irriducibile nella decomposizione Bias–Varianza?',
           latex: 'y = f(\\mathbf{x}) + \\varepsilon, \\quad \\varepsilon \\sim \\mathcal{N}(0, \\sigma) \\implies \\mathbb{E}_P[(y - f(\\mathbf{x}))^2] = \\sigma^2',
           blindLatex: 'y = f(\\mathbf{x}) + \\varepsilon, \\quad \\varepsilon \\sim \\mathcal{N}(0, \\sigma), \\quad \\mathbb{E}_P[\\varepsilon^2] = \\sigma^2',
           confusables: [
@@ -1340,7 +1340,7 @@
           },
           bug: {
             wrongLatex: 'y = f(\\mathbf{x}) + \\varepsilon,\\; \\varepsilon \\sim \\mathcal{N}(0, \\sigma) \\implies \\mathbb{E}_P[(y - f(\\mathbf{x}))^2] = \\sigma',
-            prompt: 'Manca un esponente nel termine di errore irriducibile: quale?',
+            prompt: 'Individua la correzione necessaria in questa formula sul rumore irriducibile:',
             options: ['\\sigma \\to \\sigma^2', '\\varepsilon \\to \\varepsilon^2', 'f(\\mathbf{x}) \\to \\bar{h}(\\mathbf{x})', '0 \\to 1'],
             correctIndex: 0,
             explanation: 'Con $\\varepsilon$ a media nulla, $\\mathbb{E}[\\varepsilon^2] = \\mathrm{Var}[\\varepsilon] = \\sigma^2$ (la varianza del rumore).'
@@ -1352,16 +1352,16 @@
               { sym: '$\\sigma^2$', desc: 'Errore irriducibile (nessun modello può scendere sotto $\\sigma^2$)' }
             ],
             validity: 'Ipotesi chiave della dimostrazione Bias–Varianza su MSE: estrazione i.i.d. e indipendenza tra $y$ e il training set che genera $h(\\mathbf{x})$.',
-            sourceRef: 'Slide ML-24 Bias-Variance (5, 12–13)',
+            sourceRef: 'Cap. 5 · Bias–Varianza (Bishop §3.2 · HTF §7.3)',
             examIds: ['T02']
           }
         },
         {
           id: 'u5_var_lemma',
           name: 'Lemma della Varianza (Dimostrazione Bias–Var)',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Esame T02',
           family: 'bias_variance',
-          scenario: 'Quale identità algebrica (dimostrata su una slide dedicata) permette di scomporre $\\mathbb{E}[Z^2]$ nella derivazione Bias–Varianza?',
+          scenario: 'Quale identità algebrica fondamentale permette di scomporre $\\mathbb{E}[Z^2]$ nella derivazione della decomposizione Bias–Varianza?',
           latex: '\\mathrm{Var}[Z] = \\mathbb{E}[(Z - \\bar{Z})^2] = \\mathbb{E}[Z^2] - \\bar{Z}^2 \\iff \\mathbb{E}[Z^2] = \\bar{Z}^2 + \\mathrm{Var}[Z]',
           blindLatex: '\\mathbb{E}[(Z - \\bar{Z})^2] = \\mathbb{E}[Z^2] - \\bar{Z}^2',
           confusables: [
@@ -1381,7 +1381,7 @@
           },
           bug: {
             wrongLatex: '\\mathrm{Var}[Z] = \\mathbb{E}[Z^2] + \\bar{Z}^2',
-            prompt: 'Con questo segno la varianza sarebbe sempre maggiore di $\\mathbb{E}[Z^2]$, contraddicendo $\\mathrm{Var} \\ge 0$ su costanti! Correggi:',
+            prompt: 'Individua la correzione necessaria in questo Lemma della Varianza:',
             options: ['+ \\bar{Z}^2 \\to - \\bar{Z}^2', '\\mathbb{E}[Z^2] \\to \\mathbb{E}[Z]', '\\bar{Z}^2 \\to \\bar{Z}', '\\mathrm{Var}[Z] \\to \\mathrm{Bias}^2'],
             correctIndex: 0,
             explanation: '$\\mathbb{E}[Z^2 - 2Z\\bar{Z} + \\bar{Z}^2] = \\mathbb{E}[Z^2] - 2\\bar{Z}^2 + \\bar{Z}^2 = \\mathbb{E}[Z^2] - \\bar{Z}^2$.'
@@ -1392,14 +1392,14 @@
               { sym: '$\\bar{Z} = \\mathbb{E}[Z]$', desc: 'Valore atteso di $Z$' }
             ],
             validity: 'Vale per ogni variabile casuale con momento secondo finito; è il mattone algebrico centrale della derivazione scritta d’esame.',
-            sourceRef: 'Slide ML-24 Bias-Variance (9, 11–12)',
+            sourceRef: 'Cap. 5 · Bias–Varianza (Bishop §3.2)',
             examIds: ['T02']
           }
         },
         {
           id: 'u5_committee_avg',
           name: 'Comitato a Media Semplice (Ensemble)',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Esame T07',
           family: 'bias_variance',
           scenario: 'Come si calcola l’uscita di un comitato (ensemble) di $K$ modelli $h_1, \\dots, h_K$ in regressione per approssimare $\\bar{h}(\\mathbf{x})$?',
           latex: 'o(\\mathbf{x}) = \\frac{1}{K}\\sum_{i=1}^{K} h_i(\\mathbf{x}) \\approx \\bar{h}(\\mathbf{x})',
@@ -1409,7 +1409,7 @@
             '\\arg\\max_{i=1,\\dots,K} h_i(\\mathbf{x})',
             '\\frac{1}{K}\\sum_{i=1}^{K} \\big(h_i(\\mathbf{x}) - \\bar{h}(\\mathbf{x})\\big)^2'
           ],
-          meaning: 'Mediare $K$ modelli diversificati riduce la varianza dell’errore (es. slide: $t=5, h_1=2, h_2=4 \\implies$ MSE medio $5 >$ MSE comitato $4$).',
+          meaning: 'Mediare $K$ modelli diversificati riduce la varianza dell’errore (es. con $t=5, h_1=2, h_2=4$ si ha MSE medio $5 >$ MSE comitato $4$).',
           notationHint: 'Con la disuguaglianza di Jensen per loss convesse, il comitato non è mai peggiore dell’errore medio dei singoli membri.',
           tokens: ['o(\\mathbf{x})', '=', '\\frac{1}{K}', '\\sum_{i=1}^{K}', 'h_i(\\mathbf{x})'],
           distractors: ['\\frac{1}{l}', 'h_i(\\mathbf{x})^2'],
@@ -1421,7 +1421,7 @@
           },
           bug: {
             wrongLatex: 'o(\\mathbf{x}) = \\sum_{i=1}^{K} h_i(\\mathbf{x})',
-            prompt: 'Questa somma cresce proporzionalmente al numero di modelli $K$ invece di restare sulla scala del target. Cosa manca?',
+            prompt: 'Individua cosa manca in questa predizione media di un Committee di $K$ modelli:',
             options: ['Il fattore di media $\\frac{1}{K}$', 'Il segno $\\arg\\max$', 'Il quadrato $(\\cdot)^2$', 'La radice $\\sqrt{\\cdot}$'],
             correctIndex: 0,
             explanation: 'Per stimare la predizione media $\\bar{h}(\\mathbf{x})$ occorre dividere la somma per il numero di modelli $K$.'
@@ -1432,7 +1432,7 @@
               { sym: '$h_i(\\mathbf{x})$', desc: 'Predizione dell’$i$-esimo modello su $\\mathbf{x}$' }
             ],
             validity: 'Il guadagno di varianza è tanto maggiore quanto più gli errori dei modelli $h_i$ sono diversificati (poco correlati).',
-            sourceRef: 'Slide ML-24 Bias-Variance (27)',
+            sourceRef: 'Cap. 5 · Ensemble (Bishop §14.2 · HTF §8.7)',
             examIds: ['T07']
           }
         }
@@ -1441,162 +1441,162 @@
         {
           type: 'concept_card',
           id: 'cc_stacking_vs_voting',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           prompts: [
-            'In un’architettura Ensemble, cosa distingue lo Stacking dal semplice Voting / Media e quale condizione è essenziale affinché il comitato porti beneficio?',
-            'Come funziona lo schema di Stacking mostrato nelle slide e perché modelli identici non migliorano in ensemble?',
-            'Qual è il ruolo del combiner nello Stacking e qual è il requisito fondamentale sui modelli base di un comitato?'
+            'In un’architettura Ensemble, cosa distingue lo Stacking dal semplice Voting o Media e quale condizione è essenziale per avere beneficio?',
+            'Come funziona lo schema di Stacking e perché modelli base identici non portano alcun guadagno in un comitato?',
+            'Qual è il ruolo del combiner nello Stacking e qual è il requisito fondamentale sui modelli base di un ensemble?'
           ],
           correctVariants: [
-            'Nello Stacking il combiner è un modello ML addestrato sulle uscite base; ogni ensemble richiede modelli con risposte diversificate.',
-            'Voting/Media usano regole fisse, Stacking apprende un meta-combiner; senza diversità tra modelli l’ensemble non migliora i singoli.',
-            'Lo Stacking impara a combinare i modelli base con un secondo learner; il guadagno dipende sempre dalla diversità degli errori tra i membri.'
+            'Nello Stacking il combiner è un modello ML addestrato sulle uscite base; il guadagno di ogni ensemble richiede modelli diversificati.',
+            'Voting e Media applicano regole fisse, Stacking apprende un meta-combiner; senza diversità degli errori l’ensemble non migliora.',
+            'Lo Stacking addestra un secondo learner sulle predizioni dei modelli base; il beneficio dipende dalla bassa correlazione tra i membri.'
           ],
           plausibleDistractors: [
-            'Lo Stacking consiste nell’addestrare un solo modello su $K$ copie identiche dello stesso training set senza alcun combiner.',
-            'Un ensemble riduce la varianza al massimo quando tutti i $K$ modelli producono esattamente le stesse identiche predizioni.',
-            'In classificazione non è mai possibile fare media delle uscite continue prima di applicare la soglia finale.',
-            'Lo Stacking è sinonimo di Early Stopping applicato in parallelo su più fold della cross-validation.',
-            'Il Voting richiede obbligatoriamente che tutti i modelli base siano addestrati con perdita $L_1$ non differenziabile.'
+            'Nello Stacking i modelli base vengono addestrati in sequenza sugli errori residui, mentre il Voting li combina con pesi appresi.',
+            'Un ensemble riduce la varianza al massimo quando i modelli base generano predizioni fortemente correlate tra loro.',
+            'Lo Stacking combina i modelli base mediando direttamente i loro vettori dei pesi interni in un unico modello compatto senza meta-learner.',
+            'In classificazione il Voting richiede uscite continue calibrate, mentre lo Stacking accetta solo voti discreti a maggioranza semplice.',
+            'Lo Stacking sostituisce il ricampionamento bootstrap addestrando modelli identici sugli stessi dati con learning rate leggermente diversi.'
           ],
-          explanation: 'Slide Bias-Variance (27): nello Stacking il combiner è un modello ML; per qualunque ensemble serve diversità tra i modelli base.'
+          explanation: 'Nello Stacking il combiner è un meta-modello ML addestrato sulle uscite base (anziché media/voto fissi); per qualunque ensemble è essenziale la diversità degli errori.'
         },
         {
           type: 'concept_card',
           id: 'cc_bagging_margin',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           prompts: [
             'Quale effetto geometrico ha il Bagging in classificazione ("In medio stat virtus") e come lo giustifica l’esperimento di Bishop a $\\lambda$ basso?',
             'Perché mediare $K$ modelli ad alta varianza (bassa regolarizzazione $\\lambda$) nel Bagging produce un classificatore migliore?',
             'Come collega la decomposizione Bias–Varianza l’esperimento di Bishop al principio del Bagging?'
           ],
           correctVariants: [
-            'Modelli a basso bias/alta varianza oscillano attorno a $f$, ma la media $\\bar{h}$ è quasi esatta e in classificazione aumenta il margine.',
-            'Mediando $K$ curve di separazione rumorose (Bootstrap Aggregating) la varianza cala e il confine medio tende a collocarsi in mezzo alle classi, ampliando il margine.',
-            'A $\\lambda$ piccolo ogni modello fa overfitting, ma la media $\\bar{h}(\\mathbf{x})$ approssima bene $f$: il Bagging la emula via bootstrap.'
+            'A $\\lambda$ basso i modelli hanno basso bias e alta varianza, ma la media $\\bar{h}$ approssima $f$ e in classificazione amplia il margine.',
+            'Mediando $K$ confini rumorosi da campioni bootstrap la varianza cala e la frontiera media $\\bar{h}$ si centra tra le classi, aumentando il margine.',
+            'A $\\lambda$ piccolo ogni modello oscilla attorno a $f$, ma $\\bar{h}(\\mathbf{x})$ resta accurata: il Bagging emula tale media via bootstrap.'
           ],
           plausibleDistractors: [
-            'Il Bagging riduce principalmente il bias addestrando sequenzialmente ogni modello sugli errori del precedente.',
-            'Il Bagging funziona meglio su modelli con altissimo bias e varianza quasi nulla (come una costante $M=0$).',
-            'Mediare $K$ confini di separazione riduce sistematicamente il margine avvicinando la frontiera ai punti di training.',
-            'L’esperimento di Bishop mostra che a $\\lambda$ molto alto i singoli modelli hanno alta varianza ma media esatta.',
-            'Il Bagging elimina completamente il rumore irriducibile $\\sigma^2$ portando l’MSE atteso a zero.'
+            'Il Bagging riduce soprattutto il termine di $\\mathrm{Bias}^2$ addestrando sequenzialmente $K$ modelli sugli errori residui dei modelli precedenti.',
+            'L’esperimento di Bishop mostra che a $\\lambda$ molto grande i singoli modelli hanno alta varianza ma la media $\\bar{h}(\\mathbf{x})$ elimina il bias.',
+            'Mediare $K$ modelli su campioni bootstrap riduce principalmente modelli con alto bias (come grado $M = 0$) lasciando invariata la varianza.',
+            'In classificazione la media di $K$ confini di separazione sposta la frontiera verso i punti rumorosi, riducendo il margine per adattarsi al training.',
+            'Aumentando il numero $K$ di repliche bootstrap il Bagging abbatte sia la varianza sia il rumore irriducibile $\\sigma^2$ fino a portarli vicino a zero.'
           ],
-          explanation: 'Slide Bias-Variance (23, 28): Bagging abbatte la varianza di modelli a basso bias e tende ad aumentare il margine ("In medio stat virtus").'
+          explanation: 'Modelli poco regolarizzati ($\\lambda$ basso) hanno basso bias e alta varianza: il Bagging emula la media $\\bar{h}(\\mathbf{x})$ abbattendo la varianza e aumentando il margine.'
         },
         {
           type: 'concept_card',
           id: 'cc_boosting_weak',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           prompts: [
             'Nel Boosting (es. AdaBoost), cos’è un "weak learner" e quale effetto ha l’algoritmo su bias, varianza, errore di training e margine?',
-            'Come opera AdaBoost rispetto al Bagging, e perché un weak learner basta in classificazione binaria?',
-            'Quali proprietà del Boosting evidenzia la slide 29 di Bias–Varianza?'
+            'Come opera AdaBoost rispetto al Bagging, e perché in classificazione binaria basta un weak learner?',
+            'Quali proprietà caratterizzano il Boosting sequenziale in termini di bias, varianza, margine e rischio di overfitting?'
           ],
           correctVariants: [
-            'Weak learner ($\\text{err}<1/2$) in sequenza: abbatte il bias senza far esplodere la varianza (tende al max-margin; non fermato porta $E_{TR}\\to 0$).',
-            'Combina weak learner ($\\text{err}<50\\%$) ripesando gli errori: riduce il bias e tende al max-margin, ma non è immune dall’overfitting.',
-            'Boosting usa weak learner ($\\text{err}<1/2$) sequenziali: riduce il bias e tende al max-margin, ma può comunque fare overfitting.'
+            'Weak learner ($\\text{err} < 1/2$) in sequenza: abbatte il bias senza far esplodere la varianza (tende al max-margin; può andare in overfitting).',
+            'Combina weak learner ($\\text{err} < 50\\%$) ripesando gli errori: riduce il bias e tende al max-margin, ma non è immune da overfitting.',
+            'Costruisce in sequenza un comitato da weak learner ($\\text{err} < 1/2$): riduce bias e porta $E_{TR} \\to 0$, ma resta soggetto a overfitting.'
           ],
           plausibleDistractors: [
-            'Un weak learner è un modello profondo con errore di training esattamente $0$ addestrato in parallelo su campioni bootstrap indipendenti.',
-            'Il Boosting garantisce matematicamente l’assenza totale di overfitting anche proseguendo all’infinito le iterazioni.',
-            'Un weak learner in classificazione binaria deve avere errore compreso tra $0.5$ e $0.9$.',
-            'Il Boosting non modifica mai i pesi degli esempi di training e riduce esclusivamente il rumore $\\sigma^2$.',
-            'AdaBoost aumenta il bias a ogni iterazione per forzare una regolarizzazione $L_1$ sui parametri.'
+            'Un weak learner è un modello profondo ad alta varianza ($E_{TR} \\approx 0$) addestrato in parallelo su $K$ campioni bootstrap per abbattere la varianza.',
+            'AdaBoost garantisce la riduzione monotona dell’errore di test anche portando $E_{TR} \\to 0$, perché la tendenza al max-margin annulla l’overfitting.',
+            'In classificazione binaria un weak learner deve avere errore compreso tra $0.5$ e $0.75$ così che il ripesamento inverta i segni sui punti difficili.',
+            'Il Boosting mantiene fissi i pesi degli esempi di training e modifica solo la penalità $\\lambda\\|\\mathbf{w}\\|^2$ a ogni iterazione per ridurre $\\sigma^2$.',
+            'AdaBoost riduce la varianza lasciando invariato il $\\mathrm{Bias}^2$ del weak learner, in modo duale allo Stacking.'
           ],
-          explanation: 'Slide Bias-Variance (29): weak learner ($\\text{err}<1/2$), costruzione incrementale, riduzione bias senza far esplodere varianza, effetto max-margin, ma non immune da overfitting.'
+          explanation: 'AdaBoost combina sequenzialmente weak learner ($\\text{err} < 1/2$) ripesando gli errori: riduce il bias senza far esplodere la varianza e tende al max-margin, ma può fare overfitting (specie con rumore).'
         },
         {
           type: 'concept_card',
           id: 'cc_bishop_lambda',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           prompts: [
             'Nel celebre grafico di Bishop (RBF + LMS al variare di $\\ln\\lambda$), come è orientato l’asse della complessità e quale peso è escluso dalla penalità?',
-            'Cosa bisogna fare attenzione a leggere sull’asse orizzontale $\\ln\\lambda$ nelle curve Bias²–Varianza di Bishop?',
-            'Osservando il plot di Bishop su $\\ln\\lambda$, dove si trova l’alta complessità e come si comportano Bias² e Varianza?'
+            'Cosa bisogna notare sull’orientamento dell’asse $\\ln\\lambda$ nelle curve $\\mathrm{Bias}^2$–Varianza di Bishop?',
+            'Osservando il grafico di Bishop su $\\ln\\lambda$, dove si trova l’alta complessità e come si comportano $\\mathrm{Bias}^2$ e Varianza?'
           ],
           correctVariants: [
-            'Asse invertito: a sinistra ($\\ln\\lambda$ piccolo) alta varianza/basso bias, a destra alto bias; l’intercetta $w_0$ è esclusa dalla penalità.',
-            'A sinistra ($\\lambda\\to 0$) alta varianza; a destra ($\\lambda$ grande) pesi piccoli e alto bias²; il bias $w_0$ non entra in $\\lambda\\|\\mathbf{w}\\|^2$.',
-            'Complessità alta a sinistra e bassa a destra su $\\ln\\lambda$; ottimo di test al trade-off Bias²–Varianza, con intercetta esclusa.'
+            'Asse invertito: a sinistra ($\\ln\\lambda$ piccolo) alta varianza e basso bias, a destra alto bias; l’intercetta $w_0$ è esclusa dalla penalità.',
+            'A sinistra ($\\lambda \\to 0$) domina la varianza; a destra ($\\lambda$ grande) crescono shrinkage e $\\mathrm{Bias}^2$; $w_0$ non entra in $\\lambda\\|\\mathbf{w}\\|^2$.',
+            'Su $\\ln\\lambda$ la complessità cresce andando a sinistra; il minimo di test cade al compromesso $\\mathrm{Bias}^2$–Varianza, con $w_0$ non penalizzato.'
           ],
           plausibleDistractors: [
-            'A destra ($\\ln\\lambda$ molto grande) il modello raggiunge la massima complessità e la varianza esplode verso infinito.',
-            'La penalità $\\lambda\\|\\mathbf{w}\\|^2$ viene applicata esclusivamente al termine di intercetta $w_0$ lasciando liberi gli altri pesi.',
-            'Al variare di $\\ln\\lambda$, sia $\\mathrm{Bias}^2$ sia $\\mathrm{Varianza}$ crescono sempre insieme nella stessa direzione.',
-            'Il punto ottimo di $\\ln\\lambda$ coincide sempre con il valore in cui la varianza è esattamente pari a zero.',
-            'L’asse $\\ln\\lambda$ misura il numero di epoche di Early Stopping e non l’iperparametro di regolarizzazione.'
+            'A destra ($\\ln\\lambda$ grande) la complessità raggiunge il massimo e la varianza esplode, mentre a sinistra ($\\ln\\lambda$ piccolo) domina il $\\mathrm{Bias}^2$.',
+            'La penalità $\\lambda\\|\\mathbf{w}\\|^2$ agisce soprattutto sull’intercetta $w_0$, lasciando liberi i pesi delle basi RBF.',
+            'Al crescere di $\\ln\\lambda$, $\\mathrm{Bias}^2$ e varianza calano insieme fino a un minimo dove si annulla anche $\\sigma^2$.',
+            'Il punto ottimo di $\\ln\\lambda$ coincide con il margine sinistro del grafico dove la varianza scende a zero e $\\mathrm{Bias}^2$ raggiunge il valore massimo.',
+            'L’asse orizzontale $\\ln\\lambda$ misura il logaritmo del numero di funzioni di base RBF $M$, quindi la complessità cresce linearmente da sinistra a destra.'
           ],
-          explanation: 'Slide Bias-Variance (20–24): su $\\ln\\lambda$ l’alta complessità è a sinistra ($\\lambda$ piccolo), la bassa a destra ($\\lambda$ grande); $w_0$ è escluso dalla penalità.'
+          explanation: 'Nel grafico di Bishop su $\\ln\\lambda$ l’alta complessità è a sinistra ($\\lambda$ piccolo: alta varianza, basso bias) e la bassa a destra ($\\lambda$ grande: alto bias); $w_0$ è escluso dalla penalità.'
         },
         {
           type: 'concept_card',
           id: 'cc_bv_assumptions_darts',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           prompts: [
-            'Quali ipotesi richiede la decomposizione Bias–Varianza delle slide, e quale avvertimento dà il docente sull’analogia del tiro a segno (Darts)?',
-            'Su cosa si calcola il valore atteso $\\mathbb{E}_P$ nella decomposizione Bias–Varianza e perché l’analogia dei Darts non è perfetta?',
-            'Quali condizioni matematiche reggono $\\mathrm{MSE} = \\mathrm{Var} + \\mathrm{Bias}^2 + \\sigma^2$ nelle slide?'
+            'Quali ipotesi matematiche richiede la decomposizione Bias–Varianza, e quale limite concettuale ha l’analogia del tiro a segno (Darts)?',
+            'Su cosa si calcola il valore atteso $\\mathbb{E}_P$ nella decomposizione Bias–Varianza e perché l’analogia dei Darts non è esatta?',
+            'Quali condizioni reggono $\\mathrm{MSE} = \\mathrm{Var} + \\mathrm{Bias}^2 + \\sigma^2$ e cosa distingue i Darts dal caso ML?'
           ],
           correctVariants: [
-            'Regressione $L_2$, campioni i.i.d. da $P$, media sui possibili $TR$ a $\\mathbf{x}$ fissato; l’analogia Darts è solo intuitiva, non esatta in ML.',
-            'Richiede loss $L_2$, i.i.d. e indipendenza tra rumore test $y$ e $TR$; i Darts non mappano esattamente lo spazio delle funzioni.',
-            'Media sui possibili $TR$ a $\\mathbf{x}$ fissato sotto $L_2$ e i.i.d.; i Darts illustrano bias/varianza puntuali, non funzionali.'
+            'Loss $L_2$, campioni i.i.d. da $P$, media sui possibili $TR$ a $\\mathbf{x}$ fissato; l’analogia Darts è intuitiva ma non esatta nello spazio funzionale.',
+            'Richiede regressione $L_2$, i.i.d. e indipendenza tra target test $y$ e $TR$; i Darts illustrano punti nel piano, non funzioni apprese da $TR$.',
+            'Valore atteso $\\mathbb{E}_P$ sui possibili $TR$ a $\\mathbf{x}$ fissato sotto $L_2$ e i.i.d.; i Darts danno un’intuizione puntuale ma non una mappa formale.'
           ],
           plausibleDistractors: [
-            'La decomposizione vale identica senza modifiche per la loss 0–1 di classificazione e non richiede campioni i.i.d.',
-            'L’aspettazione $\\mathbb{E}_P$ è calcolata unicamente variando i pesi iniziali su un singolo training set fissato.',
-            'L’analogia dei Darts è una dimostrazione formale equivalente al teorema di Vapnik–Chervonenkis.',
-            'La dimostrazione assume che il target $y$ dipenda deterministicamente dal training set ($\\mathbb{E}[yh] \\neq \\mathbb{E}[y]\\mathbb{E}[h]$).',
-            'Nella decomposizione il termine $\\sigma^2$ scompare sempre se si aumenta il numero di dati $l$.'
+            'La decomposizione $\\mathrm{Var} + \\mathrm{Bias}^2 + \\sigma^2$ vale immutata per la loss $0$–$1$ di classificazione e non richiede campioni i.i.d. da $P$.',
+            'L’aspettazione $\\mathbb{E}_P$ è calcolata mediando solo sulle diverse inizializzazioni casuali dei pesi $\\mathbf{w}$ a parità di un singolo $TR$ fissato.',
+            'La derivazione assume dipendenza statistica tra $y$ e $h(\\mathbf{x})$ sul punto di test ($\\mathbb{E}[yh] \\neq \\mathbb{E}[y]\\mathbb{E}[h]$) per cancellare il doppio prodotto.',
+            'Al crescere della taglia $l$ di $TR$, la decomposizione $L_2$ mostra che il termine irriducibile $\\sigma^2$ decresce asintoticamente come $O(1/l)$.',
+            'L’analogia dei Darts riproduce fedelmente anche il termine di rumore $\\sigma^2$ come distanza deterministica tra il bersaglio e l’origine degli assi.'
           ],
-          explanation: 'Slide Bias-Variance (4–12, 19): ipotesi i.i.d., $L_2$, indipendenza tra $y$ e $h(\\mathbf{x})$ su nuovi punti; l’analogia Darts è utile ma non perfetta in ML.'
+          explanation: 'La decomposizione MSE richiede loss $L_2$, dati i.i.d. e indipendenza tra il target test $y$ e il training set $TR$ che genera $h(\\mathbf{x})$; l’analogia Darts è solo intuitiva.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_fs_bias',
-          examTag: 'Slide Bias-Var',
+          examTag: 'Cap. 5 · Bias–Varianza',
           trueVersion: {
             isTrue: true,
             statement: 'La Feature Selection riduce dimensionalità, VC-dimension e curse of dimensionality, ma eseguirla sull’intero dataset prima di separare il test introduce un grave selection bias.',
             reasons: [
-              'Scegliere feature guardando il test set causa data leakage e stime ottimistiche; inoltre è un problema combinatorio (euristiche greedy).',
-              'Perché eliminare feature irrilevanti aumenta sempre la VC-dimension dello spazio delle ipotesi.',
-              'Perché la Feature Selection è applicabile soltanto ai problemi di clustering non supervisionato.'
+              'Scegliere feature guardando i target di $TS$ causa data leakage e stime ottimistiche; inoltre è un problema combinatorio (greedy).',
+              'Ridurre le feature a $k < n$ aumenta la $\\mathrm{VC}$ di $H$, rendendo il bound di generalizzazione più largo sul $TS$.',
+              'La Feature Selection va eseguita sul $TS$ dopo il training su $TR$ così che la scelta delle variabili rifletta la distribuzione di test.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Bias-Variance slide 30 & Valid1 slide 12–13): la FS aiuta contro curse/VC-dim e migliora interpretabilità, ma va fatta SOLO dentro il training/fold per evitare selection bias.'
+            explanation: 'VERO: la Feature Selection aiuta contro curse of dimensionality e VC-dim, ma usando le etichette fa parte del training e va isolata dal test/validation fold per evitare selection bias.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Poiché la Feature Selection è un passo di preprocessing che non addestra i pesi finali, si può eseguire senza rischi sull’intero dataset prima della cross-validation o del test split.',
             reasons: [
-              'Selezionare feature su tutto il dataset causa Feature Subset Selection Bias (leakage), dando accuratezze finte anche su rumore puro.',
-              'Perché la Feature Selection modifica direttamente la funzione di attivazione delle unità nascoste.',
-              'Perché la Feature Selection va sempre eseguita esclusivamente sul test set finale.'
+              'Selezionare feature usando tutti i target introduce Feature Subset Selection Bias (leakage), falsando la stima su $VL$ e $TS$.',
+              'Eseguire la Feature Selection prima dello split rende la stima su $TS$ pessimistica perché rimuove feature utili per ridurre il $\\mathrm{Bias}^2$.',
+              'La Feature Selection su $D_l$ è lecita con filtri univariati e causa leakage solo usando metodi wrapper con alberi.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Bias-Variance slide 30 & Valid1 slide 12–13): ogni scelta guidata dalle etichette (inclusa la FS) fa parte del training e va isolata dal test/validation fold.'
+            explanation: 'FALSO: qualunque operazione guidata dalle etichette (inclusa la Feature Selection, anche tramite filtri semplici) va eseguita esclusivamente dentro il training/fold.'
           }
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 6 — Validazione e Double CV (ML-24 Valid1 + Valid2 + Valid3)
+    // UNIT 6 — Validazione, Model Selection e Double CV
     // =========================================================================
     6: {
       extraSummaryPoints: [
         'K-Fold CV: ogni fold parte <em>from scratch</em>; la stima è la media sui $K$ fold $\\frac{1}{K}\\sum_k R_{\\mathrm{emp}}(h^*(\\bar{D}_k), D_k)$, seguita da retraining su $D_l$.',
         'Schemi Merge: (1) K-Fold interna + Hold-out $TS$; (2) K-Fold esterna + Hold-out interno; (3) Double CV (assessment prima della selection finale, riporta MEAN ± SD).',
-        'FAQ Valid3: selezione guardando SOLO VL; mai sequential selection; Early Stopping in CV usa media del TR error nel retraining; LOOCV per K-NN ha costo trascurabile.'
+        'Regole pratiche di validazione: selezione guardando solo VL; mai sequential selection; Early Stopping in CV usa la media del TR error nel retraining; LOOCV per K-NN ha costo trascurabile.'
       ],
       formulas: [
         {
           id: 'u6_remp_partition',
           name: 'Rischio Empirico su Partizione e Training su H_θm',
-          examTag: 'Slide Valid2',
+          examTag: 'Esame T03',
           family: 'validation',
           scenario: 'Vuoi scrivere la definizione generalizzata di rischio empirico su un qualunque insieme $D_r$ (di $r$ esempi) e la ricerca dell’ipotesi ottima nel modello $\\theta_m$ sul $TR$:',
           latex: 'R_{\\mathrm{emp}}(h, D_r) = \\frac{1}{r}\\sum_{p=1}^{r} L(z_p, h), \\qquad h_{\\theta_m}^*(D_{TR}) = \\arg\\min_{h \\in H_{\\theta_m}} R_{\\mathrm{emp}}(h, D_{TR})',
@@ -1607,7 +1607,7 @@
             '\\sum_{p=1}^{r} L(z_p, h), \\quad \\arg\\max_{h \\in H_{\\theta_m}} R_{\\mathrm{emp}}(h, D_{TR})'
           ],
           meaning: 'La notazione $R_{\\mathrm{emp}}(h, D_r)$ distingue il dataset su cui si valuta ($TR$, $VL$ o $TS$); il training minimizza su $H_{\\theta_m}$ usando SOLO $D_{TR}$.',
-          notationHint: 'Valid2 p. 2: $R_{\\mathrm{emp}}(h, D_r)$ generalizza il training error della SLT a qualsiasi partizione $D_r$.',
+          notationHint: '$R_{\\mathrm{emp}}(h, D_r)$ generalizza il training error della SLT a qualsiasi partizione $D_r$ ($TR$, $VL$ o $TS$).',
           tokens: ['h_{\\theta_m}^*(D_{TR})', '=', '\\arg\\min_{h \\in H_{\\theta_m}}', 'R_{\\mathrm{emp}}(h, D_{TR})'],
           distractors: ['R_{\\mathrm{emp}}(h, D_{TS})', '\\arg\\max_{h \\in H_{\\theta_m}}'],
           cloze: {
@@ -1618,7 +1618,7 @@
           },
           bug: {
             wrongLatex: 'h_{\\theta_m}^*(D_{TR}) = \\arg\\min_{h \\in H_{\\theta_m}} R_{\\mathrm{emp}}(h, D_{VL})',
-            prompt: 'I parametri interni $h \\in H_{\\theta_m}$ vengono ottimizzati sull’insieme sbagliato! Quale partizione va usata nel training?',
+            prompt: 'Individua la correzione necessaria in questa definizione di training per $\\theta_m$:',
             options: ['D_{VL} \\to D_{TR}', 'D_{VL} \\to D_{TS}', 'H_{\\theta_m} \\to \\mathcal{M}', '\\arg\\min \\to \\arg\\max'],
             correctIndex: 0,
             explanation: 'I pesi $h \\in H_{\\theta_m}$ si apprendono su $D_{TR}$; $D_{VL}$ serve solo a scegliere l’iperparametro/modello $m^*$.'
@@ -1630,16 +1630,16 @@
               { sym: '$h_{\\theta_m}^*(D_{TR})$', desc: 'Ipotesi addestrata su $D_{TR}$ per il modello $m$' }
             ],
             validity: 'Separare notazionalmente $D_{TR}$, $D_{VL}$ e $D_{TS}$ evita ogni confusione tra training, model selection e model assessment.',
-            sourceRef: 'Slide ML-24 Valid2 (p. 2, 4, 6)',
+            sourceRef: 'Cap. 6 · Validazione (HTF §7.10)',
             examIds: ['T03', 'T06']
           }
         },
         {
           id: 'u6_kfold_est',
           name: 'Stima K-Fold Cross-Validation Singola',
-          examTag: 'Slide Valid2',
+          examTag: 'Esame T03',
           family: 'validation',
-          scenario: 'Dato un modello fissato $\\theta_m$ e una partizione di $D_l$ in $K$ fold disgiunti $D_1, \\dots, D_K$ (con $\\bar{D}_k = D_l \\setminus D_k$), come stimi il suo rischio in K-Fold CV?',
+          scenario: 'Dato un modello fissato $\\theta_m$ e una partizione di $D_l$ in $K$ fold disgiunti, come si stima il suo rischio in K-Fold CV?',
           latex: '\\hat{R}\\big(h_{\\theta_m}^*(D_l)\\big) = \\frac{1}{K}\\sum_{k=1}^{K} R_{\\mathrm{emp}}\\big(h_{\\theta_m}^*(\\bar{D}_k),\\, D_k\\big)',
           blindLatex: '\\frac{1}{K}\\sum_{k=1}^{K} R_{\\mathrm{emp}}\\big(h_{\\theta_m}^*(\\bar{D}_k),\\, D_k\\big)',
           confusables: [
@@ -1659,8 +1659,8 @@
           },
           bug: {
             wrongLatex: '\\hat{R} = \\frac{1}{K}\\sum_{k=1}^{K} R_{\\mathrm{emp}}\\big(h_{\\theta_m}^*(D_l),\\, D_k\\big)',
-            prompt: 'Questa media valuta un modello addestrato su TUTTO $D_l$ sopra i suoi stessi fold (leakage!). Cosa va sostituito a $D_l$?',
-            options: ['\\bar{D}_k = D_l \\setminus D_k', 'D_k', 'D_{TS}', '\\frac{1}{K}'],
+            prompt: 'Individua cosa va sostituito a $D_l$ dentro $h^*(D_l)$ in questa stima K-Fold CV:',
+            options: ['\\bar{D}_k', 'D_k', 'D_{TS}', 'D_{VL}'],
             correctIndex: 0,
             explanation: 'Sul fold $D_k$ va valutato il modello addestrato esclusivamente sul complemento $\\bar{D}_k = D_l \\setminus D_k$.'
           },
@@ -1671,14 +1671,14 @@
               { sym: '$K$', desc: 'Numero di fold (tipicamente $5$ o $10$, oppure $K=l$ in LOOCV)' }
             ],
             validity: 'Stima il rischio dell’ipotesi finale $h_{\\theta_m}^*(D_l)$ con bias leggermente pessimistico (addestrata su $(K-1)/K$ dei dati) ma varianza ridotta.',
-            sourceRef: 'Slide ML-24 Valid2 (p. 5, 7)',
+            sourceRef: 'Cap. 6 · Validazione (HTF §7.10)',
             examIds: ['T03', 'T06']
           }
         },
         {
           id: 'u6_retraining',
           name: 'Retraining Finale dopo Model Selection / Assessment',
-          examTag: 'Slide Valid2',
+          examTag: 'Esame T03',
           family: 'validation',
           scenario: 'Una volta identificata la configurazione migliore $\\theta_{m^*}$ via Validation o CV, come ottieni il modello finale pronto per la produzione?',
           latex: 'h^*(D_l) = \\arg\\min_{h \\in H_{\\theta_{m^*}}} R_{\\mathrm{emp}}(h, D_l)',
@@ -1689,7 +1689,7 @@
             '\\frac{1}{K}\\sum_{k=1}^{K} R_{\\mathrm{emp}}(h_{\\theta_{m^*}}^*, D_k)'
           ],
           meaning: 'Scelto $\\theta_{m^*}$, si riaddestra il modello su tutti i dati disponibili ($D_{TR}\\cup D_{VL}$ prima del test, oppure tutto $D_l$ dopo il test finale) senza più cambiare scelte.',
-          notationHint: 'Valid2 p. 9: riaddestrare su tutto $D_l$ dopo il test è lecito purché i risultati su $TS$ non influenzino alcuna decisione.',
+          notationHint: 'Riaddestrare su tutto $D_l$ dopo il test è lecito purché i risultati su $TS$ non influenzino alcuna decisione.',
           tokens: ['h^*(D_l)', '=', '\\arg\\min_{h \\in H_{\\theta_{m^*}}}', 'R_{\\mathrm{emp}}(h, D_l)'],
           distractors: ['\\arg\\min_{m}', 'D_{VL}'],
           cloze: {
@@ -1700,8 +1700,8 @@
           },
           bug: {
             wrongLatex: 'h^*(D_l) = \\arg\\min_{m \\in \\mathcal{M}} R_{\\mathrm{emp}}(h_m, D_l)',
-            prompt: 'Questa espressione rifà la Model Selection su tutto $D_l$ invece di fare retraining del modello già scelto $\\theta_{m^*}$. Cosa è sbagliato?',
-            options: ['\\arg\\min_{m \\in \\mathcal{M}} \\to \\arg\\min_{h \\in H_{\\theta_{m^*}}}', 'D_l \\to D_{VL}', 'R_{\\mathrm{emp}} \\to R', 'D_l \\to D_{TS}'],
+            prompt: 'Individua la correzione necessaria in questa formula di retraining finale su $D_l$:',
+            options: ['m \\in \\mathcal{M} \\to h \\in H_{\\theta_{m^*}}', 'D_l \\to D_{VL} \\cup D_{TS}', 'R_{\\mathrm{emp}}(h_m, D_l) \\to R(h_m)', '\\arg\\min \\to \\arg\\max'],
             correctIndex: 0,
             explanation: 'Nel retraining gli iperparametri $\\theta_{m^*}$ sono FISSI: si ottimizzano solo i parametri $h \\in H_{\\theta_{m^*}}$ su $D_l$.'
           },
@@ -1711,16 +1711,16 @@
               { sym: '$D_l$', desc: 'Tutti i dati di sviluppo (o l’intero dataset dopo il test finale)' }
             ],
             validity: 'Sfrutta il 100% dei dati per il modello finale; in presenza di Early Stopping attenzione al cambio di taglia del TR (usare media TR error target).',
-            sourceRef: 'Slide ML-24 Valid1 (22) · Valid2 (p. 9, 12)',
+            sourceRef: 'Cap. 6 · Validazione (HTF §7.10 · Raschka)',
             examIds: ['T03', 'T06']
           }
         },
         {
           id: 'u6_grid_cost_r2',
           name: 'Costo Grid Search, Max Error e Correlazione R',
-          examTag: 'Slide Valid1',
+          examTag: 'Cap. 6 · Validazione',
           family: 'validation',
-          scenario: 'Vuoi valutare il costo combinatorio di una Grid Search e le metriche aggiuntive di regressione presentate in Valid1 ($\\max_i |r_i|$ e $R$):',
+          scenario: 'Vuoi valutare il costo combinatorio di una Grid Search e le metriche aggiuntive di regressione ($\\max_i |r_i|$ e correlazione $R$):',
           latex: '\\mathrm{Costo} = V^{P}, \\qquad R = \\sqrt{1 - \\frac{S^2}{S_y^2}}, \\qquad \\max_i |y_i - o_i|',
           blindLatex: '(\\#\\text{valori})^{\\#\\text{iperparam.}}, \\quad R = \\sqrt{1 - \\frac{S^2}{S_y^2}}',
           confusables: [
@@ -1729,7 +1729,7 @@
             '(\\#\\text{valori}) + (\\#\\text{iperparam.}), \\quad R = 1 - \\frac{S_y^2}{S^2}'
           ],
           meaning: 'La Grid Search esplode esponenzialmente nel numero di iperparametri $P$; $R$ (e $R^2$) misura la frazione di varianza $S_y^2$ spiegata dal modello rispetto all’MSE $S^2$.',
-          notationHint: 'Valid1 slide 16 & 26: se $S^2 = 0$ allora $R = 1$ (fit perfetto); se $S^2 = S_y^2$ (media costante) allora $R = 0$.',
+          notationHint: 'Se $S^2 = 0$ allora $R = 1$ (fit perfetto); se $S^2 = S_y^2$ (media costante) allora $R = 0$.',
           tokens: ['R', '=', '\\sqrt{1 - \\frac{S^2}{S_y^2}}', ',', '\\mathrm{Costo} = V^P'],
           distractors: ['\\sqrt{1 + \\frac{S^2}{S_y^2}}', 'V \\cdot P'],
           cloze: {
@@ -1740,7 +1740,7 @@
           },
           bug: {
             wrongLatex: 'R = \\sqrt{1 + \\frac{S^2}{S_y^2}}',
-            prompt: 'Con questo segno un modello pessimo ($S^2$ grande) avrebbe $R > 1$! Quale segno va corretto?',
+            prompt: 'Individua la correzione necessaria in questa formula del coefficiente di correlazione $R$:',
             options: ['+ \\to -', 'S^2 \\to S', '\\sqrt{\\cdot} \\to (\\cdot)^2', '1 \\to 0'],
             correctIndex: 0,
             explanation: 'Con $R^2 = 1 - S^2/S_y^2$, un modello perfetto ($S^2=0$) ha $R=1$, mentre la media costante ($S^2=S_y^2$) ha $R=0$.'
@@ -1752,7 +1752,7 @@
               { sym: '$S_y^2$', desc: 'Varianza del target: $\\mathrm{mean}_i[(y_i - \\bar{y})^2]$' }
             ],
             validity: 'Per $P$ alto si usano griglie annidate (coarse-to-fine), Random Search o Bayesian/Hyperband.',
-            sourceRef: 'Slide ML-24 Valid1 (16, 26)',
+            sourceRef: 'Cap. 6 · Validazione (HTF §7 · Statistica)',
             examIds: []
           }
         }
@@ -1760,7 +1760,7 @@
       derivations: [
         {
           id: 'drv_double_cv_flow',
-          examTag: 'Slide Valid2',
+          examTag: 'Esame T03',
           prompt: 'Ordina i 4 passaggi della Double (Nested) K-Fold Cross-Validation (notando l’ordine controintuitivo!):',
           steps: [
             'Dividere $D_l$ in $K_{\\mathrm{out}}$ fold esterni $TS_k$ (con complemento $\\bar{D}_k = D_l \\setminus TS_k$).',
@@ -1768,228 +1768,228 @@
             'Calcolare la stima di Model Assessment come media e deviazione standard ($\\text{MEAN} \\pm \\text{SD}$) sui $K_{\\mathrm{out}}$ fold esterni (prima della selection finale!).',
             'Eseguire infine una CV su tutto $D_l$ per scegliere l’unico modello finale $m^*$ e riaddestrarlo su tutto $D_l$.'
           ],
-          explanation: 'Slide Valid2 (p. 12): nella Double CV l’assessment del metodo avviene PRIMA della model selection finale, perché i $K_{\\mathrm{out}}$ fold possono selezionare $m_k^*$ diversi.'
+          explanation: 'Nella Double CV l’assessment del metodo avviene PRIMA della model selection finale, perché i $K_{\\mathrm{out}}$ fold possono selezionare $m_k^*$ diversi.'
         }
       ],
       traps: [
         {
           type: 'concept_card',
           id: 'cc_merge_schemes',
-          examTag: 'Slide Valid2',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
-            'Oltre a Hold-out puro e Double CV, quali 2 schemi combinati (Merge) descrive Valid2 per fare insieme Model Selection e Model Assessment?',
-            'Come si combinano K-Fold CV e Hold-out nei due schemi ibridi di Valid2, e quale dei due NON produce un unico modello finale?',
-            'Quali sono le due alternative ibride tra Hold-out e K-Fold CV presentate nelle slide di Validazione?'
+            'Oltre a Hold-out puro e Double CV, quali 2 schemi combinati (Merge) uniscono Hold-out e K-Fold CV per Selection e Assessment?',
+            'Come si combinano K-Fold CV e Hold-out nei due schemi ibridi di validazione, e quale dei due non produce un unico modello finale?',
+            'Quali sono le due alternative ibride tra Hold-out e K-Fold CV per eseguire insieme Model Selection e Model Assessment?'
           ],
           correctVariants: [
-            '(1) K-Fold CV interna (Selection) + Hold-out $TS$ esterno (Assessment); (2) K-Fold esterna (Assessment) + Hold-out interno (Selection).',
+            'K-Fold CV interna (Selection) + Hold-out $TS$ esterno (Assessment), oppure K-Fold esterna (Assessment) + Hold-out $TR/VL$ interno.',
             'Schema A: $TS$ hold-out esterno + K-Fold CV su $D_{TR}$ per selezionare; Schema B: K-Fold esterna per assessment + hold-out $TR/VL$ interno.',
-            'Incrociano CV e Hold-out nei due ruoli: CV interna + TS hold-out, oppure CV esterna + VL hold-out interno (senza unico modello finale).'
+            'Incrociano CV e Hold-out nei due livelli: CV interna + $TS$ hold-out, oppure CV esterna + $VL$ hold-out interno (senza unico modello finale).'
           ],
           plausibleDistractors: [
-            'I due schemi Merge usano entrambi il Test Set dentro la K-Fold CV interna per scegliere gli iperparametri.',
-            'Non è mai possibile combinare Hold-out e K-Fold CV: bisogna sempre scegliere o solo Hold-out o solo Double CV.',
-            'Lo schema K-Fold esterna + Hold-out interno restituisce automaticamente un unico modello finale senza bisogno di retraining.',
-            'Nei due schemi Merge il Validation Set coincide con il Training Set per risparmiare esempi.',
-            'Entrambi gli schemi richiedono obbligatoriamente $K = l$ (Leave-One-Out) sul ciclo esterno.'
+            'Schema A usa $TS$ dentro la K-Fold interna per fissare gli iperparametri, mentre Schema B usa $VL$ esterno sul modello finale.',
+            'Lo schema K-Fold esterna + Hold-out $TR/VL$ interno seleziona direttamente un unico $m^*$ valido su $D_l$ senza richiedere una selezione finale.',
+            'Per evitare selection bias occorre scegliere o Hold-out a 3 vie o Double CV, poiché mescolare Hold-out e K-Fold introduce leakage tra $VL$ e $TS$.',
+            'Negli schemi ibridi il ciclo esterno usa $K = l$ (LOOCV) per ridurre la varianza, mentre l’interno usa un solo split $TR/VL$.',
+            'Schema A riaddestra $m^*$ solo sul fold $D_k$ con errore minore prima di testarlo su $TS$, mentre Schema B media i pesi sui $K$ fold esterni.'
           ],
-          explanation: 'Slide Valid2 (p. 8, 10–11, 14): i due Merge completano la famiglia dei 4 protocolli con Hold-out 3-way e Double CV.'
+          explanation: 'I due schemi Merge (CV interna + $TS$ hold-out; CV esterna + $VL$ hold-out interno) completano la famiglia dei 4 protocolli insieme a Hold-out a 3 vie e Double CV.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_fs_leakage',
-          examTag: 'Slide Valid1/3',
+          examTag: 'Cap. 6 · Validazione',
           trueVersion: {
             isTrue: true,
             statement: 'Su 20–30 esempi con 1000 feature casuali e target 0/1 casuale, fare Feature Selection prima della CV può dare ~99% di accuratezza fittizia invece del vero 50%.',
             reasons: [
-              'Tra 1000 variabili random qualcuna correla per caso coi target: filtrarla prima dello split contamina tutti i fold (va fatta DENTRO).',
-              'Perché con 1000 feature il classificatore raggiunge davvero il 99% di generalizzazione su dati casuali.',
-              'Perché la cross-validation non funziona mai quando il numero di feature supera 100.'
+              'Tra $1000$ feature random alcune correlano per caso coi target: filtrarle prima della CV contamina tutti i fold $D_k$ (va fatta DENTRO).',
+              'Con $n = 1000 \\gg l = 30$, il classificatore trova una combinazione reale che generalizza attorno al $99\\%$ anche su nuovi campioni di $TS$.',
+              'La K-Fold CV diventa distorta verso il $99\\%$ solo quando $K = l$, mentre con $K = 5$ fold restituisce correttamente il vero $50\\%$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Controesempio celebre di Valid1 slide 12–13 & Valid3 slide 11): su rumore puro il vero rischio è 50%, ma fare FS fuori dai fold genera leakage drammatico.'
+            explanation: 'VERO: su rumore puro il vero rischio è 50%, ma filtrare le feature più correlate prima dello split introduce data leakage in ogni fold della CV.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Su un dataset di 30 esempi con 1000 feature casuali e target 0/1 casuale, selezionare le 5 feature più correlate prima della K-Fold CV fornisce comunque una stima CV corretta attorno al 50%.',
             reasons: [
-              'Selezionare feature su tutto il dataset introduce leakage nei fold, facendo scendere falsamente l’errore CV vicino a 0%.',
-              'Perché con 30 esempi la K-Fold CV sovrastima sempre l’errore portandolo vicino al 100%.',
-              'Perché su target casuali l’errore vero di un classificatore binario è sempre 0%.'
+              'Selezionare le $5$ feature su tutto $D_l$ introduce leakage nei fold $D_k$, facendo crollare falsamente l’errore CV vicino allo $0\\%$.',
+              'Ridurre da $1000$ a $5$ feature prima della CV dà un bias pessimistico che porta la stima dell’errore vicino al $95\\%$.',
+              'Poiché la selezione sceglie solo $5$ variabili senza addestrare i pesi $\\mathbf{w}$, il fold di validazione $D_k$ resta indipendente e vicino al $50\\%$.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Valid1 slide 12–13): ogni selezione basata sui target va inclusa DENTRO il singolo fold della CV (o dopo aver isolato $TS$).'
+            explanation: 'FALSO: ogni selezione guidata dai target fa parte del training e va eseguita DENTRO il singolo fold della CV (o dopo aver isolato $TS$).'
           }
         },
         {
           type: 'polar_tf',
           id: 'ptf_kfold_scratch',
-          examTag: 'Slide Valid2',
+          examTag: 'Cap. 6 · Validazione',
           trueVersion: {
             isTrue: true,
             statement: 'Nella K-Fold Cross-Validation ogni iterazione $k$ deve addestrare il modello da zero (from scratch) senza riusare i pesi dello split precedente.',
             reasons: [
-              'Riusare i pesi dello split 1 nello split 2 causa leakage, perché il fold $D_2$ era già nel training set $\\bar{D}_1$!',
-              'Perché nella K-Fold CV ogni fold cambia completamente l’architettura della rete neurale.',
-              'Perché i pesi dello split 1 hanno sempre norma nulla al termine dell’addestramento.'
+              'Riusare i pesi $\\mathbf{w}$ dello split $1$ nello split $2$ causa leakage, perché il fold $D_2$ era già incluso nel training set $\\bar{D}_1$.',
+              'Continuare dai pesi $\\mathbf{w}$ di $\\bar{D}_1$ peggiora l’errore su $D_2$ perché i gradienti su $\\bar{D}_2$ restano bloccati in un minimo di $D_1$.',
+              'Riusare $\\mathbf{w}$ tra i fold è lecito nei modelli lineari convessi, mentre introduce leakage soltanto nelle reti neurali non convesse.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Valid2 p. 5): $D_2 \\subset \\bar{D}_1$, quindi continuare il training dai pesi dello split 1 significa valutare su dati già visti!'
+            explanation: 'VERO: poiché $D_2 \\subset \\bar{D}_1$, proseguire il training dai pesi dello split precedente significa valutare su esempi già visti dal modello.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Per velocizzare la K-Fold CV è buona pratica inizializzare i pesi del fold $k$ partendo dai pesi già addestrati nel fold $k-1$.',
             reasons: [
-              'Il fold di validazione $D_k$ era dentro il training set $\\bar{D}_{k-1}$ dello split precedente: riusare quei pesi introduce data leakage!',
-              'Perché i pesi del fold $k-1$ hanno dimensione diversa rispetto a quelli del fold $k$.',
-              'Perché in K-Fold CV non è consentito usare algoritmi iterativi come la discesa del gradiente.'
+              'Il fold di validazione $D_k$ apparteneva al training $\\bar{D}_{k-1}$ dello split precedente: riusare quei pesi $\\mathbf{w}$ introduce data leakage.',
+              'Partire dai pesi $\\mathbf{w}$ di $\\bar{D}_{k-1}$ aumenta la varianza della stima CV perché modifica il numero di fold $K$ effettivamente usati.',
+              'Il warm-start dei pesi $\\mathbf{w}$ è vietato solo se la funzione di loss usa regolarizzazione $L_1$, ma è equivalente al training da zero con $L_2$.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Valid2 p. 5): ogni fold della CV deve iniziare tassativamente <em>from scratch</em>.'
+            explanation: 'FALSO: ogni iterazione $k$ della K-Fold CV deve addestrare il modello tassativamente da zero (from scratch) per mantenere $D_k$ cieco.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_nested_grid_seq',
-          examTag: 'Slide Valid1/3',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
             'Perché la "Sequential Selection" (ottimizzare un iperparametro alla volta) è una trappola, e come funziona invece la Nested Grid Search?',
-            'Quale difetto ha fissare $\\eta$ con 10 unità nascoste per poi riusarlo con 100 unità, e quali alternative propongono le slide?',
+            'Quale difetto ha fissare il learning rate con 10 unità nascoste per poi riusarlo con 100 unità, e quali alternative esistono?',
             'Come si esplora lo spazio degli iperparametri evitando l’esplosione della griglia ma senza cadere nella selezione sequenziale?'
           ],
           correctVariants: [
-            'La Sequential Selection ignora i cross-effects tra iperparametri; si usa Nested (coarse-to-fine) Grid Search, Random o Bayesian/Hyperband.',
-            'Ottimizzare un parametro per volta ignora le interazioni; meglio griglia coarse $\\to$ fine congiunta, Random Search o Hyperband.',
-            'Gli iperparametri interagiscono (cross-effects): servono griglie annidate coarse-to-fine o strategie adattive (Random, Bayesian).'
+            'La Sequential Selection ignora i cross-effects tra iperparametri; si usano Nested (coarse-to-fine) Grid Search, Random Search o Bayesian/Hyperband.',
+            'Ottimizzare un parametro per volta trascura le interazioni congiunte; meglio griglia coarse-to-fine, Random Search o metodi Bayesian/Hyperband.',
+            'Gli iperparametri interagiscono tra loro (cross-effects): servono griglie annidate coarse-to-fine o strategie adattive (Random, Bayesian, Hyperband).'
           ],
           plausibleDistractors: [
-            'La Sequential Selection è matematicamente equivalente alla Grid Search completa perché gli iperparametri di una NN sono sempre indipendenti.',
-            'La Nested Grid Search consiste nell’eseguire la ricerca degli iperparametri direttamente sul Test Set esterno.',
-            'Conviene sempre scegliere prima il numero di epoche fisso e poi fissare $\\eta$ senza mai incrociarli.',
-            'Random Search esplora sempre una griglia regolare fissa con costo esattamente pari a $V^P$.',
-            'Hyperband e Bayesian Optimization si usano solo per calcolare la pseudoinversa SVD nei modelli lineari.'
+            'La Sequential Selection equivale alla Grid Search completa purché gli iperparametri siano ordinati dal più influente al meno influente sul modello.',
+            'La Nested Grid Search esegue la prima griglia grossolana sul training set e la seconda griglia fine sul test set per ridurre la varianza di selezione.',
+            'Random Search campiona una griglia regolare fissa con spaziatura logaritmica, riducendo il costo combinatorio solo se gli iperparametri sono due.',
+            'Conviene ottimizzare prima il numero di epoche a architettura fissa e poi regolare il learning rate, poiché epoche e passo non hanno cross-effects.',
+            'Bayesian Optimization e Hyperband eliminano la necessità del validation set stimando gli iperparametri ottimi tramite la sola derivata del training error.'
           ],
-          explanation: 'Slide Valid1 (16–17) & Valid3 (9): mai sequential selection (cross-effects!); usare griglie coarse-to-fine congiunte, Random Search, Bayesian o Hyperband.'
+          explanation: 'La Sequential Selection ignora le interazioni (cross-effects) tra iperparametri; per contenere i costi si usano griglie annidate coarse-to-fine, Random Search, Bayesian Optimization o Hyperband.'
         },
         {
           type: 'concept_card',
           id: 'cc_es_inside_cv',
-          examTag: 'Slide Valid3 FAQ',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
-            'FAQ Valid3: come si gestisce l’Early Stopping dentro una K-Fold CV al momento del retraining finale su tutto $D_l$?',
-            'Perché mediare il numero di epoche di arresto dei $K$ fold può fallire nel retraining, e qual è il rimedio pratico di Valid3?',
-            'Perché fissare un numero fisso di epoche in Grid Search è sconsigliato e come si ferma il retraining con Early Stopping?'
+            'Come si gestisce l’Early Stopping dentro una K-Fold CV al momento del retraining finale su tutto $D_l$?',
+            'Quale criterio conviene usare per arrestare il retraining finale su $D_l$ quando si adotta l’Early Stopping in K-Fold CV?',
+            'Perché fissare un numero rigido di epoche in Grid Search è sconsigliato e come si arresta il retraining con Early Stopping?'
           ],
           correctVariants: [
-            'Cambiando taglia del TR la media delle epoche può fallire: meglio fermarsi alla media del TR error al miglior VL (o tenere un VL).',
-            'Un # fisso di epoche penalizza $\\eta$ piccoli e varia con la taglia del TR; nel retraining si punta alla media dell’errore di training registrato al punto ottimo di VL nei fold.',
-            'In ogni fold l’Early Stopping si ferma a un’epoca diversa: per il retraining su $D_l$ conviene usare la media del TR error ottimo (oppure un VL dedicato) invece delle epoche fisse.'
+            'Cambiando la taglia del $TR$ la media delle epoche può fallire: meglio fermarsi alla media del $TR$ error al miglior $VL$ (o usare un $VL$).',
+            'Un numero fisso di epoche penalizza $\\eta$ piccoli e varia con $|TR|$; nel retraining su $D_l$ si punta alla media del $TR$ error al punto ottimo di $VL$.',
+            'Ogni fold arresta l’Early Stopping a un’epoca diversa: nel retraining su $D_l$ conviene usare come soglia la media del $TR$ error ottimo (o un $VL$ dedicato).'
           ],
           plausibleDistractors: [
-            'Nel retraining finale bisogna sempre moltiplicare il numero massimo di epoche per $K$ e fermarsi quando l’errore di test raggiunge zero.',
-            'È sempre obbligatorio fissare 100 epoche identiche per tutte le combinazioni di $\\eta$ e architettura nella Grid Search.',
-            'Durante il retraining si usa il Test Set come Validation Set per decidere l’epoca esatta di Early Stopping.',
-            'Con l’Early Stopping non si deve mai eseguire il retraining finale perché i pesi non dipendono dalla taglia del dataset.',
-            'Si prende sempre il minimo numero di epoche osservato tra i $K$ fold e si dimezza il learning rate.'
+            'Nel retraining su $D_l$ si scala linearmente la media delle epoche di un fattore $K / (K - 1)$ e si arresta il training al minimo errore sul $TS$.',
+            'Fissare un numero identico di epoche per tutta la Grid Search garantisce un confronto equo tra valori piccoli e grandi del learning rate $\\eta$.',
+            'Dopo una K-Fold CV con Early Stopping si evita il retraining su $D_l$ e si sceglie direttamente il modello del fold $k$ con minor errore su $VL$.',
+            'Durante il retraining su $D_l$ si arresta l’ottimizzazione non appena l’errore di training eguaglia la media degli errori su $VL$ ottenuti nei $K$ fold.',
+            'Per compensare l’aumento di taglia da $\\bar{D}_k$ a $D_l$ si dimezza il learning rate $\\eta$ e si mantiene il minimo numero di epoche tra i $K$ fold.'
           ],
-          explanation: 'Slide Valid3 (7): # epoche fisso penalizza $\\eta$ piccoli; nel retraining dopo CV+ES, usare come target la media del TR error al punto ottimo di VL (o un VL dedicato).'
+          explanation: 'Un numero fisso di epoche penalizza $\\eta$ piccoli e non scala bene col cambio di taglia del $TR$; nel retraining su $D_l$ si usa come target la media del $TR$ error al miglior $VL$ (o un $VL$ dedicato).'
         },
         {
           type: 'concept_card',
           id: 'cc_mlp_random_init_cv',
-          examTag: 'Slide Valid3 FAQ',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
-            'FAQ Valid3: come si gestisce l’inizializzazione casuale dei pesi di un MLP nella validazione e nella scelta del modello finale?',
-            'Avendo addestrato un MLP su più trial con pesi iniziali casuali, come si stima la prestazione e come si sceglie un singolo modello?',
-            'Perché non puoi semplicemente prendere il trial con errore di test più basso tra 10 inizializzazioni casuali di un MLP?'
+            'Come si gestisce l’inizializzazione casuale dei pesi di un MLP durante la validazione e nella scelta del modello finale?',
+            'Avendo addestrato un MLP su più trial con pesi iniziali casuali, come si riporta la prestazione e come si sceglie un singolo modello?',
+            'Perché non puoi scegliere il trial con errore di test più basso tra 10 inizializzazioni casuali dello stesso MLP?'
           ],
           correctVariants: [
-            'Si riportano media e varianza sui trial; per scegliere un modello serve un VL (o si fa l’ensemble dei trial, o scelta controllando TR).',
-            'I trial multipli servono a calcolare media ± varianza; selezionare il migliore richiede un VL separato (mai il TS!), altrimenti si combinano in comitato.',
-            'Scegliere il miglior trial è una decisione di Model Selection: richiede un VL (non il TS), oppure si evita la scelta combinando tutti i trial in ensemble.'
+            'Si riportano media e varianza sui trial; per scegliere un singolo modello serve un VL (o si fa l’ensemble dei trial, o si controlla solo il TR).',
+            'I trial multipli danno media e varianza; scegliere il migliore è Model Selection e richiede un VL (non il TS), oppure si combinano i trial in ensemble.',
+            'Scegliere il miglior trial richiede un VL separato (evitando il TS); in alternativa si aggregano tutti i trial in un comitato (ensemble).'
           ],
           plausibleDistractors: [
-            'Si sceglie direttamente il trial che ottiene l’errore più basso sul Test Set finale perché l’inizializzazione non è un iperparametro.',
-            'Con un MLP i pesi vanno sempre inizializzati tutti a zero così tutti i trial danno il medesimo risultato.',
-            'Si scartano tutti i trial tranne quello con errore di training esattamente pari a zero, senza guardare il Validation Set.',
-            'L’inizializzazione casuale non influisce mai sul risultato finale perché la superficie di errore di un MLP è strettamente convessa.',
-            'Si mediano direttamente i pesi grezzi dei 10 trial in un unico vettore prima di valutarli.'
+            'Poiché il seme casuale iniziale non è un iperparametro architetturale, si può scegliere il trial migliore direttamente sul Test Set finale senza bias.',
+            'Per produrre un unico modello finale dai dieci trial si mediano componente per componente i vettori dei pesi appresi prima di valutare sul Test Set.',
+            'Se si addestra con discesa del gradiente fino a convergenza, la superficie di errore di un MLP garantisce lo stesso minimo globale da qualsiasi avvio.',
+            'La pratica standard è selezionare il trial con errore di training più basso, ignorando la varianza tra i trial e l’errore sul Validation Set.',
+            'Per eliminare la varianza di inizializzazione conviene porre uguali a zero tutti i pesi iniziali dell’MLP così da ottenere un unico trial deterministico.'
           ],
-          explanation: 'Slide Valid3 (8): multi-trial $\\implies$ media e varianza; scegliere il miglior/mediano richiede VL, altrimenti ensemble dei trial o scelta casuale controllando TR.'
+          explanation: 'Con più trial di inizializzazione si riportano media e varianza; selezionare il miglior trial è Model Selection (richiede VL, non TS), oppure si combinano i trial in ensemble.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_vl_only_select',
-          examTag: 'Slide Valid3 FAQ',
+          examTag: 'Cap. 6 · Validazione',
           trueVersion: {
             isTrue: true,
             statement: 'Nella Model Selection bisogna scegliere il modello migliore guardando esclusivamente l’errore sul Validation Set (VL), senza mediarlo o combinarlo con il Training Error.',
             reasons: [
-              'Il TR error premia modelli più complessi/overfittanti; la selezione deve basarsi solo su dati fuori training (VL).',
-              'Perché il Training Error non è mai calcolabile durante la fase di Model Selection.',
-              'Perché il Validation Set coincide sempre con il Test Set nella fase di selezione.'
+              'Il Training Error premia modelli più complessi e overfittanti; la selezione deve basarsi soltanto su dati fuori dal training (VL).',
+              'Combinare Training Error e Validation Error introduce una penalità eccessiva verso modelli complessi, causando underfitting.',
+              'Durante la Model Selection l’errore sul Training Set è già incluso nel calcolo dell’errore sul Validation Set per proprietà della partizione.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Valid3 slide 13): mai combinare o mediare TR e VL per scegliere il modello — decide solo VL!'
+            explanation: 'VERO: inserire il Training Error nella scelta introduce bias a favore dell’overfitting — la Model Selection decide guardando solo il Validation Set.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Per scegliere il miglior modello in Model Selection è consigliabile ordinare i candidati secondo la media aritmetica tra Training Error e Validation Error.',
             reasons: [
-              'Usare il Training Error introduce bias pro-overfitting: la selezione deve guardare SOLO il Validation Set.',
-              'Perché bisogna usare esclusivamente il Training Error ignorando il Validation Set.',
-              'Perché la media aritmetica tra TR e VL coincide sempre con il Test Error finale.'
+              'Includere il Training Error nella selezione favorisce modelli che overfittano il TR: occorre confrontare i candidati solo sul VL.',
+              'La media aritmetica va calcolata tra Validation Error e Test Error per bilanciare bias del VL e varianza del test.',
+              'La media tra TR e VL è inadeguata solo in classificazione, mentre in regressione MSE coincide con la stima della Double Cross-Validation.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Valid3 slide 13): regola ferrea — scegliere guardando SOLO il Validation Set!'
+            explanation: 'FALSO: nella Model Selection non si combina il Training Error con il Validation Error; la decisione si basa solo sulle prestazioni sul VL.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_loocv_knn',
-          examTag: 'Slide Valid3 FAQ',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
-            'FAQ Valid3: perché la Leave-One-Out CV (LOOCV) è particolarmente vantaggiosa per K-NN e come va cercato $K$ sulla curva LOOCV?',
-            'Qual è il costo della LOOCV su K-NN rispetto a un MLP, e quale forma può avere la curva errore LOOCV vs $K$?',
-            'Come raccomanda Valid3 di impostare $K$-Fold in generale (Hastie) e la ricerca di $K$ via LOOCV in K-NN?'
+            'Perché la Leave-One-Out CV (LOOCV) è particolarmente vantaggiosa per K-NN e come va cercato $K$ sulla curva LOOCV?',
+            'Qual è il costo della LOOCV su K-NN rispetto a un MLP, e quale forma ha spesso la curva errore LOOCV in funzione di $K$?',
+            'Come conviene impostare il numero di fold in CV in generale (Hastie) e la ricerca di $K$ via LOOCV in K-NN?'
           ],
           correctVariants: [
-            'Per K-NN la LOOCV è quasi gratis, ma la curva vs $K$ è "bumpy" $\\implies$ griglia esponenziale ($1,2,4,8\\dots$); in generale 5 o 10 fold.',
-            'Su K-NN basta escludere il punto dai vicini, ma la curva è irregolare (griglia $2^p$); per altri modelli Hastie consiglia 5/10-fold.',
-            'LOOCV è quasi gratis su K-NN (non richiede $l$ retraining) ma ha curva irregolare (esplorare $K$ in scala esponenziale); per gli altri modelli si preferiscono 5 o 10 fold.'
+            'Su K-NN la LOOCV è quasi gratis, ma la curva vs $K$ è irregolare ("bumpy") $\\implies$ griglia esponenziale ($1,2,4,8\\dots$); in generale $5$ o $10$ fold.',
+            'Per K-NN basta escludere il punto dai suoi vicini, ma la curva LOOCV è bumpy (griglia $2^p$); per altri modelli si preferiscono $5$ o $10$ fold.',
+            'LOOCV è quasi a costo zero su K-NN (senza $l$ retraining) con curva irregolare (esplorare $K$ come $2^p$); in generale si usano $5$ o $10$ fold.'
           ],
           plausibleDistractors: [
-            'La LOOCV su K-NN richiede di invertire $l$ matrici $l \\times l$, quindi è sempre molto più lenta che su un MLP profondo.',
-            'La curva LOOCV in funzione di $K$ è sempre strettamente convessa con un unico minimo locale, quindi basta fermarsi al primo rialzo.',
-            'Hastie raccomanda sempre $K=2$ fold per qualunque modello perché riduce al minimo il bias di stima.',
-            'La LOOCV non può mai essere applicata a K-NN perché togliere 1 punto rende impossibile calcolare la distanza Euclidea.',
-            'In K-NN conviene cercare $K$ solo nell’intervallo $\\{1, 2, 3\\}$ ignorando valori più grandi.'
+            'La LOOCV su K-NN richiede $l$ fasi di addestramento indipendenti di costo $O(l^2)$ ciascuna, risultando più lenta che su un MLP a singolo strato.',
+            'La curva di errore LOOCV in funzione di $K$ è strettamente convessa con un unico minimo, quindi basta incrementare $K$ di $1$ fino al primo rialzo.',
+            'In generale si raccomanda $K = l$ (LOOCV) anche per reti neurali profonde perché minimizza simultaneamente sia il bias sia la varianza della stima.',
+            'Per K-NN la LOOCV produce un bias fortemente pessimistico rispetto alla $5$-fold CV, perché esclude l’intero prototipo dal calcolo della metrica.',
+            'In generale Hastie raccomanda $K = 2$ fold per contenere il bias di stima, riservando $K = 5$ o $10$ solo ai classificatori K-NN con $l$ molto grande.'
           ],
-          explanation: 'Slide Valid3 (12, 15–17): LOOCV quasi gratis su K-NN, curva bumpy $\\implies$ griglia esponenziale $K=1,2,4,8\\dots$; in generale 5 o 10-fold CV (Hastie).'
+          explanation: 'Su K-NN la LOOCV ha costo trascurabile (basta escludere il punto dai vicini), ma la curva vs $K$ è bumpy (meglio griglia esponenziale $1,2,4,8\\dots$); in generale si raccomandano 5 o 10 fold.'
         },
         {
           type: 'concept_card',
           id: 'cc_strat_rep_boot',
-          examTag: 'Slide Valid1',
+          examTag: 'Cap. 6 · Validazione',
           prompts: [
             'A cosa servono Stratification e Repeated CV in validazione, e quali rischi emergono con pochi dati o su un Blind Test?',
-            'Quali accorgimenti pratici indica Valid1 su stratificazione dei fold, ripetizioni, Bootstrap e rischi di Blind Test?',
-            'Perché conviene verificare l’ordinamento dei dati prima della K-Fold CV e cosa si intende per rischio di extrapolation su Blind Test?'
+            'Quali accorgimenti pratici riguardano stratificazione dei fold, ripetizioni della CV, Bootstrap e valutazione su Blind Test?',
+            'Perché occorre controllare l’ordinamento dei dati prima della K-Fold CV e cosa significa rischio di extrapolation su Blind Test?'
           ],
           correctVariants: [
-            'Stratification preserva proporzioni di classe (occhio a dati ordinati); Repeated CV/Bootstrap stabilizzano; su Blind Test occhio a outlier/extrapolation.',
-            'Stratificare evita fold sbilanciati; Repeated CV riduce varianza dello split; su Blind Test bisogna prevenire shift, scale incoerenti ed extrapolation.',
-            'Fold stratificati + ripetizioni (o Bootstrap) stabilizzano la stima; su pochi dati/Blind Test pesano outlier, classi assenti ed extrapolation.'
+            'Stratification preserva proporzioni di classe (occhio a dati ordinati); Repeated CV/Bootstrap stabilizzano; su Blind Test occhio a outlier ed extrapolation.',
+            'Stratificare evita fold sbilanciati; Repeated CV riduce la varianza dello split; su Blind Test pesano shift, scale incoerenti ed extrapolation.',
+            'Fold stratificati e ripetizioni (o Bootstrap) stabilizzano la stima; su pochi dati o Blind Test incidono outlier, classi assenti ed extrapolation.'
           ],
           plausibleDistractors: [
-            'La Stratification ordina il dataset per etichetta in modo che ogni fold contenga esempi di una sola classe.',
-            'Repeated CV consiste nell’addestrare lo stesso modello 10 volte sullo stesso Test Set per migliorarne il voto.',
-            'Il Bootstrap è un metodo analitico che sostituisce la validazione usando la formula di AIC.',
-            'Su un Blind Test è corretto rifare la normalizzazione dei parametri media/std sul test set prima di valutare.',
-            'L’extrapolation garantisce sempre accuratezza superiore rispetto all’interpolazione all’interno del dominio di training.'
+            'La Stratification replica gli esempi della classe minoritaria in ogni fold finché tutte le classi raggiungono esattamente lo stesso numero di campioni.',
+            'Repeated CV consiste nel ripetere la valutazione sullo stesso Test Set cambiando il seme casuale per ridurre la deviazione standard.',
+            'Il Bootstrap è un criterio analitico basato sulla verosimiglianza che stima il rischio senza ricampionare i dati di training.',
+            'Su un Blind Test conviene ricalcolare media e deviazione standard di normalizzazione direttamente sui dati di test per compensare eventuali shift di scala.',
+            'L’extrapolation fuori dal dominio coperto dal training set riduce la varianza delle predizioni, risultando più affidabile dell’interpolazione su pochi dati.'
           ],
-          explanation: 'Slide Valid1 (7, 24–25, 27): Stratification, controllo ordinamento, Repeated CV, Bootstrap e rischi di Blind Test (scale, outlier, classi mancanti, extrapolation).'
+          explanation: 'Stratification preserva le proporzioni di classe (evitando trappole da dati ordinati), Repeated CV e Bootstrap riducono la varianza di split, e sul Blind Test vanno presidiati scale, outlier, classi mancanti ed extrapolation.'
         }
       ]
     }
@@ -2043,7 +2043,7 @@
       { id: 'u6_s1', kind: 'topic', iconName: 'star', title: 'Hold-out, Selection vs Assessment', stepsTotal: 2, formulaIds: ['u6_holdout_split', 'u6_remp_partition', 'u6_selection'], trapIds: ['cc_double_cv_deploy', 'ptf_vl_only_select', 'ptf_fs_leakage'] },
       { id: 'u6_s2', kind: 'topic', iconName: 'blocks', title: 'K-Fold CV, Retraining & Merge', stepsTotal: 2, formulaIds: ['u6_kfold_est', 'u6_retraining', 'u6_double_cv'], derivationIds: ['drv_double_cv_flow'], trapIds: ['ptf_kfold_bias', 'ptf_kfold_scratch', 'cc_merge_schemes', 'cc_loocv'] },
       { id: 'u6_chest', kind: 'chest', iconName: 'chest', title: 'Forziere Bonus', stepsTotal: 1 },
-      { id: 'u6_s3', kind: 'topic', iconName: 'shield', title: 'Grid Search & FAQ Valid3 (ES, MLP, K-NN)', stepsTotal: 2, formulaIds: ['u6_grid_cost_r2', 'u6_retraining'], trapIds: ['cc_random_grid', 'cc_nested_grid_seq', 'cc_es_inside_cv', 'cc_mlp_random_init_cv', 'cc_loocv_knn', 'cc_strat_rep_boot'] },
+      { id: 'u6_s3', kind: 'topic', iconName: 'shield', title: 'Grid Search & Validazione Pratica (ES, MLP, K-NN)', stepsTotal: 2, formulaIds: ['u6_grid_cost_r2', 'u6_retraining'], trapIds: ['cc_random_grid', 'cc_nested_grid_seq', 'cc_es_inside_cv', 'cc_mlp_random_init_cv', 'cc_loocv_knn', 'cc_strat_rep_boot'] },
       { id: 'u6_rev', kind: 'review', iconName: 'dumbbell', title: 'Ripasso Mirato', stepsTotal: 1 },
       { id: 'u6_boss', kind: 'boss', iconName: 'trophy', title: 'Boss Unità 6', stepsTotal: 1 }
     ]

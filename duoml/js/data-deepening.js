@@ -194,7 +194,7 @@
           },
           bug: {
             wrongLatex: '\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} - \\eta \\sum_{p=1}^{l} (d_p - \\mathbf{w}^T\\mathbf{x}_p)\\mathbf{x}_p',
-            prompt: 'Quale segno trasforma la discesa LMS in ascesa del gradiente?',
+            prompt: 'Individua il termine errato in questa regola di aggiornamento LMS:',
             options: ['-\\eta', '\\sum_{p=1}^l', '\\mathbf{x}_p', '\\mathbf{w}'],
             correctIndex: 0,
             explanation: '$\\nabla E(\\mathbf{w}) = -2\\sum(d_p - \\mathbf{w}^T\\mathbf{x}_p)\\mathbf{x}_p$, quindi $-\\nabla E$ ha segno $+$!'
@@ -341,7 +341,7 @@
           },
           bug: {
             wrongLatex: '\\mathrm{loss}\\big(\\mathbb{E}_i[h_i]\\big) \\ge \\mathbb{E}_i\\big[\\mathrm{loss}(h_i)\\big]',
-            prompt: 'Quale segno capovolge la disuguaglianza di Jensen per gli ensemble?',
+            prompt: 'Individua l’errore in questa disuguaglianza di Jensen per gli ensemble:',
             options: ['\\ge', '\\mathbb{E}_i[h_i]', '\\mathrm{loss}', 'h_i'],
             correctIndex: 0,
             explanation: 'Per convessità della loss quadratica vale $\\mathrm{loss}(\\mathbb{E}_i[h_i]) \\le \\mathbb{E}_i[\\mathrm{loss}(h_i)]$.'
@@ -543,7 +543,7 @@
           },
           bug: {
             wrongLatex: '+\\sum_{p=1}^{l} \\{d_p \\log(\\mathrm{out}(\\mathbf{x}_p)) + (1 - d_p)\\log(1 - \\mathrm{out}(\\mathbf{x}_p))\\}',
-            prompt: 'Quale segno è sbagliato in questa Cross-Entropy?',
+            prompt: 'Individua l’errore presente in questa formula di Cross-Entropy:',
             options: ['+\\sum_{p=1}^{l}', 'd_p \\log(\\mathrm{out}(\\mathbf{x}_p))', '(1 - d_p)', '\\log(1 - \\mathrm{out}(\\mathbf{x}_p))'],
             correctIndex: 0,
             explanation: 'Con $\\mathrm{out} \\in (0,1)$ i logaritmi sono negativi: serve il segno MENO davanti affinché la loss sia positiva!'
@@ -592,7 +592,7 @@
           },
           bug: {
             wrongLatex: '\\Delta w_{tu} = \\eta\\,\\delta_t\\, o_u + \\lambda\\, w_{tu} + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}',
-            prompt: 'Trova il segno errato nella regola combinata Momentum + Weight Decay:',
+            prompt: 'Individua l’errore nella regola combinata Momentum + Weight Decay:',
             options: ['+\\lambda\\, w_{tu}', '+\\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}', '\\eta\\,\\delta_t o_u', '\\Delta w_{tu}'],
             correctIndex: 0,
             explanation: 'Il termine di weight decay riduce la norma del peso verso zero, quindi va SOTTRATTO ($-\\lambda w_{tu}$).'

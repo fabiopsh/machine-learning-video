@@ -1,5 +1,5 @@
 // DuoML — Structural Anti-Repetition & Surgical Distractor Layer
-// 100% grounded in note_migliorate/capitoli/*.tex & note_esame/capitoli/*.tex (zero invented content).
+// Authoritative Machine Learning curriculum variants & exam-grade distractors.
 // - Assigns semantic .family to all 76 formulas so mcq_name & match only pull genuinely confusable siblings
 // - Adds extraClozes[], extraBugs[], and situational .scenario prompts to prevent rote slot memorization
 // - Upgrades all 12 V/F traps into balanced 50/50 Polar V/F pairs (trueVersion + falseVersion)
@@ -191,7 +191,7 @@
     },
     u5_bias_term: {
       family: 'bias_variance',
-      scenario: 'Quale termine della decomposizione misura lo scarto sistematico tra il modello medio e la funzione target vera $f(\\mathbf{x})$?'
+      scenario: 'Quale termine della decomposizione misura lo scarto sistematico tra il modello medio e la funzione target vera?'
     },
     u5_jensen_ens: {
       family: 'bias_variance',
@@ -237,7 +237,7 @@
     },
     u7_neuron_net: {
       family: 'activations',
-      scenario: 'Secondo la convenzione degli indici del corso (destinatario prima della sorgente), come si scrive l’input netto del neurone $i$?'
+      scenario: 'Secondo la convenzione degli indici (destinatario prima della sorgente), come si scrive l’input netto del neurone $i$?'
     },
     u7_perc_bound: {
       family: 'risk_vc',
@@ -269,7 +269,7 @@
       extraBugs: [
         {
           wrongLatex: '\\delta_j = f\'_j(\\mathrm{net}_j) \\sum_k \\delta_k\\, w_{jk}',
-          prompt: 'Secondo la convenzione del corso ($w_{\\text{dest},\\text{sorg}}$), quale indice è invertito in $\\delta_j$?',
+          prompt: 'Con la convenzione $w_{\\text{dest},\\text{sorg}}$, quale indice è invertito in $\\delta_j$?',
           options: ['w_{jk}', '\\delta_k', 'f\'_j(\\mathrm{net}_j)', '\\sum_k'],
           correctIndex: 0,
           explanation: 'L’arco va dall’unità nascosta $j$ (sorgente) all’unità a valle $k$ (destinazione): il peso è $w_{kj}$!'
@@ -423,7 +423,7 @@
     },
     u13_gcn_matrix: {
       family: 'rnn_gnn',
-      scenario: 'Come si scrive in forma matriciale uno strato Graph Convolutional Network (GCN) usando l’adiacenza normalizzata $\\hat{A}$?'
+      scenario: 'Come si scrive in forma matriciale uno strato Graph Convolutional Network (GCN) con matrice di adiacenza normalizzata?'
     }
   };
 
@@ -441,22 +441,22 @@
         examTag: 'T02 Q4',
         trueVersion: {
           isTrue: true,
-          statement: 'Un learner completamente privo di bias induttivo (il cui spazio $H$ contiene tutte le funzioni possibili) può solo memorizzare $TR$ e non può generalizzare su $\\mathbf{x} \\notin TR$.',
+          statement: 'Un learner privo di bias induttivo (il cui spazio $H$ contiene tutte le funzioni possibili) può solo memorizzare $TR$ e non può generalizzare su $\\mathbf{x} \\notin TR$.',
           reasons: [
-            'Per ogni ipotesi consistente $h \\in VS_{H,TR}$ esiste la speculare $h\' \\in VS_{H,TR}$ che predice l’opposto in $\\mathbf{x}$: i voti si annullano in perfetta parità.',
-            'Perché lo spazio di tutte le funzioni possibili ha VC-dimension finita ma errore empirico sempre maggiore di zero sui dati di training.',
-            'Perché senza regolarizzazione $L_2$ non esiste alcuna funzione in $H$ capace di interpolare esattamente gli esempi di $TR$.'
+            'Per ogni $h \\in VS_{H,TR}$ esiste la speculare $h\' \\in VS_{H,TR}$ con voto opposto su $\\mathbf{x} \\notin TR$: i voti si annullano in parità.',
+            'Lo spazio $H$ di tutte le funzioni ha $\\mathrm{VC}(H)$ finita, ma mantiene rischio empirico $R_{\\mathrm{emp}}(h) > 0$ su campioni finiti $TR$.',
+            'Senza penalità di Tikhonov $\\lambda\\|\\mathbf{w}\\|_2^2$, nessun algoritmo trova in $H$ una funzione che interpoli esattamente gli esempi di $TR$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T02 Q4). La biiezione $h \\mapsto h\'$ mostra perfetta parità nel version space su ogni $\\mathbf{x} \\notin TR$: serve bias induttivo (language o search bias).'
         },
         falseVersion: {
           isTrue: false,
-          statement: 'Un unbiased learner (il cui spazio $H$ contiene tutte le funzioni possibili) è il learner migliore perché evita errori di assunzione a priori e generalizza bene.',
+          statement: 'Un unbiased learner (il cui spazio $H$ contiene tutte le funzioni possibili) è il learner migliore perché evita assunzioni a priori e generalizza bene.',
           reasons: [
-            'Senza bias induttivo il version space vota in perfetta parità su ogni $\\mathbf{x} \\notin TR$ (coppie $h, h\'$): l’apprendimento si riduce a una lookup table su $TR$.',
-            'Perché lo spazio di tutte le funzioni non riesce mai a raggiungere errore empirico zero sul training set finito.',
-            'Perché un unbiased learner soffre sempre di alto bias sistematico e basso rischio di overfitting sui dati.'
+            'Nel version space $VS_{H,TR}$ le coppie simmetriche $(h, h\')$ votano in parità su ogni $\\mathbf{x} \\notin TR$, riducendo il modello a memoria su $TR$.',
+            'Lo spazio $H$ di tutte le funzioni soffre di alto bias sistematico e non azzera il rischio empirico $R_{\\mathrm{emp}}$ su un campione finito $TR$.',
+            'In assenza di un vincolo $L_1$, lo spazio $H$ completo esclude la funzione target $f(\\mathbf{x})$ e aumenta l’errore irriducibile $\\sigma^2$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T02 Q4). Senza bias induttivo (language o search bias) il learner non può generalizzare oltre gli esempi osservati in $TR$.'
@@ -473,16 +473,16 @@
           'Cosa impedisce agli algoritmi basati sul gradiente di ottimizzare direttamente l’errore di classificazione 0–1?'
         ],
         correctVariants: [
-          'È costante a tratti, discontinua e non convessa: ha derivata nulla quasi ovunque e non fornisce direzione di discesa.',
-          'Presenta gradienti nulli quasi ovunque e discontinuità sul confine di decisione, rendendo l’ottimizzazione diretta NP-hard.',
-          'Essendo una funzione a gradino discontinua e non convessa, il suo gradiente non guida l’aggiornamento dei pesi.'
+          'È costante a tratti, discontinua e non convessa: ha derivata nulla quasi ovunque e non guida la discesa.',
+          'Presenta gradienti nulli quasi ovunque e salti sul confine, rendendo la minimizzazione diretta NP-hard.',
+          'Essendo una funzione a gradino non convessa e discontinua, il gradiente non indica come aggiornare i pesi.'
         ],
         plausibleDistractors: [
-          'Perché cresce quadraticamente con la distanza dal confine e viene dominata dagli outlier lontani.',
-          'Perché dipende dalla distribuzione congiunta sconosciuta $P(\\mathbf{x}, d)$ e non si può calcolare su $TR$.',
-          'Perché impone automaticamente pesi nulli ($w_j = 0$) causando underfitting anche su dati separabili.',
-          'Perché il suo gradiente esplode esponenzialmente sugli esempi classificati correttamente.',
-          'Perché è strettamente convessa ma richiede l’inversione di una matrice $l \\times l$ a ogni epoca.'
+          'Cresce quadraticamente con la distanza dal confine e viene dominata dagli outlier ben classificati in training.',
+          'Dipende dalla distribuzione congiunta ignota $P(\\mathbf{x}, d)$ e non può essere valutata sul campione finito $TR$.',
+          'Impone una regione di vincolo a rombo sui parametri, spingendo molti pesi verso zero e causando underfitting.',
+          'Produce un gradiente che cresce esponenzialmente sugli esempi classificati correttamente lontani dal margine.',
+          'È strettamente convessa e liscia, ma richiede l’inversione di una matrice Hessiana $l \\times l$ a ogni epoca.'
         ],
         explanation: 'La loss 0–1 è a gradino (derivata $0$ quasi ovunque, discontinua, non convessa): si minimizza una smooth surrogate loss (MSE, cross-entropy).'
       },
@@ -492,21 +492,21 @@
         id: 'cc_imbalanced',
         examTag: 'T08 Q1',
         prompts: [
-          'Su un dataset con 99% negativi e 1% positivi, cosa rivela un classificatore banale che predice sempre Negativo?',
+          'Su un dataset con 99% negativi e 1% positivi, cosa rivela un classificatore banale che predice costantemente Negativo?',
           'Perché l’Accuracy da sola è una metrica fuorviante su un dataset 99% negativi / 1% positivi?',
           'Un modello predice costantemente la classe maggioritaria negativa (99% del dataset): quali valori ottengono Accuracy e Recall?'
         ],
         correctVariants: [
-          'Ottiene Accuracy = 99% ma Recall = 0%, fallendo del tutto nel rilevare la classe positiva minoritaria.',
-          'Mostra un’Accuracy altissima (99%) pur avendo $TP = 0$, cioè sensibilità (Recall) identicamente nulla.',
-          'Raggiunge il 99% di predizioni corrette complessive, ma manca il 100% dei positivi reali (Recall = 0%).'
+          'Ottiene $\\mathrm{Accuracy} = 99\\%$ ma $\\mathrm{Recall} = 0\\%$, fallendo nel rilevare la classe positiva minoritaria.',
+          'Mostra $\\mathrm{Accuracy} = 99\\%$ pur avendo $TP = 0$, ossia una sensibilità ($\\mathrm{TPR}$) identicamente nulla.',
+          'Raggiunge il $99\\%$ di predizioni corrette globali, ma manca i positivi reali con $\\mathrm{Recall} = 0\\%$.'
         ],
         plausibleDistractors: [
-          'Ottiene Accuracy = 99% e Recall = 99%, ma un False Positive Rate pari a 1.',
-          'Ottiene Accuracy = 50% e Precision = 99% perché la classe positiva pesa metà del totale.',
-          'Ottiene Specificità = 0% e FPR = 100%, posizionandosi nell’angolo peggiore della curva ROC.',
-          'Raggiunge AUC = 0.99 sulla curva ROC pur classificando male la classe positiva.',
-          'Bilancia automaticamente FP e FN, risultando ottimale quando i falsi negativi sono più costosi.'
+          'Ottiene $\\mathrm{Accuracy} = 99\\%$ e $\\mathrm{Recall} = 99\\%$, ma presenta un False Positive Rate pari a $\\mathrm{FPR} = 1$.',
+          'Ottiene $\\mathrm{Accuracy} = 50\\%$ e $\\mathrm{Precision} = 99\\%$ perché le due classi hanno peso uguale nella matrice.',
+          'Ottiene $\\mathrm{Specificit\\grave{a}} = 0\\%$ e $\\mathrm{FPR} = 1$, collocandosi nell’angolo inferiore destro della ROC.',
+          'Raggiunge un’area sotto la curva $\\mathrm{AUC} = 0.99$ sulla ROC pur mancando i veri positivi $TP$.',
+          'Bilancia $FP$ e $FN$ sulla soglia ottima, risultando adeguato quando i falsi negativi hanno costo elevato.'
         ],
         explanation: 'Con classi sbilanciate (o costi asimmetrici tra FP e FN) l’Accuracy inganna: occorre analizzare Precision, Recall, Specificità e curva ROC.'
       },
@@ -521,16 +521,16 @@
           'Perché con $M=9$ su $l=10$ punti si ha overfitting estremo, mentre con $l=100$ la curva si stabilizza?'
         ],
         correctVariants: [
-          'Con $l=10$ si ha interpolazione esatta ($M \\ge l-1$) e pesi enormi; con $l=100$ il polinomio è molto più vincolato e l’overfitting cala drasticamente.',
-          'Aumentare $l$ riduce la flessibilità effettiva rispetto ai dati: il modello smette di interpolare il rumore e l’errore su $TS$ diminuisce nettamente.',
-          'Più esempi vincolano i 10 parametri del polinomio, riducendo la varianza e abbattendo l’overfitting senza cambiare $M$.'
+          'Con $l = 10$ si interpola il rumore ($M \\ge l - 1$) con pesi enormi; con $l = 100$ il modello è vincolato e l’overfitting cala.',
+          'Decuplicare $l$ riduce la varianza effettiva: il polinomio smette di inseguire il rumore e l’errore su $TS$ scende nettamente.',
+          'I $100$ esempi vincolano meglio i $10$ coefficienti del polinomio, abbattendo la varianza e l’errore di test senza ridurre $M$.'
         ],
         plausibleDistractors: [
-          'L’overfitting peggiora ulteriormente perché il polinomio di grado 9 deve inseguire dieci volte più rumore.',
-          'L’errore empirico $E_{TR}$ resta identicamente zero perché un polinomio di grado 9 interpola qualunque insieme finito.',
-          'Il modello passa in underfitting severo perché 100 punti richiedono necessariamente un grado $M \\ge 99$.',
-          'L’errore su test resta invariato perché la complessità dipende solo da $M$ e mai dalla taglia $l$ di $TR$.',
-          'I coefficienti del polinomio divergono in modulo all’aumentare di $l$, rendendo necessario ridurre $l$.'
+          'L’overfitting peggiora ulteriormente perché il polinomio di grado $M = 9$ deve adattarsi a dieci volte più campioni rumorosi.',
+          'L’errore empirico $E_{TR}$ resta identicamente nullo perché un polinomio di grado $M = 9$ interpola i $100$ punti di training.',
+          'Il modello entra in underfitting severo perché $l = 100$ campioni richiedono un grado polinomiale almeno pari a $M \\ge 99$.',
+          'L’errore su $TS$ rimane stabile perché la capacità effettiva dipende soltanto dal grado $M$ e non dalla dimensione $l$ di $TR$.',
+          'La norma $\\|\\mathbf{w}\\|$ dei coefficienti polinomiali cresce con $l$, rendendo necessario diminuire i dati di addestramento.'
         ],
         explanation: 'Con $M=9$ e $l=10$ vale $M \\ge l-1$ (interpolazione esatta del rumore); aumentare $l$ a $100$ vincola il modello e riduce drasticamente l’overfitting.'
       }
@@ -548,18 +548,18 @@
           'Quali cause rendono la matrice $X^T X$ singolare oppure troppo costosa da invertire direttamente?'
         ],
         correctVariants: [
-          'Feature collineari (rango non pieno), meno esempi che parametri ($l \\lt n+1$), oppure $n$ molto grande (costo $O(n^3)$).',
-          'Dipendenza lineare tra colonne di $X$, regime $l \\lt n+1$ (matrice singolare), o dimensionalità $n$ alta per il costo cubico $O(n^3)$.',
-          'Quando $X^T X$ non ha rango pieno (collinearità o $l \\lt n+1$) oppure quando invertire una matrice $(n+1)\\times(n+1)$ supera il budget $O(n^3)$.'
+          'Feature collineari (rango ridotto), meno dati che parametri ($l < n + 1$), oppure $n$ grande (costo $O(n^3)$).',
+          'Colonne di $X$ linearmente dipendenti, regime $l < n + 1$ ($X^T X$ singolare), o $n$ elevato per il costo $O(n^3)$.',
+          'Quando $X^T X$ non è invertibile (collinearità o $l < n + 1$) oppure l’inversione $O(n^3)$ diventa troppo onerosa.'
         ],
         plausibleDistractors: [
-          'Quando il numero di esempi $l$ supera largamente il numero di feature $n$, rendendo $X$ sovradeterminata.',
-          'Quando i target $d_p$ sono continui e non normalizzati nell’intervallo $\\{-1, +1\\}$.',
-          'Ogni volta che si include il termine di bias $w_0$ tramite la colonna di $1$ nella matrice $X$.',
-          'Quando la funzione di loss quadratica ha troppi minimi locali e il gradiente si blocca.',
-          'Quando il tasso di apprendimento $\\eta$ è troppo grande e fa divergere il calcolo della pseudoinversa.'
+          'Quando il numero di esempi $l$ supera largamente i parametri ($l \\gg n + 1$), rendendo il sistema sovradeterminato.',
+          'Quando i target $d_p$ sono valori continui in $\\mathbb{R}$ non normalizzati nell’insieme binario $\\{-1, +1\\}$.',
+          'Quando si include il bias $w_0$ aggiungendo una colonna di $1$ in $X$, rendendo $X^T X$ mal condizionata.',
+          'Quando la loss quadratica $E(\\mathbf{w})$ presenta molti minimi locali e la forma chiusa seleziona un punto di sella.',
+          'Quando il tasso di apprendimento $\\eta$ supera la soglia di stabilità e fa divergere la pseudoinversa $X^+$.'
         ],
-        explanation: 'Collinearità o $l \\lt n+1$ rendono $X^T X$ singolare; $n$ grande rende proibitivo $O(n^3)$. Rimedi: SVD, Ridge ($+\\lambda I$) o discesa del gradiente.'
+        explanation: 'Collinearità o $l < n+1$ rendono $X^T X$ singolare; $n$ grande rende proibitivo $O(n^3)$. Rimedi: SVD, Ridge ($+\\lambda I$) o discesa del gradiente.'
       },
       // [1] T12 Q3 — Geometria Lasso vs Ridge (Concept Card)
       {
@@ -572,16 +572,16 @@
           'Osservando le curve di livello ellittiche dell’MSE, perché la tangenza con $L_1$ cade spesso sugli assi coordinati?'
         ],
         correctVariants: [
-          'Il vincolo $L_1$ è un rombo con spigoli vivi sugli assi coordinati, spesso colpiti per primi dalle ellissi di errore.',
-          'La palla $L_1$ ($|w_1|+|w_2| \\le t$) ha vertici sugli assi dove una coordinata è nulla, mentre il cerchio $L_2$ è liscio ovunque.',
-          'Le ellissi di errore toccano spesso i vertici del rombo $L_1$ sugli assi ($w_j = 0$), a differenza del cerchio liscio $L_2$.'
+          'Il vincolo $L_1$ è un rombo con spigoli sugli assi ($w_j = 0$), colpiti spesso per primi dalle ellissi di errore.',
+          'La palla $L_1$ ($|w_1| + |w_2| \\le t$) ha vertici sugli assi coordinati, mentre il cerchio $L_2$ è liscio ovunque.',
+          'Le ellissi dell’MSE toccano spesso i vertici del rombo $L_1$ sugli assi ($w_j = 0$), diversamente dal cerchio $L_2$.'
         ],
         plausibleDistractors: [
-          'La regione $L_2$ è un quadrato con vertici diagonali, mentre la regione $L_1$ è una circonferenza centrata nell’origine.',
-          'Perché la loss $L_1$ trasforma le curve di livello dell’MSE in rette parallele agli assi coordinati.',
-          'Perché Lasso impone $w_j \\ge 0$ su tutti i pesi mentre Ridge accetta anche pesi negativi.',
-          'Perché Ridge non dipende dall’iperparametro $\\lambda$ e restringe i pesi di una costante fissa.',
-          'Perché la penalità $L_1$ è strettamente differenziabile in zero e annulla il gradiente lungo gli assi.'
+          'La regione $L_2$ è un quadrato con vertici lungo le diagonali, mentre la regione $L_1$ forma una sfera liscia in origine.',
+          'La penalità $L_1$ trasforma le curve di livello ellittiche di $E_{\\mathrm{data}}(\\mathbf{w})$ in rette parallele agli assi.',
+          'Lasso impone il vincolo di non negatività $w_j \\ge 0$ su ogni coordinata, mentre Ridge accetta pesi di segno opposto.',
+          'Ridge non dipende dall’iperparametro $\\lambda$ e riscala ogni componente $w_j$ dello stesso fattore additivo fisso.',
+          'La norma $L_1$ è strettamente differenziabile in $w_j = 0$, annullando in modo liscio la derivata parziale lungo gli assi.'
         ],
         explanation: 'In 2D $|w_1|+|w_2| \\le t$ è un rombo con vertici sugli assi ($w_j=0$); $w_1^2+w_2^2 \\le t$ è un cerchio liscio che restringe tutti i pesi senza azzerarli.'
       },
@@ -596,16 +596,16 @@
           'Aggiungendo una sola feature a $(x_1, x_2)$, quale mappa $\\Phi$ consente a un piano di separare i 4 punti dello XOR?'
         ],
         correctVariants: [
-          '$\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$, dove il piano $x_1 + x_2 - 2x_1 x_2 = 0.5$ separa esattamente le due classi.',
-          'Introdurre il termine non lineare prodotto $x_1 x_2$ in $\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$ per sollevare il punto $(1,1)$.',
-          'Mappare in $\\mathbb{R}^3$ con la base non lineare $\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$, restando lineare nei pesi $\\mathbf{w}$.'
+          'La mappa $\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$, dove il piano $x_1 + x_2 - 2 x_1 x_2 = 0.5$ separa le due classi.',
+          'Aggiungere il termine prodotto $x_1 x_2$ con $\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$ per sollevare il punto $(1, 1)$.',
+          'Proiettare in $\\mathbb{R}^3$ via $\\Phi(x_1, x_2) = (x_1, x_2, x_1 x_2)$, mantenendo la linearità nei pesi $\\mathbf{w}$.'
         ],
         plausibleDistractors: [
-          'Applicare una rotazione lineare $\\Phi(x_1, x_2) = (x_1 + x_2, x_1 - x_2)$ per allineare le diagonali agli assi.',
-          'Aggiungere un termine di bias $w_0$ più grande e riscalare le coordinate con $\\Phi(x_1, x_2) = (2x_1, 2x_2)$.',
-          'Usare una rete neurale profonda con due strati nascosti puramente lineari senza attivazione.',
-          'Aumentare la penalità Ridge $+\\lambda\\|\\mathbf{w}\\|_2^2$ per curvare l’iperpiano separatore.',
-          'Rimuovere il bias $w_0$ affinché la retta passi obbligatoriamente per l’origine $(0,0)$.'
+          'Applicare la rotazione lineare $\\Phi(x_1, x_2) = (x_1 + x_2, x_1 - x_2)$ per allineare le diagonali agli assi coordinati.',
+          'Aumentare il termine di bias $w_0$ e riscalare gli ingressi tramite $\\Phi(x_1, x_2) = (2 x_1, 2 x_2)$ nello spazio $\\mathbb{R}^2$.',
+          'Impilare due strati nascosti puramente lineari $W^{(2)} W^{(1)} \\mathbf{x}$ senza introdurre funzioni di attivazione.',
+          'Aggiungere la penalità Ridge $+\\lambda\\|\\mathbf{w}\\|_2^2$ alla loss MSE per incurvare l’iperpiano separatore in $\\mathbb{R}^2$.',
+          'Fissare il bias $w_0 = 0$ così che l’iperpiano $\\mathbf{w}^T\\mathbf{x} = 0$ ruoti liberamente attorno all’origine $(0, 0)$.'
         ],
         explanation: 'Qualsiasi trasformazione lineare preserva la non separabilità dello XOR; serve una mappa non lineare (es. $x_1 x_2$) oppure un MLP con unità nascoste non lineari.'
       }
@@ -623,16 +623,16 @@
           'Nel K-NN con $K=1$, cosa accade all’errore su $TR$ e alla geometria delle regioni di decisione?'
         ],
         correctVariants: [
-          'Ha errore 0 su $TR$ (se non ci sono duplicati con etichette opposte) e confine lineare a tratti sensibile al rumore.',
-          'Partiziona lo spazio in celle convesse di Voronoi centrati sui dati di $TR$: errore nullo in training ma alta varianza.',
-          'Ogni punto di $TR$ è il vicino di se stesso ($E_{TR}=0$) e il confine frastagliato segue i lati tra celle di classi diverse.'
+          'Azzera $E_{TR}$ (senza duplicati discordi) con confine lineare a tratti molto sensibile a rumore e outlier.',
+          'Partiziona lo spazio in celle convesse di Voronoi sui dati di $TR$: ha $E_{TR} = 0$ ma alta varianza su $TS$.',
+          'Ogni punto di $TR$ è il vicino di se stesso ($E_{TR} = 0$) e il confine frastagliato segue i lati tra celle opposte.'
         ],
         plausibleDistractors: [
-          'Produce un unico iperpiano globale che minimizza la distanza media da tutti i punti di training.',
-          'Minimizza automaticamente l’errore di test grazie all’errore empirico nullo sui dati memorizzati.',
-          'Ha basso rischio di overfitting perché il numero effettivo di parametri è pari a $1$.',
-          'È robusto agli outlier perché ogni cella di Voronoi media almeno $K$ vicini adiacenti.',
-          'Costruisce una rappresentazione distribuita globale durante la fase di training eager.'
+          'Costruisce un unico iperpiano lineare globale che massimizza il margine geometrico $\\rho = 2/\\|\\mathbf{w}\\|$ su $TR$.',
+          'Minimizza automaticamente l’errore atteso su $TS$ grazie al rischio empirico nullo sui prototipi memorizzati in $TR$.',
+          'Presenta basso rischio di overfitting poiché il numero effettivo di gradi di libertà del modello è pari a $K = 1$.',
+          'Rimane stabile in presenza di outlier poiché ciascuna cella convessa di Voronoi media i voti dei punti circostanti.',
+          'Apprende una rappresentazione distribuita globale in fase eager, scartando i campioni di $TR$ prima dell’inferenza.'
         ],
         explanation: '1-NN ha $\\approx l$ parametri effettivi: $E_{TR}=0$, celle di Voronoi convesse e confine frastagliato molto sensibile a rumore/outlier.'
       },
@@ -647,42 +647,42 @@
           'Quale effetto hanno gli attributi rumorosi non informativi sulla ricerca dei $K$ vicini nel K-NN?'
         ],
         correctVariants: [
-          'Tutte le coordinate pesano allo stesso modo nella distanza euclidea: gli attributi inutili dominano la somma e falsano i vicinati.',
-          'Le differenze lungo molte dimensioni irrilevanti mascherano la vicinanza sulle poche feature informative, selezionando vicini scollegati.',
-          'Senza feature selection o pesatura degli assi, la distanza in alta dimensione è governata dal rumore delle variabili superflue.'
+          'Ogni coordinata pesa ugualmente nella distanza euclidea: gli attributi inutili dominano la somma e falsano i vicini.',
+          'Gli scarti sulle dimensioni irrilevanti coprono la vicinanza sulle feature informative, selezionando vicini incoerenti.',
+          'Senza feature selection o pesatura degli assi, la distanza in $\\mathbb{R}^n$ è dominata dal rumore delle variabili superflue.'
         ],
         plausibleDistractors: [
-          'Rendono la matrice di distanza non simmetrica impedendo di ordinare i $K$ vicini più prossimi.',
-          'Costringono il K-NN ad azzerare automaticamente i pesi delle feature rilevanti come nella norma $L_1$.',
-          'Aumentano il tempo di addestramento eager in modo cubico $O(n^3)$ rispetto al numero di attributi.',
-          'Portano il modello in underfitting puro perché riducono a zero la varianza delle predizioni locali.',
-          'Non hanno effetto pratico purché si scelga un valore di $K$ dispari per evitare pareggi.'
+          'Rendono la matrice delle distanze asimmetrica, impedendo di definire un ordinamento univoco dei $K$ vicini più prossimi.',
+          'Portano il K-NN ad azzerare implicitamente i contributi delle feature informative, analogamente a una penalità $L_1$.',
+          'Fanno crescere la complessità di addestramento eager in modo cubico $O(n^3)$ al crescere del numero $n$ di attributi.',
+          'Spingono il classificatore in underfitting riducendo a zero la varianza locale delle predizioni nell’intorno $N_K(\\mathbf{x})$.',
+          'Non alterano la classificazione se si impiega un valore dispari di $K$ per evitare pareggi nella votazione di maggioranza.'
         ],
         explanation: 'Nella distanza euclidea ogni dimensione contribuisce ugualmente: molte feature irrilevanti soffocano quelle davvero correlate al target.'
       },
-      // [2] Cap. 6 — Scaling delle variabili nel K-NN (Concept Card)
+      // [2] Cap. 3 — Scaling delle variabili nel K-NN (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_knn_scale',
-        examTag: 'Note Cap. 6',
+        examTag: 'Cap. 3',
         prompts: [
           'Nel K-NN, quale effetto ha riscalare una variabile di input (es. a media zero e varianza unitaria)?',
           'Il classificatore K-NN con distanza euclidea è invariante rispetto a un cambio di unità di misura su una sola feature?',
-          'Perché in Cap. 6 si avverte che standardizzare le feature cambia il comportamento del K-NN?'
+          'Perché standardizzare le feature con media e varianza di $TR$ modifica il comportamento del K-NN?'
         ],
         correctVariants: [
-          'Riscalare diversamente gli assi equivale a cambiare la metrica di distanza e può cambiare quale esempio risulta il vicino più prossimo.',
-          'No: una variabile con scala numerica molto più ampia domina la distanza euclidea, quindi la normalizzazione modifica i vicinati e le predizioni.',
-          'Cambia la geometria degli intorni locali, alterando quali punti entrano in $N_K(\\mathbf{x}_q)$ e dunque la classe predetta.'
+          'Riscalare diversamente gli assi equivale a cambiare la metrica e può cambiare quali punti risultano più vicini.',
+          'No: una variabile su scala numerica molto ampia domina la distanza euclidea, quindi riscalare cambia i vicinati.',
+          'Altera la geometria degli intorni $N_K(\\mathbf{x}_q)$, cambiando i vicini selezionati e dunque la predizione finale.'
         ],
         plausibleDistractors: [
-          'Non modifica mai le predizioni perché la distanza euclidea è invariante rispetto a qualsiasi riscalamento per asse.',
-          'Elimina completamente la maledizione della dimensionalità riducendo il lato del sottocubo $s = r^{1/n}$.',
-          'Converte automaticamente il K-NN da algoritmo lazy a modello parametrico globale.',
-          'Influisce solo sul K-NN di regressione ma lascia identici i voti di maggioranza in classificazione.',
-          'Riduce sempre l’errore di test a zero rendendo inutile la scelta di $K$ via validazione.'
+          'Lascia invariate le predizioni perché la norma euclidea $\\|\\mathbf{x}_q - \\mathbf{x}_i\\|_2$ è invariante a riscalamenti per asse.',
+          'Elimina la maledizione della dimensionalità riducendo il lato $s = r^{1/n}$ richiesto per catturare una frazione $r$ di dati.',
+          'Trasforma il K-NN da metodo lazy basato su istanze in un classificatore lineare parametrico con $n + 1$ pesi globali.',
+          'Modifica soltanto la stima continua in K-NN di regressione, lasciando invariati i voti di maggioranza in classificazione.',
+          'Riduce l’errore di generalizzazione al minimo di Bayes, rendendo superflua la scelta dell’iperparametro $K$ su $VL$.'
         ],
-        explanation: 'Nel K-NN (Cap. 6) la metrica di distanza dipende direttamente dalla scala delle coordinate: riscalare gli assi cambia la nozione di vicinanza.'
+        explanation: 'Nel K-NN la metrica di distanza dipende direttamente dalla scala delle coordinate: riscalare gli assi cambia la nozione di vicinanza.'
       }
     ],
 
@@ -696,9 +696,9 @@
           isTrue: true,
           statement: 'La VC-dimension di uno spazio delle ipotesi può essere sia molto maggiore sia molto minore del numero di parametri liberi del modello.',
           reasons: [
-            '$h_\\alpha(x) = \\mathrm{sign}(\\sin(\\alpha x))$ ha 1 solo parametro ma $VC = \\infty$, mentre una SVM a margine ampio può avere $VC$ piccola anche con infiniti parametri.',
-            'Perché la VC-dimension dipende esclusivamente dal numero di esempi $N$ nel training set e non dalla famiglia di funzioni $H$.',
-            'Perché solo i modelli lineari hanno $VC$ finita, mentre tutti i modelli non lineari hanno sempre $VC = \\infty$.'
+            '$h_\\alpha(x) = \\mathrm{sign}(\\sin(\\alpha x))$ ha $1$ parametro ma $\\mathrm{VC} = \\infty$; le SVM a margine ampio hanno $\\mathrm{VC}$ bassa anche con $m_0 = \\infty$.',
+            'La capacità $\\mathrm{VC}(H)$ dipende soltanto dalla taglia $N$ del training set e dal livello di confidenza $\\delta$, non dalla famiglia di funzioni $H$.',
+            'I modelli lineari in $\\mathbb{R}^n$ hanno $\\mathrm{VC} = n + 1$, mentre i modelli con almeno una non linearità raggiungono $\\mathrm{VC} = \\infty$ già con $2$ parametri.'
           ],
           correctReason: 0,
           explanation: 'VERO (T01 Q4). La VC-dim misura la capacità di shattering, non il conteggio dei parametri: $h_\\alpha(x)=\\mathrm{sign}(\\sin(\\alpha x))$ ha 1 parametro e $VC=\\infty$; le SVM a margine ampio hanno $VC$ controllata anche con $m_0=\\infty$.'
@@ -707,12 +707,12 @@
           isTrue: false,
           statement: 'La VC-dimension di uno spazio delle ipotesi coincide sempre con il numero di parametri liberi del modello.',
           reasons: [
-            'Misura la capacità di shattering: $h_\\alpha(x)=\\mathrm{sign}(\\sin(\\alpha x))$ ha 1 parametro e $VC=\\infty$, mentre le SVM controllano $VC$ anche per $m_0=\\infty$.',
-            'Perché la VC-dimension cresce sempre come il doppio del numero di pesi del modello moltiplicato per il bias.',
-            'Perché la VC-dimension si applica soltanto a spazi con un numero finito di ipotesi $|H| \\lt \\infty$ senza parametri reali.'
+            'Conta lo shattering: $h_\\alpha(x) = \\mathrm{sign}(\\sin(\\alpha x))$ ha $1$ parametro e $\\mathrm{VC} = \\infty$; le SVM controllano $\\mathrm{VC}$ anche con $m_0 = \\infty$.',
+            'Per i modelli parametrici con bias, la capacità $\\mathrm{VC}(H)$ cresce come il doppio del numero di pesi $2(n + 1)$ indipendentemente dalla geometria.',
+            'La VC-dimension si applica soltanto a spazi finiti con cardinalità $|H| < \\infty$, per cui non si definisce su famiglie con parametri reali continui.'
           ],
           correctReason: 0,
-          explanation: 'FALSO (T01 Q4). Citare sempre sia il controesempio $h_\\alpha(x)=\\mathrm{sign}(\\sin(\\alpha x))$ (1 parametro, $VC=\\infty$) sia le SVM a margine ampio.'
+          explanation: 'FALSO (T01 Q4). Citare sia il controesempio $h_\\alpha(x)=\\mathrm{sign}(\\sin(\\alpha x))$ (1 parametro, $VC=\\infty$) sia le SVM a margine ampio.'
         }
       },
       // [1] T06 Q1 — 3 casi esaustivi VC=3 in R^2 (Concept Card)
@@ -721,23 +721,23 @@
         id: 'cc_vc_r2_cases',
         examTag: 'T06 Q1',
         prompts: [
-          'Per dimostrare il limite superiore $VC \\lt 4$ per le rette in $\\mathbb{R}^2$, quali configurazioni di 4 punti vanno escluse?',
-          'Nella dimostrazione di $VC(\\text{rette in }\\mathbb{R}^2) = 3$, quali sono i 3 casi geometrici esaustivi per $m = 4$ punti?',
-          'Perché non basta mostrare un singolo controesempio (es. 4 punti a quadrato) per provare che $VC \\lt 4$ in $\\mathbb{R}^2$?'
+          'Per dimostrare il limite superiore $\\mathrm{VC} < 4$ per le rette in $\\mathbb{R}^2$, quali configurazioni di 4 punti vanno escluse?',
+          'Nella dimostrazione di $\\mathrm{VC}(\\text{rette in }\\mathbb{R}^2) = 3$, quali sono i 3 casi geometrici esaustivi per $m = 4$ punti?',
+          'Perché non basta mostrare un singolo controesempio (es. 4 punti a quadrato) per provare che $\\mathrm{VC} < 4$ in $\\mathbb{R}^2$?'
         ],
         correctVariants: [
-          'Occorre escludere tutte le configurazioni di 4 punti: quadrilatero convesso (XOR), triangolo con punto interno, e 3 o 4 punti allineati.',
-          'Vanno coperti i 3 casi esaustivi per $m=4$: inviluppo convesso a 4 vertici (XOR), triangolo con 1 punto dentro, oppure almeno 3 punti collineari.',
-          'Bisogna dimostrare che nessuna disposizione di 4 punti è frammentabile: quadrilatero convesso, punto interno al triangolo e punti allineati.'
+          'Vanno escluse tutte le disposizioni di $4$ punti: quadrilatero convesso (XOR), triangolo con punto interno, e punti allineati.',
+          'Occorre coprire i $3$ casi esaustivi per $m = 4$: inviluppo a $4$ vertici (XOR), punto dentro un triangolo, o $3+$ collineari.',
+          'Serve mostrare che nessuna disposizione di $4$ punti è frammentabile: quadrilatero convesso, punto interno, oppure allineati.'
         ],
         plausibleDistractors: [
-          'Basta mostrare che 4 punti allineati non sono separabili, perché tutte le altre configurazioni si riducono a quella.',
-          'Basta esibire un solo insieme di 4 punti a quadrato non frammentabile, senza analizzare il triangolo con punto interno.',
-          'Occorre verificare 4 punti nell’origine, 4 punti equidistanti su una retta e 4 punti con etichette tutte uguali.',
-          'Serve mostrare che nessun insieme di 3 punti in $\\mathbb{R}^2$ è frammentabile da rette passanti per l’origine.',
-          'Basta contare i parametri della retta $w_1 x_1 + w_2 x_2 + w_0 = 0$, che garantiscono automaticamente $VC = 3$.'
+          'Basta provare che $4$ punti allineati non sono separabili, poiché per invarianza affine ogni altra configurazione vi si riduce.',
+          'Basta esibire una configurazione di $4$ punti ai vertici di un quadrato (XOR), senza analizzare il triangolo con punto interno.',
+          'Occorre verificare $4$ punti nell’origine, $4$ punti su una circonferenza e $4$ punti con tutte le $2^4$ etichette uguali tra loro.',
+          'Serve escludere che esista una terna di $3$ punti non allineati in $\\mathbb{R}^2$ separabile da rette passanti per l’origine.',
+          'Basta contare i $3$ parametri liberi $(w_1, w_2, w_0)$ dell’equazione della retta, che implicano automaticamente $\\mathrm{VC} = 3$.'
         ],
-        explanation: 'Per provare $VC = 3$ servono: esiste 1 terna non allineata frammentabile ($\\ge 3$) + NESSUNA configurazione di 4 punti lo è (quadrilatero convesso, punto interno, allineamento $\\implies \\lt 4$).'
+        explanation: 'Per provare $\\mathrm{VC} = 3$ servono: esiste 1 terna non allineata frammentabile ($\\ge 3$) + NESSUNA configurazione di 4 punti lo è (quadrilatero convesso, punto interno, allineamento $\\implies < 4$).'
       }
     ],
 
@@ -751,9 +751,9 @@
           isTrue: true,
           statement: 'Aumentare l’iperparametro $\\lambda$ nella Ridge Regression (oppure aumentare $K$ nel K-NN) aumenta il bias e riduce la varianza del modello.',
           reasons: [
-            'Sia $\\lambda$ alto ($\\mathbf{w}\\to\\mathbf{0}$) sia $K$ grande ($K\\to l$) irrigidiscono il modello: cala la varianza ma sale il bias sistematico.',
-            'Perché aumentare $\\lambda$ o $K$ riduce il rumore irriducibile $\\sigma^2$ dei dati portando l’errore atteso verso zero.',
-            'Perché $\\lambda$ alto e $K$ grande aumentano il numero effettivo di parametri liberi adattandosi meglio al training set.'
+            'Sia $\\lambda$ alto ($\\mathbf{w} \\to \\mathbf{0}$) sia $K$ grande ($K \\to l$) irrigidiscono il modello: cala la varianza e cresce il bias.',
+            'Aumentare $\\lambda$ nella penalità $L_2$ o $K$ nell’intorno $N_K(\\mathbf{x})$ riduce il rumore irriducibile $\\sigma^2$ portando l’errore atteso a zero.',
+            'Valori grandi di $\\lambda$ e di $K$ accrescono i gradi di libertà effettivi $l / K$, migliorando l’aderenza del modello al training set $TR$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T07 Q4). $\\lambda \\to \\infty$ porta $\\mathbf{w} \\to \\mathbf{0}$ (varianza 0, bias alto); $K = l$ dà una costante (varianza minima, bias alto).'
@@ -762,9 +762,9 @@
           isTrue: false,
           statement: 'Aumentare l’iperparametro $\\lambda$ nella Ridge Regression (oppure aumentare $K$ nel K-NN) riduce il bias e aumenta la varianza.',
           reasons: [
-            'Accade l’opposto: sia $\\lambda$ alto sia $K$ grande vincolano e lisciano il modello, quindi AUMENTANO il bias e RIDUCONO la varianza.',
-            'Vale solo per Ridge: nel K-NN aumentare $K$ fa crescere il numero effettivo di parametri $l/K$ e quindi la varianza.',
-            'Sia $\\lambda$ sia $K$ agiscono unicamente sul rumore irriducibile $\\sigma^2$ senza alterare il compromesso bias–varianza.'
+            'Avviene l’opposto: sia $\\lambda$ alto ($\\mathbf{w} \\to \\mathbf{0}$) sia $K$ grande ($K \\to l$) lisciano il modello, aumentando il bias e riducendo la varianza.',
+            'L’effetto vale per Ridge ($\\lambda$ riduce i pesi $\\mathbf{w}$), mentre nel K-NN aumentare $K$ fa crescere i parametri effettivi $l / K$ e la varianza.',
+            'Sia la penalità $\\lambda\\|\\mathbf{w}\\|_2^2$ sia la media su $K$ vicini modificano la soglia di rumore $\\sigma^2$ lasciando invariato il compromesso bias–varianza.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T07 Q4). Più $\\lambda$ o $K$ crescono, meno flessibile è il modello: varianza in calo e bias in aumento.'
@@ -781,16 +781,16 @@
           'Cosa rende sequenzialmente vulnerabile il Boosting quando alcuni esempi di training hanno etichette errate?'
         ],
         correctVariants: [
-          'Il Boosting ripesa in modo crescente gli esempi classificati male: gli outlier rumorosi accumulano pesi altissimi e distorcono i modelli successivi.',
-          'Concentrando l’attenzione sequenziale sugli errori residui, il Boosting finisce per inseguire i punti rumorosi, mentre il Bagging li smorza mediando campioni bootstrap.',
-          'Gli esempi con etichetta sbagliata vengono ripesati ripetutamente dal Boosting, degradando la generalizzazione rispetto alla media uniforme parallela del Bagging.'
+          'Il Boosting ripesa in modo crescente gli errori: gli outlier rumorosi accumulano peso e distorcono i modelli successivi.',
+          'Concentrandosi sequenzialmente sugli errori residui, il Boosting insegue il rumore; il Bagging lo smorza mediando i bootstrap.',
+          'Gli esempi con etichetta errata vengono ripesati più volte dal Boosting, degradando la generalizzazione rispetto al Bagging.'
         ],
         plausibleDistractors: [
-          'Perché il Boosting addestra tutti i classificatori in parallelo sullo stesso dataset senza mai modificare i pesi degli esempi.',
-          'Perché il Bagging rimuove esplicitamente tutti gli outlier prima di estrarre i campioni bootstrap.',
-          'Perché il Boosting riduce solo la varianza usando modelli complessi indipendenti, mentre il Bagging riduce solo il bias.',
-          'Perché il Boosting usa voto uniforme su tutti i modelli deboli, amplificando gli errori dei primi classificatori.',
-          'Perché il Bagging richiede loss non convessa mentre il Boosting funziona solo con regressione lineare Ridge.'
+          'Il Boosting addestra i classificatori in parallelo sullo stesso $TR$ senza aggiornare i pesi degli esempi mal classificati.',
+          'Il Bagging scarta preventivamente gli outlier dalla distribuzione empirica prima di campionare i sottoinsiemi bootstrap.',
+          'Il Boosting riduce la varianza usando modelli profondi indipendenti, mentre il Bagging riduce il bias con weak learner.',
+          'Il Boosting aggrega i modelli deboli con media aritmetica uniforme, amplificando il peso degli errori dei primi stadi.',
+          'Il Bagging usa una surrogate loss non convessa, laddove AdaBoost opera su regressione lineare con penalità Ridge $L_2$.'
         ],
         explanation: 'Bagging = parallelo su bootstrap, voto uniforme, riduce varianza, robusto al rumore. Boosting = sequenziale su errori ripesati, voto pesato, riduce bias, sensibile al rumore.'
       }
@@ -807,8 +807,8 @@
           statement: 'Usare la K-Fold Cross-Validation per confrontare molti modelli può comunque generare selection bias (overfitting della CV) e una stima ottimistica del rischio.',
           reasons: [
             'Scegliere il minimo su molti candidati adatta la scelta ai fold stessi: per una stima imparziale serve $TS$ o Double CV.',
-            'Perché la K-Fold CV addestra ogni candidato sull’intero dataset $D$ includendo sempre anche il fold di validazione.',
-            'Perché la K-Fold CV non è adatta alla scelta di iperparametri ma può stimare soltanto l’errore di test finale.'
+            'Nella K-Fold CV ogni candidato viene addestrato sull’intero dataset $D$, includendo implicitamente il fold di validazione $VL_k$.',
+            'La K-Fold CV stima correttamente l’errore di assessment finale su $TS$, ma non può confrontare configurazioni di iperparametri.'
           ],
           correctReason: 0,
           explanation: 'VERO (T04 Q4). Ogni insieme usato per selezionare tra molti candidati produce una stima ottimisticamente distorta: per il Model Assessment serve $TS$ disgiunto o Double CV.'
@@ -817,9 +817,9 @@
           isTrue: false,
           statement: 'Usare la K-Fold Cross-Validation per la model selection garantisce che non vi sia overfitting di validazione e che l’errore di CV sia una stima imparziale del rischio.',
           reasons: [
-            'Provare molti candidati sugli stessi fold crea selection bias e una stima ottimistica: serve $TS$ separato o Double CV.',
-            'Perché nella K-Fold CV ogni esempio viene valutato solo sul training set, producendo una stima sempre pessimistica.',
-            'Perché la K-Fold CV elimina la varianza della stima soltanto scegliendo esattamente $K = 2$ fold disgiunti.'
+            'Provare molti candidati sugli stessi fold induce selection bias e una stima ottimistica: serve $TS$ separato o Double CV.',
+            'Nella K-Fold CV ciascun esempio entra solo nel training fold $TR_k$, producendo una stima sistematicamente pessimistica di $R(h)$.',
+            'La K-Fold CV annulla la varianza della stima di generalizzazione soltanto quando si imposta esattamente $K = 2$ fold disgiunti.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T04 Q4). La K-Fold CV riduce la varianza rispetto a un singolo split, ma non elimina il selection bias quando la usi per scegliere tra molti candidati.'
@@ -836,66 +836,66 @@
           'La Double CV genera $K_{\\mathrm{out}}$ modelli diversi: come si sceglie e si addestra il modello finale definitivo?'
         ],
         correctVariants: [
-          'Si esegue una model selection (es. K-Fold CV) sull’intero dataset $D$ e si riaddestra la configurazione scelta su tutto $D$.',
-          'Poiché la Double CV valuta la procedura completa, il modello finale si ottiene ripetendo la selezione su tutto $D$ e addestrando su tutti i dati.',
-          'Si ripete la ricerca degli iperparametri sull’intero $D$ e si fa il training finale su tutto $D$ (senza scegliere il fold con errore esterno minimo).'
+          'Si esegue la model selection (es. K-Fold CV) sull’intero dataset $D$ e si riaddestra la configurazione scelta su tutto $D$.',
+          'Poiché la Double CV valuta la procedura, si ripete la selezione degli iperparametri su tutto $D$ e si addestra su tutto $D$.',
+          'Si ripete la scelta degli iperparametri sull’intero $D$ e si fa il retraining su tutto $D$, senza scegliere il miglior $TS_k$.'
         ],
         plausibleDistractors: [
-          'Si seleziona il modello $h_{m_k^*}$ che ha ottenuto l’errore più basso sul proprio fold esterno $TS_k$.',
-          'Si calcola la media aritmetica dei pesi $\\mathbf{w}$ di tutti i $K_{\\mathrm{out}}$ modelli dei fold esterni.',
-          'Si prende il modello addestrato sul primo fold interno e lo si testa una seconda volta su tutti i $TS_k$.',
-          'Si tiene da parte il miglior fold esterno $TS_k$ per rifare un’ultima selezione degli iperparametri.',
-          'Si riaddestra solo sull’unione dei fold di validazione interni escludendo i training fold.'
+          'Si rilascia direttamente il modello $h_{m_k^*}$ che ha raggiunto l’errore empirico minimo sul proprio fold esterno $TS_k$.',
+          'Si calcola la media aritmetica componente per componente dei pesi $\\mathbf{w}_k$ dei $K_{\\mathrm{out}}$ modelli esterni.',
+          'Si conserva il modello addestrato sul primo fold interno $D_1$ e lo si ricalibra sull’unione dei fold di test $TS_k$.',
+          'Si isola il miglior fold esterno $TS_k$ come validation set finale per un’ultima ricerca a griglia degli iperparametri.',
+          'Si riaddestra la configurazione vincente sull’unione dei soli fold di validazione interni, escludendo i training fold $TR_k$.'
         ],
         explanation: 'La Double CV stima il rischio dell’intera procedura di selezione+training; per rilasciare il modello finale si ripete la model selection su tutto $D$ e si riaddestra su tutto $D$.'
       },
-      // [2] Cap. 9 — Random Search vs Grid Search (Concept Card)
+      // [2] Cap. 6 — Random Search vs Grid Search (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_random_grid',
-        examTag: 'Note Cap. 9',
+        examTag: 'Cap. 6',
         prompts: [
           'Perché la Random Search supera spesso la Grid Search quando solo pochi iperparametri sono davvero influenti?',
           'A parità di 100 configurazioni provate su 2 iperparametri (di cui uno irrilevante), qual è il vantaggio della Random Search?',
           'Qual è il limite geometrico di una griglia regolare $10 \\times 10$ rispetto a 100 prove casuali nella model selection?'
         ],
         correctVariants: [
-          'Una griglia $10\\times 10$ testa solo 10 valori distinti dell’iperparametro importante, mentre 100 prove casuali ne esplorano 100 valori distinti.',
-          'La griglia ripete valori sugli assi poco influenti; Random Search esplora più valori distinti sulle dimensioni davvero critiche.',
-          'A parità di budget computazionale, il campionamento casuale proietta molti più punti distinti lungo gli iperparametri che contano davvero.'
+          'Una griglia $10 \\times 10$ esplora solo $10$ valori dell’iperparametro critico, mentre $100$ prove casuali ne testano $100$.',
+          'La griglia ripete valori sugli assi poco rilevanti; la Random Search proietta più valori distinti sulle dimensioni critiche.',
+          'A parità di $100$ prove, il campionamento casuale copre $100$ punti distinti lungo gli iperparametri davvero determinanti.'
         ],
         plausibleDistractors: [
-          'Perché la Random Search valuta i candidati direttamente sul Test Set risparmiando i fold di validazione.',
-          'Perché la Grid Search può ottimizzare solo iperparametri discreti e non supporta valori continui.',
-          'Perché la Random Search garantisce matematicamente di trovare il minimo globale convesso in 100 passi.',
-          'Perché la Grid Search esplora troppi valori distinti sull’iperparametro importante causando selection bias.',
-          'Perché la Random Search elimina la necessità della K-Fold Cross-Validation.'
+          'La Random Search valuta i candidati direttamente sul Test Set $TS$, riducendo il costo computazionale dei fold interni.',
+          'La Grid Search gestisce soltanto iperparametri discreti interi e non può campionare intervalli continui in scala logaritmica.',
+          'La Random Search garantisce di individuare l’ottimo globale della superficie di validazione entro $100$ valutazioni casuali.',
+          'La Grid Search campiona troppi valori distinti sull’iperparametro principale, amplificando il selection bias sui fold di $VL$.',
+          'La Random Search elimina la varianza dovuta agli split casuali, sostituendo la K-Fold CV con un singolo hold-out fisso.'
         ],
-        explanation: 'Cap. 9: su una griglia $10\\times 10$ molti punti condividono la stessa coordinata sull’iperparametro importante; la Random Search esplora 100 valori distinti.'
+        explanation: 'Su una griglia $10\\times 10$ molti punti condividono la stessa coordinata sull’iperparametro importante; la Random Search esplora 100 valori distinti.'
       },
-      // [3] Cap. 9 — Leave-One-Out CV (Concept Card)
+      // [3] Cap. 6 — Leave-One-Out CV (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_loocv',
-        examTag: 'Note Cap. 9',
+        examTag: 'Cap. 6',
         prompts: [
           'Cos’è la Leave-One-Out Cross-Validation e qual è il suo principale limite pratico?',
           'In cosa consiste il caso estremo $K = l$ della K-Fold CV e quando è sconsigliata?',
           'Quale compromesso presenta la Leave-One-Out CV rispetto a una 5-Fold o 10-Fold CV?'
         ],
         correctVariants: [
-          'K-Fold CV con $K = l$ (1 esempio per fold): massimizza il training ma costa $l$ addestramenti e può avere comportamenti anomali.',
-          'Corrisponde a $K = l$ fold da un solo esempio: massimizza i dati di training per fold ma è molto costosa computazionalmente ($l$ addestramenti).',
-          'Valuta un esempio alla volta addestrando su $l-1$ dati: utile solo su dataset piccolissimi per via del costo ($l$ training) e possibili anomalie.'
+          'K-Fold CV con $K = l$ ($1$ dato per fold): massimizza $TR$ ma richiede $l$ training completi e può avere anomalie.',
+          'Corrisponde a $K = l$ fold da $1$ esempio: usa quasi tutto $D$ in training ma è molto onerosa ($l$ addestramenti).',
+          'Valuta un esempio alla volta addestrando su $l - 1$ dati: pratica su dataset piccoli per costo $O(l)$ e anomalie.'
         ],
         plausibleDistractors: [
-          'È un Hold-out che lascia un solo esempio nel training set e usa gli altri $l-1$ per la validazione.',
-          'Elimina definitivamente il selection bias rendendo superfluo qualsiasi Test Set separato.',
-          'Addestra un solo modello su tutto $D$ e calcola l’errore medio escludendo l’outlier peggiore.',
-          'È sempre più veloce della 5-Fold CV perché ogni fold di validazione contiene un solo punto.',
-          'Equivale a valutare l’errore empirico $R_{\\mathrm{emp}}$ sullo stesso training set senza divisioni.'
+          'È un Hold-out asimmetrico che lascia $1$ esempio in $TR$ e impiega gli altri $l - 1$ punti come validation set $VL$.',
+          'Annulla il selection bias nella scelta degli iperparametri, rendendo superfluo un Test Set $TS$ indipendente.',
+          'Addestra un solo modello su tutto $D$ e calcola l’errore medio scartando l’esempio con residuo massimo (outlier).',
+          'Risulta computazionalmente più rapida della $5$-Fold CV perché ogni fold di validazione contiene un solo campione.',
+          'Coincide con la valutazione del rischio empirico $R_{\\mathrm{emp}}$ sull’intero training set $TR$ senza partizioni.'
         ],
-        explanation: 'Cap. 9: Leave-One-Out = K-Fold con $K = l$. Non spreca dati di training ma costa $l$ addestramenti completi e può presentare comportamenti anomali.'
+        explanation: 'Leave-One-Out = K-Fold con $K = l$. Non spreca dati di training ma costa $l$ addestramenti completi e può presentare comportamenti anomali.'
       }
     ],
 
@@ -911,18 +911,18 @@
           'Perché su un dataset non linearmente separabile l’algoritmo LMS è preferibile al Perceptron puro?'
         ],
         correctVariants: [
-          'Il Perceptron non converge mai (oscilla/cicla all’infinito); l’LMS converge sempre al minimo unico dell’MSE (con $\\eta$ adatto).',
-          'Il teorema di convergenza del Perceptron fallisce e i pesi continuano a oscillare, mentre l’LMS raggiunge comunque il minimo globale quadratico.',
-          'Senza separabilità lineare il Perceptron cicla sugli errori senza fermarsi, laddove l’LMS minimizza in modo convesso l’errore quadratico medio.'
+          'Il Perceptron non converge (oscilla ciclicamente); l’LMS converge al minimo globale unico dell’MSE con $\\eta$ adatto.',
+          'Il teorema del Perceptron fallisce e i pesi oscillano; l’LMS raggiunge comunque il minimo convesso della loss quadratica.',
+          'Senza separabilità lineare il Perceptron cicla sugli errori, mentre l’LMS minimizza in modo convesso l’errore quadratico.'
         ],
         plausibleDistractors: [
-          'Il Perceptron converge al minimo MSE in un numero finito di passi, mentre l’LMS oscilla indefinitamente.',
-          'Entrambi convergono in un numero finito di passi grazie al limite $q \\le \\beta\\|\\mathbf{w}^*\\|^2/\\alpha^2$.',
-          'Nessuno dei due converge su dati non separabili perché la funzione obiettivo diventa non convessa in entrambi.',
-          'Il Perceptron trova comunque 0 errori di classificazione, mentre l’LMS diverge per effetto degli outlier.',
-          'L’LMS si ferma solo quando $E_{TR} = 0$, mentre il Perceptron si arresta sempre dopo $l$ iterazioni.'
+          'Il Perceptron converge al minimo dell’MSE in passi finiti, mentre l’LMS oscilla attorno al margine per via di $\\eta$.',
+          'Entrambi convergono in passi finiti rispettando il limite superiore $q \\le \\beta\\|\\mathbf{w}^*\\|^2 / \\alpha^2$ sugli errori.',
+          'Nessuno dei due converge su classi sovrapposte perché la loss di entrambi diventa non convessa con più minimi locali.',
+          'Il Perceptron raggiunge comunque $0$ errori di classificazione, mentre l’LMS diverge in presenza di punti vicini al bordo.',
+          'L’LMS termina soltanto quando $E_{TR} = 0$, mentre il Perceptron si arresta automaticamente dopo $l$ passaggi sui dati.'
         ],
-        explanation: 'Dati separabili: Perceptron converge a 0 errori (LMS può sbagliare punti per via di outlier); dati NON separabili: Perceptron oscilla all’infinito, LMS converge sempre al minimo MSE.'
+        explanation: 'Dati separabili: Perceptron converge a 0 errori (LMS può sbagliare punti per via di outlier); dati NON separabili: Perceptron oscilla all’infinito, LMS converge al minimo MSE.'
       },
       // [1] Demo — Logistica vs Tanh (Concept Card)
       {
@@ -932,19 +932,19 @@
         prompts: [
           'Quale confronto tra sigmoide logistica e tangente iperbolica ($\\tanh$) è completamente corretto?',
           'Come differiscono codominio, simmetria e pendenza massima in $0$ tra sigmoide logistica e $\\tanh$?',
-          'Perché negli appunti la $\\tanh$ ha una dinamica del gradiente vicino all’origine diversa dalla sigmoide logistica?'
+          'Perché la $\\tanh$ ha una dinamica del gradiente vicino all’origine diversa rispetto alla sigmoide logistica?'
         ],
         correctVariants: [
-          'Logistica ha codominio $(0, 1)$ e $f\'(0) = 0.25$; $\\tanh$ ha codominio $(-1, 1)$, è dispari centrata in $(0,0)$ e ha $f\'(0) = 1$.',
-          'La logistica varia in $(0,1)$ con derivata max $0.25$ in $0$, mentre $\\tanh$ varia in $(-1,1)$ passando per l’origine con derivata max $1$.',
-          '$\\tanh$ è centrata in zero con range $(-1,1)$ e pendenza massima $4\\times$ più ripida ($1$ vs $0.25$) della logistica su $(0,1)$.'
+          'Logistica ha codominio $(0, 1)$ e $f\'(0) = 0.25$; $\\tanh$ ha codominio $(-1, 1)$, è dispari in $(0, 0)$ e ha $f\'(0) = 1$.',
+          'La logistica varia in $(0, 1)$ con derivata max $0.25$ in $0$; $\\tanh$ varia in $(-1, 1)$ per l’origine con $f\'(0) = 1$.',
+          '$\\tanh$ è centrata in $(0, 0)$ su $(-1, 1)$ con pendenza $4\\times$ maggiore ($1$ vs $0.25$) della logistica su $(0, 1)$.'
         ],
         plausibleDistractors: [
-          'Logistica ha range $(-1, 1)$ con $f\'(0) = 1$; $\\tanh$ ha range $(0, 1)$ con $f\'(0) = 0.25$.',
-          'La $\\tanh$ non satura mai per $|\\mathrm{net}| \\to \\infty$, mentre solo la sigmoide logistica soffre di saturazione.',
-          'Entrambe hanno la stessa derivata $f\'(\\mathrm{net}) = o(1 - o)$ e lo stesso passaggio per $(0, 0.5)$.',
-          'La logistica ha derivata massima $1$ in $0$ ed è preferita alla $\\tanh$ perché evita del tutto il vanishing gradient.',
-          'La $\\tanh$ ha codominio $[0, +\\infty)$ ed è non differenziabile in $\\mathrm{net} = 0$.'
+          'La logistica varia in $(-1, 1)$ con derivata massima $f\'(0) = 1$, mentre $\\tanh$ varia in $(0, 1)$ con $f\'(0) = 0.25$.',
+          'La $\\tanh$ mantiene derivata $f\'(\\mathrm{net}) = 1$ anche per $|\\mathrm{net}| \\gg 1$, evitando la saturazione delle code.',
+          'Entrambe condividono la derivata $f\'(\\mathrm{net}) = o(1 - o)$ e intersecano l’asse delle ordinate nel punto $(0, 0.5)$.',
+          'La logistica ha pendenza unitaria $f\'(0) = 1$ ed è preferita alla $\\tanh$ perché impedisce il vanishing gradient profondo.',
+          'La $\\tanh$ ha codominio $[0, +\\infty)$ ed è non differenziabile in $\\mathrm{net} = 0$, analogamente all’attivazione ReLU.'
         ],
         explanation: 'Logistica: $(0,1)$, passa per $(0, 0.5)$, $f\'=o(1-o)$, max $0.25$. Tanh: $(-1,1)$, dispari per $(0,0)$, $f\'=1-o^2$, max $1$. Entrambe saturano sulle code.'
       }
@@ -960,9 +960,9 @@
           isTrue: true,
           statement: 'Impilare più strati nascosti con sole attivazioni lineari (anche con i bias) ha esattamente lo stesso potere espressivo di un singolo strato lineare.',
           reasons: [
-            'La composizione di mappe affini collassa in una sola trasformazione lineare $W_{\\mathrm{eq}}\\mathbf{x} + \\mathbf{b}_{\\mathrm{eq}}$ (non risolve XOR).',
-            'Perché la backpropagation non riesce a calcolare le derivate parziali attraverso strati con attivazioni lineari.',
-            'Perché gli strati lineari impilati saturano rapidamente sulle code azzerando il gradiente come la sigmoide.'
+            'La composizione di mappe affini collassa in un solo strato lineare $W_{\\mathrm{eq}}\\mathbf{x} + \\mathbf{b}_{\\mathrm{eq}}$ e non risolve XOR.',
+            'La backpropagation non riesce a propagare il segnale $\\delta_j$ attraverso strati con attivazioni lineari aventi derivata $f\'_j = 1$.',
+            'Gli strati lineari impilati saturano rapidamente per $|\\mathrm{net}|$ grande, annullando i gradienti $\\Delta w_{tu}$ come una sigmoide.'
           ],
           correctReason: 0,
           explanation: 'VERO (T05 Q4). Senza attivazioni non lineari $f_h$, una rete profonda collassa algebricamente a un unico modello lineare.'
@@ -971,9 +971,9 @@
           isTrue: false,
           statement: 'Impilare più strati nascosti con funzioni di attivazione lineari aumenta il potere espressivo di una rete neurale rispetto a un singolo strato lineare.',
           reasons: [
-            'La composizione di strati lineari/affini collassa in una sola matrice equivalente $W_{\\mathrm{eq}}\\mathbf{x} + \\mathbf{b}_{\\mathrm{eq}}$: servono non linearità.',
-            'Perché i pesi di strati lineari consecutivi non possono essere inizializzati con valori casuali diversi tra loro.',
-            'Perché il potere espressivo cresce solo aggiungendo almeno tre strati nascosti lineari dotati di bias.'
+            'La composizione di trasformazioni affini collassa in $W_{\\mathrm{eq}}\\mathbf{x} + \\mathbf{b}_{\\mathrm{eq}}$: servono attivazioni non lineari $f_h$.',
+            'I pesi $W^{(1)}$ e $W^{(2)}$ di strati lineari consecutivi non consentono symmetry breaking anche con inizializzazione casuale.',
+            'Il potere espressivo cresce oltre il caso lineare soltanto aggiungendo almeno $3$ strati nascosti lineari dotati di bias $\\mathbf{b}^{(l)}$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T05 Q4). Anche con i bias la composizione di strati lineari rimane un singolo strato lineare equivalente.'
@@ -990,16 +990,16 @@
           'Cosa garantisce — e cosa NON garantisce — il Teorema di Approssimazione Universale?'
         ],
         correctVariants: [
-          'È solo di esistenza (può richiedere $H$ esponenziale), non garantisce che GD trovi i pesi ottimi e non garantisce la generalizzazione.',
-          'Non fornisce limiti pratici sul numero di unità $H$ (anche esponenziale), né garanzie di convergenza dell’apprendimento o di basso errore su test.',
-          'Garantisce l’esistenza teorica di un approssimatore su compatti, ma tace su taglia $H$ necessaria, apprendibilità con backprop e generalizzazione.'
+          'È di sola esistenza ($H$ può essere esponenziale), non garantisce che GD trovi i pesi ottimi né garantisce generalizzazione.',
+          'Non limita il numero di unità $H$ (anche esponenziale), non assicura convergenza di backprop né basso errore su $TS$.',
+          'Prova l’esistenza su compatti, ma tace su taglia $H$ necessaria, apprendibilità con GD e capacità di generalizzazione.'
         ],
         plausibleDistractors: [
-          'Vale solo per attivazioni ReLU, richiede almeno due strati nascosti e fallisce per funzioni continue su domini compatti.',
-          'Garantisce la convergenza globale della backpropagation ma non garantisce l’esistenza dei pesi per funzioni non lineari.',
-          'Richiede che la funzione di loss dell’MLP sia strettamente convessa e che il training set sia privo di rumore.',
-          'Assicura sempre generalizzazione ottimale sul test set purché il numero di unità nascoste $H$ sia maggiore di $l$.',
-          'Dimostra che gli MLP shallow hanno strettamente meno espressività teorica delle reti profonde.'
+          'Vale per attivazioni ReLU ma richiede almeno $2$ strati nascosti e fallisce per funzioni continue su domini compatti.',
+          'Garantisce la convergenza globale della backpropagation al minimo di $E_{TR}$, ma non l’esistenza dei pesi per funzioni lisce.',
+          'Richiede che la loss dell’MLP sia strettamente convessa nei pesi $\\mathbf{w}$ e che il campione $TR$ sia privo di rumore $\\sigma^2$.',
+          'Assicura generalizzazione ottimale sul Test Set $TS$ non appena il numero di unità nascoste supera la taglia $H > l$.',
+          'Dimostra che gli MLP shallow a $1$ strato nascosto hanno strettamente minore espressività teorica delle architetture deep.'
         ],
         explanation: 'L’UAT è un teorema di pura esistenza: $H$ può esplodere esponenzialmente, GD può fermarsi in minimi locali e approssimare $TR$ non implica generalizzare.'
       }
@@ -1015,9 +1015,9 @@
           isTrue: true,
           statement: 'In un Multi-Layer Perceptron i pesi vanno inizializzati a valori casuali piccoli (non tutti uguali a zero) per rompere la simmetria ed evitare saturazione.',
           reasons: [
-            'Con pesi a zero le unità nascoste restano identiche (nessun symmetry breaking); pesi piccoli tengono le sigmoidi non sature.',
-            'Perché pesi iniziali grandi vicino a $\\pm 10$ mantengono le sigmoidi nella zona lineare pur rompendo la simmetria.',
-            'Perché l’inizializzazione casuale rende convessa la funzione di errore dell’MLP eliminando tutti i minimi locali.'
+            'Con pesi nulli le unità nascoste restano identiche (manca symmetry breaking); pesi piccoli evitano saturazione ($f\' \\approx 0$).',
+            'Pesi iniziali grandi attorno a $\\pm 10$ mantengono le sigmoidi nella regione lineare con $f\'(0) = 0.25$ rompendo la simmetria.',
+            'L’inizializzazione casuale rende strettamente convessa la loss $E(\\mathbf{w})$ dell’MLP, rimuovendo i punti di sella e i minimi locali.'
           ],
           correctReason: 0,
           explanation: 'VERO (T03 Q4). Pesi casuali rompono la simmetria tra neuroni nascosti; pesi piccoli (o scala fan-in Glorot/Xavier) evitano la saturazione iniziale delle sigmoidi.'
@@ -1026,9 +1026,9 @@
           isTrue: false,
           statement: 'Inizializzare tutti i pesi di un Multi-Layer Perceptron a zero è un buon punto di partenza neutro per la backpropagation.',
           reasons: [
-            'Tutte le unità nascoste producono lo stesso output e gradiente: la simmetria non si rompe mai; servono pesi casuali piccoli.',
-            'Perché i pesi a zero fanno esplodere immediatamente la norma del gradiente già durante la prima epoca di training.',
-            'Perché i pesi di un MLP vanno inizializzati tutti uguali a $+1$ anziché a $0$ per ottenere gradienti diversi.'
+            'Le unità nascoste producono uguale output e gradiente $\\delta_j$: la simmetria non si rompe; servono pesi casuali piccoli.',
+            'I pesi nulli fanno divergere immediatamente la norma del gradiente $\\|\\nabla E(\\mathbf{w})\\|$ già durante la prima epoca di training.',
+            'I pesi iniziali di un MLP vanno fissati tutti uguali a $+1$ anziché a $0$, così che i segnali $\\delta_j$ differenzino le unità.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T03 Q4). Servono pesi casuali (symmetry breaking) e piccoli (zona non satura delle attivazioni).'
@@ -1045,42 +1045,42 @@
           'Qual è il meccanismo che collega pesi iniziali piccoli ed Early Stopping alla riduzione della varianza?'
         ],
         correctVariants: [
-          'Partendo da pesi piccoli (zona quasi lineare), fermarsi presto limita la crescita della norma $\\|\\mathbf{w}\\|$ e la capacità effettiva del modello.',
-          'Nelle prime epoche i pesi piccoli mantengono le sigmoidi quasi lineari; fermarsi a $t^*$ limita l’overfitting delle epoche tarde.',
-          'Limita lo spazio esplorato dai pesi attorno all’origine, producendo un controllo della norma analogo al Weight Decay senza aggiungere $\\lambda$.'
+          'Partendo da pesi piccoli (zona quasi lineare), fermarsi in $t^*$ limita $\\|\\mathbf{w}\\|$ e la capacità effettiva del modello.',
+          'Nelle prime epoche i pesi piccoli tengono le sigmoidi lineari; arrestarsi in $t^*$ frena la crescita di $\\|\\mathbf{w}\\|$ e l’overfitting.',
+          'Limita la regione esplorata dai pesi attorno all’origine, controllando $\\|\\mathbf{w}\\|_2$ in modo analogo al Weight Decay.'
         ],
         plausibleDistractors: [
-          'Perché azzera esattamente la metà dei pesi della rete tramite una penalità implicita in norma $L_1$.',
-          'Perché riduce progressivamente la taglia del training set scartando gli esempi rumorosi a ogni epoca.',
-          'Perché trasforma la funzione di errore non convessa dell’MLP in un problema quadratico convesso.',
-          'Perché monitora l’errore sul Test Set e si ferma appena $E_{TS}$ raggiunge lo zero esatto.',
-          'Perché impedisce al learning rate $\\eta$ di far cambiare segno ai pesi durante tutto il training.'
+          'Azzera esattamente metà dei pesi della rete introducendo una penalità implicita in norma $L_1$ sugli strati nascosti.',
+          'Riduce progressivamente la taglia $l$ del training set scartando gli esempi con residuo più alto a ciascuna epoca.',
+          'Trasforma la funzione di errore non convessa $E(\\mathbf{w})$ dell’MLP in un problema quadratico convesso a minimo unico.',
+          'Monitora l’errore sul Test Set $TS$ e interrompe la discesa del gradiente appena $E_{TS}$ tocca lo zero esatto.',
+          'Impedisce al learning rate $\\eta$ di invertire il segno dei pesi $w_{tu}$ durante la fase finale della backpropagation.'
         ],
         explanation: 'Partendo da pesi piccoli (bassa complessità), fermarsi al minimo $t^*$ su $VL$ limita la norma dei pesi e previene saturazione/overfitting.'
       },
-      // [2] Cap. 12 — Early Stopping + K-Fold CV (Concept Card)
+      // [2] Cap. 9 — Early Stopping + K-Fold CV (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_early_stop_cv',
-        examTag: 'Note Cap. 12',
+        examTag: 'Cap. 9',
         prompts: [
           'Nel training di un MLP, come si integrano correttamente Early Stopping e K-Fold Cross-Validation?',
           'Come va trattato il numero di epoche / punto di arresto $t^*$ durante la model selection di una rete neurale?',
           'Qual è la procedura corretta per scegliere quando fermare il training senza introdurre data leakage?'
         ],
         correctVariants: [
-          'L’epoca di arresto $t^*$ è un iperparametro: si sceglie monitorando i fold di validazione (mai il Test Set), evitando un numero fisso arbitrario.',
-          'Si usa il validation fold (o la media delle curve di validazione in CV) per individuare $t^*$, mantenendo il Test Set completamente isolato.',
-          'Monitorando l’errore sui fold di validazione si determina $t^*$ come parte della model selection, senza mai guardare $TS$.'
+          'Il punto di arresto $t^*$ è un iperparametro: si determina sui fold di validazione $VL_k$, lasciando isolato $TS$.',
+          'Si monitorano i validation fold in CV (o il $TR$ error medio al miglior $VL_k$) per fissare l’arresto senza toccare $TS$.',
+          'L’epoca di stop $t^*$ va selezionata tramite i fold di validazione $VL_k$ nella model selection, tenendo fuori $TS$.'
         ],
         plausibleDistractors: [
-          'Si monitora l’errore sul Test Set a ogni epoca e si salvano i pesi al minimo di $E_{TS}$.',
-          'Si fissa sempre a priori un numero rigido di 50 epoche uguali per tutte le architetture confrontate.',
-          'Early Stopping e K-Fold CV sono incompatibili: se si usa la CV occorre sempre addestrare fino a $E_{TR} = 0$.',
-          'Si ferma il training non appena l’errore di training smette di scendere per due epoche consecutive.',
-          'Si sceglie $t^*$ usando i pesi finali del fold che ha ottenuto la loss di training più bassa.'
+          'Si monitora l’errore sul Test Set $TS$ a ogni epoca di addestramento e si ripristina il checkpoint al minimo di $E_{TS}$.',
+          'Si fissa a priori un numero costante di $50$ epoche identico per tutte le architetture e le scale di $\\eta$ confrontate.',
+          'Early Stopping e K-Fold CV sono incompatibili: usando la CV occorre addestrare ciascun fold fino a convergenza $E_{TR} = 0$.',
+          'Si interrompe il training appena la loss di training $E_{TR}$ smette di decrescere significativamente tra due epoche vicine.',
+          'Si sceglie il punto di arresto $t^*$ prendendo i pesi finali del singolo fold che ha ottenuto il minimo errore empirico $E_{TR}$.'
         ],
-        explanation: 'Cap. 12: anche il punto di arresto $t^*$ è un iperparametro e va determinato su $VL$ / fold di validazione, mai sul Test Set!'
+        explanation: 'Anche il punto di arresto $t^*$ è un iperparametro e va determinato su $VL$ / fold di validazione, tenendo completamente isolato il Test Set!'
       }
     ],
 
@@ -1094,9 +1094,9 @@
           isTrue: true,
           statement: 'Nonostante le SVM risolvano un problema quadratico convesso con minimo globale unico, possono comunque andare in grave overfitting se $(C, \\gamma)$ sono scelti male.',
           reasons: [
-            'La convessità garantisce solo l’ottimo del training objective: $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) causano overfitting.',
-            'Perché la convessità vale solo per il problema primale ma si perde nel passaggio alla formulazione duale.',
-            'Perché il parametro $C$ controlla solo la velocità di convergenza numerica senza influire sul margine.'
+            'La convessità garantisce l’ottimo sul training objective, ma $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) danno overfitting.',
+            'La convessità quadratica sussiste nel problema primale su $(\\mathbf{w}, b)$, ma si perde passando alla formulazione duale in $\\boldsymbol{\\alpha}$.',
+            'Il parametro $C$ controlla soltanto la velocità di convergenza numerica del solver SMO senza influenzare la larghezza del margine $\\rho$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T06 Q4). Ottimo globale del training objective $\\neq$ buona generalizzazione: serve model selection rigorosa congiunta su $(C, \\gamma)$ via CV.'
@@ -1105,9 +1105,9 @@
           isTrue: false,
           statement: 'Poiché le SVM risolvono un problema quadratico convesso con minimo globale unico, sono immuni all’overfitting e la scelta degli iperparametri non è critica.',
           reasons: [
-            'La convessità garantisce solo l’ottimo sul training, non la generalizzazione: $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) causano overfitting.',
-            'Perché le SVM risolvono un problema non convesso con molti minimi locali sensibili all’inizializzazione casuale.',
-            'Perché solo il parametro $C$ influenza la complessità, mentre i parametri del kernel non cambiano mai la capacità.'
+            'La convessità garantisce l’ottimo su $TR$, non la generalizzazione: $C$ alto o $\\gamma$ RBF grande ($\\sigma$ piccolo) danno overfitting.',
+            'Il problema duale delle SVM con kernel RBF è non convesso e presenta numerosi minimi locali sensibili all’inizializzazione di $\\boldsymbol{\\alpha}$.',
+            'Il solo iperparametro $C$ incide sulla complessità del classificatore, mentre la scala $\\gamma$ del kernel RBF lascia invariata la $\\mathrm{VC}$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T06 Q4). Convessità elimina i minimi locali nell’ottimizzazione, ma iperparametri sbagliati ($C$ alto, $\\sigma$ piccolo) portano a forte overfitting.'
@@ -1122,9 +1122,9 @@
           isTrue: true,
           statement: 'In una SVM con kernel RBF (spazio delle feature infinito-dimensionale $m_0 = \\infty$), massimizzare il margine $\\rho$ permette comunque di mantenere finita e controllata la VC-dimension.',
           reasons: [
-            'Dal bound $VC \\le \\min(\\lceil D^2/\\rho^2\\rceil, m_0) + 1$, la capacità resta limitata da $D^2/\\rho^2$ anche se $m_0 = \\infty$.',
-            'Perché il kernel trick proietta sempre i dati in uno spazio compatto di dimensione finita al più pari a $3$.',
-            'Perché nel problema duale il numero di Support Vector attivi ($\\alpha_i > 0$) è sempre fisso e uguale a $2$.'
+            'Dal bound $\\mathrm{VC} \\le \\min(\\lceil D^2 / \\rho^2 \\rceil, m_0) + 1$, la capacità resta controllata da $D^2 / \\rho^2$ anche con $m_0 = \\infty$.',
+            'Il kernel trick di Mercer proietta i campioni in uno spazio euclideo compatto di dimensione finita limitata dal rango $m_0 \\le 3$.',
+            'Nella formulazione duale soft-margin il numero di Support Vector con $\\alpha_i > 0$ rimane vincolato e fissato a due punti per classe.'
           ],
           correctReason: 0,
           explanation: 'VERO (T12 Q4). Il margine ampio $\\rho$ svincola il limite superiore alla $VC$ dalla dimensione $m_0$ dello spazio delle feature (SRM tipo 2).'
@@ -1133,9 +1133,9 @@
           isTrue: false,
           statement: 'In una SVM, mappare gli input in uno spazio delle feature di dimensione altissima o infinita porta necessariamente a overfitting per la curse of dimensionality.',
           reasons: [
-            'Dal bound $VC \\le \\min(\\lceil D^2/\\rho^2\\rceil, m_0) + 1$, un margine ampio $\\rho$ controlla la capacità indipendentemente da $m_0$.',
-            'Perché il kernel trick comprime sempre lo spazio delle feature a una dimensione strettamente minore di quella di input.',
-            'Perché tutte le SVM con kernel RBF possiedono sempre VC-dimension fissa uguale al numero di input $n + 1$.'
+            'Per il bound $\\mathrm{VC} \\le \\min(\\lceil D^2 / \\rho^2 \\rceil, m_0) + 1$, un margine ampio $\\rho$ limita la capacità a prescindere da $m_0$.',
+            'Il kernel trick riduce la dimensione dello spazio delle feature a un sottospazio proiettivo di dimensione inferiore a $n + 1$.',
+            'Le SVM con kernel Gaussiano RBF mantengono $\\mathrm{VC} = n + 1$ pari alla dimensione dello spazio di input, ignorando $\\rho$ e $\\gamma$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T12 Q4). Il controllo della capacità tramite il margine $\\rho$ rende gestibili anche spazi infinito-dimensionali (purché $C$ e $\\sigma$ siano scelti bene).'
@@ -1153,9 +1153,9 @@
           isTrue: true,
           statement: 'Le reti neurali profonde (deep) non sono teoricamente più espressive degli MLP shallow a 1 strato nascosto, ma offrono un vantaggio esponenziale in efficienza rappresentativa.',
           reasons: [
-            'Per l’UAT 1 strato basta in teoria, ma il deep evita l’esplosione di unità (es. parità $n$ bit: $3(n-1)$ vs $2^{n-1}+1$).',
-            'Perché gli MLP shallow non possono utilizzare l’attivazione ReLU né strati convoluzionali con weight sharing.',
-            'Perché le reti deep hanno sempre meno parametri ma non approssimano funzioni continue su insiemi compatti.'
+            'Per l’UAT $1$ strato basta in teoria, ma il deep evita esplosioni di unità (parità $n$ bit: $3(n - 1)$ vs $2^{n-1} + 1$).',
+            'Gli MLP shallow a $1$ strato nascosto non possono impiegare l’attivazione $\\mathrm{ReLU}$ né strati con weight sharing convoluzionale.',
+            'Le architetture profonde usano meno pesi, ma non soddisfano l’UAT per approssimare funzioni continue entro $\\varepsilon > 0$.'
           ],
           correctReason: 0,
           explanation: 'VERO (Demo). Espressività teorica equivalente (UAT), ma enorme efficienza rappresentativa del deep (teoremi no-flattening, es. parità di $n$ bit).'
@@ -1164,9 +1164,9 @@
           isTrue: false,
           statement: 'Le reti neurali profonde (deep) sono strettamente più espressive degli MLP shallow a 1 strato nascosto.',
           reasons: [
-            'Per l’UAT già 1 strato è universale: il vantaggio del deep è l’efficienza rappresentativa (polinomiale vs esponenziale).',
-            'Perché gli MLP shallow con attivazioni sigmoidali possono rappresentare soltanto funzioni lineari e falliscono su XOR.',
-            'Perché le reti shallow richiedono meno porte delle reti deep nel calcolo della funzione parità di $n$ bit.'
+            'Per l’UAT già $1$ strato nascosto è universale: il vantaggio del deep è l’efficienza rappresentativa (polinomiale vs esponenziale).',
+            'Gli MLP shallow con attivazioni sigmoidali approssimano soltanto funzioni affini $W\\mathbf{x} + \\mathbf{b}$ e falliscono sul problema XOR.',
+            'Sulla funzione parità di $n$ bit le reti shallow richiedono meno porte ($3(n - 1)$) rispetto a una gerarchia profonda ($2^{n-1} + 1$).'
           ],
           correctReason: 0,
           explanation: 'FALSO (Demo ufficiale). Non è maggiore espressività teorica ma efficienza rappresentativa: parità $n$ bit = $3(n-1)$ porte deep vs $2^{n-1}+1$ shallow.'
@@ -1182,8 +1182,8 @@
           statement: 'Le rappresentazioni distribuite (es. strati nascosti di reti neurali) scalano molto meglio in alta dimensione rispetto ai modelli locali (K-NN, kernel RBF).',
           reasons: [
             'Con $k$ unità condivise distinguono fino a $O(2^k)$ regioni (generalizzazione combinatoria), contro $O(k)$ dei modelli locali.',
-            'Perché i modelli locali richiedono sempre backpropagation profonda e soffrono di vanishing gradient sugli strati iniziali.',
-            'Perché le rappresentazioni distribuite memorizzano un prototipo dedicato separato per ogni regione dello spazio input.'
+            'I modelli locali (K-NN e kernel RBF) usano backpropagation profonda con prodotto di $M$ Jacobiani e soffrono di vanishing gradient.',
+            'Le rappresentazioni distribuite associano un prototipo locale indipendente a ciascuna regione, riducendo la varianza come $1 / k$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T09 Q4). Combinando feature condivise (es. "auto/bici" × "rossa/blu"), $k$ unità distribuite coprono $O(2^k)$ regioni contro $O(k)$ dei metodi locali.'
@@ -1192,61 +1192,61 @@
           isTrue: false,
           statement: 'I modelli locali (K-NN, kernel RBF) rappresentano funzioni complesse in alta dimensione con la stessa efficienza in campioni e unità delle rappresentazioni distribuite.',
           reasons: [
-            'I modelli locali distinguono $O(k)$ regioni (curse of dimensionality), mentre quelle distribuite combinano feature su $O(2^k)$ regioni.',
-            'Perché i modelli locali non possono mai essere applicati a problemi di classificazione con confini di decisione non lineari.',
-            'Perché le rappresentazioni distribuite allocano un singolo prototipo dedicato per ogni esempio del training set.'
+            'I modelli locali distinguono $O(k)$ regioni (curse of dimensionality), mentre quelli distribuiti coprono fino a $O(2^k)$ regioni.',
+            'I modelli locali (K-NN e SVM RBF) generano soltanto confini affini $\\mathbf{w}^T\\mathbf{x} + b = 0$ e non separano regioni non convesse.',
+            'Le rappresentazioni distribuite allocano un singolo prototipo dedicato per ogni esempio di $TR$, scalando linearmente come $O(k)$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T09 Q4). $O(k)$ regioni locali vs $O(2^k)$ regioni distribuite con generalizzazione combinatoria a combinazioni mai viste.'
         }
       },
-      // [2] Cap. 15 — Dropout (Concept Card)
+      // [2] Cap. 11 — Dropout (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_dropout',
-        examTag: 'Note Cap. 15',
+        examTag: 'Cap. 11',
         prompts: [
-          'Come interpretano gli appunti il funzionamento del Dropout nelle reti profonde?',
-          'Quali due meccanismi ben noti del ML vengono combinati in modo economico dal Dropout?',
+          'Come viene interpretato il meccanismo di regolarizzazione del Dropout nelle reti profonde?',
+          'Quali due meccanismi ben noti del Machine Learning vengono combinati in modo economico dal Dropout?',
           'Perché disattivare casualmente unità durante il training con Dropout migliora la generalizzazione?'
         ],
         correctVariants: [
-          'Agisce come bagging implicito ed economico di un numero esponenziale di sotto-reti, evita co-adattamenti e lascia una sola rete a test time.',
-          'Unisce ensemble (bagging implicito di sotto-reti) e regolarizzazione (evita co-adattamenti) lasciando una sola rete a test time.',
-          'Selezionando sotto-reti casuali a ogni passo forza rappresentazioni ridondanti e robuste, emulando un ensemble con una sola architettura finale.'
+          'Agisce da bagging implicito di sotto-reti, frena i co-adattamenti e lascia una sola rete scalata a test time.',
+          'Unisce ensemble (bagging implicito di sotto-reti) e regolarizzazione, mantenendo una sola rete a test time.',
+          'Mascherando unità per mini-batch forza feature ridondanti, emulando un ensemble con una sola rete a inferenza.'
         ],
         plausibleDistractors: [
-          'Rimuove definitivamente dalla rete i neuroni con gradiente negativo dopo le prime epoche di training.',
-          'Normalizza a media zero e varianza unitaria le attivazioni di ogni mini-batch negli strati intermedi.',
-          'Sostituisce le connessioni convoluzionali con un readout lineare chiuso stile RVFL.',
-          'Azzera i pesi più piccoli tramite penalità $L_1$ per ottenere una matrice sparsa in forma chiusa.',
-          'Riduce la dimensione spaziale delle feature map prendendo il massimo su finestre locali.'
+          'Elimina in modo permanente i neuroni con attivazione nulla dopo le prime epoche (pruning strutturale irreversibile).',
+          'Normalizza a media zero e varianza unitaria le attivazioni intermedie di ciascun mini-batch dentro la backpropagation.',
+          'Sostituisce gli strati convoluzionali con pesi casuali fissi e un readout lineare chiuso in stile RVFL/ELM.',
+          'Applica una penalità esplicita in norma $L_1$ sui pesi dei filtri per ottenere matrici sparse in forma chiusa.',
+          'Riduce la risoluzione spaziale delle feature map selezionando l’attivazione massima su finestre locali adiacenti.'
         ],
-        explanation: 'Cap. 15: il Dropout unisce ensemble (bagging implicito di sotto-reti) e regolarizzazione (impedisce co-adattamenti), restando leggero a test time.'
+        explanation: 'Il Dropout unisce ensemble (bagging implicito di sotto-reti) e regolarizzazione (impedisce co-adattamenti), restando leggero a test time tramite weight scaling.'
       },
-      // [3] Cap. 15 — Batch Normalization (Concept Card)
+      // [3] Cap. 11 — Batch Normalization (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_batchnorm',
-        examTag: 'Note Cap. 15',
+        examTag: 'Cap. 11',
         prompts: [
           'Cosa esegue la Batch Normalization negli strati di una rete profonda e quali sono i suoi due effetti principali?',
-          'Perché negli appunti si applica la normalizzazione delle attivazioni sui mini-batch all’interno della backpropagation?',
+          'Perché si applica la normalizzazione delle attivazioni sui mini-batch all’interno della backpropagation?',
           'Quale beneficio porta mantenere normalizzati i flussi di attivazione intermedi durante il training di reti profonde?'
         ],
         correctVariants: [
-          'Normalizza le attivazioni del mini-batch a media 0 e varianza 1 (nella backprop), velocizzando il training e regolarizzando.',
-          'Stabilizza la distribuzione delle attivazioni intermedie su ogni mini-batch, prevenendo saturazione, accelerando la convergenza e regolarizzando la rete.',
-          'Mantiene centrati e scalati i segnali tra strati dentro la backpropagation, con doppio effetto: training più veloce e migliore generalizzazione.'
+          'Normalizza le attivazioni per mini-batch a media $0$ e varianza $1$ (in backprop), accelerando il training e regolarizzando.',
+          'Stabilizza le distribuzioni intermedie su ogni mini-batch, prevenendo saturazione, velocizzando la convergenza e regolarizzando.',
+          'Centra e scala i segnali tra strati dentro la backpropagation, unendo apprendimento più rapido e regolarizzazione implicita.'
         ],
         plausibleDistractors: [
-          'Normalizza una sola volta i dati grezzi in ingresso prima del training senza toccare gli strati nascosti.',
-          'Spegne casualmente una frazione di neuroni a ogni iterazione per simulare un bagging implicito di sotto-reti.',
-          'Riduce la risoluzione spaziale delle feature map introducendo invarianza locale alle traslazioni.',
-          'Elimina il bisogno della backpropagation risolvendo ogni strato in forma chiusa con Ridge Regression.',
-          'Impone che il raggio spettrale di ogni matrice dei pesi sia strettamente minore di $1$.'
+          'Standardizza una sola volta i dati grezzi di ingresso prima dell’epoca $1$, lasciando libere le attivazioni degli strati nascosti.',
+          'Disattiva casualmente una frazione $1-p$ di neuroni a ogni passo di SGD per emulare un bagging implicito di sotto-reti condivise.',
+          'Riduce la dimensione spaziale delle feature map convoluzionali introducendo invarianza locale a piccole traslazioni.',
+          'Sostituisce la backpropagation negli strati intermedi risolvendo ciascuno strato in forma chiusa con Ridge Regression.',
+          'Impone che il raggio spettrale $\\rho(W^{(l)})$ di ciascuna matrice dei pesi resti strettamente minore di $1$ a ogni epoca.'
         ],
-        explanation: 'Cap. 15: la Batch Normalization normalizza le attivazioni per mini-batch dentro la backprop, accelerando l’apprendimento e regolarizzando.'
+        explanation: 'La Batch Normalization normalizza le attivazioni per mini-batch dentro la backprop, accelerando l’apprendimento e introducendo effetto regolarizzante.'
       }
     ],
 
@@ -1260,9 +1260,9 @@
           isTrue: true,
           statement: 'La differenza decisiva tra una SOM e un K-Means on-line esteso (soft-max) è che il vicinato $h_{i,i^*}(t)$ della SOM usa la distanza sulla griglia 2D di uscita e non nello spazio di input.',
           reasons: [
-            'Cooperare secondo $\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|$ sul reticolo di uscita induce l’ordine topologico tra i neuroni e rende possibile la visualizzazione 2D (U-Matrix).',
-            'Perché la SOM usa target supervisionati $d_i$ nella fase competitiva mentre il K-Means è non supervisionato.',
-            'Perché nella SOM la fase competitiva della BMU calcola le distanze sulla griglia 2D anziché nello spazio di input.'
+            'Cooperare con $\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|$ sul reticolo 2D crea ordine topologico tra i neuroni e consente la U-Matrix.',
+            'Nella fase competitiva la SOM impiega etichette supervisionate $d_i$ per selezionare la BMU, diversamente dal K-Means.',
+            'Nella fase competitiva la SOM individua la BMU $i^*$ minimizzando $\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|$ sulla griglia invece di $\\|\\mathbf{x} - \\mathbf{w}_i\\|$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T10 Q4). Fase competitiva = spazio input ($\\|\\mathbf{x}-\\mathbf{w}_i\\|$); fase cooperativa = griglia 2D ($\\|\\mathbf{r}_i-\\mathbf{r}_{i^*}\\|$), che genera l’ordine topologico!'
@@ -1271,12 +1271,12 @@
           isTrue: false,
           statement: 'Una Self-Organizing Map (SOM) è equivalente al K-Means on-line esteso con un aggiornamento soft-max basato sulle distanze nello spazio dei dati di input.',
           reasons: [
-            'Nella SOM $h_{i,i^*}(t)$ usa la distanza sulla griglia $\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|$, non nello spazio input: solo così crea ordine topologico.',
-            'Perché il K-Means on-line non utilizza mai la distanza euclidea nello spazio dei dati per selezionare il prototipo vincitore.',
-            'Perché la SOM aggiorna soltanto il prototipo vincitore (WTA) mentre il K-Means aggiorna sempre tutti i centroidi insieme.'
+            'Nella SOM $h_{i,i^*}(t)$ usa la distanza sulla griglia $\\|\\mathbf{r}_i - \\mathbf{r}_{i^*}\\|$, non in input: solo così crea ordine topologico.',
+            'Il K-Means on-line (WTA) seleziona il prototipo vincitore $i^*$ tramite prodotto scalare $\\mathbf{x}^T\\mathbf{w}_i$ anziché distanza euclidea.',
+            'La SOM aggiorna unicamente il prototipo vincitore $i^*$ (WTA), mentre il K-Means soft-max aggiorna i centroidi in batch con Lloyd.'
           ],
           correctReason: 0,
-          explanation: 'FALSO (T10 Q4). Soft-max K-Means opera in $\\mathbb{R}^n$ e non ordina mai gli indici sulla griglia; la SOM coopera sul reticolo 2D.'
+          explanation: 'FALSO (T10 Q4). Soft-max K-Means opera in $\\mathbb{R}^n$ e non ordina gli indici sulla griglia; la SOM coopera sul reticolo 2D.'
         }
       }
     ],
@@ -1291,9 +1291,9 @@
           isTrue: true,
           statement: 'Un MLP standard non è adatto a elaborare grafi generici tramite semplice concatenazione dei nodi, rendendo necessarie architetture DGN/GNN basate su message passing.',
           reasons: [
-            'I grafi hanno taglia variabile ($|V|, |E|$), non possiedono un ordinamento canonico ($|V|!$ permutazioni) e la concatenazione perde la topologia degli archi $A$.',
-            'Perché gli MLP non possono applicare funzioni di attivazione non lineari a vettori di feature dei nodi.',
-            'Perché un MLP standard riesce a elaborare grafi solo quando la matrice di adiacenza ha raggio spettrale maggiore di $1$.'
+            'I grafi hanno taglia variabile ($|V|, |E|$), nessun ordine canonico ($|V|!$ permutazioni) e la concatenazione perde la topologia $A$.',
+            'Gli MLP standard non consentono attivazioni non lineari $f_h$ su vettori di feature multidimensionali $\\mathbf{L}_v$ associati ai nodi.',
+            'Un MLP standard elabora correttamente i grafi soltanto quando la matrice di adiacenza $A$ ha raggio spettrale $\\rho(A) > 1$.'
           ],
           correctReason: 0,
           explanation: 'VERO (T08 Q4). Dimensione variabile, assenza di ordine canonico ($|V|!$) e topologia $A$: bisogna "portare i modelli ai dati" con DGN/GNN invarianti alle permutazioni.'
@@ -1303,8 +1303,8 @@
           statement: 'Un MLP standard può elaborare efficacemente grafi generici semplicemente concatenando le feature di tutti i nodi in un unico vettore di lunghezza fissa.',
           reasons: [
             'Fallisce per taglia variabile ($|V|, |E|$), assenza di ordine canonico ($|V|!$ permutazioni) e perdita della topologia $A$.',
-            'Perché gli MLP standard non supportano l’addestramento tramite backpropagation su dati con più di una feature per nodo.',
-            'Perché un MLP standard può elaborare grafi arbitrari solo se si sostituisce la sigmoide logistica con la ReLU.'
+            'Gli MLP standard non supportano la backpropagation su ingressi vettoriali quando ciascun nodo possiede più di una feature $\\mathbf{L}_v$.',
+            'Un MLP standard elabora grafi arbitrari soltanto sostituendo le sigmoidi con $\\mathrm{ReLU}$ e aggiungendo una penalità $L_2$.'
           ],
           correctReason: 0,
           explanation: 'FALSO (T08 Q4). Servono modelli con pesi condivisi e aggregazioni invarianti alle permutazioni sul vicinato $\\mathcal{N}(v)$.'
@@ -1321,66 +1321,66 @@
           'Confrontando NN4G/GCN con GNN/GraphESN, quale vincolo dinamico serve solo nell’approccio ricorsivo?'
         ],
         correctVariants: [
-          'A strati usa $L$ strati con pesi propri $W^{(l)}$ ($l$-hop); ricorsivo applica gli stessi pesi iterativamente fino a punto fisso (richiede contrattività).',
-          'Le DGN layered impilano $L$ trasformazioni distinte $W^{(l)}$, mentre le GNN ricorsive condividono i pesi iterando fino a convergenza contrattiva.',
-          'Nel modello layered ogni strato $l$ ha pesi $W^{(l)}$ dedicati; nel modello ricorsivo si itera la stessa mappa fino a un punto fisso stabile (contrattività).'
+          'A strati usa $L$ layer con pesi $W^{(l)}$ propri ($l$-hop); ricorsivo itera gli stessi pesi a punto fisso (contrattività).',
+          'Le DGN layered impilano $L$ matrici distinte $W^{(l)}$; le GNN ricorsive condividono i pesi fino a convergenza contrattiva.',
+          'Nel modello layered ogni strato ha pesi $W^{(l)}$ propri; nel ricorsivo si itera la stessa mappa fino a punto fisso stabile.'
         ],
         plausibleDistractors: [
-          'L’approccio a strati funziona solo su sequenze temporali 1D, mentre quello ricorsivo funziona solo su immagini 2D.',
-          'L’approccio a strati non utilizza il message passing sui vicini $\\mathcal{N}(v)$, ma concatena l’intero grafo in un vettore.',
-          'L’approccio ricorsivo usa pesi diversi a ogni iterazione senza condivisione, mentre GCN usa una sola matrice per tutti gli strati.',
-          'Solo l’approccio a strati soffre di over-smoothing, mentre il punto fisso ricorsivo ne è completamente immune.',
-          'Le DGN a strati richiedono $\\rho(\\hat{W}) \\lt 1$, mentre le GraphESN non hanno bisogno di alcuna condizione di contrattività.'
+          'L’approccio a strati elabora sequenze temporali 1D con BPTT, mentre quello ricorsivo opera su griglie 2D regolari.',
+          'L’approccio a strati evita il message passing su $\\mathcal{N}(v)$, concatenando le feature dei nodi in un vettore fisso.',
+          'L’approccio ricorsivo assegna pesi distinti $W^{(t)}$ a ogni iterazione, mentre GCN condivide un’unica matrice tra gli $L$ strati.',
+          'Solo l’approccio a strati soffre di over-smoothing ($E(\\mathbf{h}) \\to 0$), mentre il punto fisso ricorsivo ne rimane esente.',
+          'Le DGN a strati impongono $\\rho(\\hat{W}) < 1$ su ogni layer, mentre le GraphESN non richiedono alcuna condizione di contrattività.'
         ],
-        explanation: 'Analogia chiave del corso: la contrattività al punto fisso nelle GNN/GraphESN corrisponde alla Echo State Property nelle ESN!'
+        explanation: 'Analogia chiave: la contrattività al punto fisso nelle GNN/GraphESN corrisponde alla Echo State Property nelle ESN!'
       },
-      // [2] Cap. 18 — IDNN (finestra fissa) vs Simple RNN (Concept Card)
+      // [2] Cap. 13 — IDNN (finestra fissa) vs Simple RNN (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_idnn_vs_rnn',
-        examTag: 'Note Cap. 18',
+        examTag: 'Cap. 13',
         prompts: [
           'Perché una rete feedforward a finestra fissa (IDNN / Time-Delay NN) non può sostituire in generale una Simple RNN?',
           'Qual è il limite strutturale di una finestra temporale scorrevole (IDNN) rispetto allo stato ricorrente $\\mathbf{x}(t)$?',
           'Su sequenze con dipendenze temporali di lunghezza variabile o non nota a priori, perché si preferisce una Simple RNN a una IDNN?'
         ],
         correctVariants: [
-          'La IDNN ha memoria fissa legata alla finestra scelta a priori; la Simple RNN usa $\\mathbf{x}(t)$ come memoria adattiva arbitraria.',
-          'Una finestra scorrevole vincola a priori il ritardo massimo osservabile, mentre la ricorrenza accumula storia senza orizzonte fisso.',
-          'Con una IDNN nessuna informazione anteriore alla finestra raggiunge l’uscita; la Simple RNN trasporta il contesto nel tempo tramite $\\mathbf{x}(t-1)$.'
+          'La IDNN ha memoria fissa legata alla finestra scelta a priori; la Simple RNN usa $\\mathbf{x}(t)$ come memoria adattiva.',
+          'Una finestra scorrevole limita a priori il ritardo massimo osservabile; la ricorrenza accumula storia senza orizzonte fisso.',
+          'Nella IDNN nessun dato anteriore alla finestra raggiunge l’uscita; la Simple RNN propaga il contesto tramite $\\mathbf{x}(t - 1)$.'
         ],
         plausibleDistractors: [
-          'Perché una IDNN non può usare funzioni di attivazione non lineari né essere addestrata con backpropagation.',
-          'Perché la IDNN viola la causalità leggendo sempre gli stati futuri $\\mathbf{x}(t+1)$ della sequenza.',
-          'Perché la Simple RNN risolve completamente il vanishing gradient su qualunque lunghezza $T$ grazie alla BPTT.',
-          'Perché la IDNN può essere applicata esclusivamente a grafi non orientati e non a sequenze temporali.',
-          'Perché una IDNN non condivide i pesi spaziali e richiede l’inversione di una matrice $T \\times T$.'
+          'La IDNN non ammette funzioni di attivazione non lineari né può essere addestrata con discesa del gradiente e backpropagation.',
+          'La IDNN viola l’assunzione di causalità leggendo gli stati futuri $\\mathbf{x}(t + 1)$ oltre il tempo corrente $t$ della sequenza.',
+          'La Simple RNN elimina il vanishing gradient su sequenze di lunghezza arbitraria $T$ grazie allo srotolamento BPTT nel tempo.',
+          'La IDNN opera su grafi non orientati a topologia variabile e non supporta il weight sharing lungo l’asse temporale 1D.',
+          'La IDNN non condivide i pesi lungo la sequenza e richiede l’inversione della matrice di Gram $T \\times T$ a ogni passo temporale.'
         ],
-        explanation: 'Cap. 18: la IDNN ha orizzonte temporale fisso scelto a priori; la Simple RNN realizza una memoria dinamica adattiva (Turing-equivalente).'
+        explanation: 'La IDNN ha orizzonte temporale fisso scelto a priori; la Simple RNN realizza una memoria dinamica adattiva (Turing-equivalente).'
       },
-      // [3] Cap. 18 — Attenzione nei Transformer vs Simple RNN (Concept Card)
+      // [3] Cap. 13 — Attenzione nei Transformer vs Simple RNN (Concept Card)
       {
         type: 'concept_card',
         id: 'cc_transformer_att',
-        examTag: 'Note Cap. 18',
+        examTag: 'Cap. 13',
         prompts: [
           'Come supera il meccanismo di attenzione dei Transformer il limite delle Simple RNN sulle dipendenze a lungo termine?',
           'Perché nei Transformer l’informazione di elementi lontani nella sequenza non si degrada come nella ricorrenza passo-passo?',
-          'Qual è l’idea chiave dello strato di attenzione descritta negli appunti (Cap. 18) rispetto alle RNN?'
+          'Qual è l’idea chiave dello strato di attenzione nei Transformer rispetto allo stato sequenziale delle RNN?'
         ],
         correctVariants: [
-          'Accede direttamente a ogni posizione della sequenza pesando gli stati per rilevanza appresa, senza degradazione sequenziale.',
-          'Collega direttamente posizioni anche molto distanti mediante pesi di rilevanza appresi su tutti gli stati, evitando il decadimento passo dopo passo.',
-          'Invece di comprimere tutta la storia in un unico stato sequenziale $\\mathbf{x}(t-1)$, pesa direttamente tutti gli stati della sequenza per rilevanza.'
+          'Accede direttamente a ogni posizione pesando gli stati per rilevanza appresa, senza degradazione passo-passo.',
+          'Collega posizioni anche lontane tramite pesi di rilevanza appresi su tutti gli stati, evitando il decadimento ricorsivo.',
+          'Anziché comprimere la storia nel solo stato $\\mathbf{x}(t - 1)$, pesa direttamente gli stati della sequenza per rilevanza.'
         ],
         plausibleDistractors: [
-          'Utilizza una matrice ricorrente casuale fissa con raggio spettrale $\\rho(\\hat{W}) \\lt 1$ addestrando solo il readout Ridge.',
-          'Restringe l’elaborazione a una finestra scorrevole fissa di 3 passi consecutivi con pesi convoluzionali condivisi.',
-          'Sostituisce la backpropagation con l’algoritmo di Lloyd per raggruppare gli stati temporali simili.',
-          'Impila strati puramente lineari senza non linearità per impedire al gradiente di svanire nel tempo.',
-          'Elimina i pesi addestrabili usando una distanza euclidea fissa tra token adiacenti.'
+          'Impiega una matrice ricorrente casuale fissa con raggio spettrale $\\rho(\\hat{W}) < 1$, addestrando il solo readout Ridge.',
+          'Restringe il contesto a una finestra scorrevole fissa di $3$ passi consecutivi con filtri convoluzionali 1D condivisi.',
+          'Sostituisce la backpropagation nel tempo (BPTT) con l’algoritmo batch di Lloyd per raggruppare gli stati temporali simili.',
+          'Impila strati puramente lineari senza non linearità intermedie affinché il gradiente non si attenui lungo la sequenza $T$.',
+          'Elimina i pesi addestrabili del livello nascosto usando una metrica euclidea fissa tra token vicini nella sequenza.'
         ],
-        explanation: 'Cap. 18: lo strato di attenzione pesa tutti gli stati della sequenza secondo una rilevanza appresa, accedendo direttamente anche a dipendenze molto lontane.'
+        explanation: 'Lo strato di attenzione pesa gli stati della sequenza secondo una rilevanza appresa, accedendo direttamente anche a dipendenze molto lontane.'
       }
     ]
   };

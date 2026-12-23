@@ -1332,7 +1332,7 @@
       <div class="section-header">
         <h1 class="section-title">${ico('exams', 28)} Simulazioni d’Esame (654AA)</h1>
         <p class="section-desc">
-          Tutte le 12 simulazioni ufficiali + Demo del docente (${passedList.length}/${exams.length} superate).
+          Tutte le 12 simulazioni ufficiali + Traccia Demo (${passedList.length}/${exams.length} superate).
           4 blocchi Q1–Q4 (Parte 1 Base per la sufficienza, Parte 2 per voti alti), voto in trentesimi e soluzione completa per lo scritto.
         </p>
       </div>

@@ -1,11 +1,11 @@
-// DuoML — All 12 Exam Simulations (T01–T12) + Official Demo (Prof. Micheli, 654AA)
+// DuoML — All 12 Exam Simulations (T01–T12) + Official Demo
 // Each exam has 4 blocks (Q1–Q2 Part 1 Base, Q3–Q4 Part 2 Approfondimento), interactive micro-steps,
 // full written model solution, and exam checklist.
 window.DUO_EXAMS = [
   {
     id: 'DEMO',
     code: 'DEMO UFFICIALE',
-    title: 'Simulazione Demo del Docente',
+    title: 'Simulazione Demo Ufficiale',
     topics: ['Sigmoide Logistica', 'SVM Primale Hard-Margin', 'Proprietà Simple RNN', 'Deep vs Shallow'],
     questions: [
       {

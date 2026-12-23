@@ -1,9 +1,9 @@
-// DuoML — Slide-Complete Expansion Pack 2 (Units 7–13)
-// 100% grounded in Prof. Micheli's ML-24 slides (NN-part1, NN-part2, Backprop notes, SVM, CNN, Deep, Rand, SOM, RNN, SDL).
+// DuoML — Expansion Pack 2 (Units 7–13)
+// Unified Machine Learning curriculum (Neurons, MLP, Backprop, Optimization, SVM, CNN, Deep, Randomized, SOM, RNN, GNN).
 (function () {
   const PACK2 = {
     // =========================================================================
-    // UNIT 7 — Perceptron e Sigmoidi (ML-24-NN-part1)
+    // UNIT 7 — Perceptron e Sigmoidi
     // =========================================================================
     7: {
       extraSummaryPoints: [
@@ -15,7 +15,7 @@
         {
           id: 'u7_logistic_param',
           name: 'Sigmoide Parametrica e Legame con tanh',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           family: 'activations',
           scenario: 'Vuoi esprimere la sigmoide logistica con parametro di pendenza $a$ e la trasformazione lineare che la mappa in $[-1, +1]$ come $\\tanh$:',
           latex: 'f_\\sigma(x) = \\frac{1}{1 + e^{-ax}}, \\qquad f_{\\mathrm{symm}}(x) = 2f_\\sigma(x) - 1 = \\tanh\\!\\left(\\frac{ax}{2}\\right)',
@@ -37,7 +37,7 @@
           },
           bug: {
             wrongLatex: 'f_\\sigma(x) = \\frac{1}{1 + e^{+ax}}',
-            prompt: 'Con questo segno all’esponente la sigmoide diventa decrescente (da 1 a 0) anziché crescente. Cosa va corretto?',
+            prompt: 'Individua la correzione necessaria in questa funzione logistica parametrica:',
             options: ['+ax \\to -ax', '1 + \\to 1 -', 'e \\to \\ln', 'f_\\sigma \\to \\tanh'],
             correctIndex: 0,
             explanation: 'Per una sigmoide crescente da $0$ a $1$ ($a>0$) serve l’esponente negativo: $1/(1+e^{-ax})$.'
@@ -48,14 +48,14 @@
               { sym: '$2f_\\sigma(x)-1$', desc: 'Mappa $[0,1] \\to [-1, +1]$ ottenendo una funzione dispari centrata in $0$' }
             ],
             validity: 'Con $a$ grande la sigmoide satura rapidamente ($f\'\\approx 0$), comportandosi quasi come una soglia discontinua.',
-            sourceRef: 'Slide ML-24 NN-part1 (44–45, 49)',
+            sourceRef: 'Cap. 7 · Neuroni & Perceptron (Haykin)',
             examIds: []
           }
         },
         {
           id: 'u7_batch_sig_grad',
           name: 'Gradiente Batch LMS per Unità Logistica',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           family: 'gd_updates',
           scenario: 'Vuoi calcolare il gradiente batch della SSE rispetto al peso $w_j$ per un singolo neurone con attivazione non lineare $f_\\sigma$:',
           latex: '\\frac{\\partial E(\\mathbf{w})}{\\partial w_j} = -2\\sum_{p=1}^{l}\\big(d_p - o(\\mathbf{x}_p)\\big)\\,f\'_\\sigma\\big(\\mathrm{net}(\\mathbf{x}_p)\\big)\\,x_{p,j}',
@@ -77,7 +77,7 @@
           },
           bug: {
             wrongLatex: '\\frac{\\partial E(\\mathbf{w})}{\\partial w_j} = -2\\sum_{p=1}^{l}(d_p - o(\\mathbf{x}_p))\\,f_\\sigma(\\mathrm{net}(\\mathbf{x}_p))\\,x_{p,j}',
-            prompt: 'Quale fattore della chain rule è sbagliato in questa derivata della loss per unità sigmoidale?',
+            prompt: 'Individua la correzione necessaria in questa derivata della loss per unità sigmoidale:',
             options: ['f_\\sigma \\to f\'_\\sigma', '-2 \\to +2', 'x_{p,j} \\to x_{p,j}^2', 'd_p - o(\\mathbf{x}_p) \\to d_p + o(\\mathbf{x}_p)'],
             correctIndex: 0,
             explanation: 'Per la regola della catena $\\frac{\\partial o_p}{\\partial \\mathrm{net}_p} = f\'_\\sigma(\\mathrm{net}_p) = o_p(1 - o_p)$, non $f_\\sigma(\\mathrm{net}_p)$.'
@@ -88,16 +88,16 @@
               { sym: '$\\delta_p$', desc: 'Segnale di errore $(d_p - o_p)f\'_\\sigma(\\mathrm{net}_p)$ che porta a $\\mathbf{w}_{\\mathrm{new}} = \\mathbf{w} + \\eta\\delta_p\\mathbf{x}_p$' }
             ],
             validity: 'Base della Delta Rule non lineare e caso particolare a 1 strato della Backpropagation.',
-            sourceRef: 'Slide ML-24 NN-part1 (52–53)',
+            sourceRef: 'Cap. 7 · Neuroni & Perceptron (Haykin)',
             examIds: ['T01']
           }
         },
         {
           id: 'u7_rbf_softplus',
           name: 'Attivazioni Gaussiana (RBF) e Softplus',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           family: 'activations',
-          scenario: 'Oltre a sigmoide e tanh, quali due ulteriori funzioni di attivazione compaiono nelle slide di NN-part1 (una a risposta locale radiale e un’approssimazione liscia della ReLU)?',
+          scenario: 'Oltre a sigmoide e tanh, quali due funzioni di attivazione realizzano rispettivamente una risposta radiale locale e un’approssimazione liscia della ReLU?',
           latex: 'f_{\\mathrm{RBF}}(x) = e^{-ax^2}, \\qquad f_{\\mathrm{Softplus}}(x) = \\ln(1 + e^x)',
           blindLatex: 'e^{-ax^2}, \\qquad \\ln(1 + e^x)',
           confusables: [
@@ -117,7 +117,7 @@
           },
           bug: {
             wrongLatex: 'f_{\\mathrm{RBF}}(x) = e^{+ax^2}',
-            prompt: 'Con $+ax^2$ questa attivazione esplode lontano dal centro invece di decadere localmente a 0. Cosa va corretto?',
+            prompt: 'Individua la correzione necessaria in questa funzione di attivazione Gaussiana (RBF):',
             options: ['+ax^2 \\to -ax^2', 'x^2 \\to x', 'e \\to \\ln', 'a \\to 0'],
             correctIndex: 0,
             explanation: 'Una Radial Basis Function Gaussiana decade a zero lontano dal centro $\\mathbf{w}$: $e^{-a\\|\\mathbf{x}-\\mathbf{w}\\|^2}$ con esponente negativo.'
@@ -128,7 +128,7 @@
               { sym: '$\\ln(1+e^x)$', desc: 'Softplus: approssimazione liscia di $\\max(0,x)$ con derivata pari alla sigmoide' }
             ],
             validity: 'Le RBF realizzano partizioni locali (simili a K-NN), mentre le sigmoidi/ReLU partizionano lo spazio con iperpiani globali.',
-            sourceRef: 'Slide ML-24 NN-part1 (47–48)',
+            sourceRef: 'Cap. 7 · Neuroni & Perceptron (Haykin)',
             examIds: []
           }
         }
@@ -137,104 +137,104 @@
         {
           type: 'concept_card',
           id: 'cc_xor_mlp_2layer',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           prompts: [
             'Come risolve lo XOR un MLP a 2 strati secondo McCulloch–Pitts / Minsky–Papert, e qual è il meccanismo chiave dello strato nascosto?',
-            'Quali due funzioni logiche calcolano le unità nascoste $h_1, h_2$ nella soluzione classica dello XOR nelle slide NN-part1?',
+            'Quali due funzioni logiche calcolano le unità nascoste $h_1, h_2$ nella soluzione classica a 2 strati dello XOR?',
             'Perché lo strato nascosto di un MLP rende linearmente separabile il problema dello XOR?'
           ],
           correctVariants: [
-            'Le unità nascoste ($h_1=\\text{AND}, h_2=\\text{OR}$) mappano $(1,0)$ e $(0,1)$ nello stesso punto $(0,1)$, rendendo le classi linearmente separabili.',
-            '1 LTU fa AND/OR/NOT ma non XOR (Minsky & Papert 1969); 2 unità nascoste ($h_1=\\text{AND}, h_2=\\text{OR}$) ri-rappresentano lo spazio separandolo.',
-            'Lo strato nascosto ri-rappresenta lo spazio collassando $(1,0)$ e $(0,1)$ in un punto, così l’uscita separa con una sola retta.'
+            'Le unità nascoste ($h_1=\\text{AND}, h_2=\\text{OR}$) mappano $(1,0)$ e $(0,1)$ nello stesso punto $(0,1)$, rendendo le classi separabili.',
+            '1 LTU realizza AND/OR/NOT ma non XOR (Minsky & Papert 1969); $h_1=\\text{AND}$ e $h_2=\\text{OR}$ ri-rappresentano lo spazio separandolo.',
+            'Lo strato nascosto collassa $(1,0)$ e $(0,1)$ nel punto $(0,1)$ tramite $h_1=\\text{AND}$ e $h_2=\\text{OR}$, così l’uscita separa con una retta.'
           ],
           plausibleDistractors: [
-            'Basta aumentare il learning rate $\\eta$ di un singolo Perceptron senza strato nascosto per separare esattamente lo XOR.',
-            'Lo XOR richiede almeno 4 strati nascosti e non può mai essere risolto con 2 unità nascoste a soglia.',
-            'Le unità nascoste calcolano entrambe la funzione identità lasciando invariate le coordinate originali $(x_1, x_2)$.',
-            'Minsky & Papert (1969) dimostrarono che nemmeno un MLP multistrato è in grado di rappresentare funzioni booleane come lo XOR.',
-            'La soluzione dello XOR in un MLP usa la media locale dei $K=2$ vicini più prossimi senza pesi di collegamento.'
+            'Una singola LTU separa lo XOR non appena si aggiunge il termine di bias $w_0 \\neq 0$ e si riduce il learning rate $\\eta$ sotto $10^{-2}$.',
+            'Le unità nascoste calcolano $h_1=\\text{NOR}$ e $h_2=\\text{NAND}$, mappando i quattro vertici di $\\{0,1\\}^2$ su quattro punti distinti non collineari.',
+            'Per separare lo XOR con unità a soglia servono almeno 2 strati nascosti ($3$ livelli di pesi), perché un solo strato nascosto è ancora lineare.',
+            'Lo strato nascosto sostituisce la soglia LTU con una sigmoide $f_\\sigma(x)$, rendendo separabile lo XOR anche con $h_1=x_1$ e $h_2=x_2$ identità.',
+            'Minsky & Papert (1969) dimostrarono che la convergenza dello XOR fallisce su un MLP a 2 strati a meno di usare pesi iniziali simmetrici $w_{ji}=0$.'
           ],
-          explanation: 'Slide NN-part1 (18–24): McCulloch–Pitts (1943) + Minsky–Papert (1969): lo XOR si risolve con 2 livelli grazie alla ri-rappresentazione interna ($h_1=\\text{AND}, h_2=\\text{OR}$).'
+          explanation: 'McCulloch–Pitts (1943) e Minsky–Papert (1969): una LTU calcola AND/OR/NOT ma non XOR; 2 unità nascoste ($h_1=\\text{AND}, h_2=\\text{OR}$) ri-rappresentano lo spazio collassando $(1,0)$ e $(0,1)$ in $(0,1)$.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_perc_lms_sep',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           trueVersion: {
             isTrue: true,
             statement: 'Su un dataset linearmente separabile, il Perceptron garantisce 0 errori di classificazione, mentre un classificatore lineare LMS può comunque sbagliare alcuni pattern.',
             reasons: [
-              'Perceptron aggiorna solo sugli errori fino a 0; LMS penalizza anche punti già corretti ma lontani, potendo spostare il confine.',
-              'Perché l’LMS non ammette alcuna soluzione quando i dati sono linearmente separabili.',
-              'Perché il Perceptron usa una funzione di attivazione non lineare a 2 strati nascosti.'
+              'Perceptron aggiorna sui soli errori fino a $0$; LMS minimizza $(d_p - \\mathbf{w}^T\\mathbf{x}_p)^2$ anche su punti corretti lontani, spostando il bordo.',
+              'LMS minimizza la norma $\\|\\mathbf{w}\\|_2^2$ con vincolo di margine $1/\\|\\mathbf{w}\\|$, sacrificando i punti vicini al confine per ridurre la varianza.',
+              'Su dati linearmente separabili la matrice $\\mathbf{X}^T\\mathbf{X}$ dell’LMS diventa singolare, impedendo la convergenza del gradiente verso una soglia valida.'
             ],
             correctReason: 0,
-            explanation: 'VERO (NN-part1 slide 42–43): caso complementare a quello non separabile! Su dati separabili il Perceptron fa 0 errori, mentre l’LMS può essere tirato da outlier corretti.'
+            explanation: 'VERO: su dati linearmente separabili il Perceptron converge a 0 errori in passi finiti, mentre l’LMS penalizza anche pattern corretti ma lontani da $\\pm 1$, potendo inclinare l’iperpiano fino a misclassificare punti vicino al bordo.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Se un dataset binario è linearmente separabile, minimizzare la loss quadratica LMS garantisce sempre 0 errori di classificazione esattamente come il Perceptron.',
+            statement: 'Se un dataset binario è linearmente separabile, minimizzare la loss quadratica LMS garantisce 0 errori di classificazione esattamente come il Perceptron.',
             reasons: [
-              'LMS penalizza $(d_p - \\mathbf{w}^T\\mathbf{x}_p)^2$ anche su punti già corretti e lontani, inclinando l’iperpiano fino a sbagliare.',
-              'Perché l’LMS ha errore di classificazione sempre uguale al 50% sui dati separabili.',
-              'Perché solo i dati non separabili consentono al Perceptron di convergere in passi finiti.'
+              'LMS penalizza $(d_p - \\mathbf{w}^T\\mathbf{x}_p)^2$ anche su punti già corretti ma lontani, inclinando l’iperpiano fino a creare errori sul bordo.',
+              'Sui dati separabili la loss quadratica $E(\\mathbf{w})$ dell’LMS perde la convessità, arrestando il gradiente in minimi locali con errori residui.',
+              'L’algoritmo LMS aggiorna i pesi soltanto sui pattern con $\\mathbf{w}^T\\mathbf{x}_p = 0$, trascurando i punti misclassificati lontano dall’origine.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (NN-part1 slide 42–43): solo il Perceptron garantisce 0 errori sui separabili; l’LMS minimizza la SSE globale e può classificare male alcuni punti.'
+            explanation: 'FALSO: solo il Perceptron garantisce 0 errori sui dati linearmente separabili; l’LMS minimizza la SSE globale e può essere deviato da punti corretti molto lontani dal confine.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_hebb_rejection',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           prompts: [
             'Cosa afferma il principio di apprendimento Hebbiano (1949) e cos’è la "rejection zone" attorno alla soglia di una sigmoide?',
             'In che modo la sigmoide continua permette una "rejection zone" impossibile per una soglia rigida (LTU)?',
             'Qual è il legame storico di Hebb (1949) con le reti neurali e come si usa l’uscita continua della sigmoide per gestire l’incertezza?'
           ],
           correctVariants: [
-            'Hebb (1949): co-attivazione rafforza il peso; la sigmoide continua permette una rejection zone (es. $o\\in[0.4,0.6]$) per casi incerti.',
-            'Hebb lega $\\Delta w$ alla co-attivazione pre/post-sinaptica; l’uscita continua della sigmoide consente una fascia di rifiuto attorno a $0.5$.',
-            'Hebb ispira regole peso-correlazione; la continuità della sigmoide offre confidenza per rifiutare predizioni incerte vicino alla soglia.'
+            'Hebb (1949): la co-attivazione rafforza $\\Delta w$; la sigmoide offre una rejection zone (es. $o \\in [0.4, 0.6]$) per casi incerti.',
+            'Hebb lega $\\Delta w$ alla correlazione pre/post-sinaptica; l’uscita continua della sigmoide definisce una fascia di rifiuto attorno a $0.5$.',
+            'Hebb ispira l’aggiornamento per co-attivazione; la continuità della sigmoide fornisce confidenza per rifiutare predizioni vicino a $o=0.5$.'
           ],
           plausibleDistractors: [
-            'La rejection zone è la zona di saturazione della sigmoide dove $o \\approx 0$ oppure $o \\approx 1$ e il modello è più sicuro.',
-            'La regola di Hebb calcola la matrice inversa di Hessiano per fuggire dai punti di sella in reti profonde.',
-            'Una LTU a gradino produce una rejection zone continua molto più precisa di una sigmoide logistica.',
-            'La rejection zone serve a eliminare permanentemente le feature con peso $w_j = 0$ nella regolarizzazione $L_1$.',
-            'Hebb (1949) dimostrò l’impossibilità per un singolo neurone di calcolare la funzione booleana AND.'
+            'La rejection zone coincide con i tratti saturi della sigmoide ($o < 0.1$ oppure $o > 0.9$), dove la derivata $f\'(\\mathrm{net})$ scende vicino a $0$.',
+            'La regola di Hebb aggiorna $\\Delta w = -\\eta(d - o)x$ usando il segnale di errore supervisionato e introduce la soglia di rifiuto attorno a $o=0$.',
+            'Una LTU a gradino genera una rejection zone calibrata misurando la distanza $|\\mathbf{w}^T\\mathbf{x}|$ direttamente sull’uscita binaria $\\{-1, +1\\}$.',
+            'La rejection zone della sigmoide identifica le feature con peso $|w_j| < \\lambda$ che vengono azzerate durante la regolarizzazione $L_1$.',
+            'Hebb (1949) introdusse la derivata $f\'_\\sigma = o(1-o)$ per attenuare i pesi sinaptici quando due neuroni adiacenti si attivano insieme.'
           ],
-          explanation: 'Slide NN-part1 (9, 46): Hebb (1949) "cells that fire together wire together"; la sigmoide offre una <em>rejection zone</em> attorno alla soglia centrale per gestire l’incertezza.'
+          explanation: 'Hebb (1949): "cells that fire together wire together" (co-attivazione locale senza target); la sigmoide continua permette una <em>rejection zone</em> attorno alla soglia centrale $0.5$ per gestire l’incertezza.'
         },
         {
           type: 'concept_card',
           id: 'cc_sig_sat_perc',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 7 · Neuroni',
           prompts: [
             'Qual è il ponte matematico tra una singola unità sigmoidale addestrata con Delta Rule e il Perceptron quando la pendenza $a \\to \\infty$?',
             'Cosa accade al comportamento di un neurone sigmoidale al tendere della pendenza $a$ a $0$ e a $+\\infty$?',
             'Perché la Delta Rule su sigmoide in forte saturazione può bloccare l’apprendimento anche su un pattern completamente sbagliato?'
           ],
           correctVariants: [
-            '$a\\to 0$ rende la sigmoide lineare, $a\\to\\infty$ una LTU; in saturazione però $f\'(\\mathrm{net})=o(1-o)\\to 0$ blocca la Delta Rule.',
-            'Per $a$ grande tende al gradino LTU, ma in regime saturo ($o\\approx 0$ o $1$) $f\'(\\mathrm{net})\\approx 0$ azzera $\\delta_p$ anche con errore alto.',
-            'Con $a\\to 0$ è quasi lineare, con $a\\to\\infty$ imita il gradino — ma $f\'(\\mathrm{net})$ nella Delta Rule blocca il gradiente saturo.'
+            '$a \\to 0$ rende la sigmoide lineare, $a \\to \\infty$ una LTU; in saturazione $f\'(\\mathrm{net})=a\\,o(1-o) \\to 0$ blocca la Delta Rule.',
+            'Per $a$ grande tende al gradino LTU, ma in regime saturo ($o \\approx 0$ o $1$) $f\'(\\mathrm{net}) \\approx 0$ azzera $\\delta_p$ anche con errore alto.',
+            'Con $a \\to 0$ è quasi lineare, con $a \\to \\infty$ imita la LTU — ma $f\'(\\mathrm{net})$ nella Delta Rule paralizza gli aggiornamenti in saturazione.'
           ],
           plausibleDistractors: [
-            'Per $a\\to\\infty$ la derivata $f\'(\\mathrm{net})$ diventa ovunque uguale a $1$ accelerando al massimo la discesa del gradiente.',
-            'Per $a\\to 0$ la sigmoide diventa una funzione a gradino discontinua identica alla LTU.',
-            'In saturazione il termine $o(1-o)$ raggiunge il suo valore massimo pari a $1$, facendo esplodere i pesi.',
-            'La sigmoide non ha alcun legame con la LTU perché i suoi codomini non possono mai essere riscalati in $[-1, +1]$.',
-            'Aumentare $a$ trasforma automaticamente la sigmoide nella funzione Softmax multi-classe.'
+            'Per $a \\to \\infty$ la derivata $f\'_\\sigma(\\mathrm{net}) = a\\,o(1-o)$ cresce linearmente con $a$ ovunque, accelerando la Delta Rule sui punti sbagliati.',
+            'Per $a \\to 0$ la sigmoide collassa nella funzione a gradino LTU, mentre per $a \\to \\infty$ si appiattisce in una risposta lineare su tutto $\\mathbb{R}$.',
+            'In saturazione ($o \\approx 0$ o $1$) il fattore $(d_p - o_p)$ prevale su $f\'(\\mathrm{net})$, amplificando $\\delta_p$ e causando oscillazioni dei pesi.',
+            'La sigmoide logistica non può imitare una LTU simmetrica perché $f_\\sigma(x) \\in (0,1)$ ha pendenza massima $1$ indipendente dal parametro $a$.',
+            'Aumentare la pendenza $a$ nella Delta Rule equivale a rimuovere $f\'(\\mathrm{net})$ dal gradiente, recuperando esattamente la regola del Perceptron.'
           ],
-          explanation: 'Slide NN-part1 (44–45, 54): $a\\to 0$ lineare, $a\\to\\infty$ gradino LTU; in saturazione $f\'(\\mathrm{net})\\approx 0$ blocca il gradiente nella Delta Rule.'
+          explanation: 'Con $a \\to 0$ la sigmoide è lineare e con $a \\to \\infty$ tende al gradino LTU; tuttavia, nella Delta Rule il fattore $f\'(\\mathrm{net})=a\\,o(1-o) \\to 0$ in saturazione azzera il gradiente anche quando $|d_p - o_p|$ è grande.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 8 — MLP e Backpropagation (ML-24-NN-part1 & Backprop notes)
+    // UNIT 8 — MLP e Backpropagation
     // =========================================================================
     8: {
       extraSummaryPoints: [
@@ -246,7 +246,7 @@
         {
           id: 'u8_adaptive_lbe',
           name: 'MLP come Adaptive Linear Basis Expansion',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 8 · MLP & BP',
           family: 'activations',
           scenario: 'Vuoi scrivere l’MLP evidenziando che le funzioni di base $\\phi_j$ NON sono fisse ma dipendono dai pesi addestrabili $\\mathbf{w}$:',
           latex: 'h(\\mathbf{x}) = f_k\\!\\left(\\sum_j w_{kj}\\,\\phi_j(\\mathbf{x}, \\mathbf{w})\\right), \\qquad \\phi_j(\\mathbf{x}, \\mathbf{w}) = f_j\\!\\left(\\sum_i w_{ji} x_i\\right)',
@@ -257,7 +257,7 @@
             '\\sum_i \\alpha_i d_i k(\\mathbf{x}, \\mathbf{x}_i) + b'
           ],
           meaning: 'Ogni neurone nascosto definisce una funzione di base $\\phi_j(\\mathbf{x}, \\mathbf{w})$ appresa dai dati (Adaptive LBE), superando il limite del dizionario fisso di LBE.',
-          notationHint: 'Confronto ricorrente in NN-p1 (68–70) e SVM (48): MLP = basi adattive; LBE/SVM = basi fisse.',
+          notationHint: 'Confronto chiave tra paradigmi: MLP = funzioni di base adattive; LBE/SVM = dizionario di basi o kernel fissi.',
           tokens: ['h(\\mathbf{x}) = f_k\\!\\left(\\sum_j w_{kj}\\,\\phi_j(\\mathbf{x}, \\mathbf{w})\\right)', ',', '\\phi_j(\\mathbf{x}, \\mathbf{w}) = f_j\\!\\left(\\sum_i w_{ji} x_i\\right)'],
           distractors: ['\\phi_j(\\mathbf{x})', 'k(\\mathbf{x}, \\mathbf{x}_i)'],
           cloze: {
@@ -268,8 +268,8 @@
           },
           bug: {
             wrongLatex: 'h(\\mathbf{x}) = f_k\\!\\left(\\sum_j w_{kj}\\,\\phi_j(\\mathbf{x})\\right) \\text{ con } \\phi_j \\text{ fissate a priori}',
-            prompt: 'Questa formula descrive una LBE a basi fisse, perdendo la caratteristica chiave dell’MLP. Cosa manca in $\\phi_j$?',
-            options: ['La dipendenza dai pesi addestrabili $\\phi_j(\\mathbf{x}, \\mathbf{w})$', 'La norma $\\|\\mathbf{w}\\|_2^2$', 'Il fattore $1/l$', 'La funzione $\\arg\\max$'],
+            prompt: 'Individua cosa manca per rappresentare correttamente le basi nascoste di un MLP:',
+            options: ['La dipendenza dai pesi $\\phi_j(\\mathbf{x}, \\mathbf{w})$', 'La penalità di norma $\\|\\mathbf{w}\\|_2^2$', 'Il fattore di media $1/l$', 'La soglia discreta $\\arg\\max$'],
             correctIndex: 0,
             explanation: 'Nell’MLP le funzioni di base nascoste $\\phi_j(\\mathbf{x}, \\mathbf{w}) = f_j(\\sum_i w_{ji}x_i)$ sono adattate durante il training tramite i pesi $w_{ji}$.'
           },
@@ -279,14 +279,14 @@
               { sym: '$w_{ji}, w_{kj}$', desc: 'Pesi ingresso→nascosto (modellano le basi) e nascosto→uscita (combinano le basi)' }
             ],
             validity: 'Rende il modello non lineare nei parametri (perdendo la convessità della loss), ma elimina la scelta manuale del dizionario di basi.',
-            sourceRef: 'Slide ML-24 NN-part1 (68–70) · SVM (48)',
+            sourceRef: 'Cap. 8 · MLP & Backpropagation (Haykin)',
             examIds: ['T03', 'T09']
           }
         },
         {
           id: 'u8_uat_eps',
           name: 'Teorema di Approssimazione Universale (Forma ε)',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 8 · MLP & BP',
           family: 'risk_vc',
           scenario: 'Vuoi scrivere l’enunciato $\\varepsilon$ del Teorema di Approssimazione Universale (Cybenko/Hornik) per un MLP a 1 strato nascosto su un ipercubo:',
           latex: '\\forall \\varepsilon > 0,\\; \\exists\\, h(\\mathbf{x}) \\text{ t.c. } |f(\\mathbf{x}) - h(\\mathbf{x})| < \\varepsilon \\quad \\forall \\mathbf{x} \\in [0,1]^n',
@@ -308,7 +308,7 @@
           },
           bug: {
             wrongLatex: '\\exists \\varepsilon > 0,\\; \\forall h(\\mathbf{x}) :\\; |f(\\mathbf{x}) - h(\\mathbf{x})| < \\varepsilon',
-            prompt: 'I quantificatori sono scambiati: così sembrerebbe che OGNI MLP approssimi $f$! Qual è la sequenza corretta?',
+            prompt: 'Individua la sequenza corretta di quantificatori per il Teorema di Approssimazione Universale:',
             options: ['\\forall \\varepsilon > 0,\\; \\exists\\, h(\\mathbf{x})', '\\forall \\varepsilon > 0,\\; \\forall h(\\mathbf{x})', '\\exists \\varepsilon > 0,\\; \\exists\\, h(\\mathbf{x})', '\\forall \\mathbf{x},\\; h(\\mathbf{x}) = 0'],
             correctIndex: 0,
             explanation: 'Per ogni precisione $\\varepsilon > 0$ arbitrariamente piccola, ESISTE almeno un MLP $h(\\mathbf{x})$ (con abbastanza unità nascoste) che approssima $f$ entro $\\varepsilon$.'
@@ -319,16 +319,16 @@
               { sym: '$f_k$ lineare, $f_j$ sigmoide', desc: 'Ipotesi classica di Cybenko/Hornik (1 strato nascosto)' }
             ],
             validity: 'È un teorema di sola esistenza: non garantisce efficienza (può richiedere numero esponenziale di unità — no-flattening!) né che Backprop trovi i pesi ottimi.',
-            sourceRef: 'Slide ML-24 NN-part1 (74)',
+            sourceRef: 'Cap. 8 · MLP & Backpropagation (Cybenko / Hornik)',
             examIds: ['T03']
           }
         },
         {
           id: 'u8_bp_batch_tot',
           name: 'Errore Totale e Aggiornamento Batch Backprop',
-          examTag: 'Backprop Notes',
+          examTag: 'Cap. 8 · MLP & BP',
           family: 'backprop_deltas',
-          scenario: 'Nelle note LaTeX di Backpropagation, come si collegano l’errore sul singolo pattern $E_p$, l’errore totale $E_{\\mathrm{tot}}$ e la somma dei gradienti batch?',
+          scenario: 'Nella formulazione batch della Backpropagation, come si collegano l’errore sul singolo pattern $E_p$, l’errore totale $E_{\\mathrm{tot}}$ e la somma dei gradienti?',
           latex: 'E_{\\mathrm{tot}} = \\sum_{p} E_p, \\quad E_p = \\frac{1}{2}\\sum_{k=1}^{K}(d_k - o_k)^2, \\quad \\Delta w = \\sum_p \\Delta_p w',
           blindLatex: 'E_p = \\frac{1}{2}\\sum_{k=1}^{K}(d_k - o_k)^2, \\quad \\Delta w = \\sum_p \\Delta_p w',
           confusables: [
@@ -348,7 +348,7 @@
           },
           bug: {
             wrongLatex: 'E_{\\mathrm{tot}} = \\sum_p E_p \\implies \\Delta w = \\prod_p \\Delta_p w',
-            prompt: 'La derivata di una somma NON è il prodotto delle derivate! Correggi la composizione batch:',
+            prompt: 'Individua la correzione necessaria in questa formula di Backpropagation batch:',
             options: ['\\prod_p \\to \\sum_p', '\\Delta_p w \\to E_p', 'E_{\\mathrm{tot}} \\to E_p', 'w \\to \\delta'],
             correctIndex: 0,
             explanation: 'Per linearità della derivata, $-\\frac{\\partial}{\\partial w}(\\sum_p E_p) = \\sum_p (-\\frac{\\partial E_p}{\\partial w}) = \\sum_p \\Delta_p w$.'
@@ -359,7 +359,7 @@
               { sym: '$\\Delta_p w_{tu} = \\delta_t o_u$', desc: 'Contributo locale del pattern $p$; per il bias $w_{t0}$ vale $o_0 = 1 \\implies \\Delta_p w_{t0} = \\delta_t$' }
             ],
             validity: 'Vale esattamente per l’aggiornamento batch; nella versione on-line si aggiorna subito dopo ciascun $\\Delta_p w$.',
-            sourceRef: 'ML_24_Backpropagation_notes_latex (p. 2–3, 5)',
+            sourceRef: 'Cap. 8 · Backpropagation (Rumelhart / Haykin)',
             examIds: ['T03', 'T09']
           }
         }
@@ -368,100 +368,100 @@
         {
           type: 'concept_card',
           id: 'cc_bp_magic_fact',
-          examTag: 'Slide NN-p1 & BP Notes',
+          examTag: 'Cap. 8 · MLP & BP',
           prompts: [
             'Cos’è la "magic factorization" della Backpropagation e come riduce la complessità computazionale rispetto al calcolo ingenuo delle derivate?',
             'Quali due proprietà algoritmiche rendono praticabile la Backpropagation su reti con milioni/miliardi di pesi?',
             'In che senso la Backpropagation è un algoritmo distinto sia dal modello (MLP) sia dalla regola di aggiornamento dei pesi?'
           ],
           correctVariants: [
-            'Riutilizza i $\\delta$ all’indietro ("magic factorization"), tagliando il costo da $O(\\#W^2)$ a $O(\\#W)$ con calcolo locale; BP dà solo il gradiente.',
-            'Evita ricalcoli riducendo il costo da $O(\\#W^2)$ a $O(\\#W)$ via aggiornamenti locali; BP è il calcolo del gradiente, separato da MLP e GD.',
-            'Grazie alla fattorizzazione dei $\\delta$ il costo passa da $O(\\#W^2)$ a $O(\\#W)$ (es. $10^{18} \\to 10^9$) usando solo informazioni locali ai nodi adiacenti.'
+            'Riutilizza i $\\delta$ all’indietro, tagliando il costo da $O(\\#W^2)$ a $O(\\#W)$ con calcolo locale; BP fornisce solo il gradiente.',
+            'Fattorizza i $\\delta$ riducendo il costo da $O(\\#W^2)$ a $O(\\#W)$ via passi locali; BP calcola il gradiente, distinta da MLP e GD.',
+            'Riusa i $\\delta$ all’indietro portando il costo da $O(\\#W^2)$ a $O(\\#W)$ con dati locali ai nodi; BP resta separata dalla update rule.'
           ],
           plausibleDistractors: [
-            'La magic factorization inverte la matrice Hessiana $\\#W \\times \\#W$ in tempo $O(\\#W^3)$ per trovare subito il minimo globale.',
-            'Backpropagation è il nome dell’architettura della rete neurale, mentre MLP è l’algoritmo che calcola le derivate parziali.',
-            'Backpropagation calcola ogni derivata indipendentemente con costo $O(\\#W^2)$ richiedendo la conoscenza globale di tutti i pesi in ogni nodo.',
-            'La magic factorization elimina il bisogno di calcolare le derivate delle funzioni di attivazione $f\'(\\mathrm{net})$.',
-            'Backpropagation funziona solo con aggiornamento on-line e non può sommare i gradienti in modalità batch.'
+            'Fattorizza l’Hessiana in blocchi diagonali per ridurre l’inversione da $O(\\#W^3)$ a $O(\\#W^2)$ durante l’aggiornamento del secondo ordine.',
+            'Sostituisce la discesa del gradiente con una regola chiusa $O(\\#W)$ che aggiorna simultaneamente i pesi di tutti gli strati dell’MLP.',
+            'Riduce la complessità a $O(\\#W)$ approssimando le derivate tramite differenze finite in avanti senza memorizzare le attivazioni $o_u$.',
+            'Consente il calcolo in $O(\\#W)$ solo con aggiornamento on-line, perché in batch la somma $\\sum_p \\Delta_p w$ riporta il costo a $O(\\#W^2)$.',
+            'Richiede che ogni nodo conosca i pesi di tutti gli strati a monte per ricomporre il segnale $\\delta_t = f\'(\\mathrm{net}_t)\\sum_k \\delta_k w_{kt}$.'
           ],
-          explanation: 'Slide NN-part1 (87) & Backprop Notes (p. 3, 6): magic factorization $O(\\#W^2) \\to O(\\#W)$, computazione locale con effetto globale, e separazione netta tra modello (NN), gradiente (BP) e update rule.'
+          explanation: 'La "magic factorization" riutilizza i segnali $\\delta$ all’indietro tagliando la complessità da $O(\\#W^2)$ a $O(\\#W)$ con calcolo locale a ciascun nodo; Backpropagation calcola il gradiente ed è distinta sia dal modello (MLP) sia dall’ottimizzatore (GD/SGD/Adam).'
         },
         {
           type: 'concept_card',
           id: 'cc_mlp_vs_lbe_svm',
-          examTag: 'Slide NN-p1 & SVM',
+          examTag: 'Cap. 8 · MLP & BP',
           prompts: [
             'Qual è la differenza strutturale fondamentale tra un MLP e modelli come Linear Basis Expansion (LBE) o SVM in termini di funzioni di base?',
-            'Perché le slide contrappongono l’MLP ai "dictionary approaches" come LBE e SVM?',
+            'Perché l’MLP viene contrapposto ai "dictionary approaches" come LBE e SVM?',
             'Come cambiano le funzioni di base e la convessità della loss passando da LBE/SVM a un MLP?'
           ],
           correctVariants: [
-            'LBE e SVM usano basi fisse (problema convesso); l’MLP apprende basi adattive $\\phi_j(\\mathbf{x},\\mathbf{w})$ ma ha loss non convessa.',
-            'MLP adatta le basi ai dati (representation learning, non convesso); LBE/SVM fissano basi o kernel mantenendo ottimizzazione convessa.',
-            'Basi adattive apprese (MLP, non convesso) contro basi fisse a priori (LBE/SVM, convesso).'
+            'LBE e SVM usano basi fisse (loss convessa); l’MLP apprende basi adattive $\\phi_j(\\mathbf{x},\\mathbf{w})$ con loss non convessa.',
+            'MLP adatta le basi $\\phi_j(\\mathbf{x},\\mathbf{w})$ ai dati (non convesso); LBE e SVM fissano basi o kernel mantenendo un problema convesso.',
+            'Basi adattive $\\phi_j(\\mathbf{x},\\mathbf{w})$ apprese via gradiente (MLP, non convesso) contro dizionario fisso $\\phi_j(\\mathbf{x})$ (LBE/SVM, convesso).'
           ],
           plausibleDistractors: [
-            'L’MLP usa sempre funzioni di base fisse definite da un kernel RBF, mentre le SVM apprendono le basi tramite backpropagation.',
-            'Sia l’MLP sia la LBE hanno una funzione di loss strettamente convessa con un unico minimo globale.',
-            'Le SVM hanno sempre più strati nascosti adattivi di un MLP grazie al kernel trick.',
-            'L’MLP non può usare funzioni di base non lineari nello strato nascosto, a differenza della LBE.',
-            'LBE e SVM apprendono automaticamente nuove rappresentazioni intermedie su più livelli gerarchici.'
+            'Sia l’MLP sia la SVM apprendono le funzioni di base $\\phi_j(\\mathbf{x},\\mathbf{w})$ via ottimizzazione non convessa, mentre la sola LBE usa basi fisse.',
+            'La LBE e l’MLP mantengono una loss convessa rispetto ai parametri $\\mathbf{w}$, mentre la SVM introduce minimi locali passando al duale kernelizzato.',
+            'In una SVM il kernel $k(\\mathbf{x},\\mathbf{x}_i)$ modifica iterativamente la mappa $\\Phi(\\mathbf{x})$ sui dati di training, rendendo le basi adattive.',
+            'Nell’MLP i pesi $w_{ji}$ dello strato nascosto definiscono un dizionario fisso di basi $\\phi_j(\\mathbf{x})$, mentre solo $w_{kj}$ viene ottimizzato.',
+            'Un MLP a 1 strato nascosto con attivazioni sigmoidali equivale a una LBE convessa purché la funzione di uscita $f_k$ sia lineare.'
           ],
-          explanation: 'Slide NN-part1 (68–70) & SVM (48): MLP = basi adattive (non convesso); LBE/SVM = basi/kernel fissi (convesso).'
+          explanation: 'MLP = funzioni di base adattive $\\phi_j(\\mathbf{x}, \\mathbf{w})$ apprese durante il training (representation learning, ottimizzazione non convessa); LBE e SVM = dizionario di basi o kernel fissi a priori (problema convesso).'
         },
         {
           type: 'concept_card',
           id: 'cc_nn_smoothness_loading',
-          examTag: 'Slide NN-p1',
+          examTag: 'Cap. 8 · MLP & BP',
           prompts: [
-            'Qual è l’inductive bias delle reti neurali con Backpropagation secondo le slide, e cosa afferma il Loading Problem di Judd (1990)?',
+            'Qual è l’inductive bias delle reti neurali con Backpropagation e cosa afferma il Loading Problem di Judd (1990)?',
             'Che tipo di funzioni privilegia un MLP con pesi piccoli iniziali e qual è la complessità teorica del Loading Problem?',
             'Cosa dimostra il risultato di Judd (1990) sul training di una rete neurale fissata e quale bias guida la Backpropagation?'
           ],
           correctVariants: [
-            'Inductive bias = smoothness (pesi piccoli + attivazioni lisce); il Loading Problem (esistenza pesi su rete fissa) è NP-completo (Judd 1990).',
-            'Le NN con BP prediligono funzioni lisce (smoothness bias); trovare pesi per un TR su architettura fissata (Loading Problem) è NP-completo.',
-            'Smoothness come preferenza di ricerca (da pesi piccoli verso complessità crescente) e NP-completezza del Loading Problem (Judd 1990).'
+            'Inductive bias = smoothness (pesi piccoli, attivazioni lisce); il Loading Problem (pesi su rete fissa) è NP-completo (Judd 1990).',
+            'Le NN con BP prediligono funzioni lisce (smoothness); trovare pesi per un TR su architettura fissa (Loading Problem) è NP-completo.',
+            'Smoothness come preferenza di ricerca (da pesi piccoli verso funzioni più complesse) e NP-completezza del Loading Problem (Judd 1990).'
           ],
           plausibleDistractors: [
-            'Il Loading Problem di Judd (1990) dimostra che la Backpropagation trova sempre il minimo globale in tempo polinomiale.',
-            'L’inductive bias delle reti neurali è l’approssimazione a gradini discontinui identica a 1-NN.',
-            'Il Loading Problem riguarda il caricamento da disco dei mini-batch nella memoria della GPU.',
-            'Le reti neurali con Backpropagation sono prive di qualsiasi inductive bias perché sono approssimatori universali.',
-            'Judd (1990) provò che una rete con 1 strato nascosto non può mai fittare un dataset linearmente separabile.'
+            'Il Teorema di Approssimazione Universale rende il Loading Problem risolvibile in tempo polinomiale su architetture con almeno 1 strato nascosto.',
+            'L’inductive bias delle NN con BP è la sparsità $L_0$ dei pesi, mentre il Loading Problem di Judd (1990) dimostra la convergenza locale di SGD.',
+            'Le reti neurali con Backpropagation sono prive di inductive bias grazie all’universalità; Judd (1990) riguarda solo la stima della VC-dimension.',
+            'Il Loading Problem di Judd (1990) prova che una rete con architettura fissata può fittare un intero training set solo se i pesi partono da zero.',
+            'L’inductive bias della BP privilegia partizioni a gradini discontinui ad alto margine, rendendo NP-completo solo il calcolo del gradiente batch.'
           ],
-          explanation: 'Slide NN-part1 (78, 84): inductive bias = smoothness; Judd (1990) dimostra che il Loading Problem è NP-completo.'
+          explanation: 'L’inductive bias delle reti neurali addestrate con Backpropagation è la smoothness (partendo da pesi piccoli); Judd (1990) dimostra che il Loading Problem (decidere se esistono pesi che fittano un dato training set su una rete fissata) è NP-completo.'
         },
         {
           type: 'concept_card',
           id: 'cc_nn_var_vcdim',
-          examTag: 'Slide NN-p1/2',
+          examTag: 'Cap. 8 · MLP & BP',
           prompts: [
-            'Perché le slide definiscono una Rete Neurale addestrata con gradiente uno "spazio di ipotesi a dimensione variabile"?',
+            'Perché una Rete Neurale addestrata con gradiente può essere vista come uno "spazio di ipotesi a dimensione variabile"?',
             'Come evolve la capacità effettiva (VC-dim) di un MLP partito da pesi piccoli al crescere delle epoche di addestramento?',
             'Quale legame collega i pesi iniziali piccoli di un MLP alla Structural Risk Minimization (SRM)?'
           ],
           correctVariants: [
             'Da pesi piccoli le sigmoidi sono lineari (bassa capacità); crescendo con le epoche aumenta la VC effettiva (SRM implicita).',
-            'Ad architettura fissa i pesi crescono con le epoche passando da regime lineare a non lineare: l’Early Stopping seleziona la capacità.',
+            'A topologia fissa i pesi crescono con le epoche da regime lineare a non lineare: l’Early Stopping seleziona la capacità effettiva.',
             'La rete parte quasi lineare e aumenta la propria capacità effettiva con le epoche, realizzando una catena annidata in stile SRM.'
           ],
           plausibleDistractors: [
-            'Perché durante la Backpropagation la rete aggiunge automaticamente nuovi strati nascosti a ogni epoca.',
-            'Perché la dimensione dello spazio di input $n$ varia casualmente da un’epoca alla successiva.',
-            'Perché la VC-dimension effettiva di una rete neurale diminuisce monotonicamente fino a zero al crescere delle epoche.',
-            'Perché i pesi grandi all’inizio mantengono la rete lineare e diventano più piccoli alla fine del training.',
-            'Perché l’architettura di un MLP non ha alcuna relazione con la capacità effettiva controllata dall’Early Stopping.'
+            'Durante il training con Backpropagation l’ottimizzatore rimuove progressivamente unità ridondanti, facendo decrescere la VC-dimension effettiva.',
+            'Partendo da pesi piccoli la rete esplora subito funzioni ad alta curvatura non lineare, che poi il gradiente appiattisce riducendo la capacità.',
+            'La dimensione variabile deriva dal fatto che la VC-dimension teorica di un MLP dipende dalla taglia del mini-batch e non dal numero di pesi.',
+            'La catena annidata SRM richiede di variare esplicitamente il numero di strati nascosti a ogni epoca, perché a topologia fissa la capacità è costante.',
+            'Inizializzando i pesi con varianza elevata le sigmoidi partono nella regione lineare centrale, mantenendo bassa la capacità iniziale del modello.'
           ],
-          explanation: 'Slide NN-part1 (76) & NN-part2 (15, 50): pesi piccoli $\\implies$ zona lineare (bassa capacità) $\\to$ crescita epoche/pesi $\\implies$ capacità crescente (SRM implicita via Early Stopping).'
+          explanation: 'Con pesi iniziali piccoli le sigmoidi lavorano nella fascia lineare centrale (bassa capacità effettiva); al crescere delle epoche e di $\\|\\mathbf{w}\\|$ emergono non linearità crescenti, realizzando una catena annidata in stile SRM selezionabile tramite Early Stopping.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 9 — Addestramento Reti Neurali (ML-24-NN-part2)
+    // UNIT 9 — Addestramento Reti Neurali
     // =========================================================================
     9: {
       extraSummaryPoints: [
@@ -473,7 +473,7 @@
         {
           id: 'u9_glorot_init',
           name: 'Inizializzazione Fan-in (Glorot–Bengio)',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'gd_updates',
           scenario: 'Vuoi inizializzare casualmente i pesi di uno strato nascosto evitando che $\\mathrm{net}$ saturi al crescere del numero di ingressi (fan-in):',
           latex: 'w \\sim \\mathcal{U}\\!\\left[-\\frac{1}{\\sqrt{\\text{fan-in}}},\\, +\\frac{1}{\\sqrt{\\text{fan-in}}}\\right], \\qquad b = 0',
@@ -495,8 +495,8 @@
           },
           bug: {
             wrongLatex: 'w \\sim \\mathcal{U}[-\\sqrt{\\text{fan-in}},\\, +\\sqrt{\\text{fan-in}}], \\quad b = 0',
-            prompt: 'Con questo range i pesi CRESCONO al crescere degli ingressi, mandando subito in saturazione la sigmoide! Correggi:',
-            options: ['\\sqrt{\\text{fan-in}} \\to \\frac{1}{\\sqrt{\\text{fan-in}}}', 'b = 0 \\to b = 10', '\\mathcal{U} \\to \\delta', 'w \\to \\Delta w'],
+            prompt: 'Individua la correzione necessaria in questa inizializzazione Glorot–Bengio:',
+            options: ['\\sqrt{\\text{fan-in}} \\to (\\text{fan-in})^{-1/2}', 'b = 0 \\to b \\sim \\mathcal{U}[-1, 1]', '\\mathcal{U} \\to \\mathcal{N}(0, \\text{fan-in})', 'w \\to w / \\|\\mathbf{x}\\|_2'],
             correctIndex: 0,
             explanation: 'Più ingressi (fan-in) si sommano in $\\mathrm{net}$, più piccoli devono essere i singoli pesi: $\\pm 1/\\sqrt{\\text{fan-in}}$.'
           },
@@ -506,14 +506,14 @@
               { sym: '$b = 0$', desc: 'Bias inizializzati a zero (non c’è problema di simmetria sui bias una volta rotta sui pesi)' }
             ],
             validity: 'Evita sia la simmetria dei neuroni ($w=0$) sia la saturazione iniziale delle attivazioni sigmoidali.',
-            sourceRef: 'Slide ML-24 NN-part2 (12)',
+            sourceRef: 'Cap. 9 · Addestramento NN (Glorot & Bengio)',
             examIds: ['T03']
           }
         },
         {
           id: 'u9_nesterov',
           name: 'Nesterov Accelerated Momentum',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'gd_updates',
           scenario: 'Vuoi correggere l’overshooting del Momentum classico valutando il gradiente nel punto "look-ahead" già spostato dal momentum:',
           latex: '\\Delta\\mathbf{w}_{\\mathrm{new}} = -\\eta\\,\\nabla E\\big(\\mathbf{w} + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}\\big) + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}',
@@ -524,7 +524,7 @@
             '-\\eta\\,\\nabla E\\big(\\mathbf{w} + \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{old}}\\big) - \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}'
           ],
           meaning: 'Applica prima il salto del momentum $\\tilde{\\mathbf{w}} = \\mathbf{w} + \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}}$ e calcola lì il gradiente per correggere la traiettoria in anticipo.',
-          notationHint: 'Nota delle slide (NN-p2 37): migliora il tasso di convergenza nel caso BATCH convesso, ma non nel caso puramente stocastico.',
+          notationHint: 'Migliora il tasso di convergenza nel caso BATCH convesso, ma non garantisce lo stesso guadagno nel caso puramente stocastico.',
           tokens: ['\\Delta\\mathbf{w}_{\\mathrm{new}}', '=', '-\\eta\\,\\nabla E(\\mathbf{w} + \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}})', '+', '\\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}'],
           distractors: ['\\nabla E(\\mathbf{w})', '-\\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}'],
           cloze: {
@@ -535,8 +535,8 @@
           },
           bug: {
             wrongLatex: '\\Delta\\mathbf{w}_{\\mathrm{new}} = -\\eta\\,\\nabla E(\\mathbf{w}) + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}',
-            prompt: 'Questa è la formula del Momentum classico, non di Nesterov! Dove va valutato $\\nabla E$ in Nesterov?',
-            options: ['Nel punto intermedio $\\mathbf{w} + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}$', 'In $\\mathbf{w} = \\mathbf{0}$', 'In $\\mathbf{w} - 2\\lambda\\mathbf{w}$', 'Solo sull’ultimo strato'],
+            prompt: 'Individua dove viene valutato $\\nabla E$ nel Nesterov Accelerated Gradient:',
+            options: ['In $\\mathbf{w} + \\alpha\\,\\Delta\\mathbf{w}_{\\mathrm{old}}$', 'In $\\mathbf{w} - \\eta\\,\\Delta\\mathbf{w}_{\\mathrm{old}}$', 'In $\\mathbf{w} - 2\\lambda\\mathbf{w}$', 'In $\\mathbf{w} + \\eta\\mathbf{w}_{\\mathrm{old}}$'],
             correctIndex: 0,
             explanation: 'Nesterov fa prima lo step di inerzia $\\tilde{\\mathbf{w}} = \\mathbf{w} + \\alpha\\Delta\\mathbf{w}_{\\mathrm{old}}$ e poi calcola il gradiente correttivo $\\nabla E(\\tilde{\\mathbf{w}})$.'
           },
@@ -546,14 +546,14 @@
               { sym: '$\\alpha \\in [0,1)$', desc: 'Coefficiente di momentum' }
             ],
             validity: 'Accelera la convergenza in regime batch riducendo le oscillazioni; nel regime stocastico il vantaggio teorico non è garantito.',
-            sourceRef: 'Slide ML-24 NN-part2 (37)',
+            sourceRef: 'Cap. 9 · Ottimizzazione (Goodfellow)',
             examIds: []
           }
         },
         {
           id: 'u9_lr_decay',
           name: 'Decadimento Lineare del Learning Rate',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'gd_updates',
           scenario: 'In addestramento mini-batch vuoi far decadere linearmente il learning rate da $\\eta_0$ fino a $\\eta_\\tau \\approx 0.01\\eta_0$ in $\\tau$ passi:',
           latex: '\\eta_s = (1 - \\gamma)\\eta_0 + \\gamma\\,\\eta_\\tau, \\qquad \\gamma = \\frac{s}{\\tau} \\quad (s \\le \\tau)',
@@ -575,8 +575,8 @@
           },
           bug: {
             wrongLatex: '\\eta_s = \\gamma\\,\\eta_0 + (1 - \\gamma)\\eta_\\tau, \\qquad \\gamma = \\frac{s}{\\tau}',
-            prompt: 'Con questi pesi il learning rate CRESCE da $\\eta_\\tau$ a $\\eta_0$ invece di decadere! Cosa è scambiato?',
-            options: ['I pesi di $\\eta_0$ e $\\eta_\\tau$ (serve $(1-\\gamma)\\eta_0 + \\gamma\\eta_\\tau$)', 'Il segno $+$ centrale', 'Il rapporto $s/\\tau$', 'La condizione $s \\le \\tau$'],
+            prompt: 'Individua l’errore in questo decadimento lineare del learning rate:',
+            options: ['I pesi di $\\eta_0$ e $\\eta_\\tau$ sono scambiati', 'Il segno centrale deve essere $-$', 'Il rapporto deve essere $\\tau / s$', 'La soglia deve essere $s \\ge \\tau$'],
             correctIndex: 0,
             explanation: 'A $s=0$ ($\\gamma=0$) deve valere $\\eta_0$ e a $s=\\tau$ ($\\gamma=1$) deve valere $\\eta_\\tau$: quindi $(1-\\gamma)\\eta_0 + \\gamma\\eta_\\tau$.'
           },
@@ -586,14 +586,14 @@
               { sym: '$s, \\tau$', desc: 'Passo corrente e numero di passi del decadimento lineare ($\\gamma = s/\\tau$)' }
             ],
             validity: 'Indispensabile in SGD/mini-batch: un $\\eta$ alto all’inizio accelera, un $\\eta$ piccolo alla fine smorza il rumore stocastico intorno al minimo.',
-            sourceRef: 'Slide ML-24 NN-part2 (38)',
+            sourceRef: 'Cap. 9 · Ottimizzazione (Goodfellow)',
             examIds: []
           }
         },
         {
           id: 'u9_decoupled_wd',
           name: 'Regola Disaccoppiata (η, α, λ) e Scaling λ Mini-Batch',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'regularization',
           scenario: 'Vuoi separare il Weight Decay $\\lambda$ dalla memoria del Momentum $\\alpha$ e scalare correttamente $\\lambda$ quando passi da Batch a Mini-Batch di taglia $mb$:',
           latex: '\\Delta w_{tu} = \\eta\\,\\delta_t o_u + \\alpha\\,\\Delta w_{tu}^{\\mathrm{old}}, \\quad w_{tu}^{\\mathrm{new}} = w_{tu} + \\Delta w_{tu} - \\lambda w_{tu}, \\quad \\lambda_{\\mathrm{mb}} = \\lambda\\frac{mb}{l}',
@@ -604,7 +604,7 @@
             'w_{tu}^{\\mathrm{new}} = w_{tu} + \\Delta w_{tu} - \\lambda w_{tu}, \\quad \\lambda_{\\mathrm{mb}} = \\lambda\\frac{l}{mb}'
           ],
           meaning: 'Disaccoppiare $-\\lambda w_{tu}$ da $\\Delta w_{tu}$ evita che il momentum accumuli anche il decadimento; in mini-batch si scala $\\lambda_{\\mathrm{mb}} = \\lambda\\cdot mb/l$ per mantenere lo stesso decadimento per epoca.',
-          notationHint: 'NN-p2 slide 60–63: nota la differenza rispetto alla forma accoppiata in cui $-\\lambda w_{tu}$ entra nella memoria $\\Delta w^{\\mathrm{old}}$.',
+          notationHint: 'A differenza della forma accoppiata in cui $-\\lambda w_{tu}$ entra nella memoria $\\Delta w^{\\mathrm{old}}$, il disaccoppiamento evita l’amplificazione del decadimento da parte di $\\alpha$.',
           tokens: ['w_{tu}^{\\mathrm{new}} = w_{tu} + \\Delta w_{tu} - \\lambda w_{tu}', ',', '\\lambda_{\\mathrm{mb}} = \\lambda\\frac{mb}{l}'],
           distractors: ['\\lambda\\frac{l}{mb}', '+\\lambda w_{tu}'],
           cloze: {
@@ -615,7 +615,7 @@
           },
           bug: {
             wrongLatex: '\\lambda_{\\mathrm{mb}} = \\lambda\\frac{l}{mb}',
-            prompt: 'In un’epoca ci sono $l/mb$ aggiornamenti: moltiplicare $\\lambda$ per $l/mb$ amplificherebbe il weight decay di $(l/mb)^2$! Qual è lo scaling corretto?',
+            prompt: 'Individua lo scaling corretto del weight decay $\\lambda_{\\mathrm{mb}}$ in regime mini-batch:',
             options: ['\\lambda\\frac{mb}{l}', '\\lambda \\cdot l', '\\frac{\\lambda}{l \\cdot mb}', '\\lambda^2'],
             correctIndex: 0,
             explanation: 'Poiché in un’epoca fai $l/mb$ update, ciascun update deve applicare una frazione $mb/l$ del decadimento batch: $\\lambda_{\\mathrm{mb}} = \\lambda\\cdot mb/l$.'
@@ -626,14 +626,14 @@
               { sym: '$\\lambda_{\\mathrm{mb}} = \\lambda\\frac{mb}{l}$', desc: 'Fattore di scaling per preservare la regolarizzazione per epoca tra batch e mini-batch' }
             ],
             validity: 'Evita che il momentum amplifichi indesideratamente il weight decay di $1/(1-\\alpha)$ e mantiene coerente la grid search di $\\lambda$ al variare di $mb$.',
-            sourceRef: 'Slide ML-24 NN-part2 (60–63)',
+            sourceRef: 'Cap. 9 · Regolarizzazione & Weight Decay',
             examIds: ['T05']
           }
         },
         {
           id: 'u9_cc_cov',
           name: 'Cascade Correlation: Covarianza S e Gradiente',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'backprop_deltas',
           scenario: 'In Cascade Correlation vuoi addestrare un’unità candidata massimizzando la correlazione $S$ tra la sua uscita $o_p$ e l’errore residuo $E_{p,k}$ della rete:',
           latex: 'S = \\sum_k \\left|\\sum_p (o_p - \\bar{o})(E_{p,k} - \\bar{E}_k)\\right|, \\qquad \\frac{\\partial S}{\\partial w_j} = \\sum_k \\mathrm{sgn}(S_k)\\sum_p (E_{p,k} - \\bar{E}_k)f\'(\\mathrm{net}_{p,h})I_{p,j}',
@@ -644,7 +644,7 @@
             '\\sum_k \\left|\\sum_p o_p \\cdot d_{p,k}\\right|'
           ],
           meaning: 'La candidata massimizza (in gradient ASCENT $+\\partial S/\\partial w_j$) la covarianza tra la propria uscita e l’errore residuo delle uscite correnti, senza backprop attraverso gli strati nascosti congelati.',
-          notationHint: 'Notazione slide 71: $E_{p,k} = o_{p,k} - d_{p,k}$; si usa **gradient ascent** ($+\\eta\\,\\partial S/\\partial w_j$) perché vogliamo MASSIMIZZARE $S$!',
+          notationHint: 'Con $E_{p,k} = o_{p,k} - d_{p,k}$ si usa <em>gradient ascent</em> ($+\\eta\\,\\partial S/\\partial w_j$) perché l’obiettivo $S$ va MASSIMIZZATO.',
           tokens: ['S', '=', '\\sum_k', '\\left|\\sum_p (o_p - \\bar{o})(E_{p,k} - \\bar{E}_k)\\right|'],
           distractors: ['(d_{p,k} - o_{p,k})^2', '-\\frac{\\partial S}{\\partial w_j}'],
           cloze: {
@@ -655,10 +655,10 @@
           },
           bug: {
             wrongLatex: 'w_j^{\\mathrm{new}} = w_j - \\eta\\,\\frac{\\partial S}{\\partial w_j}',
-            prompt: 'In Cascade Correlation vogliamo MASSIMIZZARE la covarianza $S$ con l’errore residuo: cosa è sbagliato in questa regola?',
-            options: ['Il segno meno $-$ (serve gradient ASCENT $+\\eta\\,\\partial S/\\partial w_j$)', 'Il fattore $\\eta$', 'La derivata rispetto a $w_j$', 'L’obiettivo $S$'],
+            prompt: 'Individua l’errore nella regola di aggiornamento della Cascade Correlation:',
+            options: ['Il segno meno davanti a $\\eta$', 'Il passo $\\eta$ costante', 'La derivata rispetto a $w_j$', 'La funzione di covarianza $S$'],
             correctIndex: 0,
-            explanation: 'Poiché $S$ va MASSIMIZZATA, l’unità candidata si addestra con **gradient ascent**: $w_j^{\\mathrm{new}} = w_j + \\eta\\,\\partial S/\\partial w_j$.'
+            explanation: 'Poiché $S$ va MASSIMIZZATA, l’unità candidata si addestra con <em>gradient ascent</em>: $w_j^{\\mathrm{new}} = w_j + \\eta\\,\\partial S/\\partial w_j$.'
           },
           anatomy: {
             symbols: [
@@ -667,14 +667,14 @@
               { sym: '$\\mathrm{sgn}(S_k)$', desc: 'Segno della correlazione sull’uscita $k$ (derivata del valore assoluto)' }
             ],
             validity: 'Addestra un solo strato alla volta (veloce, nessun vanishing gradient), ma l’approccio greedy può generare reti profonde che overfittano.',
-            sourceRef: 'Slide ML-24 NN-part2 (65–72)',
+            sourceRef: 'Cap. 9 · Algoritmi Costruttivi (Fahlman & Lebiere)',
             examIds: []
           }
         },
         {
           id: 'u9_preproc_ema',
           name: 'Preprocessing Input e Momentum EMA',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           family: 'gd_updates',
           scenario: 'Come si standardizzano / riscalano gli input in $[0,1]$ prima di una NN, e come si scrive il Momentum come media mobile esponenziale in mini-batch?',
           latex: 'v_{\\mathrm{std}} = \\frac{v - \\mathrm{mean}}{\\mathrm{std}}, \\quad v_{[0,1]} = \\frac{v - \\min}{\\max - \\min}, \\quad \\mathrm{grad} = \\alpha\\,\\mathrm{grad} + (1-\\alpha)\\,\\mathrm{grad}_{\\mathrm{now}}',
@@ -696,7 +696,7 @@
           },
           bug: {
             wrongLatex: 'v_{[0,1]} = \\frac{v - \\max}{\\max - \\min}',
-            prompt: 'Questa trasformazione mappa $[\\min, \\max]$ in $[-1, 0]$ invece di $[0, 1]$! Quale termine al numeratore va corretto?',
+            prompt: 'Individua la correzione necessaria per la normalizzazione min-max in $[0, 1]$:',
             options: ['v - \\max \\to v - \\min', '\\max - \\min \\to \\max + \\min', 'v \\to \\mathrm{mean}', 'v_{[0,1]} \\to v_{\\mathrm{std}}'],
             correctIndex: 0,
             explanation: 'Per mappare $v=\\min \\mapsto 0$ e $v=\\max \\mapsto 1$ si sottrae il minimo al numeratore: $(v - \\min)/(\\max - \\min)$.'
@@ -707,7 +707,7 @@
               { sym: '$\\alpha, 1-\\alpha$', desc: 'Pesi della media mobile esponenziale (somma $=1$)' }
             ],
             validity: 'Input su scale molto diverse producono superfici di errore ellittiche allungate che rallentano drasticamente la discesa del gradiente.',
-            sourceRef: 'Slide ML-24 NN-part2 (36, 74)',
+            sourceRef: 'Cap. 9 · Preprocessing & Ottimizzazione',
             examIds: []
           }
         }
@@ -715,7 +715,7 @@
       derivations: [
         {
           id: 'drv_wd_batch_vs_mb',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompt: 'Ordina i 4 passaggi per passare in modo coerente da aggiornamento Batch a Mini-Batch (scaling di $\\eta$ e $\\lambda$):',
           steps: [
             'In Batch LMS si sommano $l$ gradienti in 1 solo update per epoca: per svincolare $\\eta$ da $l$ si usa $\\eta\' = \\eta / l$.',
@@ -723,87 +723,87 @@
             'Poiché il weight decay $-\\lambda w$ si applica a ogni update, in un’epoca verrebbe applicato $l/mb$ volte in più.',
             'Per mantenere la stessa regolarizzazione per epoca si scala $\\lambda_{\\mathrm{mb}} = \\lambda \\cdot \\frac{mb}{l}$ (e si disaccoppia $-\\lambda w$ dal momentum).'
           ],
-          explanation: 'Slide NN-part2 (17–24, 60–63): shuffling + scaling $\\eta/l$ e $\\lambda_{\\mathrm{mb}} = \\lambda\\cdot mb/l$ garantiscono comportamento coerente tra batch e mini-batch.'
+          explanation: 'Shuffling del training set, scaling $\\eta/l$ e riscalamento $\\lambda_{\\mathrm{mb}} = \\lambda\\cdot mb/l$ (con weight decay disaccoppiato dal momentum) garantiscono comportamento coerente tra batch e mini-batch.'
         }
       ],
       traps: [
         {
           type: 'concept_card',
           id: 'cc_batch_sgd_mb',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompts: [
-            'Confrontando Batch, On-line (SGD) e Mini-Batch nelle slide NN-part2, qual è il vantaggio di scalabilità di SGD/MB e perché serve lo shuffling?',
+            'Confrontando Batch, On-line (SGD) e Mini-Batch, qual è il vantaggio di scalabilità di SGD/Mini-Batch e perché serve lo shuffling?',
             'Perché SGD/Mini-Batch possono addestrare su milioni di dati con costo quasi indipendente da $l$, e quale rischio nasce senza shuffling?',
             'Quali compromessi governano la scelta tra Batch, On-line e Mini-Batch nell’addestramento delle reti neurali?'
           ],
           correctVariants: [
-            'Batch segue il gradiente esatto ma scala male; SGD/Mini-Batch fanno molti passi per epoca (scalabili) ma richiedono shuffling.',
-            'Mini-Batch bilancia efficienza parallela (GPU) e rumore utile per uscire da minimi poco profondi; lo shuffling rompe eventuali ordinamenti dei dati che farebbero oscillare i pesi.',
-            'In SGD/Mini-Batch il costo per update non dipende dalla taglia totale $l$ del dataset, ma l’ordine dei pattern va mescolato (shuffling) per evitare drift.'
+            'Batch usa il gradiente esatto ma scala male con $l$; SGD/Mini-Batch aggiornano più spesso (scalabili) e richiedono shuffling contro il drift.',
+            'Mini-Batch bilancia parallelismo GPU e rumore utile sui minimi locali; lo shuffling rompe gli ordinamenti che causano oscillazioni.',
+            'In SGD/Mini-Batch il costo per passo non dipende dalla taglia $l$ del dataset, ma serve lo shuffling dei pattern per evitare drift periodico.'
           ],
           plausibleDistractors: [
-            'L’aggiornamento Batch è sempre più veloce su dataset da milioni di esempi perché non richiede il calcolo delle derivate.',
-            'Lo shuffling serve soltanto nell’aggiornamento Batch completo, perché la somma dei gradienti dipende dall’ordine dei pattern.',
-            'In modalità On-line (SGD) è impossibile convergere verso una buona soluzione anche usando un learning rate decrescente.',
-            'Mini-Batch elimina completamente la necessità di scegliere il learning rate $\\eta$ e il weight decay $\\lambda$.',
-            'Nell’aggiornamento On-line il gradiente sul singolo pattern coincide sempre col gradiente esatto sull’intero dataset.'
+            'In modalità Batch lo shuffling è indispensabile a ogni epoca perché la somma dei gradienti $\\sum_{p=1}^{l} \\Delta_p w$ dipende dall’ordine dei pattern.',
+            'Con Mini-Batch di taglia $mb$ si riduce il rumore stocastico a zero, garantendo la discesa monotona di $E_{\\mathrm{tot}}$ a ogni singolo passo.',
+            'L’aggiornamento On-line (SGD) esegue un solo passo per epoca ma con costo $O(l)$, risultando più lento del Batch su dataset molto ridondanti.',
+            'In Mini-Batch conviene ordinare il dataset per classe così che ogni batch contenga etichette omogenee e produca gradienti a bassa varianza.',
+            'Passando da Batch a Mini-Batch il learning rate $\\eta$ e il weight decay $\\lambda$ restano invarianti perché il numero di epoche non cambia.'
           ],
-          explanation: 'Slide NN-part2 (17–24, 32): SGD/MB scalano indipendentemente da $l$ e beneficiano del rumore stocastico, ma richiedono shuffling contro il drift.'
+          explanation: 'SGD e Mini-Batch eseguono molti aggiornamenti per epoca con costo indipendente da $l$, sfruttano il parallelismo hardware e usano il rumore per uscire da minimi piatti, ma richiedono lo shuffling del $TR$ per evitare drift da ordinamento.'
         },
         {
           type: 'concept_card',
           id: 'cc_adaptive_opt',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompts: [
             'Quale caratteristica distingue gli ottimizzatori adattivi (AdaGrad, RMSProp, Adam) e R-prop rispetto al GD classico con $\\eta$ scalare unico?',
-            'Come opera R-prop rispetto al Momentum classico, e quale famiglia include AdaGrad, RMSProp e Adam nelle slide NN-part2?',
+            'Come opera R-prop rispetto al Momentum classico, e quale meccanismo accomuna AdaGrad, RMSProp e Adam?',
             'Qual è l’idea di fondo dei metodi Adaptive Learning Rate (AdaGrad, RMSProp, Adam) e di R-prop?'
           ],
           correctVariants: [
-            'Adattano il passo per singolo peso (AdaGrad/RMSProp/Adam sui gradienti quadrati); R-prop usa solo il SEGNO del gradiente.',
-            'Learning rate separato per peso (AdaGrad somma gradienti², RMSProp media mobile, Adam + momentum); R-prop usa solo il segno.',
-            'Superano il singolo $\\eta$ adattando il passo per peso (AdaGrad/RMSProp/Adam); R-prop guarda solo il segno del gradiente.'
+            'Adattano il passo per singolo peso (AdaGrad/RMSProp/Adam sui gradienti quadrati); R-prop usa solo il segno del gradiente.',
+            'Usano un passo per peso (AdaGrad somma gradienti², RMSProp usa EMA, Adam aggiunge momentum); R-prop guarda solo il segno.',
+            'Superano il singolo $\\eta$ scalando ogni peso dai gradienti passati (AdaGrad/RMSProp/Adam); R-prop ignora la magnitudine e usa il segno.'
           ],
           plausibleDistractors: [
-            'Adam e RMSProp calcolano esattamente la matrice Hessiana inversa a ogni mini-batch con costo $O(\\#W^3)$.',
-            'R-prop moltiplica il gradiente per la norma $\\|\\mathbf{w}\\|_1$ per indurre sparsità automatica come Lasso.',
-            'AdaGrad e Adam fissano lo stesso identico learning rate costante su tutti i pesi disattivando qualsiasi adattamento.',
-            'Nesterov Momentum e R-prop funzionano esclusivamente per addestrare Support Vector Machines nel duale.',
-            'RMSProp usa solo il segno del gradiente, mentre R-prop è un metodo del secondo ordine basato su Newton.'
+            'Adam e RMSProp stimano la matrice Hessiana completa e la invertono a ogni iterazione con costo $O(\\#W^3)$ per scalare le direzioni principali.',
+            'R-prop aggiorna i pesi proporzionalmente al modulo del gradiente $\\|\\nabla E\\|$ con decadimento lineare $\\eta_s$, ignorandone i cambi di segno.',
+            'AdaGrad applica una media mobile esponenziale sui gradienti quadrati per evitare il crollo del passo, mentre RMSProp ne accumula la somma.',
+            'Adam combina il solo segno del gradiente (come R-prop) con una penalizzazione $L_1$ per indurre sparsità automatica nei pesi nascosti.',
+            'In RMSProp e Adam il learning rate adattivo è condiviso globalmente da tutto lo strato e decresce soltanto al termine di ciascuna epoca.'
           ],
-          explanation: 'Slide NN-part2 (37–41): Adaptive LR per peso (AdaGrad, RMSProp, Adam) + Quick-prop e R-prop (solo segno del gradiente).'
+          explanation: 'AdaGrad (somma dei gradienti quadrati), RMSProp (media mobile esponenziale) e Adam (EMA + momentum) adattano il passo per singolo peso; R-prop aggiorna il passo per peso guardando solo il segno (cambi di segno) del gradiente.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_saddle_newton',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           trueVersion: {
             isTrue: true,
             statement: 'Nelle reti neurali ad alta dimensione i punti di sella crescono esponenzialmente e il metodo di Newton puro rischia di esserne attratto, mentre la discesa del gradiente empiricamente ne sfugge.',
             reasons: [
-              'Newton cerca ogni punto con $\\nabla E = \\mathbf{0}$ (incluse le selle ad autovalori misti), mentre GD/SGD scivola lungo curvature negative.',
-              'Perché in alta dimensione la discesa del gradiente calcola l’inversa esatta dell’Hessiana a ogni passo.',
-              'Perché i punti di sella esistono solo nelle funzioni quadratiche strettamente convesse a 1 variabile.'
+              'Newton punta a ogni punto stazionario $\\nabla E = \\mathbf{0}$ (anche selle a curvatura mista), mentre GD/SGD scivola lungo autovalori negativi.',
+              'La discesa del gradiente calcola gli autovalori $\\lambda_i$ dell’Hessiana $\\mathbf{H}$ a ogni passo, scartando le direzioni con $\\lambda_i \\le 0$.',
+              'In alta dimensione i punti di sella hanno gradiente $\\nabla E \\neq \\mathbf{0}$, quindi Newton vi converge mentre GD si arresta sui minimi locali.'
             ],
             correctReason: 0,
-            explanation: 'VERO (NN-part2 slide 42–44): in alta dimensione le selle dominano sui minimi locali; Newton (2° ordine) punta a $\\nabla E=0$ (attratto dalle selle), GD/SGD sfugge lungo le direzioni negative.'
+            explanation: 'VERO: in alta dimensione i punti di sella dominano esponenzialmente sui minimi locali; Newton puro punta a qualsiasi punto con $\\nabla E=\\mathbf{0}$ (incluse le selle), mentre GD/SGD sfugge lungo le direzioni a curvatura negativa.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Nelle reti neurali ad alta dimensione il metodo di Newton puro evita automaticamente i punti di sella perché punta sempre verso il minimo globale.',
+            statement: 'Nelle reti neurali ad alta dimensione il metodo di Newton puro evita i punti di sella perché segue la curvatura del secondo ordine verso il minimo globale.',
             reasons: [
-              'Newton cerca $\\nabla E=\\mathbf{0}$ senza distinguere minimi da selle (attraendolo verso le selle, oltre al costo dell’Hessiana).',
-              'Perché nelle reti neurali ad alta dimensione non esistono né punti di sella né minimi locali.',
-              'Perché il metodo di Newton non utilizza mai derivate del secondo ordine.'
+              'Newton cerca $\\nabla E=\\mathbf{0}$ senza distinguere minimi da selle (rischiando di convergervi, oltre al costo $O(\\#W^3)$).',
+              'In alta dimensione l’Hessiana $\\mathbf{H}$ diventa definita positiva ovunque, rendendo Newton equivalente a SGD con momentum senza alcun vantaggio.',
+              'Il metodo di Newton utilizza soltanto le derivate prime $\\nabla E$, quindi non riesce a rilevare la curvatura negativa dei punti di sella.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (NN-part2 slide 42–44): Newton è attratto dalle selle e costa troppo ($O(\\#W^3)$); in pratica si usano GD/SGD o metodi approssimati (LM, CG, BFGS).'
+            explanation: 'FALSO: Newton puro è attratto da qualunque punto stazionario $\\nabla E=\\mathbf{0}$ (comprese le selle con autovalori di segno misto) e richiede l’inversione dell’Hessiana $O(\\#W^3)$; in pratica si usano GD/SGD o metodi quasi-Newton/LM.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_cascade_corr',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompts: [
             'Come costruisce la rete l’algoritmo Cascade Correlation (approccio costruttivo) e quali pro/contro ha rispetto a un MLP fisso?',
             'Qual è il ruolo del "freezing" dei pesi nascosti e del pool di candidati nella Cascade Correlation?',
@@ -811,108 +811,108 @@
           ],
           correctVariants: [
             'Aggiunge 1 unità alla volta in cascata (massimizzando covarianza $S$ con l’errore) congelando i pesi precedenti: veloce ma greedy.',
-            'Costruttivo (opposto al pruning): congela le unità esistenti e allena 1 strato per volta (veloce), ma crea reti profonde e greedy.',
-            'Costruisce l’architettura dinamicamente: ogni nuova unità riceve tutti gli input e tutte le unità precedenti, viene scelta da un pool massimizzando $S$ e poi congelata.'
+            'Approccio costruttivo (opposto al pruning): congela le unità esistenti e allena 1 strato per volta via $S$, ma crea reti profonde e greedy.',
+            'Costruisce l’architettura in cascata: ogni nuova unità sceglie da un pool la massima covarianza $S$ con l’errore e poi congela i propri pesi.'
           ],
           plausibleDistractors: [
-            'Cascade Correlation parte da una rete sovradimensionata e rimuove iterativamente i pesi vicini a zero (pruning).',
-            'Cascade Correlation riaddestra end-to-end tutti gli strati nascosti con Backpropagation dopo ogni unità aggiunta.',
-            'Cascade Correlation sceglie i pesi delle nuove unità in modo puramente casuale senza mai ottimizzarli (come RVFL).',
-            'Cascade Correlation è un algoritmo non supervisionato che costruisce una griglia 2D di prototipi topologici.',
-            'Cascade Correlation garantisce matematicamente l’assenza di overfitting fermandosi sempre a 1 unità nascosta.'
+            'Parte da un MLP sovradimensionato e rimuove iterativamente i neuroni con minima covarianza $S$ verso l’errore residuo (pruning costruttivo).',
+            'Dopo l’inserimento di ogni nuova unità in cascata riaddestra end-to-end tutti gli strati precedenti con Backpropagation per ridurre il bias.',
+            'Genera i pesi in ingresso di ciascuna unità candidata in modo puramente casuale e congelato senza ottimizzare $S$, come in RVFL/ELM.',
+            'Minimizza la covarianza $S$ con gradient descent ($-\\eta\\,\\partial S/\\partial w_j$) per rendere ogni nuova unità ortogonale agli errori residui.',
+            'Aggiunge unità parallele nello stesso unico strato nascosto senza connessioni tra unità nascoste, evitando così l’aumento di profondità.'
           ],
-          explanation: 'Slide NN-part2 (65–72): costruttivo (vs pruning), pool di candidati che massimizza $S$, freezing dei pesi nascosti $\\implies$ veloce ma greedy (rischio overfitting).'
+          explanation: 'Cascade Correlation è un algoritmo costruttivo (opposto al pruning): seleziona da un pool la candidata che massimizza la covarianza $S$ con l’errore residuo e ne congela i pesi. Evita la BP profonda, ma la crescita greedy produce reti profonde soggette a overfitting.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_reg_convergence',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           trueVersion: {
             isTrue: true,
             statement: 'La regolarizzazione (es. Weight Decay $\\lambda$) serve a controllare la capacità/VC-dimension del modello per generalizzare meglio, e NON a rendere più liscia o veloce la curva di convergenza del training.',
             reasons: [
-              '$\\lambda$ limita $\\|\\mathbf{w}\\|^2$ (bias–varianza/SRM, escluso $w_0$), mentre la convergenza dipende da $\\eta$, momentum e preprocessing.',
-              'Perché la regolarizzazione modifica solo il Validation Set senza toccare mai la Loss di training.',
-              'Perché $\\lambda$ deve sempre essere scelto negativo per accelerare la convergenza.'
+              '$\\lambda$ vincola $\\|\\mathbf{w}\\|^2$ (bias–varianza/SRM, escluso $w_0$), mentre la convergenza dipende da $\\eta$, momentum e scaling.',
+              'Il Weight Decay $\\lambda\\|\\mathbf{w}\\|^2$ agisce solo in fase di validazione, senza entrare nel gradiente di $E_{\\mathrm{emp}}$ durante il training.',
+              'La penalità $\\lambda\\|\\mathbf{w}\\|^2$ sostituisce il momentum $\\alpha$ nella riduzione delle oscillazioni ma lascia invariata la capacità effettiva.'
             ],
             correctReason: 0,
-            explanation: 'VERO (NN-part2 slide 58–60): la regolarizzazione controlla capacità/overfitting, non la velocità/stabilità di convergenza (e il bias $w_0$ si esclude).'
+            explanation: 'VERO: la regolarizzazione ($\\lambda$) controlla la capacità del modello e il compromesso bias–varianza (escludendo il bias $w_0$), non la dinamica di convergenza (gestita da $\\eta$, momentum e preprocessing).'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Lo scopo principale del Weight Decay ($\\lambda$) nell’addestramento di un MLP è stabilizzare le oscillazioni della curva di convergenza sostituendo la scelta del learning rate $\\eta$.',
             reasons: [
-              'Malinteso segnalato nelle slide: $\\lambda$ controlla la capacità (generalizzazione/SRM), non la convergenza (gestita da $\\eta$ e momentum).',
-              'Perché il Weight Decay serve esclusivamente ad aumentare la norma $\\|\\mathbf{w}\\|^2$ durante il training.',
-              'Perché il Weight Decay si applica solo al termine di bias $w_0$ lasciando invariati gli altri pesi.'
+              '$\\lambda$ controlla la capacità (SRM via $\\|\\mathbf{w}\\|^2$), mentre oscillazioni e velocità di convergenza si gestiscono con $\\eta$ e momentum.',
+              'Il Weight Decay penalizza il solo termine di bias $w_0$ per centrare le attivazioni sigmoidali, lasciando liberi i pesi connessi agli input.',
+              'In un MLP il termine $-\\lambda w$ aumenta progressivamente la norma $\\|\\mathbf{w}\\|^2$ per accelerare l’uscita dai plateau iniziali della loss.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (NN-part2 slide 58–60): mai confondere il ruolo di $\\lambda$ (capacità/generalizzazione) con quello di $\\eta$/momentum (convergenza).'
+            explanation: 'FALSO: il ruolo di $\\lambda$ è il controllo della capacità (generalizzazione/SRM), distinto dal ruolo di $\\eta$ e momentum $\\alpha$ che governano la velocità e la stabilità della convergenza.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_es_patience_targets',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompts: [
-            'Come si gestisce l’Early Stopping quando la curva di Validation oscilla (Patience & Backtracking), e perché in classificazione con sigmoide si usano spesso target $0.9/0.1$ anziché $1/0$?',
+            'Come si gestiscono le oscillazioni della curva di Validation nell’Early Stopping e i target binari con uscite sigmoidali?',
             'A cosa servono Patience e Backtracking nell’Early Stopping e quale problema causano target esattamente $0$ e $1$ su una sigmoide?',
-            'Quali due accorgimenti pratici consiglia NN-part2 per Early Stopping e codifica dei target sigmoidali?'
+            'Quali due accorgimenti pratici migliorano Early Stopping su curve rumorose e codifica dei target per uscite sigmoidali?'
           ],
           correctVariants: [
-            'Patience attende più epoche e Backtracking ripristina il minimo VL; target $0.9/0.1$ evitano pesi infiniti verso gli asintoti sigmoidali.',
-            'Patience evita stop prematuri sul rumore di VL (ripristinando il best via Backtracking); target $0.9/0.1$ prevengono saturazione/pesi enormi.',
-            'Early Stopping salva il miglior checkpoint con Patience + Backtracking; target $0.9/0.1$ evitano di spingere $\\|\\mathbf{w}\\|\\to\\infty$.'
+            'Patience attende più epoche e Backtracking ripristina il miglior VL; target $0.9/0.1$ evitano $\\|\\mathbf{w}\\| \\to \\infty$ verso gli asintoti.',
+            'Patience evita stop prematuri sul rumore di VL (ripristinando il best con Backtracking); target $0.9/0.1$ prevengono saturazione estrema.',
+            'Early Stopping usa Patience + Backtracking al minimo VL; target $0.9/0.1$ evitano di spingere i pesi verso gli asintoti $0/1$ della sigmoide.'
           ],
           plausibleDistractors: [
-            'Patience significa fissare un numero rigido di 10 epoche per tutti i modelli senza salvare i pesi precedenti.',
-            'I target $0.9/0.1$ servono solo quando si usa la funzione ReLU in regressione continua.',
-            'Usare target esattamente $0$ e $1$ con la sigmoide impedisce ai pesi di crescere oltre $0.5$.',
-            'Il Backtracking consiste nel ricalcolare la matrice inversa di Hessiano sul Test Set finale.',
-            'Nell’Early Stopping si tengono sempre i pesi dell’ultima epoca anche se il Validation Error è salito.'
+            'Patience fissa il numero di epoche iniziali senza validazione, mentre Backtracking riduce $\\eta$ della metà ogni volta che sale l’errore di training.',
+            'Con target $0.9/0.1$ la sigmoide resta centrata nel punto di massimo gradiente $f\'(0)=0.25$, eliminando il bisogno di regolarizzazione $L_2$.',
+            'Target esattamente $0$ e $1$ impediscono alla sigmoide di uscire dalla fascia lineare, mantenendo la norma $\\|\\mathbf{w}\\|$ piccola fino alla convergenza.',
+            'Il Backtracking riaddestra la rete sull’unione $TR \\cup VL$ partendo da zero per il numero di epoche indicato da Patience, senza salvare checkpoint.',
+            'Usare target $0.9/0.1$ serve soltanto per uscite lineari o ReLU in regressione, perché sulla sigmoide riduce il margine di separazione delle classi.'
           ],
-          explanation: 'Slide NN-part2 (47, 52, 75): Patience + Backtracking sul miglior VL; target $0.9/0.1$ (o $\\pm 0.9$ per tanh) evitano saturazione asintotica e crescita illimitata dei pesi.'
+          explanation: 'Patience evita fermate premature dovute a fluttuazioni sul Validation Set e Backtracking ripristina i pesi del miglior checkpoint; target $0.9/0.1$ (o $\\pm 0.9$ per $\\tanh$) evitano che il gradiente spinga $\\|\\mathbf{w}\\| \\to \\infty$ per inseguire gli asintoti.'
         },
         {
           type: 'concept_card',
           id: 'cc_multi_minima_xai',
-          examTag: 'Slide NN-p2',
+          examTag: 'Cap. 9 · Ottimizzazione',
           prompts: [
             'Perché nell’addestramento di un MLP NON è necessario raggiungere il minimo globale di $R_{\\mathrm{emp}}$, e cos’è il problema Black-Box / XAI?',
-            'Come si affrontano i minimi locali multipli in una NN e quali tecniche di Explainable AI (XAI) citano le slide NN-part2?',
-            'Che legame esiste tra minimi locali, multi-trial e spiegabilità (XAI) nelle slide di NN-part2?'
+            'Come si affrontano i minimi locali multipli in una NN e quali tecniche di Explainable AI (XAI) aiutano ad aprire la Black-Box?',
+            'Che legame esiste tra minimi locali, multi-trial e spiegabilità (XAI) nell’uso pratico delle reti neurali?'
           ],
           correctVariants: [
-            'Il minimo globale di $R_{\\mathrm{emp}}$ spesso è overfitting (stop a $\\nabla\\neq 0$, 5–10 multi-trial); la Black-Box si affronta con XAI (sensitivity, LRP).',
-            'Conta generalizzare, non azzerare $R_{\\mathrm{emp}}$ (multi-trial per media/varianza); la natura Black-Box motiva tecniche XAI (sensitivity, LRP).',
-            'Non serve il minimo globale di training (overfitting); multi-trial gestisce la non-convessità, mentre la Black-Box richiede XAI (sensitivity, LRP).'
+            'Il minimo globale di $R_{\\mathrm{emp}}$ spesso overfitta (stop a $\\nabla E \\neq \\mathbf{0}$, 5–10 multi-trial); la Black-Box richiede XAI (sensitivity, LRP).',
+            'Conta generalizzare, non azzerare $R_{\\mathrm{emp}}$ (multi-trial per media/varianza); l’opacità Black-Box motiva tecniche XAI come sensitivity e LRP.',
+            'Azzerare $R_{\\mathrm{emp}}$ può portare overfitting; multi-trial gestisce i minimi locali, mentre la natura Black-Box si mitiga con XAI (sensitivity, LRP).'
           ],
           plausibleDistractors: [
-            'È sempre indispensabile raggiungere il minimo globale esatto di $R_{\\mathrm{emp}}$ altrimenti un MLP non può generalizzare.',
-            'Le reti neurali sono modelli completamente trasparenti e più interpretabili di una regressione lineare su 2 variabili.',
-            'LRP (Layer-wise Relevance Propagation) è un algoritmo di ottimizzazione che sostituisce Adam e Momentum.',
-            'Il problema Black-Box si risolve automaticamente aumentando il numero di strati nascosti oltre 100.',
-            'Un MLP con attivazioni sigmoidali ha sempre un unico minimo globale quindi il multi-trial è inutile.'
+            'Per garantire buona generalizzazione occorre convergere a $\\nabla E = \\mathbf{0}$ nel minimo globale di $R_{\\mathrm{emp}}$ tramite multi-trial su almeno 50 seed.',
+            'LRP (Layer-wise Relevance Propagation) è un ottimizzatore adattivo che combina multi-trial e momentum per evitare i minimi locali più profondi.',
+            'Il multi-trial serve a mediare i pesi $\\mathbf{w}$ di reti diverse in un unico modello lineare, risolvendo direttamente l’opacità Black-Box dell’MLP.',
+            'Con attivazioni sigmoidali lisce la superficie di $R_{\\mathrm{emp}}$ è quasi convessa, quindi il multi-trial riduce solo il rumore del mini-batch.',
+            'La sensitivity analysis estrae regole logiche simboliche esatte da un MLP profondo rendendolo interpretabile quanto un albero di decisione.'
           ],
-          explanation: 'Slide NN-part2 (14–15, 49, 84–87): il minimo globale di $R_{\\mathrm{emp}}$ spesso overfitta (ci si ferma a $\\nabla E \\neq 0$); limite Black-Box $\\to$ XAI (sensitivity analysis, LRP).'
+          explanation: 'Il minimo globale di $R_{\\mathrm{emp}}$ corrisponde spesso a overfitting (spesso ci si ferma a $\\nabla E \\neq \\mathbf{0}$ con Early Stopping e 5–10 multi-trial per stimare media/varianza); la natura Black-Box delle NN si affronta con tecniche XAI come sensitivity analysis e LRP.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 10 — SVM, Kernel e SVR (ML-24-SVM & SVM-other info)
+    // UNIT 10 — SVM, Kernel e SVR
     // =========================================================================
     10: {
       extraSummaryPoints: [
         'Condizioni KKT (Soft-Margin): $\\alpha_i(d_i(\\mathbf{w}^T\\mathbf{x}_i+b)+\\xi_i-1)=0$, $\\mu_i\\xi_i=0$ $\\implies$ $0 < \\alpha_i < C$ sul margine ($\\xi_i=0$), $\\alpha_i=C$ dentro/oltre il margine ($\\xi_i\\ge 0$).',
         'Predizione kernelizzata SVM: $h(\\mathbf{x})=\\mathrm{sign}(\\sum_i \\alpha_{o,i} d_i k(\\mathbf{x},\\mathbf{x}_i) + b_o)$; SVR: $h(\\mathbf{x})=\\sum_i (\\alpha_i-\\alpha\'_i)k(\\mathbf{x}_i,\\mathbf{x})$.',
-        'Folklore SVM: (1) SVM NON risolve la curse of dimensionality nello spazio di input; (2) gli SV non sono garantiti sparsi (42–45% negli esempi); (3) $(C,\\gamma)$ vanno cercati congiuntamente.'
+        'Folklore SVM: (1) SVM NON risolve la curse of dimensionality nello spazio di input; (2) gli SV non sono garantiti sparsi (42–45% su classi sovrapposte); (3) $(C,\\gamma)$ vanno cercati congiuntamente.'
       ],
       formulas: [
         {
           id: 'u10_kkt_svm',
           name: 'Condizioni di Kuhn–Tucker (KKT) e Classificazione SV',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           family: 'svm_objectives',
           scenario: 'Vuoi scrivere le condizioni di complementarità KKT per SVM Soft-Margin e distinguere gli Support Vector sul bordo da quelli dentro/oltre il margine:',
           latex: '\\alpha_i\\big(d_i(\\mathbf{w}^T\\mathbf{x}_i + b) + \\xi_i - 1\\big) = 0, \\quad \\mu_i\\xi_i = 0, \\quad 0 < \\alpha_i < C \\Rightarrow \\xi_i = 0',
@@ -934,7 +934,7 @@
           },
           bug: {
             wrongLatex: '0 < \\alpha_i < C \\implies \\xi_i > 0 \\text{ (punto misclassificato)}',
-            prompt: 'Per KKT ($\\alpha_i + \\mu_i = C$ e $\\mu_i\\xi_i = 0$), cosa vale davvero per $\\xi_i$ quando $0 < \\alpha_i < C$?',
+            prompt: 'Per le condizioni KKT della Soft-Margin SVM, cosa vale per $\\xi_i$ quando $0 < \\alpha_i < C$?',
             options: ['\\xi_i = 0', '\\xi_i = C', '\\xi_i = 1', '\\mu_i = 0'],
             correctIndex: 0,
             explanation: 'Se $\\alpha_i < C$, allora $\\mu_i = C - \\alpha_i > 0$; per $\\mu_i\\xi_i = 0$ segue obbligatoriamente $\\xi_i = 0$ (SV sul bordo, ideale per ricavare $b_o$).'
@@ -946,14 +946,14 @@
               { sym: '$\\alpha_i = C$', desc: 'SV vincolato: dentro la fascia del margine ($0<\\xi_i\\le 1$) o misclassificato ($\\xi_i>1$)' }
             ],
             validity: 'Condizioni necessarie e sufficienti di ottimalità per il problema QP convesso della SVM.',
-            sourceRef: 'Slide ML-24 SVM (20, 31)',
+            sourceRef: 'Cap. 10 · SVM & Kernel (Vapnik / Haykin)',
             examIds: ['T02', 'T09']
           }
         },
         {
           id: 'u10_svm_pred',
           name: 'Ricostruzione w_o, Bias b_o e Predizione Kernel SVM',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           family: 'svm_objectives',
           scenario: 'Una volta trovati i moltiplicatori ottimi $\\alpha_{o,i}$ nel duale, come esprimi $\\mathbf{w}_o$, il bias $b_o$ e la funzione di classificazione kernelizzata $h(\\mathbf{x})$?',
           latex: '\\mathbf{w}_o = \\sum_{i=1}^{N} \\alpha_{o,i} d_i \\mathbf{x}_i, \\quad b_o = d_j - \\sum_{i=1}^{N}\\alpha_{o,i} d_i k(\\mathbf{x}_i, \\mathbf{x}_j), \\quad h(\\mathbf{x}) = \\mathrm{sign}\\!\\left(\\sum_{i=1}^{N}\\alpha_{o,i} d_i k(\\mathbf{x}, \\mathbf{x}_i) + b_o\\right)',
@@ -975,8 +975,8 @@
           },
           bug: {
             wrongLatex: 'h(\\mathbf{x}) = \\mathrm{sign}\\!\\left(\\sum_{i=1}^{N} \\alpha_{o,i}\\, k(\\mathbf{x}, \\mathbf{x}_i) + b_o\\right)',
-            prompt: 'Manca un fattore fondamentale dentro la sommatoria (senza il quale tutti gli SV spingono nello stesso verso positivo!). Qual è?',
-            options: ['L’etichetta $d_i \\in \\{-1, +1\\}$', 'Il fattore $1/N$', 'La variabile slack $\\xi_i$', 'Il parametro $C$'],
+            prompt: 'Individua il fattore mancante in questa funzione di decisione SVM kernelizzata:',
+            options: ['L’etichetta $d_i$', 'Il fattore $1/N$', 'La slack $\\xi_i$', 'Il parametro $C$'],
             correctIndex: 0,
             explanation: 'Poiché $\\alpha_{o,i} \\ge 0$, è l’etichetta $d_i \\in \\{-1, +1\\}$ a dare il segno di ciascun Support Vector: $\\sum_i \\alpha_{o,i} d_i k(\\mathbf{x}, \\mathbf{x}_i) + b_o$.'
           },
@@ -987,14 +987,14 @@
               { sym: '$k(\\mathbf{x}, \\mathbf{x}_i)$', desc: 'Kernel valutato tra la query $\\mathbf{x}$ e lo Support Vector $\\mathbf{x}_i$' }
             ],
             validity: 'Il costo di inferenza è proporzionale al numero di Support Vector $N_{SV}$, non alla dimensione (anche infinita) dello spazio delle feature.',
-            sourceRef: 'Slide ML-24 SVM (18, 22–23, 32, 46–47)',
+            sourceRef: 'Cap. 10 · SVM & Kernel (Vapnik / Haykin)',
             examIds: ['T02', 'T09']
           }
         },
         {
           id: 'u10_svm_dual_soft',
           name: 'Problema Duale SVM Soft-Margin / Kernel',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           family: 'svm_objectives',
           scenario: 'Come cambia il problema duale SVM passando dal caso Hard-Margin lineare al caso Soft-Margin con Kernel $k(\\mathbf{x}_i, \\mathbf{x}_j)$?',
           latex: '\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^{N}\\alpha_i - \\frac{1}{2}\\sum_{i,j=1}^{N}\\alpha_i\\alpha_j d_i d_j k(\\mathbf{x}_i,\\mathbf{x}_j) \\quad \\text{s.t. } \\sum_{i=1}^{N}\\alpha_i d_i = 0,\\; 0 \\le \\alpha_i \\le C',
@@ -1016,8 +1016,8 @@
           },
           bug: {
             wrongLatex: '\\max_{\\boldsymbol{\\alpha}} \\sum_i \\alpha_i - \\frac{1}{2}\\sum_{i,j}\\alpha_i\\alpha_j d_i d_j k(\\mathbf{x}_i,\\mathbf{x}_j) + C\\sum_i\\xi_i \\quad (\\alpha_i \\ge 0)',
-            prompt: 'Nel duale Soft-Margin le slack $\\xi_i$ NON compaiono nella funzione obiettivo: come entra invece $C$?',
-            options: ['Come limite superiore nei vincoli: $0 \\le \\alpha_i \\le C$', 'Come moltiplicatore davanti al kernel $C\\cdot k(\\mathbf{x}_i,\\mathbf{x}_j)$', 'Nel vincolo di uguaglianza $\\sum_i \\alpha_i d_i = C$', 'Sostituendo $\\max$ con $\\min$'],
+            prompt: 'Individua come entra il parametro $C$ nella formulazione duale Soft-Margin SVM:',
+            options: ['Nel box constraint $0 \\le \\alpha_i \\le C$', 'Come peso $C\\,k(\\mathbf{x}_i,\\mathbf{x}_j)$', 'Nel vincolo $\\sum_i \\alpha_i d_i = C$', 'Nel termine lineare $C\\sum_i \\alpha_i$'],
             correctIndex: 0,
             explanation: 'Derivando la Lagrangiana rispetto a $\\xi_i$ si ottiene $C - \\alpha_i - \\mu_i = 0$, che elimina $\\xi_i$ da $Q(\\boldsymbol{\\alpha})$ imponendo $0 \\le \\alpha_i \\le C$.'
           },
@@ -1027,14 +1027,14 @@
               { sym: '$k(\\mathbf{x}_i, \\mathbf{x}_j)$', desc: 'Matrice di Gram $N\\times N$ (semidefinita positiva per il teorema di Mercer)' }
             ],
             validity: 'Problema di programmazione quadratica convesso di dimensione $N$: ottimo globale unico, scalabilità limitata da $N\\times N$.',
-            sourceRef: 'Slide ML-24 SVM (30, 45)',
+            sourceRef: 'Cap. 10 · SVM & Kernel (Vapnik / Haykin)',
             examIds: ['T02', 'T09']
           }
         },
         {
           id: 'u10_svr_constraints',
           name: 'Vincoli Primali e Predizione Kernelizzata SVR',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           family: 'svm_objectives',
           scenario: 'In Support Vector Regression ($\\varepsilon$-insensitive), quali sono i due vincoli del tubo $\\pm\\varepsilon$ con slack $\\xi_i, \\xi\'_i$ e la formula di predizione finale?',
           latex: 'd_i - \\mathbf{w}^T\\Phi(\\mathbf{x}_i) \\le \\varepsilon + \\xi_i, \\quad \\mathbf{w}^T\\Phi(\\mathbf{x}_i) - d_i \\le \\varepsilon + \\xi\'_i, \\quad h(\\mathbf{x}) = \\sum_{i=1}^{N}(\\alpha_i - \\alpha\'_i)\\,k(\\mathbf{x}_i,\\mathbf{x})',
@@ -1056,7 +1056,7 @@
           },
           bug: {
             wrongLatex: 'h(\\mathbf{x}) = \\sum_{i=1}^{N}(\\alpha_i + \\alpha\'_i)\\,k(\\mathbf{x}_i, \\mathbf{x})',
-            prompt: 'Poiché $\\alpha_i, \\alpha\'_i \\ge 0$, questa somma potrebbe solo aggiungere contributi positivi! Quale segno va tra $\\alpha_i$ e $\\alpha\'_i$?',
+            prompt: 'Individua la combinazione corretta dei moltiplicatori nella predizione SVR:',
             options: ['\\alpha_i - \\alpha\'_i', '\\alpha_i \\cdot \\alpha\'_i', '\\alpha_i / \\alpha\'_i', '\\mathrm{sign}(\\alpha_i + \\alpha\'_i)'],
             correctIndex: 0,
             explanation: 'I due vincoli sopra/sotto il tubo $\\varepsilon$ entrano con segni opposti nella Lagrangiana, dando $\\gamma_i = \\alpha_i - \\alpha\'_i$.'
@@ -1067,14 +1067,14 @@
               { sym: '$\\gamma_i = \\alpha_i - \\alpha\'_i$', desc: 'Peso duale dello SV in regressione ($0 \\le \\alpha_i, \\alpha\'_i \\le C$, mai entrambi $>0$)' }
             ],
             validity: 'Aumentare $\\varepsilon$ allarga il tubo riducendo il numero di Support Vector (modello più liscio e sparso).',
-            sourceRef: 'Slide ML-24 SVM (56–60)',
+            sourceRef: 'Cap. 10 · Support Vector Regression (Vapnik)',
             examIds: ['T07']
           }
         },
         {
           id: 'u10_kernel_dist',
           name: 'Distanza Indotta da un Kernel nel Feature Space',
-          examTag: 'Slide SVM-other',
+          examTag: 'Cap. 10 · SVM',
           family: 'kernels',
           scenario: 'Vuoi calcolare la distanza Euclidea $\\|\\Phi(s) - \\Phi(t)\\|$ nello spazio delle feature usando esclusivamente il kernel $k$ (Kernelization di distanze/K-NN/K-Means):',
           latex: 'd_k(s, t) = \\sqrt{k(s, s) - 2k(s, t) + k(t, t)}',
@@ -1085,7 +1085,7 @@
             '\\sqrt{k(s, t) - k(s, s) - k(t, t)}'
           ],
           meaning: 'Espandendo $\\|\\Phi(s)-\\Phi(t)\\|^2 = \\langle\\Phi(s),\\Phi(s)\\rangle - 2\\langle\\Phi(s),\\Phi(t)\\rangle + \\langle\\Phi(t),\\Phi(t)\\rangle$ si calcolano distanze su stringhe, alberi e grafi senza mai costruire $\\Phi$.',
-          notationHint: 'Base della "Kernelization" (SVM-other info 15, 18): permette di usare i kernel anche in K-NN, K-Means e SOM!',
+          notationHint: 'Base della "Kernelization": permette di estendere i metodi a kernel anche a K-NN, K-Means e SOM.',
           tokens: ['d_k(s, t)', '=', '\\big(', 'k(s, s)', '- 2k(s, t)', '+ k(t, t)', '\\big)^{1/2}'],
           distractors: ['+ 2k(s, t)', '- k(t, t)'],
           cloze: {
@@ -1096,7 +1096,7 @@
           },
           bug: {
             wrongLatex: 'd_k(s, t) = \\sqrt{k(s, s) + 2k(s, t) + k(t, t)}',
-            prompt: 'Con questo segno $d_k(s, s)$ varrebbe $\\sqrt{4k(s,s)} \\neq 0$ invece di $0$! Quale segno è sbagliato?',
+            prompt: 'Individua la correzione necessaria in questa distanza Euclidea indotta dal kernel:',
             options: ['+ 2k(s, t) \\to - 2k(s, t)', '+ k(t, t) \\to - k(t, t)', 'k(s,s) \\to 0', '\\sqrt{\\cdot} \\to (\\cdot)^2'],
             correctIndex: 0,
             explanation: 'Sviluppando $(\\Phi(s) - \\Phi(t))^2$ il doppio prodotto ha segno negativo: $k(s,s) - 2k(s,t) + k(t,t)$, così $d_k(s,s) = 0$.'
@@ -1107,14 +1107,14 @@
               { sym: '$k(s, t) = \\langle\\Phi(s), \\Phi(t)\\rangle$', desc: 'Prodotto scalare implicito nello spazio delle feature' }
             ],
             validity: 'Richiede un kernel valido (semidefinito positivo di Mercer) affinché l’argomento della radice sia $\\ge 0$ e valga la disuguaglianza triangolare.',
-            sourceRef: 'Slide ML-24 SVM-other info (15, 18)',
+            sourceRef: 'Cap. 10 · Kernel Methods (Shawe-Taylor / Cristianini)',
             examIds: []
           }
         },
         {
           id: 'u10_kernel_closure',
           name: 'Chiusura dei Kernel e Kernel Sigmoide',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           family: 'kernels',
           scenario: 'Quali operazioni algebriche preservano la validità di Mercer di due kernel $k_1, k_2$ e come si scrive il Kernel Sigmoide (Two-Layer Perceptron)?',
           latex: 'k_1 + k_2,\\; \\alpha k_1\\;(\\alpha>0),\\; k_1\\cdot k_2 \\text{ validi}; \\qquad k_{\\mathrm{sig}}(\\mathbf{x}, \\mathbf{x}_i) = \\tanh(\\beta_0 \\mathbf{x}^T\\mathbf{x}_i + \\beta_1)',
@@ -1136,10 +1136,10 @@
           },
           bug: {
             wrongLatex: '\\text{Il kernel sigmoide } \\tanh(\\beta_0 \\mathbf{x}^T\\mathbf{x}_i + \\beta_1) \\text{ soddisfa Mercer } \\forall \\beta_0, \\beta_1 \\in \\mathbb{R}',
-            prompt: 'Quale affermazione sul Kernel Sigmoide contraddice la condizione di Mercer nelle slide SVM?',
-            options: ['Soddisfa Mercer SOLO per particolari scelte di $\\beta_0 > 0, \\beta_1 < 0$', 'Non dipende mai dal prodotto scalare $\\mathbf{x}^T\\mathbf{x}_i$', 'È sempre identico al kernel RBF', 'Non può essere usato nelle SVM'],
+            prompt: 'Cosa rende inesatta questa affermazione sul Kernel Sigmoide rispetto a Mercer?',
+            options: ['Vale Mercer solo per dati $\\beta_0 > 0, \\beta_1 < 0$', 'Richiede $\\beta_0 < 0$ e $\\beta_1 > 0$ per essere PSD', 'È valido per qualsiasi $\\beta_0, \\beta_1 \\in \\mathbb{R}$', 'Richiede che $k(\\mathbf{x}, \\mathbf{x}_i)$ sia normalizzato a $1$'],
             correctIndex: 0,
-            explanation: 'Slide SVM (43, 49): $\\tanh(\\beta_0 \\mathbf{x}^T\\mathbf{x}_i + \\beta_1)$ soddisfa il teorema di Mercer soltanto per alcune combinazioni di $\\beta_0 > 0$ e $\\beta_1 < 0$.'
+            explanation: 'Il kernel sigmoide $\\tanh(\\beta_0 \\mathbf{x}^T\\mathbf{x}_i + \\beta_1)$ soddisfa il teorema di Mercer soltanto per alcune combinazioni di $\\beta_0 > 0$ e $\\beta_1 < 0$.'
           },
           anatomy: {
             symbols: [
@@ -1147,7 +1147,7 @@
               { sym: '$\\beta_0 > 0, \\beta_1 < 0$', desc: 'Parametri del kernel sigmoide (valido secondo Mercer solo in regioni ristrette)' }
             ],
             validity: 'La chiusura permette di progettare kernel modulari su domini compositi garantendo a priori la convessità del duale SVM.',
-            sourceRef: 'Slide ML-24 SVM (43, 49)',
+            sourceRef: 'Cap. 10 · SVM & Kernel (Vapnik / Haykin)',
             examIds: []
           }
         }
@@ -1155,7 +1155,7 @@
       derivations: [
         {
           id: 'drv_kkt_sv_types',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           prompt: 'Ordina i 4 passaggi per classificare i punti di training di una SVM Soft-Margin tramite le condizioni KKT:',
           steps: [
             'Scrivere le complementarità KKT: $\\alpha_i(d_i(\\mathbf{w}^T\\mathbf{x}_i+b)+\\xi_i-1)=0$, $\\mu_i\\xi_i=0$ e il vincolo $\\alpha_i + \\mu_i = C$.',
@@ -1163,161 +1163,161 @@
             'Caso $0 < \\alpha_i < C$: segue $\\mu_i = C - \\alpha_i > 0 \\implies \\xi_i = 0$, quindi è uno SV libero esattamente sul bordo $d_i(\\mathbf{w}^T\\mathbf{x}_i+b)=1$ (usato per calcolare $b_o$).',
             'Caso $\\alpha_i = C$: $\\mu_i = 0$ consente $\\xi_i \\ge 0$ (SV vincolato: dentro il margine se $0<\\xi_i\\le 1$, misclassificato se $\\xi_i > 1$).'
           ],
-          explanation: 'Slide SVM (31–32): dalle 3 relazioni KKT si ottiene la tripartizione esatta tra non-SV, SV liberi sul bordo e SV vincolati dentro/oltre il margine.'
+          explanation: 'Dalle 3 relazioni KKT discende la tripartizione esatta tra punti non-SV ($\\alpha_i=0$), Support Vector liberi sul bordo ($0 < \\alpha_i < C$, $\\xi_i=0$) e Support Vector vincolati dentro/oltre il margine ($\\alpha_i=C$, $\\xi_i \\ge 0$).'
         }
       ],
       traps: [
         {
           type: 'concept_card',
           id: 'cc_cover_theorem_svm',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           prompts: [
-            'Cosa afferma il Teorema di Cover (evidenziato in rosso nelle slide SVM) e perché giustifica la proiezione non lineare $\\Phi(\\mathbf{x})$?',
-            'Quale teorema teorico garantisce che mappare i dati non linearmente in uno spazio ad alta dimensione faciliti la separazione lineare?',
+            'Cosa afferma il Teorema di Cover (1965) e perché giustifica la proiezione non lineare $\\Phi(\\mathbf{x})$ nelle SVM?',
+            'Quale effetto ha una proiezione non lineare in alta dimensione sulla separabilità dei dati secondo il Teorema di Cover?',
             'Come collega il Teorema di Cover lo spazio di input allo spazio delle feature delle SVM (e delle reti randomizzate)?'
           ],
           correctVariants: [
-            'Proiettare non linearmente in uno spazio ad alta dimensione (non denso) aumenta la probabilità di separabilità lineare rispetto a bassa dim.',
-            'Cover (1965): una mappa non lineare verso alta dimensionalità aumenta la probabilità di separabilità lineare (base di $\\Phi$ e Kernel Trick).',
-            'Proiettare non linearmente in alta dimensione rende più probabile la separabilità lineare (base comune di SVM, LBE, RBF e RVFL/ELM).'
+            'Una proiezione non lineare $\\Phi(\\mathbf{x})$ in alta dimensione (non densa) aumenta la probabilità di separabilità lineare rispetto a bassa dim.',
+            'Cover (1965): mappare non linearmente in uno spazio ad alta dimensione rende più probabile la separabilità lineare (base di $\\Phi$ e Kernel Trick).',
+            'Proiettare non linearmente in alta dimensione aumenta la probabilità di separabilità lineare, fondando SVM, LBE, RBF e RVFL/ELM.'
           ],
           plausibleDistractors: [
-            'Il Teorema di Cover afferma che qualunque proiezione lineare di dimensione inferiore garantisce sempre margine infinito.',
-            'Il Teorema di Cover dimostra che aumentare la dimensione dello spazio delle feature riduce sempre il numero di Support Vector a 2.',
-            'Il Teorema di Cover stabilisce che ogni kernel continuo è automaticamente semidefinito positivo (sostituendo Mercer).',
-            'Il Teorema di Cover afferma che la separabilità lineare è possibile solo quando la dimensione $m$ è strettamente minore di $n$.',
-            'Il Teorema di Cover garantisce che la SVM non possa mai andare in overfitting nello spazio delle feature.'
+            'Una proiezione lineare $\\mathbf{W}\\mathbf{x}$ in alta dimensione garantisce la separabilità lineare dei pattern non appena $m > n$, anche senza non linearità.',
+            'Aumentare la dimensione $m$ dello spazio delle feature riduce il numero di Support Vector e limita la VC-dimension a $m + 1$ senza regolarizzazione.',
+            'Il Teorema di Cover stabilisce che ogni kernel simmetrico continuo $k(\\mathbf{x}, \\mathbf{x}\')$ induce una mappa $\\Phi$ con matrice di Gram semidefinita positiva.',
+            'Mappare i dati in alta dimensione tramite $\\Phi(\\mathbf{x})$ garantisce che l’errore di generalizzazione scenda proporzionalmente a $1/\\sqrt{m}$ sui nuovi dati.',
+            'La separabilità lineare cresce riducendo la dimensione dello spazio tramite PCA ($m < n$), perché i pattern proiettati occupano un sottospazio più denso.'
           ],
-          explanation: 'Slide SVM (36, evidenziato in rosso) & Rand (19–20): Teorema di Cover = proiezione non lineare in alta dimensione aumenta la probabilità di separabilità lineare.'
+          explanation: 'Teorema di Cover (1965): un problema di classificazione proiettato non linearmente in uno spazio ad alta dimensione (non denso) ha maggiore probabilità di essere linearmente separabile rispetto a uno spazio a bassa dimensione.'
         },
         {
           type: 'concept_card',
           id: 'cc_svm_c_gamma',
-          examTag: 'Slide SVM-other',
+          examTag: 'Cap. 10 · SVM',
           prompts: [
             'In una SVM con kernel RBF, cosa accade quando $\\sigma \\to 0$ ($\\gamma$ molto grande) e perché $C$ e $\\gamma$ vanno selezionati congiuntamente?',
             'Perché il bound di Vapnik sul margine NON basta a impedire l’overfitting in una Soft-Margin SVM con kernel RBF?',
-            'Come interagiscono $C$ e $\\gamma = 1/(2\\sigma^2)$ nella SVM RBF secondo le slide SVM-other info?'
+            'Come interagiscono gli iperparametri $C$ e $\\gamma = 1/(2\\sigma^2)$ in una SVM con kernel RBF?'
           ],
           correctVariants: [
-            'Per $\\sigma\\to 0$ ($\\gamma$ enorme) la RBF degenera in 1-NN ($\\mathrm{VC}=\\infty$); per $\\sigma$ grande è globale. $C$ ottimo dipende da $\\gamma$ (grid congiunta).',
-            'Vapnik non vale con soft-margin/kernel; $\\gamma$ alto crea isole attorno ai punti (1-NN) e il $C$ ottimo cambia al variare di $\\gamma$.',
-            'RBF stretto ($\\gamma$ grande) porta verso $\\mathrm{VC}=\\infty$ (overfitting), RBF largo regolarizza; $C$ e $\\gamma$ interagiscono e vanno cercati insieme.'
+            'Per $\\sigma \\to 0$ ($\\gamma$ grande) la RBF tende a 1-NN ($\\mathrm{VC}=\\infty$); con $\\sigma$ grande è globale. $C$ ottimo dipende da $\\gamma$ (grid congiunta).',
+            'Il bound di Vapnik non copre soft-margin/kernel: $\\gamma$ alto crea isole attorno ai punti (1-NN) e il $C$ ottimale varia fortemente con $\\gamma$.',
+            'RBF stretto ($\\gamma$ grande) porta verso $\\mathrm{VC}=\\infty$ (overfitting), RBF largo regolarizza; $C$ e $\\gamma$ interagiscono e vanno tarati insieme.'
           ],
           plausibleDistractors: [
-            'In una SVM RBF i parametri $C$ e $\\gamma$ sono completamente indipendenti, quindi si può sempre fare selezione sequenziale.',
-            'Per $\\sigma \\to 0$ ($\\gamma \\to \\infty$) il confine RBF diventa perfettamente lineare riducendo la VC-dimension a $n+1$.',
-            'Grazie al teorema di Vapnik, una SVM RBF con $C$ grande e $\\gamma$ grande non può mai fare overfitting sul training set.',
-            'Aumentare $\\sigma$ equivale a diminuire $C$, quindi basta fissare $\\sigma = 1$ su tutti i dataset.',
-            'Con il kernel RBF il numero di Support Vector diminuisce sempre fino a 1 quando $\\gamma \\to \\infty$.'
+            'Poiché $C$ controlla la penalità sulle slack $\\xi_i$ e $\\gamma$ la scala del kernel, i due iperparametri sono ortogonali e ammettono ricerca sequenziale.',
+            'Per $\\sigma \\to 0$ ($\\gamma \\to \\infty$) le Gaussiane si sovrappongono su tutto lo spazio rendendo il confine quasi lineare con VC-dimension vicina a $n+1$.',
+            'In una SVM RBF il margine $2/\\|\\mathbf{w}\\|$ nello spazio delle feature limita la capacità effettiva anche per $C$ e $\\gamma$ molto grandi, prevenendo overfitting.',
+            'Aumentare $\\sigma$ riduce il raggio d’azione di ciascuno Support Vector e fa crescere il numero di isole decisionali locali, compensando un $C$ piccolo.',
+            'Al crescere di $\\gamma = 1/(2\\sigma^2)$ il numero di Support Vector crolla verso $2$ perché solo i punti sul bordo mantengono $k(\\mathbf{x},\\mathbf{x}_i) > 0$.'
           ],
-          explanation: 'Slide SVM-other info (8–10) & SVM (28): RBF con $\\sigma$ piccolo $\\to$ 1-NN ($\\mathrm{VC}=\\infty$); $(C,\\gamma)$ hanno forti cross-effects $\\implies$ grid search congiunta!'
+          explanation: 'Nel kernel RBF, $\\sigma \\to 0$ ($\\gamma$ grande) fa degenerare il confine in isole locali stile 1-NN ($\\mathrm{VC}=\\infty$, forte overfitting), mentre $\\sigma$ grande rende il modello globale; $C$ e $\\gamma$ hanno forti effetti incrociati e richiedono una grid search congiunta.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_svm_curse_input',
-          examTag: 'Slide SVM-other',
+          examTag: 'Cap. 10 · SVM',
           trueVersion: {
             isTrue: true,
             statement: 'Sebbene la SVM gestisca efficacemente spazi delle feature ad altissima (o infinita) dimensione tramite il margine e il kernel, essa NON risolve la curse of dimensionality nello spazio di input originale.',
             reasons: [
-              'Feature irrilevanti degradano $\\mathbf{x}^T\\mathbf{x}\'$ e $\\|\\mathbf{x}-\\mathbf{x}\'\\|^2$ nel kernel, peggiorando il test.',
-              'Perché le SVM non possono elaborare vettori di input con più di 10 coordinate.',
-              'Perché il kernel RBF non può essere calcolato quando la dimensione di input è dispari.'
+              'Feature rumorose degradano $\\mathbf{x}^T\\mathbf{x}\'$ e $\\|\\mathbf{x}-\\mathbf{x}\'\\|^2$ nel kernel $k$, peggiorando il test.',
+              'La matrice di Gram $N \\times N$ cresce esponenzialmente con la dimensione $n$ dell’input, rendendo intrattabile la soluzione del duale.',
+              'Il teorema di Mercer decade quando la dimensione $n$ dello spazio di input supera il numero di pattern di training $N$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (SVM-other info slide 5–6): mito da sfatare! La SVM controlla la complessità nel feature space, ma NON è immune dalla curse of dimensionality nello spazio di INPUT.'
+            explanation: 'VERO: la SVM controlla la complessità nel <em>feature space</em> tramite il margine, ma feature rumorose nello <em>spazio di input</em> corrompono i prodotti scalari e le distanze dentro il kernel, degradando la generalizzazione.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Grazie al Kernel Trick e alla massimizzazione del margine, una SVM è completamente immune dalla curse of dimensionality nello spazio di input anche aggiungendo migliaia di feature rumorose.',
+            statement: 'Grazie al Kernel Trick e alla massimizzazione del margine, una SVM è immune dalla curse of dimensionality nello spazio di input anche aggiungendo migliaia di feature rumorose.',
             reasons: [
-              'Feature rumorose inquinano $\\mathbf{x}^T\\mathbf{x}\'$ nel kernel: SVM regge alta dim. nel feature space, non nell’input!',
-              'Perché la SVM non usa mai prodotti scalari tra i vettori di input originali.',
-              'Perché il Kernel Trick riduce automaticamente a 1 la dimensione dello spazio di input.'
+              'Feature rumorose alterano $\\mathbf{x}^T\\mathbf{x}\'$ nel kernel: SVM regge alta dim. nel feature space, non nell’input.',
+              'Aggiungere feature rumorose nello spazio di input rende non convesso il duale $Q(\\boldsymbol{\\alpha})$, introducendo numerosi minimi locali spuri.',
+              'Il Kernel Trick proietta i vettori in dimensione ridotta $m < n$, scartando le coordinate informative quando $n$ cresce.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (SVM-other info slide 5–6): la SVM gestisce bene l’alta dimensionalità del <em>feature space</em>, ma soffre eccome la curse of dimensionality nello <em>spazio di input</em>!'
+            explanation: 'FALSO: la SVM gestisce l’alta dimensionalità del <em>feature space</em>, ma soffre la curse of dimensionality nello <em>spazio di input</em> perché le feature irrilevanti inquinano il calcolo del kernel.'
           }
         },
         {
           type: 'polar_tf',
           id: 'ptf_svm_sparsity',
-          examTag: 'Slide SVM-other',
+          examTag: 'Cap. 10 · SVM',
           trueVersion: {
             isTrue: true,
-            statement: 'Nelle SVM reali la sparsità degli Support Vector NON è garantita a priori: su problemi complessi (es. misture di Gaussiane) quasi metà dei punti di training può diventare Support Vector.',
+            statement: 'Nelle SVM reali la sparsità degli Support Vector NON è garantita a priori: su problemi complessi (es. misture di Gaussiane sovrapposte) quasi metà dei punti di training può diventare Support Vector.',
             reasons: [
-              'Negli esempi delle slide su classi sovrapposte il 42% (Polinomiale) e il 45% (RBF) dei dati di training sono Support Vector!',
-              'Perché nelle SVM ogni singolo punto di training deve obbligatoriamente avere $\\alpha_i > 0$.',
-              'Perché la sparsità vale solo per il kernel lineare e mai per il kernel RBF.'
+              'Su distribuzioni sovrapposte molti punti cadono dentro o oltre il margine ($\\alpha_i = C$), raggiungendo il 42–45% del training set come SV.',
+              'Nel duale Soft-Margin il vincolo $\\sum_i \\alpha_i d_i = 0$ obbliga almeno la metà dei pattern di ciascuna classe ad avere $\\alpha_i > 0$.',
+              'Il kernel RBF produce una mappa $\\Phi$ a dimensione infinita che trasforma ogni punto di training in uno Support Vector libero $0 < \\alpha_i < C$.'
             ],
             correctReason: 0,
-            explanation: 'VERO (SVM-other info slide 11–12): la sparsità è una proprietà desiderabile ma NON garantita — su classi sovrapposte il 42–45% del TR diventa SV (rallentando anche l’inferenza).'
+            explanation: 'VERO: la sparsità della soluzione SVM non è garantita — su classi sovrapposte o rumorose fino al 42–45% dei pattern di training può diventare Support Vector, aumentando il costo di inferenza.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Una proprietà garantita di ogni SVM Soft-Margin è che meno del 5% dei punti di training diventi Support Vector, qualunque sia la sovrapposizione tra le classi.',
+            statement: 'Una proprietà garantita di ogni SVM Soft-Margin è che meno del 5% dei punti di training diventi Support Vector, indipendentemente dalla sovrapposizione tra le classi.',
             reasons: [
-              'Con classi sovrapposte o margine largo molti punti cadono dentro/oltre il margine con $\\alpha_i=C$ (42–45% nelle slide!).',
-              'Perché nelle SVM il numero di Support Vector è fissato a priori dall’iperparametro $K$.',
-              'Perché il parametro $C$ forza sempre almeno il 95% dei moltiplicatori $\\alpha_i$ a essere negativi.'
+              'Con classi sovrapposte molti punti cadono dentro o oltre il margine con $\\alpha_i = C$ (fino al 42–45% del training set).',
+              'Nelle SVM Soft-Margin il numero di Support Vector è fissato esattamente dall’iperparametro $C$ prima di risolvere il problema duale.',
+              'Aumentando $C$ diminuiscono i vincoli attivi sul margine ma il duale forza $\\alpha_i < 0$ sui punti esterni, rompendo la sparsità.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (SVM-other info slide 11–12): su distribuzioni complesse/sovrapposte gli SV possono raggiungere il 42–45% del dataset!'
+            explanation: 'FALSO: la sparsità dipende dai dati e da $(C, \\gamma)$; su distribuzioni sovrapposte gli Support Vector possono arrivare al 42–45% del training set.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_kernelization_struct',
-          examTag: 'Slide SVM-other',
+          examTag: 'Cap. 10 · SVM',
           prompts: [
             'Cosa si intende per "Kernelization" (Kernel Methods oltre le SVM) e perché è potente su dati strutturati come stringhe, alberi e grafi?',
             'Quale separazione modulare offrono i Kernel Methods quando si affrontano dati non vettoriali (sequenze, alberi, grafi)?',
             'In che modo i kernel permettono di applicare algoritmi di ML a stringhe o grafi senza trasformarli prima in vettori di lunghezza fissa?'
           ],
           correctVariants: [
-            'Ogni algoritmo a prodotti scalari/distanze ($d_k$) è kernelizzabile: separa la background knowledge (kernel su strutture) dal solver.',
-            'Estende K-NN, K-Means, Ridge o SVM a stringhe/alberi/grafi con una similarità a coppie senza costruire esplicitamente i vettori.',
-            'Disaccoppia la rappresentazione del dominio (codificata nel kernel tra coppie di strutture) dall’algoritmo di ottimizzazione/apprendimento.'
+            'Ogni algoritmo a prodotti scalari o distanze ($d_k$) è kernelizzabile: separa la background knowledge (kernel su strutture) dal solver.',
+            'Estende K-NN, K-Means, Ridge o SVM a stringhe/alberi/grafi tramite similarità $k(s,t)$ senza costruire esplicitamente vettori $\\Phi(s)$.',
+            'Disaccoppia la rappresentazione del dominio (codificata in $k(s,t)$ su coppie di strutture) dall’algoritmo di apprendimento a valle.'
           ],
           plausibleDistractors: [
-            'La Kernelization consiste nell’aggiungere strati convoluzionali 3×3 a una rete neurale ricorrente.',
-            'I kernel possono essere usati esclusivamente dentro la SVM e mai con K-NN, K-Means o Ridge Regression.',
-            'Per usare un kernel su alberi o stringhe bisogna prima convertirli obbligatoriamente in un vettore one-hot di dimensione fissa.',
-            'I Kernel Methods apprendono automaticamente la funzione di similarità via backpropagation end-to-end sui dati strutturati.',
-            'La Kernelization elimina il costo quadratico $N \\times N$ della matrice di Gram.'
+            'La Kernelization trasforma alberi e grafi in vettori densi di lunghezza fissa mediante una mappa esplicita $\\Phi(s)$ appresa via backpropagation.',
+            'Solo i classificatori a massimo margine (SVM e SVR) ammettono il Kernel Trick, perché K-NN e K-Means dipendono dalla distanza Euclidea diretta.',
+            'Sostituire $\\mathbf{x}_i^T\\mathbf{x}_j$ con $k(s_i,s_j)$ riduce la complessità temporale da $O(N^2)$ a $O(N)$ evitando di costruire la matrice di Gram.',
+            'Un kernel strutturale su stringhe o grafi apprende automaticamente la propria misura di similarità durante il training senza scelte di dominio.',
+            'La distanza indotta $d_k(s,t) = \\sqrt{k(s,s)+2k(s,t)+k(t,t)}$ consente di proiettare un grafo in $\\mathbb{R}^2$ preservando le adiacenze.'
           ],
-          explanation: 'Slide SVM-other info (13–20): Kernelization = separazione tra background knowledge (nel kernel a coppie su strutture) e solver (anche fuori dalle SVM).'
+          explanation: 'La Kernelization estende qualsiasi algoritmo basato su prodotti scalari o distanze ($d_k(s,t)=\\sqrt{k(s,s)-2k(s,t)+k(t,t)}$) — inclusi K-NN, K-Means, Ridge e SOM — a stringhe, alberi e grafi, separando la conoscenza di dominio (kernel) dal solver.'
         },
         {
           type: 'concept_card',
           id: 'cc_svm_comp_vs_nn',
-          examTag: 'Slide SVM',
+          examTag: 'Cap. 10 · SVM',
           prompts: [
             'Come scala computazionalmente il duale SVM (SMO / matrice di Gram) rispetto al numero di esempi $N$, e come si confronta architetturalmente con una NN?',
             'Qual è il principale collo di bottiglia delle SVM kernelizzate su grandi dataset ($>20\\,000$ esempi) rispetto a una NN con SGD?',
-            'Confrontando SVM e Rete Neurale nelle slide SVM, quali differenze emergono su scalabilità (batch vs SGD), convessità e natura delle unità nascoste?'
+            'Confrontando SVM e Rete Neurale, quali differenze emergono su scalabilità (batch vs SGD), convessità e natura delle unità nascoste?'
           ],
           correctVariants: [
-            'Duale SVM è batch con Gram $N\\times N$ (SMO fatica oltre ~20K dati) ma convesso con unità = SV fissi; NN è non convessa ma usa SGD e basi adattive.',
-            'Primale scala in $m$, duale in $N^2$ (Gram/SMO); SVM è convessa con unità = SV, NN è non convessa ma usa mini-batch SGD e basi adattive.',
-            'SVM: QP convesso, ottimo unico, batch su matrice $N\\times N$ (SMO), unità = SV; NN: non convessa, basi adattive, scalabile a milioni di esempi con SGD/mini-batch.'
+            'Duale SVM è batch con Gram $N\\times N$ (SMO fatica oltre ~20K dati), convesso con unità = SV fissi; NN usa SGD e basi adattive (non convessa).',
+            'Primale scala in $m$, duale in $N^2$ (Gram/SMO); SVM è convessa con centri SV fissi, NN è non convessa ma scala con mini-batch SGD.',
+            'SVM: QP convesso, batch su matrice $N\\times N$ (SMO), unità = SV; NN: non convessa, basi adattive e scalabile a milioni di dati con mini-batch.'
           ],
           plausibleDistractors: [
-            'Il duale SVM si addestra nativamente in mini-batch online con costo $O(1)$ per pattern, molto più scalabile delle NN.',
-            'SMO (Sequential Minimal Optimization) è l’algoritmo che addestra una rete neurale a 100 strati senza backpropagation.',
-            'Le SVM hanno sempre molti minimi locali, mentre un MLP garantisce un unico ottimo globale convesso.',
-            'Il problema primale SVM scala quadraticamente col numero di esempi $N$, mentre il duale dipende solo dalla dimensione $m$.',
-            'In una SVM ogni Support Vector modifica continuamente le proprie coordinate tramite gradient descent.'
+            'Nel duale SVM la dimensione del problema QP dipende dalla dimensionalità $m$ del feature space, mentre il primale scala quadraticamente in $N^2$.',
+            'SMO (Sequential Minimal Optimization) decompone il duale in mini-batch stocastici a costo $O(1)$ per pattern, scalando meglio di SGD oltre $10^6$ dati.',
+            'A differenza dell’MLP che ha loss convessa ma richiede molti strati, la SVM kernelizzata soffre di minimi locali dovuti al box constraint $0 \\le \\alpha_i \\le C$.',
+            'In una SVM kernelizzata gli Support Vector agiscono come neuroni nascosti adattivi le cui coordinate $\\mathbf{x}_i$ vengono aggiornate via gradiente.',
+            'Il costo di inferenza di una SVM kernelizzata è costante $O(1)$ indipendentemente dal numero di Support Vector, grazie al calcolo della matrice di Gram.'
           ],
-          explanation: 'Slide SVM (21, 25, 48) & SVM-other info (2, 16): Gram $N\\times N$, SMO, batch (limite classico $>20\\text{K}$), ottimo convesso, unità = SV vs NN (SGD, basi adattive).'
+          explanation: 'Il duale SVM è un QP convesso con ottimo unico, ma richiede la matrice di Gram $N\\times N$ in modalità batch (SMO rallenta oltre ~20K esempi) e usa unità fisse (SV); una NN è non convessa ma apprende basi adattive e scala con mini-batch SGD.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 11 — CNN, Deep Learning e Reti Randomizzate (CNN + Deep + Rand)
+    // UNIT 11 — CNN, Deep Learning e Reti Randomizzate
     // =========================================================================
     11: {
       extraSummaryPoints: [
@@ -1330,7 +1330,7 @@
         {
           id: 'u11_grad_exp',
           name: 'Legge Esponenziale Vanishing / Exploding Gradient',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           family: 'cnn_deep',
           scenario: 'Se la norma media dello Jacobiano di ogni strato è $\\left\\|\\frac{\\partial F_i}{\\partial \\mathbf{h}_i}\\right\\| \\approx \\rho$, come scala la norma del gradiente al layer $l$ di una rete profonda $M$ strati?',
           latex: '\\left\\|\\frac{\\partial F}{\\partial w_l}\\right\\| \\approx \\rho^{M - l + 1} \\qquad (\\rho < 1:\\;\\text{vanishing},\\; \\rho > 1:\\;\\text{exploding})',
@@ -1352,8 +1352,8 @@
           },
           bug: {
             wrongLatex: '\\left\\|\\frac{\\partial F}{\\partial w_l}\\right\\| \\approx \\rho\\cdot(M - l + 1)',
-            prompt: 'Questa formula prevede una variazione solo lineare con la profondità, sottostimando vanishing ed exploding! Qual è la dipendenza reale?',
-            options: ['Esponenziale: $\\rho^{M - l + 1}$', 'Logaritmica: $\\log(\\rho M)$', 'Costante: $\\rho$', 'Quadratica: $\\rho^2$'],
+            prompt: 'Individua la dipendenza corretta della norma del gradiente dalla profondità $M - l + 1$:',
+            options: ['Esponenziale: $\\rho^{M - l + 1}$', 'Logaritmica: $\\log(\\rho(M-l))$', 'Lineare: $\\rho\\,(M - l + 1)$', 'Quadratica: $\\rho^2(M - l)$'],
             correctIndex: 0,
             explanation: 'Moltiplicare $M - l + 1$ fattori di norma $\\approx \\rho$ lungo la chain rule produce una crescita o un decadimento ESPONENZIALE $\\rho^{M - l + 1}$.'
           },
@@ -1363,14 +1363,14 @@
               { sym: '$M - l + 1$', desc: 'Numero di strati attraversati a ritroso dall’uscita $M$ allo strato $l$' }
             ],
             validity: 'Spiega perché i primi strati di una rete profonda imparano lentissimamente ($\\rho<1$) oppure divergono su pareti ripide ($\\rho>1$).',
-            sourceRef: 'Slide ML-24 NN-part3-Deep (126)',
+            sourceRef: 'Cap. 11 · Deep Learning (Goodfellow)',
             examIds: ['T08', 'T12']
           }
         },
         {
           id: 'u11_grad_clip',
           name: 'Gradient Clipping (Anti-Exploding)',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           family: 'cnn_deep',
           scenario: 'Per impedire che un "cliff" (exploding gradient) faccia saltare i pesi lontanissimo, come limiti la norma del gradiente $\\mathbf{g}$ alla soglia $v$ preservandone la direzione?',
           latex: '\\text{If } \\|\\mathbf{g}\\| > v \\;\\text{ then }\\; \\mathbf{g} \\leftarrow v\\,\\frac{\\mathbf{g}}{\\|\\mathbf{g}\\|}',
@@ -1392,8 +1392,8 @@
           },
           bug: {
             wrongLatex: '\\text{If } \\|\\mathbf{g}\\| > v \\;\\text{ then }\\; \\mathbf{g} = v\\,\\mathbf{g}',
-            prompt: 'Così si moltiplica il gradiente enorme per $v$ invece di normalizzarlo a norma $v$! Cosa manca al denominatore?',
-            options: ['La norma $\\|\\mathbf{g}\\|$ (serve $v\\,\\mathbf{g}/\\|\\mathbf{g}\\|$)', 'Il learning rate $\\eta$', 'La soglia $v^2$', 'Il segno meno $-$'],
+            prompt: 'Individua il fattore mancante in questa regola di Gradient Clipping:',
+            options: ['Dividere per $\\|\\mathbf{g}\\|$', 'Moltiplicare per $\\eta$', 'Dividere per $v^2$', 'Invertire il segno $-$'],
             correctIndex: 0,
             explanation: 'Dividendo per $\\|\\mathbf{g}\\|$ si ottiene il versore della direzione del gradiente, che moltiplicato per $v$ ha norma esatta $v$.'
           },
@@ -1404,14 +1404,14 @@
               { sym: '$\\mathbf{g}/\\|\\mathbf{g}\\|$', desc: 'Versore che preserva la direzione di discesa senza esplodere sui cliff' }
             ],
             validity: 'Contrasta l’exploding gradient; non risolve il vanishing gradient (dove $\\|\\mathbf{g}\\| \\ll v$).',
-            sourceRef: 'Slide ML-24 NN-part3-Deep (124)',
+            sourceRef: 'Cap. 11 · Deep Learning (Goodfellow)',
             examIds: []
           }
         },
         {
           id: 'u11_autoencoder',
           name: 'Autoencoder (Encoder f e Decoder g)',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           family: 'cnn_deep',
           scenario: 'Vuoi scrivere le due mappe che compongono un Autoencoder per apprendere una rappresentazione latente $\\mathbf{h}$ ricostruendo l’input $\\mathbf{x}$:',
           latex: '\\mathbf{h} = f(\\mathbf{x}), \\qquad \\mathbf{r} = g(\\mathbf{h}) \\approx \\mathbf{x}',
@@ -1433,8 +1433,8 @@
           },
           bug: {
             wrongLatex: '\\text{Autoencoder overcomplete senza regolarizzazione } \\implies \\text{ apprende feature utili garantite}',
-            prompt: 'Quale problema ha un Autoencoder overcomplete ($\\dim\\mathbf{h} \\ge \\dim\\mathbf{x}$) privo di vincoli di regolarizzazione?',
-            options: ['Può imparare la copia banale identità $g(f(\\mathbf{x}))=\\mathbf{x}$ senza estrarre struttura', 'Non può mai ridurre l’errore di ricostruzione sotto 1', 'Coincide automaticamente con la PCA lineare', 'Richiede sempre target di classe etichettati manualmente'],
+            prompt: 'Quale rischio corre un Autoencoder overcomplete ($\\dim\\mathbf{h} \\ge \\dim\\mathbf{x}$) senza regolarizzazione?',
+            options: ['Può apprendere la funzione identità $g(f(\\mathbf{x})) = \\mathbf{x}$', 'Produce uno spazio latente identico alle componenti PCA', 'Diverge durante la backprop per perdita di rango in $\\mathbf{h}$', 'Richiede la cross-entropy con etichette di classe supervisionate'],
             correctIndex: 0,
             explanation: 'Senza collo di bottiglia (undercomplete) o regolarizzazione (sparsità / denoising), un Autoencoder overcomplete copia banalmente l’input.'
           },
@@ -1444,16 +1444,16 @@
               { sym: '$g(\\mathbf{h}) = \\mathbf{r}$', desc: 'Decoder: ricostruisce l’input $\\mathbf{x}$ dal codice $\\mathbf{h}$' }
             ],
             validity: 'Base storica del Greedy Layer-Wise Unsupervised Pretraining (Bengio) e dei Denoising/Variational Autoencoders.',
-            sourceRef: 'Slide ML-24 NN-part3-Deep (66–71)',
+            sourceRef: 'Cap. 11 · Autoencoder & Representation Learning (Bengio)',
             examIds: []
           }
         },
         {
           id: 'u11_parity_gates',
           name: 'Parità N-bit: Shallow (2 Strati) vs Deep (log N Strati)',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           family: 'cnn_deep',
-          scenario: 'Vuoi quantificare esattamente il guadagno esponenziale di profondità (no-flattening) sulla funzione parità a $N$ bit nelle slide Deep:',
+          scenario: 'Vuoi quantificare esattamente il guadagno esponenziale di profondità (no-flattening) sulla funzione parità a $N$ bit:',
           latex: '\\text{Shallow (2 strati DNF): } 2^{N-1} + 1 \\text{ porte} \\quad \\text{vs} \\quad \\text{Deep (}\\log N\\text{ strati): } 3(N - 1) \\text{ porte}',
           blindLatex: '2^{N-1} + 1 \\;(\\text{2 strati}) \\quad \\text{vs} \\quad 3(N - 1) \\;(\\log N\\text{ strati})',
           confusables: [
@@ -1473,7 +1473,7 @@
           },
           bug: {
             wrongLatex: '\\text{Parità } N \\text{ bit in 2 strati: } 3(N - 1) \\text{ porte}',
-            prompt: 'Questo numero di porte vale per l’albero profondo $\\log N$, NON per la rete shallow a 2 strati! Quante porte servono a 2 strati?',
+            prompt: 'Individua il numero corretto di porte richiesto dalla parità a $N$ bit in 2 strati:',
             options: ['2^{N-1} + 1', 'N + 1', '3N', '\\log N'],
             correctIndex: 0,
             explanation: 'In forma normale disgiuntiva (2 strati) servono $2^{N-1}$ termini + 1 OR = $2^{N-1}+1$ porte; con profondità $\\log N$ bastano $3(N-1)$ porte.'
@@ -1484,14 +1484,14 @@
               { sym: '$3(N - 1)$', desc: 'Costo lineare usando un albero gerarchico di porte XOR profondo $\\log N$' }
             ],
             validity: 'Esempio paradigmatico del perché l’UAT (1 strato nascosto) non implica efficienza rappresentazionale.',
-            sourceRef: 'Slide ML-24 NN-part3-Deep (32, 34)',
+            sourceRef: 'Cap. 11 · Deep Learning & Profondità (Bengio / Goodfellow)',
             examIds: ['T08']
           }
         },
         {
           id: 'u11_rvfl_pinv',
           name: 'Soluzione Chiusa RVFL / ELM via Pseudoinversa',
-          examTag: 'Slide Rand',
+          examTag: 'Cap. 11 · Reti Randomizzate',
           family: 'linear_closed_form',
           scenario: 'In una rete randomizzata (RVFL / ELM) con pesi nascosti $W$ fissati casualmente e matrice delle attivazioni $H = f(WX)$, come si calcola il readout LMS non regolarizzato?',
           latex: '\\mathbf{W}^{\\mathrm{out}} = \\mathbf{H}^+ \\mathbf{d}, \\qquad \\mathbf{H} = f(\\mathbf{W}\\mathbf{X})',
@@ -1513,7 +1513,7 @@
           },
           bug: {
             wrongLatex: '\\mathbf{W}^{\\mathrm{out}} = \\mathbf{X}^+ \\mathbf{d}',
-            prompt: 'Questa formula ignora completamente lo strato nascosto casuale non lineare! Su quale matrice va calcolata la pseudoinversa?',
+            prompt: 'Individua la matrice corretta per calcolare il readout $\\mathbf{W}^{\\mathrm{out}}$ in RVFL / ELM:',
             options: ['\\mathbf{H}^+', '\\mathbf{W}^+', '(\\mathbf{W}\\mathbf{X})^T', '\\mathbf{d}^+'],
             correctIndex: 0,
             explanation: 'Il readout lineare combina le feature casuali non lineari $\\mathbf{H} = f(\\mathbf{W}\\mathbf{X})$, quindi $\\mathbf{W}^{\\mathrm{out}} = \\mathbf{H}^+\\mathbf{d}$ (o Ridge).'
@@ -1525,7 +1525,7 @@
               { sym: '$\\mathbf{H}^+$', desc: 'Pseudoinversa di Moore–Penrose di $\\mathbf{H}$' }
             ],
             validity: 'Funziona grazie al Teorema di Cover; se $\\mathbf{H}$ è mal condizionata si regolarizza con Ridge $(H^TH+\\lambda I)^{-1}H^T\\mathbf{d}$.',
-            sourceRef: 'Slide ML-24 NN-part3-Rand (24)',
+            sourceRef: 'Cap. 11 · Reti Randomizzate (Pao / Huang)',
             examIds: ['T05']
           }
         }
@@ -1534,192 +1534,192 @@
         {
           type: 'concept_card',
           id: 'cc_autoencoder_pretrain',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
             'Come funzionano gli Autoencoder (Undercomplete, Overcomplete, Denoising) e il Greedy Layer-Wise Unsupervised Pretraining (algoritmo di Bengio)?',
             'Quale legame esiste tra Autoencoder lineare undercomplete e PCA, e quali sono i passi del pretraining greedy di Bengio?',
             'Perché il pretraining non supervisionato strato per strato (AE / RBM / DBN) aiutava il training profondo e dove rimane centrale oggi?'
           ],
           correctVariants: [
-            'Undercomplete lineare+LMS $\\leftrightarrow$ PCA; Overcomplete richiede sparsità/Denoising; Bengio fa pretraining greedy non supervisionato + fine-tuning (oggi BERT/GPT).',
-            'Pretraining greedy (Bengio) inizializza strati da dati non etichettati riducendo varianza; Undercomplete comprime (PCA se lineare), Denoising ripulisce.',
-            'AE (Undercomplete/Overcomplete/Denoising) + RBM/DBN addestrati 1 strato per volta prima del fine-tuning: oggi pilastro di NLP (BERT/GPT).'
+            'Undercomplete lineare+LMS $\\leftrightarrow$ PCA; Overcomplete richiede sparsità/Denoising; Bengio fa pretraining greedy + fine-tuning (oggi BERT/GPT).',
+            'Pretraining greedy (Bengio) inizializza strati non etichettati riducendo varianza; Undercomplete comprime (PCA se lineare), Denoising ripulisce.',
+            'AE (Undercomplete/Overcomplete/Denoising) e RBM/DBN addestrati 1 strato per volta prima del fine-tuning: pilastro oggi in NLP (BERT/GPT).'
           ],
           plausibleDistractors: [
-            'Un Autoencoder undercomplete con attivazioni lineari e loss MSE è matematicamente equivalente a una SVM con kernel RBF.',
-            'L’algoritmo di Bengio addestra tutti gli strati contemporaneamente fin dal primo passo usando esclusivamente dati etichettati.',
-            'Un Denoising Autoencoder aggiunge rumore ai pesi finali durante il test per simulare l’effetto del Dropout.',
-            'Gli Autoencoder overcomplete senza alcuna regolarizzazione garantiscono sempre l’estrazione delle componenti principali PCA.',
-            'Il pretraining non supervisionato oggi è completamente scomparso anche nel Natural Language Processing (BERT e GPT).'
+            'Un Autoencoder overcomplete ($\\dim\\mathbf{h} \\ge \\dim\\mathbf{x}$) con decoder lineare e loss MSE proietta i dati sul sottospazio principale della PCA.',
+            'Nel Greedy Layer-Wise Pretraining di Bengio si addestrano prima i pesi di uscita supervisionati e poi si congelano procedendo verso lo strato di input.',
+            'Un Denoising Autoencoder corrompe i pesi interni durante l’inferenza ($p=0.5$ come il Dropout) per forzare la ricostruzione media su più sotto-reti.',
+            'Un Autoencoder undercomplete ($\\dim\\mathbf{h} < \\dim\\mathbf{x}$) non lineare resta limitato al sottospazio lineare della PCA finché minimizza la MSE.',
+            'Il pretraining non supervisionato funge da riduzione pura del bias empirico, aumentando la varianza iniziale prima della discesa supervisionata.'
           ],
-          explanation: 'Slide Deep (63–72): Undercomplete ($\\leftrightarrow$ PCA se lineare), Overcomplete (serve regolarizzazione), Denoising AE, Greedy Pretraining (Bengio) + RBM/DBN/VAE.'
+          explanation: 'Un Autoencoder undercomplete lineare con MSE recupera il sottospazio della PCA; un overcomplete necessita di regolarizzazione (sparsità/Denoising) per evitare la copia identità. Il Greedy Layer-Wise Pretraining (Bengio) inizializza strati non supervisionati prima del fine-tuning (oggi centrale in BERT/GPT).'
         },
         {
           type: 'concept_card',
           id: 'cc_transfer_multitask',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
-            'Qual è la differenza tra Transfer Learning, Multi-Task Learning e Domain Adaptation nelle slide Deep (es. esempio AlexNet)?',
+            'Qual è la differenza tra Transfer Learning, Multi-Task Learning e Domain Adaptation nelle reti profonde (es. AlexNet)?',
             'Come si applica il Transfer Learning con una rete pre-addestrata (es. AlexNet su ImageNet) a un nuovo task con pochi dati?',
             'In che modo Multi-Task Learning e Transfer Learning sfruttano la gerarchia di feature di una rete profonda?'
           ],
           correctVariants: [
-            'Transfer riusa i primi layer (es. AlexNet) rifinendo gli ultimi FC su pochi dati; Multi-Task condivide feature su più target; Domain Adaptation cambia dominio.',
-            'Transfer congela/riusa feature base e affina gli ultimi strati; Multi-Task allena più task sullo stesso input; Domain Adaptation adatta a nuovi domini.',
-            'Transfer = riuso + fine-tuning (ultimi FC di AlexNet); Multi-Task = stesso input, più output; Domain Adaptation = dominio input diverso.'
+            'Transfer riusa i primi layer (es. AlexNet) affinando gli ultimi FC su pochi dati; Multi-Task condivide feature su più target; Domain Adaptation cambia dominio.',
+            'Transfer congela/riusa feature generali e rifinisce i layer finali; Multi-Task allena più task dallo stesso input; Domain Adaptation adatta a nuovi domini.',
+            'Transfer = riuso primi strati + fine-tuning finale (AlexNet); Multi-Task = stesso input con più target; Domain Adaptation = cambio distribuzione input.'
           ],
           plausibleDistractors: [
-            'Nel Transfer Learning si riutilizzano solo i pesi casuali dell’ultimo strato scartando tutti i filtri convoluzionali iniziali.',
-            'Multi-Task Learning significa addestrare un modello diverso e completamente separato per ogni classe senza condividere alcun peso.',
-            'Domain Adaptation e Transfer Learning richiedono sempre che il nuovo dataset sia almeno 10 volte più grande di ImageNet.',
-            'Il Transfer Learning è applicabile esclusivamente al modello K-Means e non alle reti convoluzionali.',
-            'Nel Multi-Task Learning i diversi task condividono solo l’etichetta finale usando input completamente disgiunti.'
+            'Nel Transfer Learning si congelano gli ultimi strati fully-connected di AlexNet (specifici del task) e si riaddestrano da zero i primi filtri convoluzionali.',
+            'Nel Multi-Task Learning ogni task possiede una dorsale convoluzionale separata e condivide soltanto l’ultimo classificatore lineare per ridurre il costo.',
+            'Domain Adaptation e Transfer Learning coincidono: in entrambi i casi la distribuzione di input resta identica mentre cambiano soltanto le etichette di classe.',
+            'Il Multi-Task Learning peggiora la generalizzazione sui singoli task rispetto all’addestramento isolato perché forza la rete a stimare meno parametri comuni.',
+            'Il fine-tuning su pochi dati richiede di re-inizializzare casualmente tutti gli strati di AlexNet e di usare un learning rate più alto del pretraining iniziale.'
           ],
-          explanation: 'Slide Deep (62, 74–77): Transfer Learning (es. fine-tuning ultimi 3 FC di AlexNet), Multi-Task (stesso input, più target $\\implies$ regolarizzazione), Domain Adaptation (nuovo dominio input).'
+          explanation: 'Transfer Learning riusa i primi layer (feature generali, es. AlexNet) rifinendo gli ultimi strati su pochi dati; Multi-Task condivide la rappresentazione su più target dallo stesso input (effetto regolarizzante); Domain Adaptation gestisce il cambio di distribuzione in ingresso.'
         },
         {
           type: 'concept_card',
           id: 'cc_cover_rand_nn',
-          examTag: 'Slide Rand',
+          examTag: 'Cap. 11 · Reti Randomizzate',
           prompts: [
             'Quale teorema fonda teoricamente le Reti Randomizzate (RVFL / ELM) e qual è il compromesso pratico tra random features e learned features?',
             'Come lega il Teorema di Cover le reti RVFL/ELM a RBF, LBE e Kernel, e in quali scenari (es. Edge/IoT) brillano le reti randomizzate?',
-            'Perché lasciare fissi e casuali i pesi nascosti in RVFL/ELM può comunque funzionare bene secondo le slide Rand?'
+            'Perché lasciare fissi e casuali i pesi nascosti in RVFL/ELM può comunque funzionare bene?'
           ],
           correctVariants: [
-            'Cover (1965): proiezione non lineare in alta dim. favorisce separabilità lineare; random features = training rapidissimo (Edge/IoT) ma più unità.',
-            'Cover giustifica l’espansione casuale non lineare; RVFL/ELM evitano la backprop (training istantaneo) al costo di più unità nascoste.',
-            'Base teorica = Teorema di Cover; compromesso = training ultraveloce e basso consumo (Edge/IoT) contro rappresentazioni meno compatte delle feature apprese via BP.'
+            'Cover (1965): proiezione non lineare in alta dim. favorisce separabilità lineare; random features danno training rapido (Edge/IoT) ma più unità.',
+            'Cover giustifica l’espansione casuale non lineare; RVFL/ELM evitano la backprop (training istantaneo) al costo di più neuroni nascosti.',
+            'Base teorica = Teorema di Cover; compromesso = training chiuso ultraveloce (Edge/IoT) contro rappresentazioni meno compatte delle feature apprese.'
           ],
           plausibleDistractors: [
-            'Le reti RVFL/ELM usano sempre meno neuroni nascosti di un MLP addestrato con backpropagation sullo stesso task.',
-            'Il Teorema di Cover dimostra che le reti randomizzate funzionano solo quando la dimensione nascosta è minore della dimensione di input.',
-            'In una RVFL/ELM i pesi nascosti vengono aggiornati con Adam mentre i pesi di readout restano congelati a caso.',
-            'Le reti randomizzate non hanno alcun legame concettuale con LBE, RBF o metodi kernel.',
-            'Il training di una RVFL/ELM è sempre più lento di una CNN profonda perché richiede 1000 epoche di backpropagation.'
+            'In RVFL/ELM i pesi nascosti casuali sono più compatti delle feature apprese via BP, quindi servono meno unità nascoste a parità di accuratezza.',
+            'Il Teorema di Cover richiede che lo strato nascosto casuale comprima l’input in dimensione inferiore ($m < n$) per evitare l’overfitting del readout.',
+            'In RVFL/ELM il readout lineare viene fissato casualmente per regolarizzare, mentre i pesi nascosti vengono ottimizzati in forma chiusa via $\\mathbf{H}^+$.',
+            'Poiché i pesi nascosti sono casuali, l’ottimizzazione del readout lineare in RVFL/ELM resta non convessa e richiede multi-trial con SGD per convergere.',
+            'Le reti randomizzate superano il limite dei dizionari fissi (LBE/RBF) adattando i pesi nascosti ai dati senza usare la pseudoinversa $\\mathbf{H}^+$.'
           ],
-          explanation: 'Slide Rand (19–20, 25–27): Teorema di Cover unifica RVFL/ELM, RBF, LBE e Kernel; pro = velocità/Edge/IoT, contro = servono più unità rispetto a learned features.'
+          explanation: 'Il Teorema di Cover (1965) unifica RVFL/ELM, RBF, LBE e Kernel: proiettare non linearmente in alta dimensione favorisce la separabilità lineare. Le reti randomizzate offrono training istantaneo (ideali per Edge/IoT) al prezzo di richiedere più unità nascoste delle feature apprese.'
         },
         {
           type: 'concept_card',
           id: 'cc_cnn_pooling_lecun',
-          examTag: 'Slide CNN',
+          examTag: 'Cap. 11 · CNN',
           prompts: [
-            'Quali ruoli svolgono il Pooling e il Weight Sharing in una CNN (es. LeCun Net-5: 5194 connessioni ma solo 1060 pesi liberi)?',
+            'Quali ruoli svolgono Pooling e Weight Sharing in una CNN rispetto a una rete densa?',
             'Come agiscono Max/Average Pooling e crescita del campo recettivo a "cono" in una CNN, e qual è l’effetto regolarizzante mostrato da LeCun Net-1..Net-5?',
             'Perché nella CNN di LeCun (Net-5 su ZIP/MNIST) il test error scende all’1.6% rispetto a reti dense con lo stesso training error $0$?'
           ],
           correctVariants: [
             'Pooling riduce risoluzione, allarga il campo recettivo e dà invarianza locale; Weight Sharing taglia i pesi (Net-5: 1060 su 5194 archi).',
-            'Pooling (max/avg o stride $>1$) dona invarianza a piccoli shift; Weight Sharing riduce i gradi di libertà (Net-5: 1060 pesi) e il test error.',
-            'Connessioni locali + weight sharing + pooling + gerarchia: comprimono la capacità effettiva (1060 pesi liberi in Net-5) e ampliano progressivamente il campo recettivo.'
+            'Pooling (max/avg o stride $> 1$) offre invarianza a piccoli shift; Weight Sharing riduce i gradi di libertà (Net-5: 1060 pesi) e il test error.',
+            'Connessioni locali, weight sharing e pooling comprimono la capacità effettiva (1060 pesi liberi in Net-5) allargando il campo recettivo a cono.'
           ],
           plausibleDistractors: [
-            'Il Pooling aumenta la risoluzione spaziale dell’immagine raddoppiando il numero di parametri liberi a ogni strato.',
-            'In LeCun Net-5 tutte le 5194 connessioni hanno pesi indipendenti, dimostrando che servono più parametri per generalizzare.',
-            'Il Max-Pooling rende la CNN completamente invariante a rotazioni arbitrarie di $180^\\circ$ senza data augmentation.',
-            'Il Weight Sharing impedisce di usare la backpropagation perché i pesi condivisi non sono derivabili.',
-            'Riusare ripetutamente lo stesso test set (MNIST) rende sempre statisticamente significativi miglioramenti dello 0.1%.'
+            'Il Weight Sharing aumenta la capacità effettiva moltiplicando i parametri liberi per il numero di posizioni spaziali (5194 pesi indipendenti in Net-5).',
+            'Il Max-Pooling conferisce invarianza globale a rotazioni di $180^\\circ$ e cambi di scala, sostituendo la necessità di connessioni locali e gerarchiche.',
+            'Ridurre la risoluzione col Pooling restringe progressivamente il campo recettivo negli strati profondi, concentrando ogni filtro su singoli pixel locali.',
+            'In LeCun Net-5 il test error scende all’1.6% perché la rete densa non riesce ad azzerare il training error, mentre la CNN raggiunge $R_{\\mathrm{emp}}=0$.',
+            'Sostituire il Pooling con convoluzioni a stride $> 1$ mantiene la dimensione delle feature map e raddoppia il numero di pesi liberi del filtro.'
           ],
-          explanation: 'Slide CNN (7, 14–25): 4 pilastri CNN (località, weight sharing, pooling, gerarchia); LeCun Net-5 (5194 connessioni / 1060 pesi $\\implies$ forte regolarizzazione); attenzione a riusare lo stesso test set!'
+          explanation: 'I 4 pilastri della CNN (località, weight sharing, pooling, gerarchia) riducono drasticamente i gradi di libertà (LeCun Net-5: 1060 pesi liberi su 5194 connessioni), allargano il campo recettivo e forniscono invarianza locale a piccole traslazioni.'
         },
         {
           type: 'concept_card',
           id: 'cc_dropout_scaling',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
-            'Oltre all’idea di bagging implicito su $2^n$ sotto-reti, come opera il Dropout a training time vs test time (weight scaling inference rule)?',
-            'Quali probabilità tipiche di inclusione usano le slide per Dropout su input/hidden e quale regola si applica ai pesi in inferenza?',
+            'Come opera il Dropout in fase di training rispetto alla fase di test?',
+            'Quali probabilità tipiche di inclusione si usano per Dropout su input/hidden e quale regola si applica ai pesi in inferenza?',
             'Come preserva il valore atteso delle attivazioni il Dropout in fase di test, e a cosa equivale nella regressione lineare?'
           ],
           correctVariants: [
-            'In training applica maschere binarie ($p=0.8$ in, $0.5$ hidden) su $2^n$ reti condivise; a test scala i pesi per $p$ (in lineare $\\equiv L_2$).',
-            'A training spegne unità ($p\\approx 0.8$ input, $0.5$ hidden); a test tiene tutto attivo scalando i pesi per $p$ per preservare il valore atteso.',
-            'Maschera per mini-batch + sharing tra $2^n$ reti + weight scaling per $p$ a test time (equivale a $L_2$ in regressione lineare).'
+            'In training usa maschere binarie ($p=0.8$ input, $0.5$ hidden) su $2^n$ reti condivise; a test scala i pesi per $p$ (in lineare $\\equiv L_2$).',
+            'In training spegne unità ($p \\approx 0.8$ input, $0.5$ hidden); a test attiva tutto scalando i pesi per $p$ per preservare il valore atteso.',
+            'Maschera per mini-batch con parameter sharing tra $2^n$ reti e weight scaling per $p$ a test time (equivale a $L_2$ in regressione lineare).'
           ],
           plausibleDistractors: [
-            'Anche in fase di test il Dropout spegne casualmente il 50% dei neuroni e scarta metà delle predizioni.',
-            'A test time si dividono i pesi per $0$ oppure si moltiplicano per $2^n$ per compensare le sotto-reti.',
-            'Il Dropout allena $2^n$ reti completamente indipendenti con pesi separati senza alcun parameter sharing.',
-            'Le probabilità tipiche di inclusione nelle slide sono $0.1$ sugli input e $0.99$ sugli strati nascosti.',
-            'Nella regressione lineare il Dropout è equivalente alla regolarizzazione $L_1$ (Lasso) non differenziabile.'
+            'A test time il Dropout mantiene attiva la maschera casuale ($p=0.5$) su un singolo passaggio forward per preservare la regolarizzazione stocastica.',
+            'Per compensare i neuroni spenti in training, a test time i pesi vengono moltiplicati per $1/p$ (es. $\\times 2$ sugli strati nascosti) anziché per $p$.',
+            'Il Dropout addestra $2^n$ sotto-reti indipendenti senza condivisione di pesi, con probabilità tipiche di inclusione $p=0.2$ in input e $0.9$ negli hidden.',
+            'Nella regressione lineare il Dropout equivale alla regolarizzazione $L_1$ (Lasso), azzerando esattamente le coordinate meno correlate con il target.',
+            'La weight scaling inference rule si applica solo durante la backpropagation del training, lasciando invariati i pesi in fase di inferenza standard.'
           ],
-          explanation: 'Slide Deep (139–144, "Important topic"): maschera per mini-batch ($0.8$ input / $0.5$ hidden), parameter sharing, <em>weight scaling inference rule</em> a test time, equivalenza $L_2$ lineare.'
+          explanation: 'In training il Dropout applica maschere binarie per mini-batch ($p \\approx 0.8$ input, $0.5$ hidden) con parameter sharing tra $2^n$ sotto-reti; a test time usa l’intera rete scalando i pesi per $p$ (weight scaling inference rule). In regressione lineare equivale a regolarizzazione $L_2$.'
         },
         {
           type: 'concept_card',
           id: 'cc_relu_details',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
-            'Quali dettagli pratici della ReLU evidenziano le slide Deep ("Important topic") su $x=0$, sparsità, bias iniziale e varianti Leaky ReLU / ELU?',
+            'Quali dettagli pratici della ReLU riguardano $x=0$, sparsità, bias iniziale e varianti Leaky ReLU / ELU?',
             'Come si previene il problema dei "neuroni morti" (dying ReLU) all’inizio del training e quale vantaggio offrono Leaky ReLU ed ELU?',
             'Perché la ReLU produce attivazioni sparse (~50%) e come gestiscono le librerie la non differenziabilità in $x=0$?'
           ],
           correctVariants: [
-            'Non differenziabile in $0$ (convenzione $0/1$), ~50% sparsità, bias iniziale positivo ($0.1$) anti-morte; Leaky ReLU/ELU salvano $x<0$.',
-            'ReLU dà sparsità naturale; bias positivo ($0.1$) evita neuroni morti; Leaky ReLU/ELU mantengono pendenza non nulla per $x<0$.',
-            'Convenzione $0/1$ in $x=0$, sparsità ~50%, bias iniziale $0.1$ anti-dying-ReLU, e Leaky ReLU/ELU per mantenere gradiente su $x<0$.'
+            'Non diff. in $x=0$ (convenzione $0/1$), ~50% sparsità, bias iniziale positivo ($+0.1$) anti-morte; Leaky ReLU/ELU salvano $x < 0$.',
+            'ReLU dà ~50% sparsità; bias positivo ($+0.1$) evita neuroni morti all’avvio; Leaky ReLU ed ELU mantengono pendenza non nulla per $x < 0$.',
+            'Convenzione $0/1$ in $x=0$, sparsità ~50%, bias iniziale $+0.1$ anti-dying-ReLU, e Leaky ReLU/ELU per preservare gradiente su $x < 0$.'
           ],
           plausibleDistractors: [
-            'La ReLU è infinitamente differenziabile in $x=0$ e ha derivata sempre strettamente compresa tra $0$ e $0.25$ come la sigmoide.',
-            'Per prevenire i neuroni morti con ReLU bisogna inizializzare tutti i bias a valori fortemente negativi (es. $-10$).',
-            'Leaky ReLU azzera completamente sia il valore sia la derivata per ogni $x > 0$.',
-            'La ReLU impedisce la sparsità delle attivazioni perché mantiene il 100% dei neuroni sempre attivi e positivi.',
-            'Con la ReLU il gradient clipping non serve mai perché la sua derivata impedisce qualsiasi exploding gradient.'
+            'La ReLU è differenziabile ovunque con derivata compresa in $(0, 0.25]$, e richiede bias iniziali negativi ($-0.1$) per evitare l’exploding gradient.',
+            'Per prevenire il dying ReLU si inizializzano i bias a $-1$ così che il 50% dei neuroni resti inattivo fin dalla prima epoca aumentando la sparsità.',
+            'Leaky ReLU ed ELU azzerano il gradiente per $x > 0$ limitando la crescita delle attivazioni, mentre per $x < 0$ mantengono derivata unitaria pari a $1$.',
+            'La ReLU elimina la necessità del Gradient Clipping perché la sua derivata $f\'(x) \\in \\{0,1\\}$ impedisce allo Jacobiano di avere norma $\\rho > 1$.',
+            'L’attivazione ReLU produce rappresentazioni dense (~100% neuroni attivi), mentre la sigmoide introduce sparsità naturale attorno al 50%.'
           ],
-          explanation: 'Slide Deep (129–133): non diff. in $0$ (conv. $0$ o $1$), sparsità ~50%, bias iniziale $+0.1$ anti-dying ReLU, Leaky ReLU / ELU per $x<0$.'
+          explanation: 'La ReLU non è differenziabile in $x=0$ (le librerie fissano $0$ o $1$), genera ~50% di sparsità e usa spesso bias iniziali positivi ($+0.1$) contro il <em>dying ReLU</em>; Leaky ReLU ed ELU mantengono una pendenza non nulla per $x < 0$.'
         },
         {
           type: 'concept_card',
           id: 'cc_exploding_cliffs',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
             'Oltre al Vanishing Gradient, cos’è l’Exploding Gradient ("cliffs" della superficie di errore) e come si interviene?',
-            'Cosa accade sui "cliffs" (pareti ripide) di una rete profonda quando $\\rho > 1$ e quale tecnica li gestisce senza perdere la direzione di discesa?',
-            'Confrontando Vanishing ($\\rho<1$) ed Exploding ($\\rho>1$) gradient, perché quest’ultimo può distruggere in 1 solo passo i progressi del training?'
+            'Come nasce l’Exploding Gradient nei layer profondi quando $\\rho > 1$ e come si mitiga in pratica?',
+            'Confrontando Vanishing ($\\rho < 1$) ed Exploding ($\\rho > 1$) gradient, perché quest’ultimo può distruggere in 1 solo passo i progressi del training?'
           ],
           correctVariants: [
-            'Per $\\rho>1$ il gradiente esplode ($\\rho^{M-l+1}$) creando "cliff" che catapultano i pesi; Gradient Clipping limita la norma preservando direzione.',
-            'I cliffs sono pareti a gradiente enorme dovute a prodotti $>1$: senza controllo i pesi divergono; Gradient Clipping tronca la norma a $v$.',
-            'L’exploding gradient ($\\rho>1$) genera salti catastrofici sui cliff della loss; il rimedio standard è il Gradient Clipping sulla norma $\\|\\mathbf{g}\\|$.'
+            'Per $\\rho > 1$ il gradiente esplode ($\\rho^{M-l+1}$) creando "cliff" che catapultano i pesi; Gradient Clipping limita $\\|\\mathbf{g}\\|$ preservando direzione.',
+            'I cliffs sono pareti ripide da prodotti $\\rho > 1$: senza freno i pesi divergono; Gradient Clipping tronca la norma $\\|\\mathbf{g}\\|$ alla soglia $v$.',
+            'L’exploding gradient ($\\rho > 1$) causa salti catastrofici sui cliff della loss; il Gradient Clipping riscala $\\mathbf{g}$ a norma $v$ tenendo la direzione.'
           ],
           plausibleDistractors: [
-            'L’exploding gradient si verifica quando $\\rho < 1$ e si risolve aumentando drasticamente il learning rate $\\eta$.',
-            'Il Gradient Clipping risolve il Vanishing Gradient amplificando i gradienti quasi nulli fino a norma $v$.',
-            'I "cliffs" della superficie di errore sono regioni completamente piatte a gradiente esattamente zero.',
-            'L’exploding gradient può verificarsi solo con la funzione sigmoide e mai con ReLU o pesi lineari.',
-            'Per gestire un cliff conviene annullare permanentemente tutti i pesi dello strato interessato.'
+            'L’exploding gradient insorge quando $\\rho < 1$ lungo la chain rule, generando regioni piatte ("cliffs") dove il gradiente si annulla verso i primi strati.',
+            'Il Gradient Clipping interviene quando $\\|\\mathbf{g}\\| < v$, riscalando il gradiente verso l’alto per risolvere simultaneamente vanishing ed exploding.',
+            'Per superare un cliff si azzera il gradiente ($\\mathbf{g} \\leftarrow \\mathbf{0}$) quando $\\|\\mathbf{g}\\| > v$ e si moltiplica il learning rate $\\eta$ per $v$.',
+            'L’exploding gradient riguarda soltanto attivazioni sigmoidali sature ($f\' \\le 0.25$), perché con attivazioni ReLU la norma $\\rho$ resta limitata a $1$.',
+            'Il Gradient Clipping modifica solo l’ultimo strato di uscita $M$ lasciando inalterati i gradienti $\\rho^{M-l+1}$ sui primi strati vicini all’ingresso.'
           ],
-          explanation: 'Slide Deep (123–126): $\\rho>1 \\implies$ exploding gradient / cliffs $\\implies$ Gradient Clipping preserva la direzione bloccando la norma a $v$.'
+          explanation: 'Quando $\\rho > 1$ il prodotto degli Jacobiani cresce esponenzialmente ($\\rho^{M-l+1}$) creando pareti quasi verticali (<em>cliffs</em>) che catapultano i pesi lontano dal bacino; il Gradient Clipping riscala $\\mathbf{g} \\leftarrow v\\,\\mathbf{g}/\\|\\mathbf{g}\\|$ preservando la direzione.'
         },
         {
           type: 'concept_card',
           id: 'cc_double_descent_emb',
-          examTag: 'Slide Deep',
+          examTag: 'Cap. 11 · Deep',
           prompts: [
-            'Cosa mostrano Word Embeddings (vs One-Hot), Deep Double Descent e Lottery Ticket Hypothesis nelle slide Deep?',
+            'Cosa mostrano Word Embeddings (vs One-Hot), Deep Double Descent e Lottery Ticket Hypothesis nel Deep Learning moderno?',
             'Perché la codifica One-Hot ha distanza fissa $\\sqrt{2}$ tra parole, e cos’è la curva Deep Double Descent?',
-            'Quali fenomeni moderni del Deep Learning (Word Embeddings, Double Descent, Pruning/Lottery Ticket, GAN) sono introdotti in NN-part3-Deep?'
+            'Quali fenomeni moderni del Deep Learning sono descritti da Word Embeddings, Double Descent, Pruning/Lottery Ticket e GAN?'
           ],
           correctVariants: [
             'Embeddings apprendono semantica (vs one-hot a distanza $\\sqrt{2}$); Double Descent ha una 2ª discesa oltre il picco; Lottery Ticket trova sotto-reti sparse.',
-            'Embeddings superano one-hot ($\\sqrt{2}$); Deep Double Descent scende ancora in overparametrizzazione (SGD); Lottery Ticket + Pruning mostrano ridondanza.',
-            'Embeddings semantici (vs one-hot $\\sqrt{2}$), Deep Double Descent (2ª discesa oltre il picco), Lottery Ticket (sotto-reti sparse) e GAN.'
+            'Embeddings superano one-hot ($\\sqrt{2}$); Deep Double Descent riscende in overparametrizzazione (SGD); Lottery Ticket e Pruning rivelano ridondanza.',
+            'Embeddings semantici (vs one-hot $\\sqrt{2}$), Deep Double Descent (2ª discesa oltre l’interpolazione), Lottery Ticket (sotto-reti sparse) e GAN.'
           ],
           plausibleDistractors: [
-            'Nella codifica One-Hot due sinonimi hanno sempre distanza Euclidea pari a $0$, mentre nei Word Embeddings hanno distanza $\\sqrt{2}$.',
-            'La curva Deep Double Descent dimostra che l’errore di test cresce sempre monotonicamente all’infinito superata la soglia di interpolazione.',
-            'La Lottery Ticket Hypothesis afferma che nessuna rete profonda può mai essere potata (pruned) senza azzerarne l’accuratezza.',
-            'Le GAN sono un algoritmo deterministico di clustering non supervisionato basato su celle di Voronoi.',
-            'Le reti profonde garantiscono sempre maggiore interpretabilità diretta rispetto a un modello lineare su poche feature.'
+            'Nella codifica One-Hot due parole semanticamente simili hanno distanza Euclidea inferiore a $1$, mentre i Word Embeddings impongono ortogonalità a $\\sqrt{2}$.',
+            'La curva Deep Double Descent mostra che il test error raggiunge il minimo esatto alla soglia di interpolazione ($p = N$) e poi diverge monotonicamente.',
+            'La Lottery Ticket Hypothesis dimostra che potare oltre il 20% dei pesi $\\mathbf{w}$ di una rete sovraparametrizzata ne distrugge l’addestrabilità.',
+            'Il fenomeno del Deep Double Descent contraddice la classica curva a U solo in regime underparametrizzato, mentre oltre l’interpolazione resta valido il bias–varianza.',
+            'Le reti profonde sovraparametrizzate riducono la ridondanza interna a zero, rendendo inefficaci sia il pruning strutturale sia le architetture GAN.'
           ],
-          explanation: 'Slide Deep (47–54, 100, 107–114, 150–151): Word Embeddings vs one-hot ($\\sqrt{2}$), Deep Double Descent, Lottery Ticket/Pruning, GAN, scarsa interpretabilità.'
+          explanation: 'I Word Embeddings apprendono relazioni semantiche (a differenza dell’one-hot, dove ogni coppia distinta dista $\\sqrt{2}$); il Deep Double Descent mostra una seconda discesa del test error in regime overparametrizzato; la Lottery Ticket Hypothesis evidenzia sotto-reti sparse addestrabili fin dall’inizializzazione.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 12 — Non Supervisionato: VQ, K-Means e SOM (ML-24-Unsupervised-SOM)
+    // UNIT 12 — Non Supervisionato: VQ, K-Means e SOM
     // =========================================================================
     12: {
       extraSummaryPoints: [
@@ -1732,7 +1732,7 @@
         {
           id: 'u12_vq_continuous',
           name: 'Errore di Quantizzazione Continuo (Atteso)',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           family: 'unsupervised_vq_som',
           scenario: 'Come si scrive l’errore di quantizzazione atteso su una distribuzione continua $p(\\mathbf{x})$ e perché l’integrando non è ovunque differenziabile?',
           latex: 'E = \\int \\|\\mathbf{x} - \\mathbf{w}_{i^*(\\mathbf{x})}\\|^2\\, p(\\mathbf{x})\\, d\\mathbf{x}',
@@ -1743,7 +1743,7 @@
             '\\int \\|\\mathbf{w}_i - \\mathbf{w}_j\\|^2\\, p(\\mathbf{x})\\, d\\mathbf{x}'
           ],
           meaning: 'Versione continua della distorsione VQ pesata per la densità $p(\\mathbf{x})$: l’integrando ha salti sui confini delle celle di Voronoi dove cambia il vincitore $i^*(\\mathbf{x})$.',
-          notationHint: 'Più in generale nelle slide: $E = \\int f(d(\\mathbf{x}, \\mathbf{w}_{i^*(\\mathbf{x})}))\\,p(\\mathbf{x})\\,d\\mathbf{x}$.',
+          notationHint: 'In forma più generale per una distorsione $f(d)$: $E = \\int f(d(\\mathbf{x}, \\mathbf{w}_{i^*(\\mathbf{x})}))\\,p(\\mathbf{x})\\,d\\mathbf{x}$.',
           tokens: ['E', '=', '\\int', '\\|\\mathbf{x} - \\mathbf{w}_{i^*(\\mathbf{x})}\\|^2', 'p(\\mathbf{x})\\, d\\mathbf{x}'],
           distractors: ['\\sum_{i=1}^{l}', 'd_i'],
           cloze: {
@@ -1754,8 +1754,8 @@
           },
           bug: {
             wrongLatex: 'E = \\int \\|\\mathbf{x} - \\mathbf{w}_{i^*(\\mathbf{x})}\\|^2\\, d\\mathbf{x} \\quad (\\text{senza } p(\\mathbf{x}))',
-            prompt: 'Manca il fattore che pesa ciascuna regione dello spazio secondo la distribuzione dei dati! Quale?',
-            options: ['La densità di probabilità $p(\\mathbf{x})$', 'Il target supervisionato $d(\\mathbf{x})$', 'Il learning rate $\\eta(t)$', 'Il numero di cluster $K$'],
+            prompt: 'Individua il fattore mancante in questo errore continuo di Vector Quantization:',
+            options: ['La densità di probabilità $p(\\mathbf{x})$', 'Il target supervisionato $d(\\mathbf{x})$', 'Il tasso di apprendimento $\\eta(t)$', 'Il fattore di media $1/K$'],
             correctIndex: 0,
             explanation: 'L’errore di quantizzazione atteso integra la distorsione pesata dalla densità dei dati $p(\\mathbf{x})$.'
           },
@@ -1765,14 +1765,14 @@
               { sym: '$p(\\mathbf{x})$', desc: 'Densità di probabilità dei dati nello spazio di input' }
             ],
             validity: 'L’integrando presenta discontinuità di derivata sui bordi delle celle di Voronoi quando un punto cambia prototipo vincitore.',
-            sourceRef: 'Slide ML-24 Unsupervised-SOM (13–14)',
+            sourceRef: 'Cap. 12 · Vector Quantization & SOM (Kohonen)',
             examIds: ['T10']
           }
         },
         {
           id: 'u12_voronoi_cell',
           name: 'Definizione Formale delle Celle di Voronoi (VQ)',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           family: 'unsupervised_vq_som',
           scenario: 'Dato un codebook di prototipi $\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_K\\}$, come si definisce formalmente il poliedro (cella) di Voronoi $V_i$?',
           latex: 'V_i = \\big\\{\\mathbf{x} \\in V \\text{ s.t. } \\|\\mathbf{x} - \\mathbf{w}_i\\| \\le \\|\\mathbf{x} - \\mathbf{w}_j\\|\\; \\forall j\\big\\}',
@@ -1794,7 +1794,7 @@
           },
           bug: {
             wrongLatex: 'V_i = \\{\\mathbf{x} \\in V :\\; \\|\\mathbf{x} - \\mathbf{w}_i\\| \\ge \\|\\mathbf{x} - \\mathbf{w}_j\\|\\;\\forall j\\}',
-            prompt: 'Questa definizione raccoglie i punti più LONTANI da $\\mathbf{w}_i$ anziché i più vicini! Correggi il simbolo:',
+            prompt: 'Individua la correzione necessaria in questa definizione di cella di Voronoi $V_i$:',
             options: ['\\ge \\to \\le', '\\forall j \\to \\exists j', '\\mathbf{x} - \\mathbf{w}_i \\to \\mathbf{x} + \\mathbf{w}_i', 'V_i \\to K'],
             correctIndex: 0,
             explanation: 'La cella di Voronoi $V_i$ contiene i punti la cui distanza da $\\mathbf{w}_i$ è minore o uguale ($\\le$) a quella da ogni altro prototipo $\\mathbf{w}_j$.'
@@ -1805,7 +1805,7 @@
               { sym: '$\\|\\mathbf{x}-\\mathbf{w}_i\\|$', desc: 'Distanza nello spazio dei dati (induce confini lineari a tratti)' }
             ],
             validity: 'Con metrica Euclidea le celle $V_i$ sono poliedri convessi: adatte a cluster compatti/ipersferici, inadeguate a forme a mezzaluna o anelli concentrici.',
-            sourceRef: 'Slide ML-24 Unsupervised-SOM (8, 24)',
+            sourceRef: 'Cap. 12 · Vector Quantization & SOM (Kohonen)',
             examIds: []
           }
         }
@@ -1813,119 +1813,119 @@
       derivations: [
         {
           id: 'drv_kmeans_online_batch',
-          examTag: 'Exercise Slide SOM',
-          prompt: 'Ordina i 4 passaggi per derivare l’algoritmo Batch di K-Means (Lloyd) partendo dalla regola On-line (esercizio slide 45):',
+          examTag: 'Cap. 12 · SOM',
+          prompt: 'Ordina i 4 passaggi per derivare l’algoritmo Batch di K-Means (Lloyd) partendo dalla regola On-line:',
           steps: [
             'Partire dalla regola on-line sul vincitore $k$: $\\Delta_i \\mathbf{w}_k = \\eta(\\mathbf{x}_i - \\mathbf{w}_k)$ per ogni pattern $\\mathbf{x}_i \\in \\mathrm{cluster}_k$.',
             'Mediare gli aggiornamenti su tutti i $|\\mathrm{cluster}_k|$ punti assegnati al prototipo $k$: $\\Delta \\mathbf{w}_k = \\frac{\\eta}{|\\mathrm{cluster}_k|}\\sum_{\\mathbf{x}_i \\in \\mathrm{cluster}_k}(\\mathbf{x}_i - \\mathbf{w}_k)$.',
             'Porre il passo $\\eta = 1$ (passo esatto al minimo della somma quadratica sul cluster fissato).',
             'Semplificare $\\mathbf{w}_k^{\\mathrm{new}} = \\mathbf{w}_k + \\frac{1}{|\\mathrm{cluster}_k|}\\sum \\mathbf{x}_i - \\mathbf{w}_k = \\frac{1}{|\\mathrm{cluster}_k|}\\sum_{\\mathbf{x}_i \\in \\mathrm{cluster}_k} \\mathbf{x}_i$ (baricentro di Lloyd!).'
           ],
-          explanation: 'Esercizio esplicito delle slide SOM (17, 45): mediando la regola on-line sul cluster con $\\eta=1$ il termine $\\mathbf{w}_k$ si cancella lasciando esattamente il baricentro batch di Lloyd.'
+          explanation: 'Mediando la regola on-line sul cluster con passo $\\eta=1$, il termine corrente $\\mathbf{w}_k$ si cancella e si ottiene esattamente il baricentro batch di Lloyd.'
         }
       ],
       traps: [
         {
           type: 'concept_card',
           id: 'cc_kmeans_limits',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           prompts: [
-            'Quali sono i 4 limiti strutturali fondamentali di Vector Quantization e K-Means evidenziati nelle slide Unsupervised-SOM?',
+            'Quali sono i 4 limiti strutturali fondamentali di Vector Quantization e K-Means?',
             'Perché K-Means non garantisce il codebook ottimo globale e su quali geometrie di cluster fallisce?',
             'Cosa si intende per "metric dominance" e complessità NP-completa nel clustering VQ / K-Means?'
           ],
           correctVariants: [
-            'VQ ottimo è NP-completo (minimi locali/init), richiede $K$ a priori, fallisce su cluster non ipersferici (Voronoi) e dipende dalla metrica.',
-            'VQ è NP-completo (sensibile a init e $K$); le celle di Voronoi sono convesse (solo cluster ipersferici) e domina la metrica scelta.',
-            'Limiti: NP-completezza (solo minimi locali), scelta a priori di $K$, ipotesi di cluster compatti/ipersferici e dipendenza totale dalla metrica (metric dominance).'
+            'VQ ottimo è NP-completo (minimi locali/init), richiede $K$ a priori, fallisce su forme non ipersferiche (Voronoi) e dipende dalla metrica.',
+            'VQ è NP-completo (sensibile a init e $K$); le celle di Voronoi sono convesse (cluster ipersferici) e la metrica scelta domina il risultato.',
+            'Limiti: NP-completezza (minimi locali), scelta a priori di $K$, ipotesi di cluster compatti/ipersferici e dipendenza forte dalla metrica.'
           ],
           plausibleDistractors: [
-            'K-Means garantisce sempre di trovare il minimo globale assoluto dell’errore di quantizzazione in tempo lineare.',
-            'K-Means scopre automaticamente il numero ottimo di cluster $K$ senza alcun input dell’utente.',
-            'Grazie alle celle di Voronoi, K-Means separa perfettamente due anelli concentrici o due mezzelune intrecciate.',
-            'Il risultato di K-Means è completamente invariante rispetto alla metrica di distanza scelta nello spazio dei dati.',
-            'K-Means è un classificatore supervisionato che minimizza la Cross-Entropy usando etichette note.'
+            'Poiché la distorsione $E$ è una somma di quadrati, K-Means minimizza un obiettivo convesso convergendo all’ottimo globale indipendentemente dall’init.',
+            'Scegliendo un valore abbastanza grande di $K$ le celle di Voronoi diventano non convesse e modellano cluster a mezzaluna o anelli concentrici.',
+            'L’algoritmo batch di Lloyd elimina la dipendenza dalla metrica di distanza perché ricalcola ciascun prototipo $\\mathbf{w}_k$ come media aritmetica.',
+            'K-Means determina automaticamente il numero ottimale di cluster $K$ arrestandosi quando la riduzione dell’errore di quantizzazione scende sotto $\\varepsilon$.',
+            'La complessità NP-completa di VQ riguarda solo l’aggiornamento on-line con $\\eta < 1$, mentre l’algoritmo batch di Lloyd è polinomiale ed esatto.'
           ],
-          explanation: 'Slide Unsupervised-SOM (7, 9, 15, 24): VQ NP-completo (minimi locali, init, $K$ fissato), fallimento su cluster non ipersferici, metric dominance.'
+          explanation: 'Trovare il codebook VQ ottimo è NP-completo (K-Means converge a minimi locali dipendenti dall’init), richiede di fissare $K$ a priori, assume cluster convessi/ipersferici (celle di Voronoi) ed è fortemente dominato dalla metrica di distanza.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_purity_trap',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           trueVersion: {
             isTrue: true,
             statement: 'Valutare un algoritmo di clustering non supervisionato confrontando i cluster con etichette di classificazione ("Purity" / entropia) NON è un criterio generale valido, e l’errore di quantizzazione $E$ decresce banalmente al crescere di $K$.',
             reasons: [
-              'Se si hanno le classi si usa un modello supervisionato (i cluster possono non coincidere), e $E(K)=0$ trivialmente per $K=l$.',
-              'Perché l’errore di quantizzazione $E$ aumenta sempre quando si aggiungono nuovi prototipi $K$.',
-              'Perché la Purity può essere calcolata solo sulle Self-Organizing Maps e mai su K-Means.'
+              'Se si dispongono di classi si usa un modello supervisionato (i cluster possono non coincidervi), e $E(K)=0$ trivialmente per $K=l$.',
+              'L’errore di quantizzazione $E(K)$ cresce monotonicamente con $K$ per via dell’overfitting, quindi non permette di confrontare valori di $K$.',
+              'La metrica Purity è definita solo per le celle topologiche di una SOM ($K \\le n$) e diventa indeterminata nei partizionamenti di K-Means.'
             ],
             correctReason: 0,
-            explanation: 'VERO (Unsupervised-SOM slide 43): $E$ cala banalmente con $K$ ($E=0$ per $K=l$) e valutare clustering con etichette di classe (<em>purity</em>) è una trappola metodologica!'
+            explanation: 'VERO: l’errore $E$ decresce banalmente fino a $E=0$ per $K=l$ (un prototipo per dato), e valutare un clustering con etichette di classe (<em>purity</em>) è metodologicamente scorretto perché i cluster non supervisionati possono non coincidere con le classi.'
           },
           falseVersion: {
             isTrue: false,
             statement: 'Per scegliere il numero ottimo di cluster $K$ in K-Means basta minimizzare l’errore di quantizzazione $E$, oppure misurare la "Purity" rispetto a etichette di classificazione come criterio universale.',
             reasons: [
-              'Minimizzare $E$ in $K$ dà trivialmente $K=l$ ($E=0$), e usare classi (Purity) nega lo scopo non supervisionato del clustering.',
-              'Perché l’errore di quantizzazione $E$ raggiunge sempre il proprio minimo unico per $K=2$.',
-              'Perché la Purity non richiede alcuna etichetta di classe per essere calcolata.'
+              'Minimizzare $E$ in $K$ seleziona banalmente $K=l$ ($E=0$), e usare classi note (Purity) contraddice il contesto non supervisionato.',
+              'L’errore di quantizzazione $E(K)$ presenta un unico minimo stretto a $K = \\sqrt{l}$, rendendo superflui indici interni e curva a gomito.',
+              'La Purity misura soltanto la compattezza geometrica intracluster $\\|\\mathbf{x}_i - \\mathbf{w}_k\\|^2$ senza sfruttare etichette esterne.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (Unsupervised-SOM slide 43): né minimizzare $E$ rispetto a $K$ né la Purity con etichette sono criteri generali validi per il clustering.'
+            explanation: 'FALSO: minimizzare $E(K)$ rispetto a $K$ porta banalmente a $K=l$ ($E=0$), e la Purity basata su etichette di classe non è un criterio generale valido per un problema non supervisionato.'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_umatrix_reading',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           prompts: [
-            'Come si interpreta la U-Matrix di una SOM (zone chiare vs zone scure) e quali sono i 4 usi principali della SOM nelle slide?',
+            'Come si interpreta la U-Matrix di una SOM (zone chiare vs zone scure) e quali sono i 4 usi principali della SOM?',
             'Perché la U-Matrix di una SOM supera il limite dei cluster ipersferici del K-Means?',
             'Cosa visualizzano U-Matrix, hit density e Sammon maps in una Self-Organizing Map?'
           ],
           correctVariants: [
             'Nella U-Matrix scuro = grandi distanze (confini tra cluster di forma arbitraria), chiaro = cluster; usi: clustering, VQ, compressione, 2D.',
             'Scuro = prototipi vicini su griglia ma lontani nell’input (confini); chiaro = interno cluster. Usi: clustering, VQ, compressione, proiezione 2D.',
-            'U-Matrix mostra distanze tra vicini (scuro = confine, chiaro = cluster, no ipersfere); usi: visualizzazione, clustering, VQ, compressione.'
+            'U-Matrix mostra distanze tra vicini (scuro = confine, chiaro = cluster, no ipersfere); usi: visualizzazione 2D, clustering, VQ e compressione.'
           ],
           plausibleDistractors: [
-            'Nella U-Matrix le zone scure indicano sempre il centro denso di un cluster mentre le zone chiare rappresentano i confini di separazione.',
-            'La U-Matrix mostra l’errore di classificazione supervisionato di ciascuna cella rispetto a target noti.',
-            'La SOM non può essere usata per la compressione dei dati perché non associa alcun indice BMU ai pattern.',
-            'La U-Matrix funziona soltanto quando i cluster nello spazio di input sono esattamente ipersferici.',
-            'Le Sammon maps e la hit density sono tecniche di backpropagation per addestrare la fase competitiva.'
+            'Nella U-Matrix le celle scure rappresentano regioni ad alta densità interna (centri dei cluster), mentre le bande chiare marcano i confini di separazione.',
+            'La U-Matrix visualizza la distanza tra i neuroni direttamente sulla griglia 2D $\\|\\mathbf{r}_i - \\mathbf{r}_j\\|$, assumendo cluster compatti e ipersferici.',
+            'La SOM serve per visualizzazione 2D e clustering, ma non supporta VQ o compressione perché i prototipi sulla griglia non definiscono un codebook.',
+            'La hit density misura la distanza Euclidea media tra prototipi adiacenti, mentre la U-Matrix conta quanti pattern attivano ciascuna BMU sulla mappa.',
+            'Le Sammon maps sostituiscono la fase cooperativa della SOM proiettando i prototipi tramite PCA lineare senza preservare le distanze locali.'
           ],
-          explanation: 'Slide Unsupervised-SOM (27–31, 39–42): U-Matrix (scuro = alta distanza = confine, chiaro = interno cluster, forme arbitrarie) + 4 usi (clustering, VQ, compressione, proiezione 2D).'
+          explanation: 'Nella U-Matrix le zone scure indicano grandi distanze tra prototipi adiacenti nello spazio di input (confini tra cluster di forma anche arbitraria) e le zone chiare l’interno dei cluster; i 4 usi della SOM sono visualizzazione 2D, clustering, VQ e compressione.'
         },
         {
           type: 'concept_card',
           id: 'cc_som_regimes_bio',
-          examTag: 'Slide SOM',
+          examTag: 'Cap. 12 · SOM',
           prompts: [
-            'Quali sono i 2 regimi temporali di addestramento di una SOM (al decrescere di $\\eta(t)$ e $\\sigma(t)$) e quale analogia biologica citano le slide?',
+            'Quali sono i 2 regimi temporali di addestramento di una SOM (al decrescere di $\\eta(t)$ e $\\sigma(t)$) e quale analogia biologica ispira la mappa topologica?',
             'Come cambiano raggio di vicinato $\\sigma(t)$ e comportamento della griglia tra fase iniziale e fase finale della SOM?',
-            'Perché nella SOM si parte da un vicinato $\\sigma(t)$ ampio e poi lo si restringe, e cos’è l’Homunculus citato nelle slide?'
+            'Perché nella SOM si parte da un vicinato $\\sigma(t)$ ampio e poi lo si restringe, e cos’è l’Homunculus corticale?'
           ],
           correctVariants: [
             'Fase 1 (global ordering): $\\sigma(t),\\eta(t)$ grandi ordinano la griglia; Fase 2 (fine-tuning): $\\sigma(t)$ piccolo affina. Analogia: Homunculus.',
-            'Prima vicinato largo ordina topologicamente la mappa, poi stretto fa fine-tuning (quasi VQ); ispirazione: corteccia (Homunculus).',
+            'Prima vicinato $\\sigma(t)$ largo ordina topologicamente la mappa, poi stretto fa fine-tuning (quasi VQ); ispirazione: corteccia (Homunculus).',
             'Due regimi: ordinamento globale ($\\sigma$ ampio) $\\to$ rifinitura locale ($\\sigma$ piccolo, quasi WTA), ispirati all’Homunculus corticale.'
           ],
           plausibleDistractors: [
-            'Nella SOM $\\sigma(t)$ parte da $0$ (WTA puro) e cresce fino a infinito nell’ultima fase del training.',
-            'La fase di fine-tuning elimina l’ordine topologico mescolando casualmente i neuroni sulla griglia 2D.',
-            'L’analogia dell’Homunculus riguarda la struttura ricorrente temporale delle LSTM e non le mappe auto-organizzanti.',
-            'La SOM ammette esclusivamente griglie 1D lineari e non può mai usare vicinati esagonali.',
-            'Nella SOM $\\eta(t)$ e $\\sigma(t)$ devono rimanere costanti e grandi per tutta la durata dell’addestramento.'
+            'Fase 1 parte con $\\sigma(t) \\approx 0$ (WTA puro) per fissare i prototipi locali, e Fase 2 allarga $\\sigma(t)$ per collegare topologicamente la griglia.',
+            'Per preservare l’ordine topologico durante tutto l’addestramento occorre mantenere $\\sigma(t)$ costante e ampio, riducendo soltanto $\\eta(t) \\to 0$.',
+            'Nella fase di fine-tuning $\\eta(t)$ aumenta progressivamente mentre $\\sigma(t)$ decresce, consentendo alla BMU di riorganizzare la topologia globale.',
+            'L’analogia dell’Homunculus corticale descrive il meccanismo di gating ricorrente delle LSTM e la memoria a breve termine nei sistemi dinamici.',
+            'Restringere $\\sigma(t)$ nella seconda fase distrugge la topologia appresa nella prima fase, trasformando la SOM in un clustering gerarchico agglomerativo.'
           ],
-          explanation: 'Slide Unsupervised-SOM (27, 34): <em>global ordering</em> ($\\sigma, \\eta$ grandi) $\\to$ <em>fine-tuning</em> ($\\sigma, \\eta$ piccoli); analogia biologica = <em>Homunculus</em> corticale.'
+          explanation: 'L’addestramento della SOM attraversa due regimi: <em>global ordering</em> ($\\sigma(t), \\eta(t)$ grandi per distendere e ordinare la griglia) seguito da <em>fine-tuning</em> ($\\sigma(t), \\eta(t)$ piccoli, quasi WTA/VQ); l’analogia biologica è l’<em>Homunculus</em> corticale.'
         }
       ]
     },
 
     // =========================================================================
-    // UNIT 13 — RNN, ESN, Transformer e Grafi (ML-24-RNN & ML-24-SDL-Intro)
+    // UNIT 13 — RNN, ESN, Transformer e Grafi
     // =========================================================================
     13: {
       extraSummaryPoints: [
@@ -1937,7 +1937,7 @@
         {
           id: 'u13_nn4g',
           name: 'NN4G (Neural Network for Graphs — Micheli 2009)',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           family: 'rnn_gnn',
           scenario: 'Come aggiorna lo stato $h_v(l)$ lo strato costruttivo $l$ di NN4G aggregando sia le label locali $L(v)$ sia gli stati dei vicini da TUTTI gli strati precedenti?',
           latex: 'h_v(l) = f\\!\\left(\\sum_{j=0}^{L_v} \\bar{w}_{lj} L_j(v) + \\sum_{j=1}^{l-1} \\hat{w}_{lj} \\sum_{u \\in \\mathcal{N}(v)} h_u(j)\\right)',
@@ -1959,8 +1959,8 @@
           },
           bug: {
             wrongLatex: 'h_v(l) = f\\!\\left(\\sum_{j=0}^{L_v} \\bar{w}_{lj} L_j(v) + \\hat{w}_{l} \\sum_{u \\in \\mathcal{N}(v)} h_u(l-1)\\right)',
-            prompt: 'Così si usa solo lo strato $l-1$ perdendo le skip connections caratteristiche di NN4G! Cosa manca?',
-            options: ['La somma su tutti gli strati precedenti $\\sum_{j=1}^{l-1} \\hat{w}_{lj} \\sum_{u\\in\\mathcal{N}(v)} h_u(j)$', 'Il raggio spettrale $\\rho < 1$', 'Il prodotto $\\prod_j$', 'La funzione $\\arg\\min$'],
+            prompt: 'Individua il termine mancante nella transizione di stato di NN4G:',
+            options: ['$\\sum_{j=1}^{l-1} \\hat{w}_{lj} \\sum_{u\\in\\mathcal{N}(v)} h_u(j)$', '$\\sum_{u\\in\\mathcal{N}(v)} \\rho\\,h_u(l-1)$', '$\\prod_{j=1}^{l-1} \\hat{w}_{lj}\\,h_v(j)$', '$\\arg\\min_{u\\in\\mathcal{N}(v)} \\|h_v - h_u\\|$'],
             correctIndex: 0,
             explanation: 'NN4G (Micheli 2009) aggrega i vicini su TUTTI gli strati precedenti $j=1\\dots l-1$ (architettura incrementale a cascata, niente backprop profonda tra strati).'
           },
@@ -1971,14 +1971,14 @@
               { sym: '$\\mathcal{N}(v)$', desc: 'Vicinato del nodo $v$ (somma permutazione-invariante)' }
             ],
             validity: 'Supera i limiti della backprop end-to-end su grafi (decoupling: i layer vengono costruiti e congelati incrementalmente).',
-            sourceRef: 'Slide ML-24 SDL-Intro (37, 40)',
+            sourceRef: 'Cap. 13 · Deep Graph Networks (Micheli 2009)',
             examIds: ['T11']
           }
         },
         {
           id: 'u13_gesn',
           name: 'GraphESN (GESN) e Global Pooling Readout',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           family: 'rnn_gnn',
           scenario: 'Come si scrivono la transizione ricorsiva a punto fisso di una GraphESN (reservoir su grafi) e il readout a livello di intero grafo $y(\\mathbf{g})$?',
           latex: '\\mathbf{h}_v(l) = \\tanh\\!\\left(\\sum_{j=0}^{L_v} \\bar{w}_{lj} L_j(v) + \\sum_{u \\in \\mathcal{N}(v)} \\hat{\\mathbf{W}}\\mathbf{h}_u(l-1)\\right), \\qquad y(\\mathbf{g}) = \\mathbf{W}^{\\mathrm{out}} X\\big(\\mathbf{h}(\\mathbf{g})\\big)',
@@ -2000,8 +2000,8 @@
           },
           bug: {
             wrongLatex: 'y(\\mathbf{g}) = \\mathbf{W}^{\\mathrm{out}}\\, [\\mathbf{h}_1; \\mathbf{h}_2; \\dots; \\mathbf{h}_{|V|}]',
-            prompt: 'Concatenare gli stati dei nodi per un task graph-based rompe due proprietà essenziali dei grafi! Cosa va usato al posto della concatenazione?',
-            options: ['Un global pooling permutazione-invariante $X(\\mathbf{h}(\\mathbf{g}))$ (es. somma/media)', 'Solo lo stato del primo nodo $\\mathbf{h}_1$', 'La matrice di adiacenza $A$ non normalizzata', 'Il prodotto delle etichette $L_j(v)$'],
+            prompt: 'Individua cosa va usato per aggregare gli stati dei nodi in un task graph-based (GESN/DGN):',
+            options: ['Un global pooling permutazione-invariante $X(\\mathbf{h}(\\mathbf{g}))$', 'Lo stato del solo nodo a grado massimo $\\mathbf{h}_{v^*}$', 'Il prodotto diretto della matrice $A$ per $\\mathbf{h}_v$', 'La concatenazione ordinata per indice di nodo'],
             correctIndex: 0,
             explanation: 'Per grafi di taglia variabile senza ordine canonico serve un global pooling permutazione-invariante $X(\\mathbf{h}(\\mathbf{g}))$ prima di $\\mathbf{W}^{\\mathrm{out}}$.'
           },
@@ -2012,16 +2012,16 @@
               { sym: '$\\mathbf{W}^{\\mathrm{out}}$', desc: 'Readout lineare addestrato in forma chiusa (Ridge)' }
             ],
             validity: 'Combina contrattività/punto fisso (o controllo diretto di $\\|\\hat{\\mathbf{W}}\\|$) con efficienza di Reservoir Computing su grafi enormi.',
-            sourceRef: 'Slide ML-24 SDL-Intro (39, 65–66)',
+            sourceRef: 'Cap. 13 · Reservoir Computing su Grafi (Gallicchio & Micheli)',
             examIds: ['T11']
           }
         },
         {
           id: 'u13_rnn_system',
           name: 'Sistema di Transizione di Stato Generale (RNN)',
-          examTag: 'Slide RNN',
+          examTag: 'Cap. 13 · RNN & GNN',
           family: 'rnn_gnn',
-          scenario: 'Come formalizzano le slide RNN un sistema dinamico discreto con funzione di transizione $\\tau$, funzione di uscita $g$ e stato iniziale?',
+          scenario: 'Come si formalizza un sistema dinamico discreto (RNN) con funzione di transizione $\\tau$, funzione di uscita $g$ e stato iniziale?',
           latex: '\\mathbf{x}(t) = \\tau\\big(\\mathbf{x}(t-1),\\, \\mathbf{l}(t)\\big), \\qquad \\mathbf{y}(t) = g\\big(\\mathbf{x}(t),\\, \\mathbf{l}(t)\\big), \\qquad \\mathbf{x}(0) = \\mathbf{0}',
           blindLatex: '\\mathbf{x}(t) = \\tau(\\mathbf{x}(t-1), \\mathbf{l}(t)), \\quad \\mathbf{y}(t) = g(\\mathbf{x}(t), \\mathbf{l}(t)), \\quad \\mathbf{x}(0) = \\mathbf{0}',
           confusables: [
@@ -2041,8 +2041,8 @@
           },
           bug: {
             wrongLatex: '\\mathbf{x}(t) = \\tau\\big(\\mathbf{x}(t+1),\\, \\mathbf{l}(t)\\big)',
-            prompt: 'Questa equazione viola una delle 3 assunzioni chiave della Simple RNN! Quale assunzione è violata da $\\mathbf{x}(t+1)$?',
-            options: ['La causalità (usa lo stato futuro $t+1$ invece di $t-1$)', 'La stazionarietà', 'La non linearità', 'La permutazione-invarianza'],
+            prompt: 'Individua quale assunzione della Simple RNN è violata da questa equazione:',
+            options: ['La causalità temporale', 'La stazionarietà dei pesi', 'L’adattività parametrica', 'La permutazione-invarianza'],
             correctIndex: 0,
             explanation: 'Un sistema causale aggiorna lo stato usando solo il passato $\\mathbf{x}(t-1)$ e l’ingresso corrente $\\mathbf{l}(t)$ (per leggere il futuro servono BRNN).'
           },
@@ -2053,14 +2053,14 @@
               { sym: '$\\mathbf{x}(0) = \\mathbf{0}$', desc: 'Condizione iniziale dello stato nascosto' }
             ],
             validity: 'Formalizza causalità, stazionarietà e adattività; consente di approssimare qualsiasi sistema dinamico non lineare (Turing-equivalenza).',
-            sourceRef: 'Slide ML-24 RNN (17–19)',
+            sourceRef: 'Cap. 13 · Recurrent Neural Networks (Elman / Goodfellow)',
             examIds: ['DEMO']
           }
         },
         {
           id: 'u13_graphconv',
           name: 'GraphConv (Pesi Distinti Stato Proprio e Vicinato)',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           family: 'rnn_gnn',
           scenario: 'Come differenzia GraphConv (Morris et al. 2019) il contributo dello stato proprio di un nodo da quello aggregato dai suoi vicini?',
           latex: '\\mathbf{h}^{(l)} = f\\!\\left(\\mathbf{W}_1^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{W}_2^{(l)}\\mathbf{A}\\mathbf{h}^{(l-1)}\\right)',
@@ -2082,8 +2082,8 @@
           },
           bug: {
             wrongLatex: '\\mathbf{h}^{(l)} = f\\!\\left(\\mathbf{W}_1^{(l)}\\mathbf{h}^{(l-1)} + \\mathbf{W}_2^{(l)}\\mathbf{h}^{(l-1)}\\right)',
-            prompt: 'Questa equazione non scambia alcun messaggio tra nodi vicini (è un semplice MLP per nodo)! Quale matrice manca?',
-            options: ['La matrice di adiacenza $\\mathbf{A}$ nel secondo termine', 'La matrice identità $I$', 'La matrice inversa $\\mathbf{W}_1^{-1}$', 'Il raggio spettrale $\\rho$'],
+            prompt: 'Individua cosa manca in questo strato GraphConv per aggregare il vicinato:',
+            options: ['La matrice di adiacenza $\\mathbf{A}$', 'La matrice identità $\\mathbf{I}$', 'L’inversa dei pesi $\\mathbf{W}_1^{-1}$', 'Il raggio spettrale $\\rho$'],
             correctIndex: 0,
             explanation: 'Senza $\\mathbf{A}$ nel secondo termine non avviene alcun message passing tra vicini: serve $\\mathbf{W}_2^{(l)}\\mathbf{A}\\mathbf{h}^{(l-1)}$.'
           },
@@ -2093,14 +2093,14 @@
               { sym: '$\\mathbf{W}_2^{(l)}\\mathbf{A}$', desc: 'Pesi dedicati all’aggregazione (somma) dei vicini tramite adiacenza $\\mathbf{A}$' }
             ],
             validity: 'Più espressiva della GCN semplice (separa centro e vicinato, utile anche in contesti meno omofili).',
-            sourceRef: 'Slide ML-24 SDL-Intro (32)',
+            sourceRef: 'Cap. 13 · Deep Graph Networks (Morris et al. 2019)',
             examIds: []
           }
         },
         {
           id: 'u13_dirichlet_homophily',
           name: 'Energia di Dirichlet e Omofilia nei Grafi',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           family: 'rnn_gnn',
           scenario: 'Come si misura quantitativamente l’over-smoothing (appiattimento degli stati tra nodi adiacenti) e l’omofilia di un grafo?',
           latex: 'E(\\mathbf{h}) = \\sum_{v\\in\\mathcal{V}}\\sum_{u\\in\\mathcal{N}_v} \\|\\mathbf{h}_v - \\mathbf{h}_u\\|^2, \\qquad \\mathrm{Homophily} = \\frac{\\text{intra-class edges}}{\\text{total edges}}',
@@ -2111,7 +2111,7 @@
             '\\max_{v,u} \\|\\mathbf{h}_v - \\mathbf{h}_u\\|, \\quad \\frac{\\text{nodes}}{\\text{edges}}'
           ],
           meaning: 'Quando l’Energia di Dirichlet $E(\\mathbf{h}) \\to 0$ all’aumentare dei layer, tutti i nodi connessi diventano identici (over-smoothing); alta omofilia ($\\approx 1$) indica che nodi collegati hanno la stessa classe.',
-          notationHint: 'Slide SDL (62–64): in forma spettrale $E(\\mathbf{h}) = \\sum_i \\lambda_i |\\hat{\\mathbf{h}}(\\lambda_i)|^2$ (via Laplaciano $L = D - A$).',
+          notationHint: 'In forma spettrale tramite il Laplaciano $L = D - A$ vale $E(\\mathbf{h}) = \\sum_i \\lambda_i |\\hat{\\mathbf{h}}(\\lambda_i)|^2$.',
           tokens: ['E(\\mathbf{h}) = \\sum_{v\\in\\mathcal{V}}\\sum_{u\\in\\mathcal{N}_v} \\|\\mathbf{h}_v - \\mathbf{h}_u\\|^2', ',', '\\mathrm{Homophily} = \\frac{\\text{intra-class}}{\\text{total edges}}'],
           distractors: ['\\|\\mathbf{h}_v + \\mathbf{h}_u\\|^2', '\\text{inter-class}'],
           cloze: {
@@ -2122,7 +2122,7 @@
           },
           bug: {
             wrongLatex: 'E(\\mathbf{h}) \\to \\infty \\implies \\text{over-smoothing (stati tutti uguali)}',
-            prompt: 'Quando tutti i nodi collassano sullo stesso vettore ($\\mathbf{h}_v = \\mathbf{h}_u$), a cosa tende davvero l’Energia di Dirichlet $E(\\mathbf{h})$?',
+            prompt: 'Individua il limite corretto dell’Energia di Dirichlet $E(\\mathbf{h})$ in regime di over-smoothing:',
             options: ['E(\\mathbf{h}) \\to 0', 'E(\\mathbf{h}) \\to 1', 'E(\\mathbf{h}) \\to |V|!', 'E(\\mathbf{h}) \\to -\\infty'],
             correctIndex: 0,
             explanation: 'Se $\\mathbf{h}_v \\approx \\mathbf{h}_u$ per ogni arco $(u,v)$, tutte le differenze $\\|\\mathbf{h}_v - \\mathbf{h}_u\\|^2$ si annullano $\\implies E(\\mathbf{h}) \\to 0$.'
@@ -2133,7 +2133,7 @@
               { sym: '$\\mathrm{Homophily}$', desc: 'Frazione di archi tra nodi della stessa classe (bassa $\\implies$ grafo eterofilo, difficile per GCN standard)' }
             ],
             validity: 'Sui grafi eterofili (segnali ad alta frequenza) il filtraggio passa-basso di una GCN standard degrada pesantemente le prestazioni.',
-            sourceRef: 'Slide ML-24 SDL-Intro (62–65)',
+            sourceRef: 'Cap. 13 · Deep Graph Networks & Analisi Spettrale',
             examIds: ['T08']
           }
         }
@@ -2142,103 +2142,103 @@
         {
           type: 'concept_card',
           id: 'cc_seq_transductions',
-          examTag: 'Slide RNN & Demo',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
-            'Quali sono i 4 tipi di trasduzioni sequenziali e le 3 assunzioni chiave di una Simple RNN (inclusa la Turing equivalence e il contatore binario)?',
-            'Come classifica la slide 12 di RNN i task su sequenze, e perché una Simple RNN con 1 unità può contare gli "1" su uno stream infinito?',
-            'Quali proprietà teoriche (causalità, stazionarietà, adattività, Turing equivalence) caratterizzano la Simple RNN rispetto a una IDNN?'
+            'Quali trasduzioni sequenziali gestisce una Simple RNN e su quali assunzioni teoriche si basa?',
+            'Come si classificano i 4 task su sequenze e quale capacità espressiva distingue una Simple RNN da una IDNN?',
+            'Quali proprietà teoriche caratterizzano la Simple RNN rispetto a una rete feedforward a finestra?'
           ],
           correctVariants: [
             '4 task: classification, IO-isomorfa, next-step, generation. Assume causalità, stazionarietà e adattività; è Turing-equivalente (1 unità conta gli "1").',
-            'Task: classificazione, IO passo-passo, next-step e generazione. Causalità + stazionarietà + adattività permettono a 1 neurone di contare gli "1".',
-            'Copre classificazione/IO/next-step/generazione con causalità, stazionarietà (pesi condivisi) e adattività: è Turing-equivalente.'
+            'Task: classificazione, IO passo-passo, next-step e generazione. Causalità, stazionarietà e adattività consentono a 1 neurone di contare gli "1".',
+            'Copre classificazione, IO, next-step e generazione con causalità, stazionarietà (pesi condivisi) e adattività: è Turing-equivalente.'
           ],
           plausibleDistractors: [
-            'Una Simple RNN può eseguire solo sequence classification con output finale e mai predizione passo-passo.',
-            'Le 3 assunzioni della Simple RNN sono acausalità (leggere il futuro), pesi diversi a ogni istante $t$ e pesi casuali fissi.',
-            'Anche una IDNN a finestra di taglia 3 è Turing-equivalente e può contare gli "1" in uno stream di lunghezza arbitraria.',
-            'La Simple RNN non è in grado di simulare un automa a stati finiti senza almeno 10 strati di attenzione.',
-            'Stazionarietà significa che lo stato $\\mathbf{x}(t)$ resta costantemente uguale a $\\mathbf{0}$ per ogni $t$.'
+            'La Simple RNN assume acausalità (accesso simultaneo a $\\mathbf{l}(t+1)$), pesi tempo-varianti $\\tau_t$ e adattività, risultando equivalente a una IDNN.',
+            'Una IDNN a finestra finita $k$ con pesi condivisi nel tempo è Turing-equivalente e può contare gli "1" in uno stream binario di lunghezza arbitraria.',
+            'La stazionarietà di una Simple RNN impone che lo stato $\\mathbf{x}(t)$ resti costante al variare di $t$, limitandola ai soli task di sequence classification.',
+            'Per raggiungere la Turing-equivalenza una Simple RNN richiede gate moltiplicativi (come LSTM) e almeno due stati nascosti separati per il contatore.',
+            'I 4 task sequenziali includono la classificazione di grafi non ordinati e richiedono che la transizione $\\tau$ sia permutazione-invariante rispetto a $t$.'
           ],
-          explanation: 'Slide RNN (12–13, 17–22) & Demo: 4 trasduzioni + causalità/stazionarietà/adattività + Turing equivalence & esercizio 1-unit counter.'
+          explanation: 'I 4 task sequenziali sono sequence classification, IO-isomorfa, next-step prediction e generation. La Simple RNN assume causalità, stazionarietà (weight sharing nel tempo) e adattività, ed è Turing-equivalente (già 1 unità ricorrente può contare gli "1" su stream di lunghezza arbitraria).'
         },
         {
           type: 'concept_card',
           id: 'cc_unfolding_bptt_rtrl',
-          examTag: 'Slide RNN',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
             'Cos’è l’unfolding nel tempo ("encoding network") di una Simple RNN, e come si confrontano BPTT e RTRL?',
             'Quale legame diretto esiste tra stazionarietà della RNN e weight sharing nell’encoding network svolto nel tempo?',
             'In che modo BPTT e RTRL calcolano i gradienti di una RNN e perché l’unfolding spiega il vanishing gradient nel tempo?'
           ],
           correctVariants: [
-            'Unfolding lungo $T$ genera un MLP (encoding network) con pesi condivisi (= stazionarietà); BPTT e RTRL danno gli stessi gradienti (vanishing su $T$).',
-            'L’unfolding crea una rete feedforward profonda $T$ con weight sharing temporale; BPTT (indietro) e RTRL (avanti) danno gli stessi gradienti.',
-            'Encoding network = MLP srotolato con weight sharing su $t=1\\dots T$; BPTT e RTRL calcolano gli stessi gradienti, entrambi soggetti al vanishing.'
+            'Unfolding lungo $T$ crea un MLP (encoding network) a pesi condivisi (= stazionarietà); BPTT e RTRL danno gli stessi gradienti (vanishing su $T$).',
+            'L’unfolding genera una rete feedforward profonda $T$ con weight sharing temporale; BPTT (indietro) e RTRL (avanti) calcolano gli stessi gradienti.',
+            'Encoding network = MLP srotolato con weight sharing su $t=1\\dots T$; BPTT e RTRL danno gli stessi gradienti, entrambi esposti al vanishing.'
           ],
           plausibleDistractors: [
-            'Nell’encoding network svolto nel tempo ogni istante $t$ possiede una matrice di pesi completamente indipendente e non condivisa.',
-            'BPTT e RTRL calcolano funzioni obiettivo totalmente diverse e producono gradienti incompatibili tra loro.',
-            'L’unfolding nel tempo ha profondità fissa indipendente dalla lunghezza della sequenza in ingresso.',
-            'RTRL elimina completamente il problema del vanishing gradient sulle sequenze di lunghezza $T = 10\\,000$.',
-            'L’unfolding trasforma una RNN in una Self-Organizing Map bidimensionale.'
+            'Srotolando la RNN per $T$ passi si ottiene un MLP in cui ogni istante $t$ apprende una matrice di pesi $\\hat{W}_t$ indipendente per modellare la non-stazionarietà.',
+            'BPTT e RTRL ottimizzano funzioni obiettivo differenti: RTRL propaga le derivate in avanti evitando il vanishing gradient sulle sequenze lunghe $T$.',
+            'La profondità dell’encoding network dipende soltanto dal numero di strati nascosti della cella e resta costante al crescere della lunghezza $T$.',
+            'BPTT calcola il gradiente esatto su sequenze finite $T$, mentre RTRL è un’approssimazione stocastica che trascura le dipendenze oltre $t-1$.',
+            'Il weight sharing nell’encoding network elimina il fattore esponenziale $\\rho^T$ lungo la chain rule perché si applica la stessa matrice $\\hat{W}$ a ogni passo.'
           ],
-          explanation: 'Slide RNN (23–24): unfolding $\\to$ encoding network (weight sharing $\\iff$ stazionarietà); BPTT e RTRL calcolano gli stessi gradienti; profondità $T \\implies$ vanishing.'
+          explanation: 'L’unfolding trasforma la RNN su una sequenza di lunghezza $T$ in un MLP profondo $T$ (encoding network) con weight sharing temporale (= stazionarietà); BPTT e RTRL calcolano esattamente gli stessi gradienti e soffrono entrambi del vanishing gradient in $T$.'
         },
         {
           type: 'polar_tf',
           id: 'ptf_lstm_short_series',
-          examTag: 'Slide RNN',
+          examTag: 'Cap. 13 · RNN & GNN',
           trueVersion: {
             isTrue: true,
-            statement: 'Le LSTM (e la loro semplificazione GRU) usano unità gate per gestire dipendenze a lungo termine, ma le slide avvertono esplicitamente che NON sono adatte a serie brevi e non vanno usate acriticamente.',
+            statement: 'Le LSTM (e la loro semplificazione GRU) usano unità gate per gestire dipendenze a lungo termine, ma NON sono adatte a serie brevi e non vanno scelte acriticamente al posto di modelli più semplici.',
             reasons: [
-              'Le LSTM aggiungono gate e molti parametri per memoria lunga (BRNN aggiunge il futuro): su serie corte rischiano overfitting.',
-              'Perché le LSTM non possono mai elaborare sequenze di lunghezza inferiore a 1000 step.',
-              'Perché le GRU sono più complesse delle LSTM e hanno il doppio dei gate.'
+              'Le LSTM introducono gate e molti parametri per memoria lunga (BRNN aggiunge il futuro): su serie brevi aumentano il rischio di overfitting.',
+              'Le celle LSTM richiedono sequenze di lunghezza minima $T > 500$ affinché il forget gate riesca a inizializzare correttamente lo stato $c(t)$.',
+              'Le GRU raddoppiano il numero di gate e parametri rispetto alle LSTM, rendendo l’intera famiglia computazionalmente intrattabile su serie brevi.'
             ],
             correctReason: 0,
-            explanation: 'VERO (RNN slide 25): LSTM (gate per memoria lunga, NON usare acriticamente su serie brevi!), GRU (LSTM semplificata), BRNN (contesto sinistro + destro).'
+            explanation: 'VERO: LSTM (con gate di memoria) e GRU (versione semplificata) nascono per dipendenze lunghe (e BRNN per contesto bidirezionale), ma su serie brevi l’alto numero di parametri le rende sovradimensionate e soggette a overfitting.'
           },
           falseVersion: {
             isTrue: false,
-            statement: 'Poiché le LSTM risolvono il vanishing gradient con i gate, le slide raccomandano di usarle sempre di default anche su serie temporali molto brevi al posto di modelli più semplici.',
+            statement: 'Poiché le LSTM risolvono il vanishing gradient tramite i gate, conviene usarle di default anche su serie temporali molto brevi al posto di modelli più parsimoniosi.',
             reasons: [
-              'Le slide avvertono: le LSTM servono per dipendenze lunghe, NON per serie brevi e non vanno scelte acriticamente (GRU è semplificata).',
-              'Perché le LSTM sono modelli puramente lineari privi di funzioni di attivazione.',
-              'Perché le LSTM possono guardare sia il passato sia il futuro senza bisogno di architetture bidirezionali (BRNN).'
+              'Le LSTM sono progettate per dipendenze a lungo termine e hanno molti parametri (GRU le semplifica): su serie brevi favoriscono overfitting.',
+              'Su serie brevi i gate moltiplicativi della LSTM degenerano in una funzione lineare identità incapace di modellare relazioni non lineari.',
+              'Le LSTM accedono automaticamente sia al passato sia al futuro senza architettura bidirezionale (BRNN), violando la causalità su serie corte.'
             ],
             correctReason: 0,
-            explanation: 'FALSO (RNN slide 25): avvertenza esplicita del docente — LSTM nate per memoria lunga, NON adatte a serie brevi!'
+            explanation: 'FALSO: le LSTM nascono per dipendenze a lungo termine; su serie brevi l’elevata complessità dei gate rischia overfitting rispetto a modelli più semplici (es. finestre/IDNN o Simple RNN/GRU).'
           }
         },
         {
           type: 'concept_card',
           id: 'cc_esn_markov_deep',
-          examTag: 'Slide RNN',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
             'Come organizza intrinsecamente lo spazio degli stati il reservoir di una ESN senza training, e cosa aggiunge la DeepESN?',
-            'Cosa si intende per organizzazione "Markoviana / suffix-based" nelle ESN e gerarchia "multi-time-scale" nelle DeepESN?',
-            'Quali due proprietà emergenti del Reservoir Computing evidenziano le slide 33–42 di RNN?'
+            'Come si organizza lo spazio degli stati di una ESN contrattiva e cosa cambia impilando più reservoir (DeepESN)?',
+            'Quali due proprietà emergenti del Reservoir Computing caratterizzano ESN e DeepESN?'
           ],
           correctVariants: [
-            'Sotto ESP ($\\rho<1$) il reservoir organizza stati per suffisso (Markoviano); DeepESN crea gerarchia multi-time-scale (strati profondi = basse freq.).',
-            'Senza allenare $\\hat{W}$, la contrattività raggruppa stati per suffisso (Markoviano); DeepESN separa scale temporali sempre più lente.',
-            'ESN = clustering intrinseco suffix-based degli stati senza backprop; DeepESN = separazione gerarchica delle scale temporali (verificata via FFT nelle slide).'
+            'Sotto ESP ($\\rho < 1$) il reservoir organizza stati per suffisso (Markoviano); DeepESN crea gerarchia multi-time-scale (strati profondi = basse freq.).',
+            'Senza allenare $\\hat{W}$, la contrattività raggruppa stati per suffisso (Markoviano); DeepESN separa scale temporali via via più lente nei layer profondi.',
+            'ESN = clustering suffix-based intrinseco degli stati senza backprop; DeepESN = separazione gerarchica delle scale temporali (evidente via FFT).'
           ],
           plausibleDistractors: [
-            'Lo spazio degli stati di una ESN si organizza in modo Markoviano soltanto dopo almeno 500 epoche di BPTT su $\\hat{W}$.',
-            'In una DeepESN gli strati più profondi catturano esclusivamente le frequenze più alte e veloci del segnale.',
-            'L’organizzazione suffix-based significa che la ESN ricorda solo il primo elemento $\\mathbf{u}(1)$ dimenticando gli input recenti.',
-            'Una DeepESN richiede di imporre $\\rho(\\hat{W}) > 2$ su ogni strato per garantire stabilità.',
-            'Le ESN non possono essere impilate in strati profondi perché non usano attivazioni non lineari.'
+            'L’organizzazione Markoviana suffix-based emerge nella ESN soltanto dopo il fine-tuning della matrice ricorrente $\\hat{W}$ con BPTT e raggio $\\rho > 1$.',
+            'In una DeepESN gli strati più vicini all’ingresso filtrano le frequenze lente, mentre gli strati più profondi estraggono le oscillazioni ad alta frequenza.',
+            'L’organizzazione suffix-based significa che lo stato $\\mathbf{x}(t)$ dipende soprattutto dal prefisso iniziale $\\mathbf{u}(1)$ anziché dagli ingressi più recenti.',
+            'Per garantire la separazione multi-time-scale nella DeepESN occorre fissare $\\rho(\\hat{W}^{(l)}) > 1.5$ su ciascuno strato così da amplificare la memoria.',
+            'La proprietà contrattiva ESP ($\\rho < 1$) impedisce di impilare più reservoir in cascata, quindi DeepESN allena i layer superiori con LSTM.'
           ],
-          explanation: 'Slide RNN (33, 37, 41–42): ESN = organizzazione Markoviana suffix-based intrinseca; DeepESN = gerarchia multi-time-scale (strati profondi $\\to$ basse frequenze).'
+          explanation: 'In una ESN contrattiva ($\\rho < 1$, ESP), il reservoir organizza spontaneamente gli stati per suffisso comune (organizzazione Markoviana) senza training di $\\hat{W}$; impilando più reservoir, la DeepESN realizza una gerarchia multi-time-scale in cui gli strati profondi catturano frequenze progressivamente più basse.'
         },
         {
           type: 'concept_card',
           id: 'cc_recnn_trees',
-          examTag: 'Slide RNN & SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
             'Come estendono le Recursive Neural Networks (RecNN) la ricorrenza dalle sequenze agli alberi radicati?',
             'Quale direzione di elaborazione e quale tipo di weight sharing caratterizzano una Recursive Neural Network su alberi (es. molecole)?',
@@ -2246,86 +2246,86 @@
           ],
           correctVariants: [
             'Elabora l’albero bottom-up dai figli alla radice; l’unfolding segue la topologia di ogni albero con weight sharing su tutti i nodi.',
-            'Estende la RNN agli alberi: transizione bottom-up dai figli, encoding network guidato dall’albero e pesi condivisi ovunque.',
-            'Codifica bottom-up ricorsiva dai figli al padre, unfolding adattato al singolo albero e condivisione dei pesi tra nodi e tra alberi diversi.'
+            'Estende la RNN agli alberi: transizione bottom-up dai figli al padre, encoding network guidato dall’albero e pesi condivisi ovunque.',
+            'Codifica ricorsiva bottom-up dalle foglie alla radice, unfolding adattato a ogni singolo albero e condivisione dei pesi tra nodi e alberi.'
           ],
           plausibleDistractors: [
-            'Una RecNN appiattisce prima l’albero in una matrice quadrata $100 \\times 100$ di pixel e applica filtri CNN 3×3.',
-            'Le RecNN funzionano solo su sequenze lineari 1D e non possono elaborare alberi o molecole.',
-            'Una RecNN usa pesi completamente diversi per ogni nodo e per ogni albero del training set senza condivisione.',
-            'Una RecNN calcola gli stati solo top-down dalla radice alle foglie ignorando le etichette delle foglie.',
-            'Le RecNN sono sinonimo di K-Means gerarchico non supervisionato.'
+            'Calcola gli stati top-down dalla radice verso le foglie e usa una matrice di pesi distinta per ogni livello di profondità senza weight sharing.',
+            'Converte ogni albero radicato in una sequenza lineare tramite visita in pre-ordine e applica una Simple RNN perdendo la topologia dei figli.',
+            'Costruisce un encoding network a topologia fissa condivisa da tutto il dataset, azzerando i rami mancanti con maschere di padding statiche.',
+            'Aggrega i nodi dell’albero tramite un kernel fisso non adattivo (Tree Kernel), evitando la backpropagation attraverso l’encoding network.',
+            'Richiede che tutti gli alberi del training set abbiano identica profondità e grado di ramificazione costante per poter condividere i pesi.'
           ],
-          explanation: 'Slide RNN (44–45) & SDL (15): RecNN su alberi radicati = encoding bottom-up dai figli, unfolding per singolo albero, weight sharing ovunque.'
+          explanation: 'Le Recursive Neural Networks (RecNN) estendono la ricorrenza agli alberi radicati: elaborano bottom-up dai figli verso la radice, generano un encoding network specifico per la topologia di ciascun albero e condividono gli stessi pesi su tutti i nodi e alberi.'
         },
         {
           type: 'concept_card',
           id: 'cc_graph_tasks_vs_cnn',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
             'Quali sono i 3 tipi di task (trasduzioni) su grafi, quando serve il Global Pooling, e perché una CNN non si applica direttamente ai grafi?',
             'Perché la convoluzione su immagine (CNN) non è trasferibile tal quale a un grafo generico, e come si produce un’uscita a livello di intero grafo?',
-            'Confrontando CNN su griglie 2D e DGN su grafi nelle slide SDL, quali due differenze strutturali impongono l’aggregazione permutazione-invariante?'
+            'Confrontando CNN su griglie 2D e DGN su grafi, quali due differenze strutturali impongono l’aggregazione permutazione-invariante?'
           ],
           correctVariants: [
-            '3 task: node, graph (usa Global Pooling invariante) ed edge. La CNN fallisce perché nei grafi i vicini hanno taglia variabile e non ordinata.',
-            'Sui grafi grado variabile e vicini non ordinati impongono aggregazioni permutazione-invarianti ($l$-hop) + Global Pooling per task graph-based.',
-            'Task node/edge/graph (Global Pooling permutazione-invariante); le CNN richiedono griglie fisse e ordinate, assenti nei grafi.'
+            '3 task: node, graph (usa Global Pooling invariante) ed edge. La CNN fallisce perché nei grafi il vicinato ha grado variabile e non ordinato.',
+            'Sui grafi grado variabile e vicini non ordinati impongono aggregazioni permutazione-invarianti ($l$-hop) e Global Pooling nei task graph-based.',
+            'Task node/edge/graph (Global Pooling permutazione-invariante); la CNN richiede griglie a vicinato fisso e ordinato, assenti nei grafi.'
           ],
           plausibleDistractors: [
-            'Il Global Pooling è necessario nei task node-based per assegnare un’etichetta diversa a ciascun nodo del grafo.',
-            'Una CNN 2D si applica direttamente a qualunque grafo perché ogni nodo ha sempre esattamente 4 vicini ordinati.',
-            'I grafi non possono mai essere usati per task edge-based (link prediction), ma solo per classificazione di sequenze.',
-            'Aumentare la profondità $l$ di una DGN riduce il campo recettivo del nodo da $l$-hop a $1$-hop.',
-            'L’aggregazione su grafi deve essere strettamente dipendente dall’ordine di numerazione dei nodi.'
+            'Il Global Pooling si applica nei task node-based per produrre un vettore di classe distinto per ciascun nodo del grafo dopo $l$ passi di message passing.',
+            'Una CNN 2D si applica direttamente alla matrice di adiacenza $\\mathbf{A}$ di un generico grafo perché la convoluzione è invariante alle permutazioni.',
+            'La concatenazione ordinata $[\\mathbf{h}_1; \\dots; \\mathbf{h}_{|V|}]$ è preferibile al Global Pooling nei task graph-based perché preserva la taglia variabile $|V|$.',
+            'Aumentare il numero di strati $l$ di una DGN restringe il campo recettivo del nodo attorno al solo vicinato $1$-hop, riducendo il rischio di over-smoothing.',
+            'Nei grafi le aggregazioni sui vicini devono dipendere dall’ordine di indicizzazione dei nodi per mantenere la stessa espressività dei filtri CNN.'
           ],
-          explanation: 'Slide SDL (22–25, 30–35): node/graph/edge tasks, Global Pooling permutazione-invariante, CNN richiede griglia fissa/ordinata vs grafi a vicinato variabile e non ordinato.'
+          explanation: 'I 3 task su grafi sono node-level, edge-level e graph-level (che richiede un Global Pooling permutazione-invariante come somma/media); a differenza delle immagini (griglie fisse e ordinate per le CNN), i grafi hanno vicinati di taglia variabile e privi di ordine canonico.'
         },
         {
           type: 'concept_card',
           id: 'cc_over_het_decoupling',
-          examTag: 'Slide SDL',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
-            'Cosa sono Under-reaching, Over-smoothing, Eterofilia e GAT nei grafi, e come supera i limiti del training E2E il "Decoupling" (NN4G / GESN)?',
+            'Quali limiti colpiscono le GCN profonde su nodi distanti e grafi eterofili, e come intervengono GAT, NN4G e GESN?',
             'Perché le GCN profonde spesso crollano oltre 4–5 layer (conflitto under-reaching vs over-smoothing) e perché soffrono sui grafi eterofili?',
             'Come separano NN4G e GESN il bias induttivo del message passing dai problemi della backpropagation end-to-end sui grafi?'
           ],
           correctVariants: [
-            'Under-reaching vs over-smoothing bloccano GCN a 4–5 layer (e soffrono eterofilia); GAT usa attenzione, NN4G/GESN disaccoppiano MP e backprop E2E.',
+            'Under-reaching vs over-smoothing bloccano GCN a 4–5 layer (male su eterofilia); GAT pesa gli archi, NN4G/GESN disaccoppiano MP e backprop E2E.',
             'Pochi layer $\\implies$ under-reaching, molti $\\implies$ over-smoothing/squashing (male su eterofili); NN4G e GESN evitano backprop E2E (decoupling).',
-            'Under-reaching vs over-smoothing limitano le GCN e l’eterofilia penalizza la media; GAT pesa gli archi, NN4G/GESN fanno decoupling.'
+            'Under-reaching vs over-smoothing limitano le GCN e l’eterofilia penalizza la media; GAT usa attenzione sugli archi, NN4G/GESN fanno decoupling.'
           ],
           plausibleDistractors: [
-            'L’under-reaching accade quando una GNN ha troppi strati (oltre 50) e mescola eccessivamente tutti i nodi del grafo.',
-            'I grafi eterofili sono quelli in cui tutti i nodi adiacenti condividono la stessa etichetta di classe (alta frequenza = tutti uguali).',
-            'GAT (Graph Attention Network) elimina il message passing sui vicini usando solo un K-Means sui gradi dei nodi.',
-            'NN4G e GESN risolvono l’over-smoothing addestrando 100 strati end-to-end con Adam e Cross-Entropy.',
-            'Il message passing standard agisce come un filtro passa-alto che amplifica sempre le differenze tra nodi vicini.'
+            'L’under-reaching insorge oltre 10 strati quando l’Energia di Dirichlet $E(\\mathbf{h}) \\to 0$ e tutti gli stati nodali convergono verso lo stesso vettore.',
+            'I grafi eterofili hanno omofilia vicina a $1$ (nodi vicini con stessa classe), condizione in cui il filtro passa-basso della GCN collassa per sovra-adattamento.',
+            'Il message passing standard agisce come filtro passa-alto che amplifica le differenze tra nodi vicini, causando over-smoothing ($E(\\mathbf{h}) \\to \\infty$).',
+            'NN4G e GESN risolvono l’over-smoothing addestrando 50 strati di message passing end-to-end con Adam e attenzione multi-head su tutti gli archi.',
+            'GAT elimina la dipendenza dalla matrice di adiacenza $\\mathbf{A}$ calcolando un’attenzione densa $O(|V|^2)$ su tutte le coppie di nodi senza message passing.'
           ],
-          explanation: 'Slide SDL (32, 40, 47–66): under-reaching vs over-smoothing, eterofilia (alta frequenza), GAT (attenzione archi), decoupling via NN4G e GESN.'
+          explanation: 'Le GCN end-to-end sono strette tra under-reaching (pochi layer) e over-smoothing/over-squashing (molti layer, $E(\\mathbf{h}) \\to 0$), e soffrono l’eterofilia (segnali ad alta frequenza). GAT pesa i vicini con attenzione; NN4G (costruttivo) e GESN (reservoir) disaccoppiano il message passing dalla backprop end-to-end.'
         },
         {
           type: 'concept_card',
           id: 'cc_graph_kernels_vit',
-          examTag: 'Slide SDL & RNN',
+          examTag: 'Cap. 13 · RNN & GNN',
           prompts: [
-            'Quali limiti strutturali hanno i Graph Kernels rispetto alle DGN (incluso il legame con Graph Isomorphism), e come si distinguono BERT, GPT e ViT?',
-            'Confrontando Graph Kernels (es. random walks) e DGN nelle slide SDL, quali svantaggi presentano i primi?',
-            'Perché un Graph Kernel "completo" è intrattabile (Graph Isomorphism) e come si differenziano Encoder-only (BERT) e Decoder-only (GPT)?'
+            'Quali limiti computazionali e teorici hanno i Graph Kernels rispetto alle DGN, e come si distinguono BERT, GPT e ViT?',
+            'Confrontando Graph Kernels e DGN, quali svantaggi presentano i primi?',
+            'Qual è il limite teorico di un Graph Kernel completo, e come si differenziano le architetture BERT, GPT e ViT?'
           ],
           correctVariants: [
-            'Graph Kernels: non adattivi, $O(N^2)$ e limite Graph Isomorphism. Nei Transformer: BERT = Encoder-only, GPT = Decoder-only, ViT = patch immagini.',
+            'Graph Kernels: non adattivi, $O(N^2)$ e limite Graph Isomorphism (vs DGN adattive). Nei Transformer: BERT = Encoder-only, GPT = Decoder-only, ViT = patch.',
             'Graph Kernels fissano la similarità ($N\\times N$, limite Graph Isomorphism) vs DGN adattive; multi-head attention alimenta BERT, GPT e ViT.',
-            'Graph Kernels = non adattivi, $O(N^2)$, limite Graph Isomorphism; DGN = adattive. Transformer: BERT (encoder), GPT (decoder), ViT (patch).'
+            'Graph Kernels = non adattivi, $O(N^2)$, limite Graph Isomorphism; DGN = adattive. Transformer: BERT (encoder), GPT (decoder), ViT (patch immagini).'
           ],
           plausibleDistractors: [
-            'I Graph Kernels apprendono automaticamente le proprie feature di nodo via backpropagation con costo lineare $O(N)$.',
-            'Esiste un Graph Kernel polinomiale noto che risolve esattamente Graph Isomorphism su qualunque grafo in tempo $O(1)$.',
-            'BERT è un modello Decoder-only autoregressivo mentre GPT è un modello Encoder-only privo di attenzione.',
-            'I Vision Transformers (ViT) non utilizzano meccanismi di attenzione ma solo filtri convoluzionali 1D ricorrenti.',
-            'Le DGN hanno sempre costo quadratico nel numero di grafi del dataset come i Graph Kernels.'
+            'I Graph Kernels apprendono feature nodali adattive via backpropagation con costo $O(N)$, mentre le DGN richiedono la matrice di Gram $O(N^2)$ tra grafi.',
+            'Esistono Graph Kernels basati su random walk polinomiali che risolvono esattamente Graph Isomorphism su ogni coppia di grafi in tempo $O(|V|)$.',
+            'Nei Transformer BERT è un’architettura Decoder-only autoregressiva (maschera causale), mentre GPT è Encoder-only bidirezionale per classificazione.',
+            'I Vision Transformers (ViT) sostituiscono la multi-head self-attention con convoluzioni gerarchiche 2D sui pixel per mantenere la complessità lineare.',
+            'Le DGN standard superano il limite di Graph Isomorphism grazie al message passing locale, distinguendo in $O(|E|)$ ogni coppia di grafi non isomorfi.'
           ],
-          explanation: 'Slide SDL (94–97) & RNN (29–30): Graph Kernels (non adattivi, $O(N^2)$, limite Graph Isomorphism) vs DGN; Transformer = multi-head attention, BERT (encoder), GPT (decoder), ViT.'
+          explanation: 'I Graph Kernels sono non adattivi, scalano in $O(N^2)$ sul dataset e incontrano il limite teorico del Graph Isomorphism (un kernel completo è intrattabile), laddove le DGN apprendono rappresentazioni adattive. Nei Transformer: BERT è Encoder-only, GPT è Decoder-only e ViT applica self-attention a patch di immagini.'
         }
       ]
     }
