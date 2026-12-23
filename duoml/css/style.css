@@ -1042,8 +1042,8 @@ button {
   min-height: 0;
   overflow-y: auto;
   overflow-x: clip;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   padding: 12px 20px 28px;
   max-width: 740px;
   width: 100%;
@@ -1132,7 +1132,7 @@ button {
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   flex-shrink: 0;
   font-size: 1.12rem;
 }
@@ -1210,7 +1210,7 @@ button {
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
 
 /* Cloze Blank Slot */
@@ -1315,6 +1315,8 @@ button {
   justify-content: center;
   text-align: center;
   overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
   transition: all 0.14s ease;
 }
 .match-card.selected {
@@ -1703,6 +1705,7 @@ button {
   justify-content: center;
   padding: 16px;
   overscroll-behavior: contain;
+  touch-action: none;
 }
 .modal-panel {
   background: var(--surface);
@@ -1714,6 +1717,7 @@ button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  touch-action: pan-y;
 }
 .modal-head {
   padding: 16px 20px;
@@ -1721,6 +1725,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 .modal-head h3 {
   margin: 0;
@@ -1730,8 +1735,9 @@ button {
 .modal-content {
   padding: 18px 20px;
   overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -1749,9 +1755,10 @@ button {
   display: flex;
   gap: 7px;
   overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
   padding: 2px 0 12px;
   margin-bottom: 6px;
-  -webkit-overflow-scrolling: touch;
 }
 .atlas-filter-pill {
   padding: 6px 12px;
@@ -1897,7 +1904,8 @@ button {
   padding: 11px 13px;
   border: 2px solid var(--border);
   min-width: 0;
-  overflow-x: auto;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
 }
 .diag-box.wrong {
   background: var(--red-bg);
@@ -2227,7 +2235,11 @@ button {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 0;
-  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.formula-display-box .katex-display {
+  overflow-x: visible;
+  overflow-y: visible;
 }
 
 /* Keyframes */
@@ -2856,7 +2868,9 @@ button {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   width: 100%;
   display: flex;
   justify-content: center;
