@@ -482,7 +482,7 @@
         </div>` : '';
 
       // Dynamic continuous curved SVG trail connecting all stages.length nodes
-      const rowStep = 114;
+      const rowStep = 124;
       const svgH = Math.max(220, (stages.length - 1) * rowStep + 130);
       const pts = stages.map((_, i) => ({
         x: 130 + getSerpentineOffset(i, uIdx),
@@ -494,7 +494,7 @@
         const midY = (a.y + b.y) / 2;
         const segDone = unlocked && window.DuoState.isStageComplete(u.id, stages[i]);
         trailSegments.push(
-          `<path d="M${a.x},${a.y} C${a.x},${midY} ${b.x},${midY} ${b.x},${b.y}" fill="none" stroke="${segDone ? u.color : 'var(--border-strong)'}" stroke-width="6" stroke-linecap="round" ${segDone ? '' : 'stroke-dasharray="9 9" opacity="0.62"'}/>`
+          `<path d="M${a.x},${a.y} C${a.x},${midY} ${b.x},${midY} ${b.x},${b.y}" fill="none" stroke="${segDone ? u.color : 'var(--border-strong)'}" stroke-width="5" stroke-linecap="round" ${segDone ? 'opacity="0.88"' : 'stroke-dasharray="8 9" opacity="0.45"'}/>`
         );
       }
       const trailSvg = `<svg class="path-trail-svg" viewBox="0 0 260 ${svgH}" preserveAspectRatio="none" aria-hidden="true">${trailSegments.join('')}</svg>`;
@@ -1355,12 +1355,14 @@
     }
 
     const f = s.deck[s.idx];
-    const pct = Math.round((s.idx / s.deck.length) * 100);
+    const prevPct = s.lastPct || 0;
+    const pct = Math.min(100, Math.round(((s.idx + (s.revealed ? 0.5 : 0)) / Math.max(1, s.deck.length)) * 100));
+    s.lastPct = pct;
     ov.innerHTML = `
       <div class="lesson-header">
         <button class="close-btn" id="btn-exit-recall" aria-label="Chiudi">${ico('cross', 22)}</button>
         <div class="progress-track">
-          <div class="progress-fill" style="width:${pct}%"></div>
+          <div class="progress-fill" id="lesson-progress-fill" style="width:${prevPct}%"></div>
         </div>
         <span class="combo-pill" style="background:var(--blue-bg);color:var(--blue-dark);">${s.idx + 1}/${s.deck.length}</span>
       </div>
@@ -1402,6 +1404,10 @@
       </div>`;
 
     renderMath(ov);
+    requestAnimationFrame(() => {
+      const pf = $('#lesson-progress-fill', ov);
+      if (pf) pf.style.width = `${pct}%`;
+    });
 
     $('#btn-exit-recall', ov).addEventListener('click', () => {
       if (confirm('Uscire dalla sessione Foglio Bianco?')) closeSession();
@@ -1506,7 +1512,8 @@
       matchSelectedRight: null,
       matchedIds: [],
       matchErrors: 0,
-      lastRenderedIdx: -1
+      lastRenderedIdx: -1,
+      lastPct: 0
     };
     $('#lesson-overlay').classList.remove('hidden');
     lockBodyScroll();
@@ -1562,7 +1569,19 @@
     const prevBody = $('.lesson-body', ov);
     const prevScrollTop = (!isNewExercise && prevBody) ? prevBody.scrollTop : 0;
     s.lastRenderedIdx = s.idx;
-    const pct = Math.round((s.idx / s.queue.length) * 100);
+
+    // Accurate Duolingo progress bar:
+    // - Advances immediately when you check an answer (reaching 100% on the final question!)
+    // - Never shrinks backwards when a retry question is appended after a mistake
+    const willAdvanceOnCheck = s.checked && (
+      s.lastCorrect || s.mode === 'exam' || s.mode === 'legendary' || s.mode === 'skip' || ex.isRetry
+    );
+    const completedSteps = s.idx + (willAdvanceOnCheck ? 1 : 0);
+    const rawPct = Math.round((completedSteps / Math.max(1, s.queue.length)) * 100);
+    const prevPct = s.lastPct || 0;
+    const pct = Math.min(100, Math.max(prevPct, rawPct));
+    s.lastPct = pct;
+
     const mood = s.checked
       ? (s.lastCorrect ? (s.combo >= 4 ? 'legendary' : 'happy') : 'oops')
       : (ex.type === 'bug' || ex.type === 'tf' ? 'thinking' : 'idle');
@@ -1787,8 +1806,9 @@
       <div class="lesson-header">
         <button class="close-btn" id="btn-exit-lesson" aria-label="Chiudi">${ico('cross', 22)}</button>
         <div class="progress-track">
-          <div class="progress-fill ${s.isLegendary ? 'gold' : ''} ${s.combo >= 3 ? 'hot' : ''}" style="width:${pct}%"></div>
+          <div class="progress-fill ${s.isLegendary ? 'gold' : ''} ${s.combo >= 3 ? 'hot' : ''}" id="lesson-progress-fill" style="width:${prevPct}%"></div>
         </div>
+        <span class="lesson-step-pill" aria-label="Progresso">${Math.min(s.idx + 1, s.queue.length)}/${s.queue.length}</span>
         ${s.mode === 'exam' ? `<span class="combo-pill" id="exam-timer" style="background:var(--blue-bg);color:var(--blue-dark);">${ico('clock', 15)} 00:00</span>` : ''}
         ${s.combo >= 2 ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>` : ''}
       </div>
@@ -1825,6 +1845,10 @@
       </div>`;
 
     renderMath(ov);
+    requestAnimationFrame(() => {
+      const pf = $('#lesson-progress-fill', ov);
+      if (pf) pf.style.width = `${pct}%`;
+    });
     const newBody = $('.lesson-body', ov);
     if (newBody && prevScrollTop > 0) newBody.scrollTop = prevScrollTop;
     if (s.mode === 'exam') updateExamTimer();
