@@ -9,6 +9,15 @@
   let savedScrollY = 0;
   let openPopoverKey = null;
   let atlasUnitFilter = 0;
+  let atlasStatusFilter = 'all';
+  let atlasSearch = '';
+  let atlasBlurMode = false;
+  let examFilter = 'all';
+  let examTimedMode = false;
+  let shopPreview = { skin: null, accessory: null };
+  let gradQuoteIdxMap = {};
+  let pathObserver = null;
+  let didInitialPathScroll = false;
 
   function lockBodyScroll() {
     if (document.body.classList.contains('scroll-locked')) return;
@@ -20,11 +29,67 @@
   function unlockBodyScroll() {
     const lessonOpen = !$('#lesson-overlay').classList.contains('hidden');
     const modalOpen = !$('#modal-backdrop').classList.contains('hidden');
-    if (lessonOpen || modalOpen) return;
+    const confirmOpen = $('#confirm-backdrop') && !$('#confirm-backdrop').classList.contains('hidden');
+    if (lessonOpen || modalOpen || confirmOpen) return;
     if (!document.body.classList.contains('scroll-locked')) return;
     document.body.classList.remove('scroll-locked');
     document.body.style.top = '';
     window.scrollTo(0, savedScrollY);
+  }
+
+  // Custom Duolingo-style Confirm Dialog (replaces jarring browser window.confirm)
+  function closeConfirmDialog() {
+    const bd = $('#confirm-backdrop');
+    if (!bd) return;
+    bd.classList.add('hidden');
+    bd.innerHTML = '';
+    unlockBodyScroll();
+  }
+
+  function openConfirmDialog({
+    title = 'Sei sicuro?',
+    message = '',
+    confirmLabel = 'Esci',
+    cancelLabel = 'Continua',
+    mood = 'oops',
+    danger = true,
+    onConfirm
+  }) {
+    const bd = $('#confirm-backdrop');
+    if (!bd) {
+      if (onConfirm) onConfirm();
+      return;
+    }
+    bd.innerHTML = `
+      <div class="confirm-sheet" role="dialog" aria-modal="true">
+        <div class="confirm-mascot">${window.DuoMascot.render({ mood, size: 84 })}</div>
+        <h3 class="confirm-title">${title}</h3>
+        ${message ? `<p class="confirm-msg">${message}</p>` : ''}
+        <div class="confirm-actions">
+          <button class="btn btn-primary btn-block" id="confirm-cancel-btn">${cancelLabel}</button>
+          <button class="btn ${danger ? 'btn-danger-ghost' : 'btn-outline'} btn-block" id="confirm-ok-btn">${confirmLabel}</button>
+        </div>
+      </div>`;
+    bd.classList.remove('hidden');
+    lockBodyScroll();
+
+    const cancelBtn = $('#confirm-cancel-btn', bd);
+    const okBtn = $('#confirm-ok-btn', bd);
+    cancelBtn.addEventListener('click', () => {
+      window.DuoAudio.tap();
+      closeConfirmDialog();
+    });
+    okBtn.addEventListener('click', () => {
+      window.DuoAudio.tap();
+      closeConfirmDialog();
+      if (onConfirm) onConfirm();
+    });
+    bd.onclick = e => {
+      if (e.target === bd) {
+        window.DuoAudio.tap();
+        closeConfirmDialog();
+      }
+    };
   }
 
   const SERPENTINE_PATTERN = [0, -56, -74, -32, 32, 68, 34, -22];
@@ -126,27 +191,51 @@
 
   function applySettings() {
     const st = window.DuoState.get();
-    document.documentElement.setAttribute('data-theme', st.settings.theme || 'light');
+    const isDark = st.settings.theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     window.DuoAudio.setMuted(!!st.settings.muted);
+    const metaTheme = $('#meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#131f24' : '#ffffff');
     const themeIcon = $('#theme-icon');
     const themeLabel = $('#theme-label');
-    if (themeIcon) themeIcon.innerHTML = ico(st.settings.theme === 'dark' ? 'sun' : 'moon', 22);
-    if (themeLabel) themeLabel.textContent = st.settings.theme === 'dark' ? 'Tema Chiaro' : 'Tema Scuro';
+    if (themeIcon) themeIcon.innerHTML = ico(isDark ? 'sun' : 'moon', 22);
+    if (themeLabel) themeLabel.textContent = isDark ? 'Tema Chiaro' : 'Tema Scuro';
     const muteIcon = $('#mute-icon');
     const muteLabel = $('#mute-label');
     if (muteIcon) muteIcon.innerHTML = ico(st.settings.muted ? 'volumeOff' : 'volumeOn', 22);
     if (muteLabel) muteLabel.textContent = st.settings.muted ? 'Suoni OFF' : 'Suoni ON';
+    renderHeaderStats();
   }
 
   function renderHeaderStats() {
     const st = window.DuoState.get();
+    const isDark = st.settings.theme === 'dark';
+    const claimable = window.DuoState.getClaimableQuestCount();
     const mob = $('#mobile-stats');
     if (mob) {
       mob.innerHTML = `
-        <span class="stat-pill streak" title="Streak giornaliera">${ico('flame', 19)} ${st.streak}</span>
-        <span class="stat-pill gems" title="Gemme">${ico('gem', 19)} ${st.gems}</span>
-        <span class="stat-pill xp" title="XP totali">${ico('bolt', 19)} ${st.xp}</span>
+        <span class="stat-pill streak" title="Streak giornaliera">${ico('flame', 18)} ${st.streak}</span>
+        <span class="stat-pill gems" title="Gemme">${ico('gem', 18)} ${st.gems}</span>
+        <button class="mobile-icon-btn" id="mob-btn-quests" aria-label="Missioni di oggi" title="Missioni di oggi">
+          ${ico('quest', 19)}
+          ${claimable > 0 ? `<span class="mobile-icon-dot" aria-label="${claimable} riscattabili">${claimable}</span>` : ''}
+        </button>
+        <button class="mobile-icon-btn" id="mob-btn-theme" aria-label="Cambia tema" title="Cambia tema">
+          ${ico(isDark ? 'sun' : 'moon', 18)}
+        </button>
+        <button class="mobile-icon-btn" id="mob-btn-mute" aria-label="Attiva o disattiva suoni" title="Suoni">
+          ${ico(st.settings.muted ? 'volumeOff' : 'volumeOn', 18)}
+        </button>
       `;
+      $('#mob-btn-quests', mob).addEventListener('click', () => {
+        window.DuoAudio.tap();
+        openMobileQuestsModal();
+      });
+      $('#mob-btn-theme', mob).addEventListener('click', () => {
+        window.DuoAudio.tap();
+        toggleTheme();
+      });
+      $('#mob-btn-mute', mob).addEventListener('click', toggleMute);
     }
     const mistakesCount = st.mistakes.length;
     const badge = $('#nav-mistakes-badge');
@@ -158,21 +247,92 @@
     if (dot) dot.classList.toggle('hidden', mistakesCount === 0);
   }
 
-  function renderRightRail() {
-    const rail = $('#right-rail');
-    if (!rail) return;
+  function renderQuestsListHtml() {
+    const quests = window.DuoState.getDailyQuests();
+    return quests.map(q => {
+      const pct = Math.round((q.val / q.max) * 100);
+      const done = q.val >= q.max;
+      return `
+        <div class="quest-row">
+          <div class="quest-head">
+            <span>${q.title}</span>
+            <span style="color:var(--text-muted);font-size:13px;">${q.val}/${q.max}</span>
+          </div>
+          <div class="quest-bar">
+            <div class="quest-bar-fill ${done ? 'done' : ''}" style="width:${pct}%"></div>
+          </div>
+          ${done && !q.claimed
+            ? `<button class="btn btn-gold btn-sm" data-claim-quest="${q.key}" data-reward="${q.reward}">Riscatta +${q.reward} ${ico('gem', 16)}</button>`
+            : q.claimed ? `<span style="font-size:12px;font-weight:800;color:var(--green-text);display:inline-flex;align-items:center;gap:4px;">${ico('check', 14)} Riscattata</span>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  function bindQuestClaimButtons(root, onClaimed) {
+    $$('[data-claim-quest]', root).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.claimQuest;
+        const reward = Number(btn.dataset.reward);
+        if (window.DuoState.claimDailyQuest(key, reward)) {
+          window.DuoAudio.chest();
+          burstConfetti(18);
+          showToast(`Missione completata: +${reward} Gemme!`);
+          renderAll();
+          if (onClaimed) onClaimed();
+        }
+      });
+    });
+  }
+
+  function openMobileQuestsModal() {
     const st = window.DuoState.get();
-    const d = st.daily;
     const mastered = Object.values(st.formulaMastery).filter(m => m.level >= 3).length;
     const totalFormulas = getAllFormulas().length;
     const readiness = window.DuoState.getExamReadiness(getAllFormulas(), window.DUO_EXAMS || []);
     const dueCount = window.DuoState.getDueFormulas(getAllFormulas()).length;
+    const backdrop = $('#modal-backdrop');
+    backdrop.innerHTML = `
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head" style="background:var(--blue);color:#fff;">
+          <h3 style="display:flex;align-items:center;gap:8px;">${ico('quest', 20)} Missioni & Prontezza</h3>
+          <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
+        </div>
+        <div class="modal-content">
+          <div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <div>${window.DuoMascot.render({ mood: st.streak > 0 ? 'happy' : 'idle', size: 70 })}</div>
+            <div>
+              <div style="font-weight:900;font-size:15.5px;color:var(--text-strong);">Prontezza Esame: ${readiness.score}%</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-top:4px;display:flex;flex-direction:column;gap:3px;">
+                <span>Formule: <strong>${mastered}/${totalFormulas}</strong> · In scadenza: <strong>${dueCount}</strong></span>
+                <span>Esami superati: <strong>${readiness.passedExams}/${readiness.totalExams}</strong> · XP: <strong>${st.xp}</strong></span>
+                <span style="display:inline-flex;align-items:center;gap:5px;">Congela-Streak: ${ico('freeze', 15)} <strong>${st.streakFreezes}</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Missioni di oggi</span>
+              <span style="font-size:12px;color:var(--blue);font-weight:800;">Gemme bonus</span>
+            </div>
+            ${renderQuestsListHtml()}
+          </div>
+        </div>
+      </div>`;
+    backdrop.classList.remove('hidden');
+    lockBodyScroll();
+    $('#close-modal', backdrop).addEventListener('click', closeModal);
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+    bindQuestClaimButtons(backdrop, () => openMobileQuestsModal());
+  }
 
-    const quests = [
-      { key: 'xp', title: 'Guadagna 50 XP', val: Math.min(50, d.xpToday), max: 50, reward: 20 },
-      { key: 'lessons', title: 'Completa 2 lezioni', val: Math.min(2, d.lessonsToday), max: 2, reward: 25 },
-      { key: 'correct', title: '15 risposte esatte', val: Math.min(15, d.correctToday), max: 15, reward: 20 }
-    ];
+  function renderRightRail() {
+    const rail = $('#right-rail');
+    if (!rail) return;
+    const st = window.DuoState.get();
+    const mastered = Object.values(st.formulaMastery).filter(m => m.level >= 3).length;
+    const totalFormulas = getAllFormulas().length;
+    const readiness = window.DuoState.getExamReadiness(getAllFormulas(), window.DUO_EXAMS || []);
+    const dueCount = window.DuoState.getDueFormulas(getAllFormulas()).length;
 
     rail.innerHTML = `
       <div class="stats-strip">
@@ -198,39 +358,11 @@
           <span>Missioni di oggi</span>
           <span style="font-size:12px;color:var(--blue);font-weight:800;">Gemme bonus</span>
         </div>
-        ${quests.map(q => {
-          const pct = Math.round((q.val / q.max) * 100);
-          const done = q.val >= q.max;
-          const claimed = d.claimed[q.key];
-          return `
-            <div class="quest-row">
-              <div class="quest-head">
-                <span>${q.title}</span>
-                <span style="color:var(--text-muted);font-size:13px;">${q.val}/${q.max}</span>
-              </div>
-              <div class="quest-bar">
-                <div class="quest-bar-fill ${done ? 'done' : ''}" style="width:${pct}%"></div>
-              </div>
-              ${done && !claimed
-                ? `<button class="btn btn-gold btn-sm" data-claim-quest="${q.key}" data-reward="${q.reward}">Riscatta +${q.reward} ${ico('gem', 16)}</button>`
-                : claimed ? `<span style="font-size:12px;font-weight:800;color:var(--green-text);display:inline-flex;align-items:center;gap:4px;">${ico('check', 14)} Riscattata</span>` : ''}
-            </div>`;
-        }).join('')}
+        ${renderQuestsListHtml()}
       </div>
     `;
 
-    $$('[data-claim-quest]', rail).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.claimQuest;
-        const reward = Number(btn.dataset.reward);
-        if (window.DuoState.claimDailyQuest(key, reward)) {
-          window.DuoAudio.chest();
-          burstConfetti(18);
-          showToast(`Missione completata: +${reward} Gemme!`);
-          renderAll();
-        }
-      });
-    });
+    bindQuestClaimButtons(rail);
   }
 
   // =========================================================================
@@ -362,26 +494,161 @@
     pop.addEventListener('click', e => e.stopPropagation());
   }
 
+  function getGradUnitQuotes(unit) {
+    const base = GRAD_PATH_QUOTES[unit.id] || 'Avanti!';
+    const tips = (unit.summaryPoints || []).map(p => {
+      const clean = String(p).replace(/<[^>]+>/g, '').replace(/\$\$?[^$]+\$\$?/g, '').trim();
+      const firstSentence = clean.split(/[.:;()]/)[0].trim();
+      if (firstSentence.length <= 28) return firstSentence;
+      return firstSentence.slice(0, 26).trim() + '…';
+    }).filter(Boolean).slice(0, 3);
+    return [base, ...tips];
+  }
+
+  function openUnitJumperModal() {
+    const units = window.DUO_UNITS || [];
+    const st = window.DuoState.get();
+    const backdrop = $('#modal-backdrop');
+    backdrop.innerHTML = `
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head" style="background:var(--green);color:#fff;">
+          <h3 style="display:flex;align-items:center;gap:8px;">${ico('list', 20)} Salta a un’Unità (U1–U${units.length})</h3>
+          <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
+        </div>
+        <div class="modal-content">
+          <div class="unit-jumper-grid">
+            ${units.map(u => {
+              const unlocked = window.DuoState.isUnitUnlocked(u.id);
+              const up = window.DuoState.getUnitProgress(u.id);
+              const stages = u.stages || [];
+              const doneCount = stages.filter(s => window.DuoState.isStageComplete(u.id, s)).length;
+              const uFormulas = u.formulas || [];
+              const masteredCount = uFormulas.filter(f => (st.formulaMastery[f.id]?.level || 0) >= 3).length;
+              const statusBadge = up.legendary
+                ? `<span class="jumper-status gold">${ico('crown', 13)} Oro</span>`
+                : (!unlocked
+                    ? `<span class="jumper-status locked">${ico('lock', 12)} Bloccata</span>`
+                    : (doneCount >= stages.length
+                        ? `<span class="jumper-status done">${ico('check', 12)} Fatta</span>`
+                        : `<span class="jumper-status">${doneCount}/${stages.length}</span>`));
+              return `
+                <button class="unit-jumper-item ${unlocked ? '' : 'locked'}" data-jump-unit="${u.id}">
+                  <span class="jumper-dot" style="background:${unlocked ? u.color : '#afafaf'};">U${u.id}</span>
+                  <span class="jumper-info">
+                    <span class="jumper-title">${u.title}</span>
+                    <span class="jumper-meta">Formule: ${masteredCount}/${uFormulas.length}</span>
+                  </span>
+                  ${statusBadge}
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+    backdrop.classList.remove('hidden');
+    lockBodyScroll();
+    $('#close-modal', backdrop).addEventListener('click', closeModal);
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+    $$('[data-jump-unit]', backdrop).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const uid = Number(btn.dataset.jumpUnit);
+        closeModal();
+        window.DuoAudio.tap();
+        const el = $(`#unit-${uid}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function layoutPathTrails() {
+    $$('.unit-section').forEach(sec => {
+      const container = $('.path-nodes', sec);
+      const svg = $('.path-trail-svg', sec);
+      if (!container || !svg) return;
+      const rows = $$('.path-row', container);
+      if (rows.length < 2) return;
+      const cRect = container.getBoundingClientRect();
+      if (cRect.width < 10 || cRect.height < 10) return;
+      const pts = rows.map(row => {
+        const ring = $('.node-ring-wrap', row);
+        if (!ring) return null;
+        const r = ring.getBoundingClientRect();
+        return {
+          x: (r.left + r.width / 2) - cRect.left,
+          y: (r.top + r.height / 2) - cRect.top,
+          done: row.dataset.segDone === '1',
+          color: sec.dataset.unitColor || '#58CC02'
+        };
+      }).filter(Boolean);
+      if (pts.length < 2) return;
+      const W = Math.round(cRect.width);
+      const H = Math.round(cRect.height);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.style.width = `${W}px`;
+      svg.style.height = `${H}px`;
+      const segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const midY = (a.y + b.y) / 2;
+        segs.push(
+          `<path d="M${a.x.toFixed(1)},${a.y.toFixed(1)} C${a.x.toFixed(1)},${midY.toFixed(1)} ${b.x.toFixed(1)},${midY.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" fill="none" stroke="${a.done ? a.color : 'var(--border-strong)'}" stroke-width="5" stroke-linecap="round" ${a.done ? 'opacity="0.88"' : 'stroke-dasharray="8 9" opacity="0.45"'}/>`
+        );
+      }
+      svg.innerHTML = segs.join('');
+    });
+  }
+
+  function removePathFab() {
+    if (pathObserver) {
+      pathObserver.disconnect();
+      pathObserver = null;
+    }
+    const oldFab = $('#path-jump-fab');
+    if (oldFab) oldFab.remove();
+  }
+
+  function scrollToActivePathNode(smooth = true) {
+    const target = $('.path-row[data-is-current="1"]');
+    if (!target) return;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+  }
+
   function renderPathView() {
     closeNodePopover();
+    removePathFab();
     const view = $('#main-view');
     const units = window.DUO_UNITS || [];
+    const stState = window.DuoState.get();
 
     // Locate the first incomplete stage across unlocked units
     let firstActiveTarget = null;
+    let firstActiveMeta = null;
     for (const u of units) {
       if (!window.DuoState.isUnitUnlocked(u.id)) continue;
       const stages = u.stages || [];
       for (const st of stages) {
         if (!window.DuoState.isStageComplete(u.id, st)) {
           firstActiveTarget = `${u.id}:${st.id}`;
+          firstActiveMeta = { unitId: u.id, unitTitle: u.title, stageTitle: st.title, color: u.color };
           break;
         }
       }
       if (firstActiveTarget) break;
     }
 
-    view.innerHTML = units.map((u, uIdx) => {
+    const quickBarHtml = `
+      <div class="path-quick-bar">
+        <button class="path-quick-btn" id="btn-open-unit-jumper">
+          ${ico('list', 17)}
+          <span>Indice U1–U${units.length}</span>
+        </button>
+        ${firstActiveMeta ? `
+          <button class="path-quick-btn accent" id="btn-jump-active-stage" style="--accent-c:${firstActiveMeta.color};">
+            ${ico('target', 16)}
+            <span>Tappa attiva: U${firstActiveMeta.unitId}</span>
+          </button>` : ''}
+      </div>`;
+
+    view.innerHTML = quickBarHtml + units.map((u, uIdx) => {
       const unlocked = window.DuoState.isUnitUnlocked(u.id);
       const up = window.DuoState.getUnitProgress(u.id);
       const stages = u.stages || [];
@@ -428,18 +695,20 @@
           ? (isChest ? 'APRI' : (stepsDone > 0 && stepsTotal > 1 ? `${stepsDone}/${stepsTotal}` : 'INIZIA'))
           : '';
 
-        // Alternating large animated Grad (row 1) + rich ML Unit Prop (lower row) filling the serpentine pockets!
+        // Alternating large animated Grad (row 1, interactive!) + rich ML Unit Prop (lower row)
         let sideDecorHtml = '';
         if (idx === gradRowIdx) {
           const gradSide = offsetX <= 0 ? 'right' : 'left';
-          const quote = unlocked ? (GRAD_PATH_QUOTES[u.id] || 'Avanti!') : 'Pronto a sbloccare?';
+          const quotes = getGradUnitQuotes(u);
+          const qIdx = gradQuoteIdxMap[u.id] || 0;
+          const quote = unlocked ? quotes[qIdx % quotes.length] : 'Pronto a sbloccare?';
           sideDecorHtml = `
-            <div class="path-decor-side path-grad-side ${gradSide}" style="--decor-tint:${unlocked ? u.color : '#8a9ba8'};">
+            <button type="button" class="path-decor-side path-grad-side ${gradSide}" data-grad-unit="${u.id}" style="--decor-tint:${unlocked ? u.color : '#8a9ba8'};" aria-label="Tocca Grad per un consiglio su Unità ${u.id}">
               <div class="path-grad-bubble">${quote}</div>
               <div class="path-grad-aura">
                 ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 132 })}
               </div>
-            </div>`;
+            </button>`;
         } else if (idx === propRowIdx && idx !== gradRowIdx) {
           const propSide = offsetX <= 0 ? 'right' : 'left';
           sideDecorHtml = `
@@ -450,9 +719,10 @@
 
         const isPulse = isCurrent || (nodeUnlocked && isChest && !done);
         const pulseColor = isChest ? 'var(--gold)' : u.color;
+        const segDone = unlocked && done;
 
         return `
-          <div class="path-row">
+          <div class="path-row ${stepPillText ? 'has-start-pill' : ''}" data-seg-done="${segDone ? '1' : '0'}" ${isCurrent ? 'data-is-current="1"' : ''}>
             ${sideDecorHtml}
             <div class="node-wrap" style="transform:translateX(${offsetX}px)">
               ${stepPillText ? `<div class="node-start-pill">${stepPillText}</div>` : ''}
@@ -486,46 +756,103 @@
           <button class="btn btn-blue btn-sm" data-skip-unit="${u.id}">${ico('rocket', 17)} Salta qui (Test rapido 6 domande)</button>
         </div>` : '';
 
-      // Dynamic continuous curved SVG trail connecting all stages.length nodes
-      const rowStep = 124;
-      const svgH = Math.max(220, (stages.length - 1) * rowStep + 130);
-      const pts = stages.map((_, i) => ({
-        x: 130 + getSerpentineOffset(i, uIdx),
-        y: 74 + i * rowStep
-      }));
-      const trailSegments = [];
-      for (let i = 0; i < pts.length - 1; i++) {
-        const a = pts[i], b = pts[i + 1];
-        const midY = (a.y + b.y) / 2;
-        const segDone = unlocked && window.DuoState.isStageComplete(u.id, stages[i]);
-        trailSegments.push(
-          `<path d="M${a.x},${a.y} C${a.x},${midY} ${b.x},${midY} ${b.x},${b.y}" fill="none" stroke="${segDone ? u.color : 'var(--border-strong)'}" stroke-width="5" stroke-linecap="round" ${segDone ? 'opacity="0.88"' : 'stroke-dasharray="8 9" opacity="0.45"'}/>`
-        );
-      }
-      const trailSvg = `<svg class="path-trail-svg" viewBox="0 0 260 ${svgH}" preserveAspectRatio="none" aria-hidden="true">${trailSegments.join('')}</svg>`;
-
       const doneStagesCount = stages.filter(st => window.DuoState.isStageComplete(u.id, st)).length;
+      const unitPct = Math.round((doneStagesCount / Math.max(1, stages.length)) * 100);
+      const uFormulas = u.formulas || [];
+      const masteredInUnit = uFormulas.filter(f => (stState.formulaMastery[f.id]?.level || 0) >= 3).length;
 
       return `
-        <article class="unit-section" id="unit-${u.id}">
+        <article class="unit-section" id="unit-${u.id}" data-unit-color="${u.color}">
           <div class="unit-banner ${unlocked ? '' : 'locked'}" style="background:${u.color};">
             <div style="min-width:0;">
-              <div class="unit-kicker">Unità ${u.id} · ${doneStagesCount}/${stages.length} tappe · ${(u.examTags || []).slice(0, 3).join(' · ')}</div>
+              <div class="unit-kicker">Unità ${u.id} · ${doneStagesCount}/${stages.length} tappe · ${masteredInUnit}/${uFormulas.length} formule</div>
               <h2 class="unit-title">${u.title}</h2>
               <div class="unit-sub">${u.subtitle}</div>
             </div>
             <button class="unit-guide-btn" data-guide-unit="${u.id}" style="display:inline-flex;align-items:center;gap:6px;">
               ${ico('book', 17)} Guida
             </button>
+            <div class="unit-banner-progress" aria-hidden="true">
+              <div class="unit-banner-progress-fill" style="width:${unitPct}%"></div>
+            </div>
           </div>
           ${jumpCard}
           <div class="path-nodes">
-            ${trailSvg}
+            <svg class="path-trail-svg" aria-hidden="true"></svg>
             ${nodesHtml}
           </div>
           ${legendaryBtn}
         </article>`;
     }).join('');
+
+    const jumperBtn = $('#btn-open-unit-jumper', view);
+    if (jumperBtn) {
+      jumperBtn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        openUnitJumperModal();
+      });
+    }
+    const jumpActiveBtn = $('#btn-jump-active-stage', view);
+    if (jumpActiveBtn) {
+      jumpActiveBtn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        scrollToActivePathNode(true);
+      });
+    }
+
+    // Interactive Grad tap on the Path
+    $$('[data-grad-unit]', view).forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const uid = Number(btn.dataset.gradUnit);
+        const unit = getUnitById(uid);
+        if (!unit) return;
+        window.DuoAudio.purr();
+        const quotes = getGradUnitQuotes(unit);
+        gradQuoteIdxMap[uid] = ((gradQuoteIdxMap[uid] || 0) + 1) % quotes.length;
+        const bubble = $('.path-grad-bubble', btn);
+        if (bubble) {
+          bubble.textContent = window.DuoState.isUnitUnlocked(uid) ? quotes[gradQuoteIdxMap[uid]] : 'Supera il test Salta qui!';
+          bubble.classList.remove('pop-bubble');
+          void bubble.offsetWidth;
+          bubble.classList.add('pop-bubble');
+        }
+        btn.classList.remove('grad-tapped');
+        void btn.offsetWidth;
+        btn.classList.add('grad-tapped');
+      });
+    });
+
+    // Pixel-perfect curved SVG trails computed from real node center coordinates
+    requestAnimationFrame(() => {
+      layoutPathTrails();
+      const activeRow = $('.path-row[data-is-current="1"]', view);
+      if (activeRow) {
+        if (!didInitialPathScroll && firstActiveMeta && firstActiveMeta.unitId > 1) {
+          didInitialPathScroll = true;
+          setTimeout(() => scrollToActivePathNode(true), 120);
+        } else {
+          didInitialPathScroll = true;
+        }
+        // Floating FAB appears whenever the active node scrolls out of viewport
+        const fab = document.createElement('button');
+        fab.id = 'path-jump-fab';
+        fab.className = 'path-jump-fab hidden';
+        fab.innerHTML = `${ico('target', 17)} <span>Tappa U${firstActiveMeta.unitId}</span>`;
+        fab.addEventListener('click', () => {
+          window.DuoAudio.tap();
+          scrollToActivePathNode(true);
+        });
+        document.body.appendChild(fab);
+        if ('IntersectionObserver' in window) {
+          pathObserver = new IntersectionObserver(entries => {
+            const entry = entries[0];
+            fab.classList.toggle('hidden', entry && entry.isIntersecting);
+          }, { threshold: 0.1 });
+          pathObserver.observe(activeRow);
+        }
+      }
+    });
 
     $$('.path-node', view).forEach(btn => {
       btn.addEventListener('click', e => {
@@ -653,7 +980,7 @@
     const stagePlots = (stage.plotIds || []).map(pid => window.DuoPlots && window.DuoPlots.get(pid)).filter(Boolean);
     const backdrop = $('#modal-backdrop');
     backdrop.innerHTML = `
-      <div class="modal-panel">
+      <div class="modal-panel" role="dialog" aria-modal="true">
         <div class="modal-head" style="background:${unit.color};color:#fff;">
           <div style="min-width:0;">
             <div style="font-size:11px;font-weight:900;text-transform:uppercase;opacity:0.9;letter-spacing:0.7px;">
@@ -748,7 +1075,7 @@
 
     const backdrop = $('#modal-backdrop');
     backdrop.innerHTML = `
-      <div class="modal-panel">
+      <div class="modal-panel" role="dialog" aria-modal="true">
         <div class="modal-head" style="background:${session.lastCorrect ? 'var(--green)' : 'var(--red)'};color:#fff;">
           <h3 style="display:flex;align-items:center;gap:8px;">
             ${ico('book', 19)} ${session.lastCorrect ? 'Approfondimento dagli Appunti' : 'Diagnosi Errore & Appunti'}
@@ -802,7 +1129,7 @@
     if (!unit) return;
     const backdrop = $('#modal-backdrop');
     backdrop.innerHTML = `
-      <div class="modal-panel">
+      <div class="modal-panel" role="dialog" aria-modal="true">
         <div class="modal-head" style="background:${unit.color};color:#fff;">
           <h3 style="display:flex;align-items:center;gap:8px;">${ico('book', 20)} Guida Unità ${unit.id}: ${unit.title}</h3>
           <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
@@ -856,25 +1183,79 @@
   // TAB 2: SIMULAZIONI D'ESAME (T01–T12 + DEMO)
   // =========================================================================
   function renderExamsView() {
+    removePathFab();
     const view = $('#main-view');
     const st = window.DuoState.get();
     const exams = window.DUO_EXAMS || [];
-    const passedCount = Object.values(st.examResults).filter(r => r.passed).length;
+    const results = exams.map(ex => ({ ex, res: st.examResults[ex.id] || null }));
+    const passedList = results.filter(x => x.res && x.res.passed);
+    const gradedList = results.filter(x => x.res && x.res.bestGrade > 0);
+    const avgGrade = gradedList.length > 0
+      ? (gradedList.reduce((acc, x) => acc + Math.min(30, x.res.bestGrade), 0) / gradedList.length).toFixed(1)
+      : '—';
+    const nextRecommended = results.find(x => !x.res) || results.find(x => !x.res.passed) || results[0];
+
+    const filtered = results.filter(({ res }) => {
+      if (examFilter === 'todo') return !res;
+      if (examFilter === 'passed') return !!(res && res.passed);
+      if (examFilter === 'failed') return !!(res && !res.passed);
+      return true;
+    });
 
     view.innerHTML = `
       <div class="section-header">
         <h1 class="section-title">${ico('exams', 28)} Simulazioni d’Esame (654AA)</h1>
         <p class="section-desc">
-          Tutte le 12 simulazioni ufficiali + Demo del docente (${passedCount}/${exams.length} superate).
-          4 blocchi Q1–Q4 (Parte 1 Base necessaria per la sufficienza, Parte 2 per voti alti), voto in trentesimi e soluzione completa per lo scritto.
+          Tutte le 12 simulazioni ufficiali + Demo del docente (${passedList.length}/${exams.length} superate).
+          4 blocchi Q1–Q4 (Parte 1 Base per la sufficienza, Parte 2 per voti alti), voto in trentesimi e soluzione completa per lo scritto.
         </p>
       </div>
+
+      <div class="card exam-dashboard-card">
+        <div class="exam-dash-stats">
+          <div class="exam-dash-stat">
+            <span class="exam-dash-label">Superate</span>
+            <strong class="exam-dash-val" style="color:var(--green-text);">${passedList.length}/${exams.length}</strong>
+          </div>
+          <div class="exam-dash-stat">
+            <span class="exam-dash-label">Media Voti</span>
+            <strong class="exam-dash-val" style="color:var(--blue);">${avgGrade}</strong>
+          </div>
+          <div class="exam-dash-stat">
+            <span class="exam-dash-label">Timer</span>
+            <div class="exam-timer-switch" role="group" aria-label="Modalità timer esame">
+              <button class="timer-switch-btn ${!examTimedMode ? 'active' : ''}" data-exam-timer="free">Libero</button>
+              <button class="timer-switch-btn ${examTimedMode ? 'active' : ''}" data-exam-timer="timed">90 min</button>
+            </div>
+          </div>
+        </div>
+        ${nextRecommended ? `
+          <div class="exam-dash-cta">
+            <span style="font-size:13px;font-weight:800;color:var(--text-muted);">
+              Consigliata: <strong style="color:var(--text-strong);">${nextRecommended.ex.code} — ${nextRecommended.ex.title}</strong>
+            </span>
+            <button class="btn btn-primary btn-sm" data-start-exam="${nextRecommended.ex.id}">
+              ${ico('rocket', 15)} Avvia
+            </button>
+          </div>` : ''}
+      </div>
+
+      <div class="atlas-filter-bar" style="margin-bottom:14px;">
+        <button class="atlas-filter-pill ${examFilter === 'all' ? 'active' : ''}" data-exam-filter="all">Tutte (${exams.length})</button>
+        <button class="atlas-filter-pill ${examFilter === 'todo' ? 'active' : ''}" data-exam-filter="todo">Da fare (${results.filter(x => !x.res).length})</button>
+        <button class="atlas-filter-pill ${examFilter === 'passed' ? 'active' : ''}" data-exam-filter="passed">Superate (${passedList.length})</button>
+        <button class="atlas-filter-pill ${examFilter === 'failed' ? 'active' : ''}" data-exam-filter="failed">Da rifare (${results.filter(x => x.res && !x.res.passed).length})</button>
+      </div>
+
       <div class="exam-grid">
-        ${exams.map(ex => {
-          const res = st.examResults[ex.id];
+        ${filtered.length === 0 ? `
+          <div class="card" style="text-align:center;padding:24px;">
+            <strong style="color:var(--text-strong);">Nessuna simulazione in questo filtro.</strong>
+          </div>` : filtered.map(({ ex, res }) => {
           const gradeStr = res ? (res.bestGrade === 31 ? '30L' : `${res.bestGrade}/30`) : null;
+          const cardStateCls = res ? (res.passed ? 'exam-passed' : 'exam-failed') : '';
           return `
-            <div class="exam-card">
+            <div class="exam-card ${cardStateCls}">
               <div class="exam-card-top">
                 <div>
                   <span class="exam-code">${ex.code}</span>
@@ -885,14 +1266,30 @@
               <div class="exam-topics">
                 ${ex.topics.map((t, i) => `<span class="topic-chip">Q${i + 1}: ${t}</span>`).join('')}
               </div>
-              <div style="display:flex;gap:10px;margin-top:4px;">
-                <button class="btn btn-primary btn-sm" style="flex:1;" data-start-exam="${ex.id}">
-                  ${res ? 'Ripeti Simulazione' : 'Avvia Simulazione'}
+              <div style="display:flex;gap:10px;margin-top:4px;align-items:center;">
+                <button class="btn ${res && !res.passed ? 'btn-danger' : 'btn-primary'} btn-sm" style="flex:1;" data-start-exam="${ex.id}">
+                  ${res ? 'Ripeti Simulazione' : 'Avvia Simulazione'}${examTimedMode ? ' (90m)' : ''}
                 </button>
               </div>
             </div>`;
         }).join('')}
       </div>`;
+
+    $$('[data-exam-timer]', view).forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        examTimedMode = btn.dataset.examTimer === 'timed';
+        renderExamsView();
+      });
+    });
+
+    $$('[data-exam-filter]', view).forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        examFilter = btn.dataset.examFilter;
+        renderExamsView();
+      });
+    });
 
     $$('[data-start-exam]', view).forEach(btn => {
       btn.addEventListener('click', () => {
@@ -906,12 +1303,109 @@
   // =========================================================================
   // TAB 3: PRACTICE HUB (Ripassa Errori + Blitz Formule + Atlante Formule)
   // =========================================================================
+  function getFilteredAtlasFormulas() {
+    const st = window.DuoState.get();
+    const now = Date.now();
+    const mistakeIds = new Set((st.mistakes || []).map(m => m.formulaId).filter(Boolean));
+    const q = atlasSearch.trim().toLowerCase();
+
+    return getAllFormulas().filter(f => {
+      if (atlasUnitFilter !== 0 && f.unitId !== atlasUnitFilter) return false;
+      const m = st.formulaMastery[f.id] || { level: 0, seen: 0, nextReviewAt: 0 };
+      if (atlasStatusFilter === 'due') {
+        const isDue = m.seen > 0 ? (!m.nextReviewAt || m.nextReviewAt <= now) : window.DuoState.isUnitUnlocked(f.unitId);
+        if (!isDue) return false;
+      } else if (atlasStatusFilter === 'mistakes') {
+        if (!mistakeIds.has(f.id) && (m.wrong || 0) === 0) return false;
+      } else if (atlasStatusFilter === 'mastered') {
+        if (m.level < 3) return false;
+      }
+      if (q) {
+        const hay = [
+          f.name, f.meaning, f.latex, f.examTag, f.unitTitle, `u${f.unitId}`, `unità ${f.unitId}`,
+          f.anatomy && f.anatomy.sourceRef,
+          ...(f.anatomy && f.anatomy.symbols ? f.anatomy.symbols.map(s => `${s.sym} ${s.desc}`) : [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderAtlasListOnly() {
+    const container = $('#atlas-list-container');
+    const countEl = $('#atlas-count-label');
+    if (!container) return;
+    const st = window.DuoState.get();
+    const now = Date.now();
+    const list = getFilteredAtlasFormulas();
+    if (countEl) countEl.textContent = String(list.length);
+
+    container.classList.toggle('atlas-blurred', atlasBlurMode);
+
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="card" style="text-align:center;padding:24px;">
+          <div style="margin-bottom:8px;">${window.DuoMascot.render({ mood: 'thinking', size: 64 })}</div>
+          <div style="font-weight:900;color:var(--text-strong);">Nessuna formula trovata</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted);margin-top:4px;">Prova a cambiare filtro o parola chiave.</div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(f => {
+      const m = st.formulaMastery[f.id] || { level: 0, nextReviewAt: 0 };
+      const dots = [1, 2, 3, 4].map(lvl =>
+        `<span class="mastery-dot ${m.level >= lvl ? (m.level === 4 ? 'gold' : 'on') : ''}"></span>`
+      ).join('');
+      let srsLabel = 'Nuova';
+      if (m.seen > 0) {
+        if (!m.nextReviewAt || m.nextReviewAt <= now) srsLabel = 'Da ripassare';
+        else {
+          const days = Math.max(1, Math.round((m.nextReviewAt - now) / 86400000));
+          srsLabel = `Tra ${days}g`;
+        }
+      }
+      return `
+        <div class="atlas-card">
+          <div class="atlas-top">
+            <div>
+              <span style="font-size:11px;font-weight:900;color:var(--text-muted);text-transform:uppercase;">Unità ${f.unitId} · ${srsLabel}</span>
+              <div style="font-weight:900;font-size:15px;color:var(--text-strong);">${f.name}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
+              <div class="mastery-dots" title="Padronanza ${m.level}/4">${dots}</div>
+            </div>
+          </div>
+          <div class="formula-display-box atlas-formula-box" style="margin:6px 0;padding:10px;font-size:1rem;" data-atlas-blur-box="1">
+            <span class="atlas-formula-inner">$$${f.latex}$$</span>
+            <span class="atlas-blur-hint">${ico('eye', 15)} Tocca per rivelare</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${f.meaning}</div>
+          ${renderAnatomyBlock(f, { open: false, showExamLinks: true })}
+        </div>`;
+    }).join('');
+
+    renderMath(container);
+    bindExamJumpLinks(container);
+
+    $$('[data-atlas-blur-box]', container).forEach(box => {
+      box.addEventListener('click', () => {
+        if (!atlasBlurMode) return;
+        window.DuoAudio.tap();
+        box.classList.toggle('is-revealed');
+      });
+    });
+  }
+
   function renderPracticeView() {
+    removePathFab();
     const view = $('#main-view');
     const st = window.DuoState.get();
     const formulas = getAllFormulas();
     const dueList = window.DuoState.getDueFormulas(formulas);
-    const now = Date.now();
+    const hasMistakes = st.mistakes.length > 0;
 
     view.innerHTML = `
       <div class="section-header">
@@ -924,19 +1418,19 @@
           <div style="color:var(--blue);">${ico('doc', 30)}</div>
           <div style="font-weight:900;font-size:16px;color:var(--text-strong);">Foglio Bianco (${dueList.length} oggi)</div>
           <div style="font-size:13px;font-weight:700;color:var(--text-muted);flex:1;">
-            Active Recall SM-2: leggi solo il nome, scrivi la formula a mente o su carta e valuta la tua memoria.
+            Active Recall SM-2 con lavagna a mano opzionale: richiama la formula e valuta la tua memoria.
           </div>
           <button class="btn btn-blue btn-sm" id="btn-practice-recall">Avvia Active Recall</button>
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="color:var(--red);">${ico('repeat', 30)}</div>
-          <div style="font-weight:900;font-size:16px;color:var(--text-strong);">Ripassa Errori (${st.mistakes.length})</div>
+          <div style="color:${hasMistakes ? 'var(--red)' : 'var(--green)'};">${ico(hasMistakes ? 'repeat' : 'check', 30)}</div>
+          <div style="font-weight:900;font-size:16px;color:var(--text-strong);">${hasMistakes ? `Ripassa Errori (${st.mistakes.length})` : 'Zero Errori in Coda'}</div>
           <div style="font-size:13px;font-weight:700;color:var(--text-muted);flex:1;">
-            Ripropone in salsa diversa le formule dove hai esitato.
+            ${hasMistakes ? 'Ripropone in salsa diversa le formule dove hai esitato.' : 'Nessun errore pendente! Puoi fare un mix rapido di consolidamento.'}
           </div>
-          <button class="btn btn-danger btn-sm" id="btn-practice-mistakes">
-            ${st.mistakes.length > 0 ? 'Ripassa ora' : 'Mix Formule Base'}
+          <button class="btn ${hasMistakes ? 'btn-danger' : 'btn-outline'} btn-sm" id="btn-practice-mistakes">
+            ${hasMistakes ? 'Ripassa ora' : 'Mix Formule Base'}
           </button>
         </div>
 
@@ -950,56 +1444,80 @@
         </div>
       </div>
 
-      <h3 style="font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:8px;">
-        ${ico('sigma', 20)} Atlante Formule Ragionato (${atlasUnitFilter === 0 ? formulas.length : formulas.filter(f => f.unitId === atlasUnitFilter).length})
-      </h3>
+      <div class="atlas-header-row">
+        <h3 style="font-weight:900;margin:0;display:flex;align-items:center;gap:8px;">
+          ${ico('sigma', 20)} Atlante Formule (<span id="atlas-count-label">${formulas.length}</span>)
+        </h3>
+        <button class="atlas-blur-toggle ${atlasBlurMode ? 'active' : ''}" id="btn-atlas-blur" type="button">
+          ${ico(atlasBlurMode ? 'eyeOff' : 'eye', 16)}
+          <span>${atlasBlurMode ? 'Mostra tutte' : 'Oscura formule'}</span>
+        </button>
+      </div>
+
+      <div class="atlas-search-wrap">
+        <span class="atlas-search-ico">${ico('search', 17)}</span>
+        <input
+          type="search"
+          id="atlas-search-input"
+          class="atlas-search-input"
+          placeholder="Cerca formula, simbolo o esame (es. ROC, SVM, KKT, T04)..."
+          value="${atlasSearch.replace(/"/g, '&quot;')}"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="atlas-filter-bar" style="padding-bottom:6px;">
+        <button class="atlas-filter-pill ${atlasStatusFilter === 'all' ? 'active' : ''}" data-atlas-status="all">Tutti gli stati</button>
+        <button class="atlas-filter-pill ${atlasStatusFilter === 'due' ? 'active' : ''}" data-atlas-status="due">Da ripassare</button>
+        <button class="atlas-filter-pill ${atlasStatusFilter === 'mistakes' ? 'active' : ''}" data-atlas-status="mistakes">Errori</button>
+        <button class="atlas-filter-pill ${atlasStatusFilter === 'mastered' ? 'active' : ''}" data-atlas-status="mastered">Padroneggiate</button>
+      </div>
+
       <div class="atlas-filter-bar">
         <button class="atlas-filter-pill ${atlasUnitFilter === 0 ? 'active' : ''}" data-atlas-unit="0">Tutte (${formulas.length})</button>
         ${(window.DUO_UNITS || []).map(u => `
           <button class="atlas-filter-pill ${atlasUnitFilter === u.id ? 'active' : ''}" data-atlas-unit="${u.id}">U${u.id}</button>
         `).join('')}
       </div>
-      <div>
-        ${formulas.filter(f => atlasUnitFilter === 0 || f.unitId === atlasUnitFilter).map(f => {
-          const m = st.formulaMastery[f.id] || { level: 0, nextReviewAt: 0 };
-          const dots = [1, 2, 3, 4].map(lvl =>
-            `<span class="mastery-dot ${m.level >= lvl ? (m.level === 4 ? 'gold' : 'on') : ''}"></span>`
-          ).join('');
-          let srsLabel = 'Nuova';
-          if (m.seen > 0) {
-            if (!m.nextReviewAt || m.nextReviewAt <= now) srsLabel = 'Da ripassare';
-            else {
-              const days = Math.max(1, Math.round((m.nextReviewAt - now) / 86400000));
-              srsLabel = `Tra ${days}g`;
-            }
-          }
-          return `
-            <div class="atlas-card">
-              <div class="atlas-top">
-                <div>
-                  <span style="font-size:11px;font-weight:900;color:var(--text-muted);text-transform:uppercase;">Unità ${f.unitId} · ${srsLabel}</span>
-                  <div style="font-weight:900;font-size:15px;color:var(--text-strong);">${f.name}</div>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                  ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
-                  <div class="mastery-dots" title="Padronanza ${m.level}/4">${dots}</div>
-                </div>
-              </div>
-              <div class="formula-display-box" style="margin:6px 0;padding:10px;font-size:1rem;">$$${f.latex}$$</div>
-              <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${f.meaning}</div>
-              ${renderAnatomyBlock(f, { open: false, showExamLinks: true })}
-            </div>`;
-        }).join('')}
-      </div>`;
 
-    renderMath(view);
-    bindExamJumpLinks(view);
+      <div id="atlas-list-container"></div>`;
+
+    renderAtlasListOnly();
+
+    const searchInput = $('#atlas-search-input', view);
+    searchInput.addEventListener('input', e => {
+      atlasSearch = e.target.value;
+      renderAtlasListOnly();
+    });
+
+    $('#btn-atlas-blur', view).addEventListener('click', () => {
+      window.DuoAudio.tap();
+      atlasBlurMode = !atlasBlurMode;
+      const btn = $('#btn-atlas-blur', view);
+      btn.classList.toggle('active', atlasBlurMode);
+      btn.innerHTML = `${ico(atlasBlurMode ? 'eyeOff' : 'eye', 16)} <span>${atlasBlurMode ? 'Mostra tutte' : 'Oscura formule'}</span>`;
+      const listEl = $('#atlas-list-container', view);
+      if (listEl) {
+        listEl.classList.toggle('atlas-blurred', atlasBlurMode);
+        if (!atlasBlurMode) $$('.is-revealed', listEl).forEach(el => el.classList.remove('is-revealed'));
+      }
+    });
+
+    $$('[data-atlas-status]', view).forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        atlasStatusFilter = btn.dataset.atlasStatus;
+        $$('[data-atlas-status]', view).forEach(b => b.classList.toggle('active', b === btn));
+        renderAtlasListOnly();
+      });
+    });
 
     $$('[data-atlas-unit]', view).forEach(btn => {
       btn.addEventListener('click', () => {
         window.DuoAudio.tap();
         atlasUnitFilter = Number(btn.dataset.atlasUnit);
-        renderPracticeView();
+        $$('[data-atlas-unit]', view).forEach(b => b.classList.toggle('active', b === btn));
+        renderAtlasListOnly();
       });
     });
 
@@ -1020,10 +1538,35 @@
   // =========================================================================
   // TAB 4: SHOP (Zero XP Potions! Only Streak Freeze + Grad Skins/Accessories)
   // =========================================================================
+  function renderNewAchievementsCard(badges) {
+    if (!badges || badges.length === 0) return '';
+    return `
+      <div class="achievement-unlock-banner">
+        <div class="achievement-unlock-head">${ico('medal', 20)} Medaglia Sbloccata! (+${badges.length * 20} Gemme)</div>
+        <div class="achievement-unlock-list">
+          ${badges.map(b => `
+            <div class="achievement-unlock-row">
+              <span class="achievement-unlock-ico">${ico(b.icon || 'medal', 22)}</span>
+              <div>
+                <div style="font-weight:900;font-size:14px;color:var(--text-strong);">${b.name}</div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">${b.desc}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
   function renderShopView() {
+    removePathFab();
     const view = $('#main-view');
     const st = window.DuoState.get();
     const items = window.DUO_SHOP_ITEMS || [];
+    const activeSkin = shopPreview.skin || st.equipped.skin;
+    const activeAcc = shopPreview.accessory !== null ? shopPreview.accessory : st.equipped.accessory;
+    const isPreviewing = !!(shopPreview.skin || shopPreview.accessory !== null);
+    const previewItem = isPreviewing
+      ? items.find(i => (shopPreview.skin && i.value === shopPreview.skin) || (shopPreview.accessory && i.value === shopPreview.accessory))
+      : null;
 
     const renderGroup = (title, cat) => {
       const group = items.filter(i => i.category === cat);
@@ -1034,6 +1577,8 @@
             const owned = item.category !== 'utility' && st.ownedItems.includes(item.id);
             const equipped = (item.category === 'skin' && st.equipped.skin === item.value) ||
               (item.category === 'accessory' && st.equipped.accessory === item.value);
+            const isBeingPreviewed = (item.category === 'skin' && shopPreview.skin === item.value) ||
+              (item.category === 'accessory' && shopPreview.accessory === item.value);
             const preview = item.category === 'skin'
               ? window.DuoMascot.render({ mood: 'happy', skin: item.value, size: 70 })
               : item.category === 'accessory'
@@ -1044,10 +1589,14 @@
             if (owned) {
               btnHtml = `<button class="btn ${equipped ? 'btn-primary' : 'btn-outline'} btn-sm btn-block" data-equip-cat="${item.category}" data-equip-val="${item.value}">${equipped ? `${ico('check', 15)} Indossato` : 'Indossa'}</button>`;
             } else {
-              btnHtml = `<button class="btn btn-blue btn-sm btn-block" data-buy-item="${item.id}" ${st.gems < item.price ? 'disabled' : ''}>${ico('gem', 16)} ${item.price}</button>`;
+              btnHtml = `
+                <div style="display:flex;gap:6px;width:100%;">
+                  ${item.category !== 'utility' ? `<button class="btn btn-outline btn-sm" style="padding:9px 10px;" data-preview-cat="${item.category}" data-preview-val="${item.value}" title="Prova su Grad">${ico('eye', 15)}</button>` : ''}
+                  <button class="btn btn-blue btn-sm" style="flex:1;" data-buy-item="${item.id}" ${st.gems < item.price ? 'disabled' : ''}>${ico('gem', 16)} ${item.price}</button>
+                </div>`;
             }
             return `
-              <div class="shop-item ${equipped ? 'equipped' : ''}">
+              <div class="shop-item ${equipped ? 'equipped' : ''} ${isBeingPreviewed ? 'previewing' : ''}">
                 ${preview}
                 <div class="shop-item-name">${item.name}</div>
                 <div class="shop-item-desc">${item.desc}</div>
@@ -1063,18 +1612,28 @@
         <p class="section-desc" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span>Spendi le tue</span>
           <strong style="display:inline-flex;align-items:center;gap:4px;color:var(--blue);">${ico('gem', 16)} ${st.gems} Gemme</strong>
-          <span>in Congela-Streak, accessori e skin per Grad (niente pozioni XP).</span>
+          <span>in Congela-Streak, accessori e skin per Grad (tocca l’occhio per provarli prima).</span>
         </p>
       </div>
 
-      <div class="card" style="display:flex;align-items:center;gap:18px;margin-bottom:14px;">
-        <div>${window.DuoMascot.render({ mood: 'happy', size: 96 })}</div>
-        <div>
-          <div style="font-weight:900;font-size:17px;color:var(--text-strong);">Look attuale di Grad</div>
-          <div style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin:4px 0 8px;display:flex;align-items:center;gap:5px;">
+      <div class="card shop-hero-card ${isPreviewing ? 'previewing' : ''}">
+        <div>${window.DuoMascot.render({ mood: 'happy', skin: activeSkin, accessory: activeAcc, size: 96 })}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-weight:900;font-size:17px;color:var(--text-strong);">${isPreviewing && previewItem ? `Anteprima: ${previewItem.name}` : 'Look attuale di Grad'}</div>
+            ${isPreviewing ? `<span class="ex-exam-tag">Anteprima</span>` : ''}
+          </div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin:4px 0 10px;display:flex;align-items:center;gap:5px;">
             Congela-Streak disponibili: ${ico('freeze', 16)} <strong>${st.streakFreezes}/3</strong>
           </div>
-          ${st.equipped.skin !== 'classic' ? `<button class="btn btn-outline btn-sm" id="btn-classic-skin">Torna a Gatto Classico</button>` : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${isPreviewing && previewItem ? `
+              <button class="btn btn-blue btn-sm" data-buy-item="${previewItem.id}" ${st.gems < previewItem.price ? 'disabled' : ''}>
+                Acquista (${ico('gem', 15)} ${previewItem.price})
+              </button>
+              <button class="btn btn-outline btn-sm" id="btn-clear-preview">Chiudi anteprima</button>` : ''}
+            ${!isPreviewing && st.equipped.skin !== 'classic' ? `<button class="btn btn-outline btn-sm" id="btn-classic-skin">Torna a Gatto Classico</button>` : ''}
+          </div>
         </div>
       </div>
 
@@ -1083,13 +1642,44 @@
       ${renderGroup('Skin di Grad', 'skin')}
     `;
 
+    $$('[data-preview-cat]', view).forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        const cat = btn.dataset.previewCat;
+        const val = btn.dataset.previewVal;
+        if (cat === 'skin') {
+          shopPreview.skin = shopPreview.skin === val ? null : val;
+        } else if (cat === 'accessory') {
+          shopPreview.accessory = shopPreview.accessory === val ? null : val;
+        }
+        renderShopView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const clearPrevBtn = $('#btn-clear-preview', view);
+    if (clearPrevBtn) {
+      clearPrevBtn.addEventListener('click', () => {
+        window.DuoAudio.tap();
+        shopPreview = { skin: null, accessory: null };
+        renderShopView();
+      });
+    }
+
     $$('[data-buy-item]', view).forEach(btn => {
       btn.addEventListener('click', () => {
         const res = window.DuoState.buyItem(btn.dataset.buyItem);
         if (res.ok) {
-          window.DuoAudio.buy();
+          shopPreview = { skin: null, accessory: null };
+          const unlockedBadges = window.DuoState.consumeNewAchievements();
+          if (unlockedBadges.length > 0) {
+            window.DuoAudio.badge();
+            showToast(`Medaglia sbloccata: ${unlockedBadges[0].name} (+20 Gemme)!`);
+          } else {
+            window.DuoAudio.buy();
+            showToast(res.msg);
+          }
           burstConfetti(22);
-          showToast(res.msg);
           renderAll();
         } else {
           window.DuoAudio.wrong();
@@ -1101,6 +1691,7 @@
     $$('[data-equip-cat]', view).forEach(btn => {
       btn.addEventListener('click', () => {
         window.DuoAudio.tap();
+        shopPreview = { skin: null, accessory: null };
         window.DuoState.equipItem(btn.dataset.equipCat, btn.dataset.equipVal);
         renderAll();
       });
@@ -1110,6 +1701,7 @@
     if (classicBtn) {
       classicBtn.addEventListener('click', () => {
         window.DuoAudio.tap();
+        shopPreview = { skin: null, accessory: null };
         window.DuoState.equipItem('skin', 'classic');
         renderAll();
       });
@@ -1119,7 +1711,35 @@
   // =========================================================================
   // TAB 5: PROFILE, ACHIEVEMENTS & LOCAL JSON BACKUP / SETTINGS
   // =========================================================================
+  function renderWeekStreakStrip(studyDays) {
+    const daySet = new Set(studyDays || []);
+    const letters = ['D', 'L', 'M', 'M', 'G', 'V', 'S'];
+    const days = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const d = new Date();
+      d.setDate(d.getDate() - offset);
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      days.push({
+        iso,
+        letter: letters[d.getDay()],
+        done: daySet.has(iso),
+        isToday: offset === 0
+      });
+    }
+    return `
+      <div class="week-streak-strip">
+        ${days.map(d => `
+          <div class="week-day-col ${d.isToday ? 'today' : ''}">
+            <span class="week-day-label">${d.letter}</span>
+            <span class="week-day-dot ${d.done ? 'done' : ''}">
+              ${d.done ? ico('check', 15) : ''}
+            </span>
+          </div>`).join('')}
+      </div>`;
+  }
+
   function renderProfileView() {
+    removePathFab();
     const view = $('#main-view');
     const st = window.DuoState.get();
     const acc = st.totalAnswered > 0 ? Math.round((st.totalCorrect / st.totalAnswered) * 100) : 0;
@@ -1127,11 +1747,12 @@
     const totalFormulas = getAllFormulas().length;
     const readiness = window.DuoState.getExamReadiness(getAllFormulas(), window.DUO_EXAMS || []);
     const ringColor = readiness.score >= 75 ? 'var(--green)' : (readiness.score >= 40 ? 'var(--orange)' : 'var(--blue)');
+    const unitsById = Object.fromEntries((window.DUO_UNITS || []).map(u => [u.id, u]));
 
     view.innerHTML = `
       <div class="section-header">
         <h1 class="section-title">${ico('profile', 28)} Profilo & Prontezza d’Esame</h1>
-        <p class="section-desc">Statistiche, argomenti più deboli, medaglie e backup locale JSON per sincronizzare PC e iPhone.</p>
+        <p class="section-desc">Statistiche, mappa completa delle 13 unità, costanza settimanale, medaglie e backup locale JSON.</p>
       </div>
 
       <div class="card" style="margin-bottom:18px;">
@@ -1158,6 +1779,14 @@
         </div>
       </div>
 
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title" style="margin-bottom:10px;">
+          <span style="display:inline-flex;align-items:center;gap:7px;">${ico('flame', 19)} Ultimi 7 giorni</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--orange);">Record: ${st.bestStreak || st.streak} gg</span>
+        </div>
+        ${renderWeekStreakStrip(st.studyDays)}
+      </div>
+
       <div class="card" style="display:flex;align-items:center;gap:18px;margin-bottom:18px;">
         <div>${window.DuoMascot.render({ mood: 'happy', size: 92 })}</div>
         <div style="flex:1;">
@@ -1176,11 +1805,37 @@
         </div>
         <div class="summary-box">
           <div class="summary-box-label">XP Totali</div>
-          <div class="summary-box-val" style="color:var(--gold-dark);display:flex;align-items:center;justify-content:center;gap:6px;">${ico('bolt', 22)} ${st.xp}</div>
+          <div class="summary-box-val xp-val-text" style="display:flex;align-items:center;justify-content:center;gap:6px;">${ico('bolt', 22)} ${st.xp}</div>
         </div>
         <div class="summary-box">
           <div class="summary-box-label">Gemme</div>
           <div class="summary-box-val" style="color:var(--blue);display:flex;align-items:center;justify-content:center;gap:6px;">${ico('gem', 22)} ${st.gems}</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <div class="card-title">
+          <span>Panoramica 13 Unità</span>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:800;">Padronanza formule</span>
+        </div>
+        <div class="unit-matrix-list">
+          ${(readiness.allUnits || []).map(u => {
+            const meta = unitsById[u.unitId];
+            const barColor = meta ? meta.color : 'var(--green)';
+            return `
+              <div class="unit-matrix-row">
+                <div class="unit-matrix-head">
+                  <span class="unit-matrix-name"><strong>U${u.unitId}</strong> · ${u.unitTitle}</span>
+                  <span class="unit-matrix-pct">${u.mastered}/${u.count} · <strong>${u.pct}%</strong></span>
+                </div>
+                <div class="unit-matrix-bar-wrap">
+                  <div class="unit-matrix-bar">
+                    <div class="unit-matrix-bar-fill" style="width:${u.pct}%;background:${barColor};"></div>
+                  </div>
+                  <button class="unit-matrix-btn" data-train-weak="${u.unitId}">Allena</button>
+                </div>
+              </div>`;
+          }).join('')}
         </div>
       </div>
 
@@ -1280,12 +1935,21 @@
     });
 
     $('#prof-reset', view).addEventListener('click', () => {
-      if (confirm('Vuoi davvero azzerare tutti i progressi locali di DuoML?')) {
-        window.DuoState.resetAll();
-        applySettings();
-        showToast('Progressi azzerati.');
-        renderAll();
-      }
+      window.DuoAudio.tap();
+      openConfirmDialog({
+        title: 'Azzerare tutti i progressi?',
+        message: 'Perderai XP, streak, gemme, padronanza delle formule e simulazioni locali. Esporta prima un backup JSON se vuoi conservarli.',
+        cancelLabel: 'Annulla',
+        confirmLabel: 'Azzera tutto',
+        mood: 'oops',
+        danger: true,
+        onConfirm: () => {
+          window.DuoState.resetAll();
+          applySettings();
+          showToast('Progressi azzerati.');
+          renderAll();
+        }
+      });
     });
   }
 
@@ -1332,6 +1996,58 @@
     });
   }
 
+  function initScratchpadCanvas(canvas) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, Math.round(rect.width || 320));
+    const h = Math.max(130, Math.round(rect.height || 150));
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.6;
+
+    const getStrokeColor = () => document.documentElement.getAttribute('data-theme') === 'dark' ? '#e5eff5' : '#1f1f1f';
+    let drawing = false;
+    let lastPt = null;
+
+    const getPt = e => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      lastPt = getPt(e);
+      ctx.strokeStyle = getStrokeColor();
+      ctx.fillStyle = getStrokeColor();
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing || !lastPt) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      ctx.strokeStyle = getStrokeColor();
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastPt = pt;
+    });
+
+    const stopDraw = () => { drawing = false; lastPt = null; };
+    canvas.addEventListener('pointerup', stopDraw);
+    canvas.addEventListener('pointercancel', stopDraw);
+  }
+
   function startActiveRecallSession() {
     const deck = window.DuoExercises.buildActiveRecallDeck(true);
     activeSession = {
@@ -1339,94 +2055,63 @@
       deck,
       idx: 0,
       revealed: false,
+      scratchOpen: false,
       ratings: { 0: 0, 1: 0, 2: 0 },
       correctCount: 0,
       wrongCount: 0,
       combo: 0,
-      maxCombo: 0
+      maxCombo: 0,
+      lastPct: 0
     };
     $('#lesson-overlay').classList.remove('hidden');
     lockBodyScroll();
     renderRecallCard();
   }
 
-  function renderRecallCard() {
+  function revealRecallAnswer() {
     const ov = $('#lesson-overlay');
     const s = activeSession;
-    if (!s || s.mode !== 'recall') return;
-    if (s.idx >= s.deck.length) {
-      renderRecallSummary();
-      return;
-    }
-
+    if (!s || s.mode !== 'recall' || s.revealed) return;
     const f = s.deck[s.idx];
-    const prevPct = s.lastPct || 0;
-    const pct = Math.min(100, Math.round(((s.idx + (s.revealed ? 0.5 : 0)) / Math.max(1, s.deck.length)) * 100));
+    if (!f) return;
+    window.DuoAudio.reveal();
+    s.revealed = true;
+
+    const pct = Math.min(100, Math.round(((s.idx + 0.5) / Math.max(1, s.deck.length)) * 100));
     s.lastPct = pct;
-    ov.innerHTML = `
-      <div class="lesson-header">
-        <button class="close-btn" id="btn-exit-recall" aria-label="Chiudi">${ico('cross', 22)}</button>
-        <div class="progress-track">
-          <div class="progress-fill" id="lesson-progress-fill" style="width:${prevPct}%"></div>
-        </div>
-        <span class="combo-pill" style="background:var(--blue-bg);color:var(--blue-dark);">${s.idx + 1}/${s.deck.length}</span>
-      </div>
+    const pf = $('#lesson-progress-fill', ov);
+    if (pf) pf.style.width = `${pct}%`;
 
-      <div class="lesson-body ${!s.revealed ? 'ex-stage-enter' : ''}">
-        <div class="ex-badge-row">
-          <span class="ex-type-badge">Foglio Bianco · Active Recall SM-2</span>
-          <span class="ex-exam-tag">Unità ${f.unitId}${f.examTag ? ` · ${f.examTag}` : ''}</span>
-        </div>
+    const mascotSlot = $('#recall-mascot-slot', ov);
+    if (mascotSlot) mascotSlot.innerHTML = window.DuoMascot.render({ mood: 'happy', size: 74 });
 
-        <div class="recall-card">
-          <div style="margin-bottom:10px;">${window.DuoMascot.render({ mood: s.revealed ? 'happy' : 'thinking', size: 74 })}</div>
-          <div style="font-size:12px;font-weight:900;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.6px;">
-            Ricostruisci a memoria (o scrivi su carta):
-          </div>
-          <h2 style="font-family:var(--font-display);font-size:23px;margin:8px 0 6px;color:var(--text-strong);">${f.name}</h2>
-          <p style="margin:0;font-size:14px;font-weight:700;color:var(--text-muted);">${f.meaning}</p>
-
-          ${s.revealed ? `
-            <div class="recall-answer-box">
-              <div class="formula-display-box" style="margin:0 0 10px;">$$${f.latex}$$</div>
-              ${f.notationHint ? `<div style="font-size:13px;font-weight:800;color:var(--blue-dark);">${f.notationHint}</div>` : ''}
-            </div>` : `
-            <div style="margin-top:22px;">
-              <button class="btn btn-blue" id="btn-reveal-recall" style="min-width:210px;">Mostra Formula</button>
-            </div>`}
-        </div>
-      </div>
-
-      <div class="lesson-footer">
-        <div class="lesson-footer-inner" style="justify-content:center;">
-          ${s.revealed ? `
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;">
-              <button class="btn btn-danger btn-sm" data-recall-q="0">Dimenticata (Oggi)</button>
-              <button class="btn btn-gold btn-sm" data-recall-q="1">Quasi (1g)</button>
-              <button class="btn btn-primary btn-sm" data-recall-q="2">Perfetta (SM-2)</button>
-            </div>` : `<span style="font-size:13.5px;font-weight:800;color:var(--text-muted);">Richiama la formula prima di rivelarla per massimizzare la memoria.</span>`}
-        </div>
-      </div>`;
-
-    renderMath(ov);
-    requestAnimationFrame(() => {
-      const pf = $('#lesson-progress-fill', ov);
-      if (pf) pf.style.width = `${pct}%`;
-    });
-
-    $('#btn-exit-recall', ov).addEventListener('click', () => {
-      if (confirm('Uscire dalla sessione Foglio Bianco?')) closeSession();
-    });
-
-    const revBtn = $('#btn-reveal-recall', ov);
-    if (revBtn) {
-      revBtn.addEventListener('click', () => {
-        window.DuoAudio.reveal();
-        s.revealed = true;
-        renderRecallCard();
-      });
+    const revealWrap = $('#recall-action-slot', ov);
+    if (revealWrap) {
+      revealWrap.innerHTML = `
+        <div class="recall-answer-box">
+          <div class="formula-display-box" style="margin:0 0 10px;">$$${f.latex}$$</div>
+          ${f.notationHint ? `<div style="font-size:13px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">${f.notationHint}</div>` : ''}
+          ${renderAnatomyBlock(f, { open: false, showExamLinks: false })}
+        </div>`;
+      renderMath(revealWrap);
     }
 
+    const footerInner = $('.lesson-footer-inner', ov);
+    const footerEl = $('.lesson-footer', ov);
+    if (footerInner && footerEl) {
+      footerEl.classList.add('footer-slide-up');
+      footerInner.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;">
+          <button class="btn btn-danger btn-sm" data-recall-q="0">Dimenticata (Oggi)</button>
+          <button class="btn btn-gold btn-sm" data-recall-q="1">Quasi (1g)</button>
+          <button class="btn btn-primary btn-sm" data-recall-q="2">Perfetta (SM-2)</button>
+        </div>`;
+      bindRecallRatingButtons(ov, f);
+    }
+  }
+
+  function bindRecallRatingButtons(ov, f) {
+    const s = activeSession;
     $$('[data-recall-q]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
         const q = Number(btn.dataset.recallQ);
@@ -1451,6 +2136,120 @@
     });
   }
 
+  function renderRecallCard() {
+    const ov = $('#lesson-overlay');
+    const s = activeSession;
+    if (!s || s.mode !== 'recall') return;
+    if (s.idx >= s.deck.length) {
+      renderRecallSummary();
+      return;
+    }
+
+    const f = s.deck[s.idx];
+    const prevPct = s.lastPct || 0;
+    const pct = Math.min(100, Math.round((s.idx / Math.max(1, s.deck.length)) * 100));
+    s.lastPct = pct;
+
+    ov.innerHTML = `
+      <div class="lesson-header">
+        <button class="close-btn" id="btn-exit-recall" aria-label="Chiudi">${ico('cross', 22)}</button>
+        <div class="progress-track">
+          <div class="progress-fill" id="lesson-progress-fill" style="width:${prevPct}%"></div>
+        </div>
+        <span class="lesson-step-pill">${s.idx + 1}/${s.deck.length}</span>
+      </div>
+
+      <div class="lesson-body ex-stage-enter">
+        <div class="ex-badge-row">
+          <span class="ex-type-badge">Foglio Bianco · Active Recall SM-2</span>
+          <span class="ex-exam-tag">Unità ${f.unitId}${f.examTag ? ` · ${f.examTag}` : ''}</span>
+        </div>
+
+        <div class="recall-card">
+          <div id="recall-mascot-slot" style="margin-bottom:10px;display:flex;justify-content:center;">${window.DuoMascot.render({ mood: 'thinking', size: 74 })}</div>
+          <div style="font-size:12px;font-weight:900;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.6px;">
+            Ricostruisci a memoria (o scrivi nella lavagna):
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:23px;margin:8px 0 6px;color:var(--text-strong);">${f.name}</h2>
+          <p style="margin:0;font-size:14px;font-weight:700;color:var(--text-muted);">${f.meaning}</p>
+
+          <div class="scratchpad-controls">
+            <button class="btn btn-outline btn-sm" id="btn-toggle-scratch" type="button">
+              ${ico('pen', 15)} <span>${s.scratchOpen ? 'Nascondi lavagna' : 'Lavagna a mano'}</span>
+            </button>
+            <button class="btn btn-outline btn-sm ${s.scratchOpen ? '' : 'hidden'}" id="btn-clear-scratch" type="button">
+              ${ico('trash', 14)} Cancella
+            </button>
+          </div>
+
+          <div class="scratchpad-wrap ${s.scratchOpen ? '' : 'hidden'}" id="scratchpad-wrap">
+            <canvas class="scratchpad-canvas" id="scratchpad-canvas"></canvas>
+            <span class="scratchpad-watermark">Scrivi qui col dito o Apple Pencil</span>
+          </div>
+
+          <div id="recall-action-slot" style="margin-top:18px;">
+            <button class="btn btn-blue" id="btn-reveal-recall" style="min-width:210px;">Mostra Formula</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-footer">
+        <div class="lesson-footer-inner" style="justify-content:center;">
+          <span style="font-size:13.5px;font-weight:800;color:var(--text-muted);">Richiama la formula prima di rivelarla per massimizzare la memoria (Spazio/Invio).</span>
+        </div>
+      </div>`;
+
+    renderMath(ov);
+    requestAnimationFrame(() => {
+      const pf = $('#lesson-progress-fill', ov);
+      if (pf) pf.style.width = `${pct}%`;
+      if (s.scratchOpen) initScratchpadCanvas($('#scratchpad-canvas', ov));
+    });
+
+    $('#btn-exit-recall', ov).addEventListener('click', () => {
+      window.DuoAudio.tap();
+      openConfirmDialog({
+        title: 'Uscire dal Foglio Bianco?',
+        message: 'Le formule che hai già valutato sono già salvate nel tuo piano SM-2.',
+        cancelLabel: 'Continua a ripassare',
+        confirmLabel: 'Esci',
+        mood: 'thinking',
+        danger: true,
+        onConfirm: closeSession
+      });
+    });
+
+    $('#btn-toggle-scratch', ov).addEventListener('click', () => {
+      window.DuoAudio.tap();
+      s.scratchOpen = !s.scratchOpen;
+      const wrap = $('#scratchpad-wrap', ov);
+      const clearBtn = $('#btn-clear-scratch', ov);
+      const togBtn = $('#btn-toggle-scratch', ov);
+      if (wrap) wrap.classList.toggle('hidden', !s.scratchOpen);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !s.scratchOpen);
+      if (togBtn) togBtn.innerHTML = `${ico('pen', 15)} <span>${s.scratchOpen ? 'Nascondi lavagna' : 'Lavagna a mano'}</span>`;
+      if (s.scratchOpen) {
+        const cvs = $('#scratchpad-canvas', ov);
+        if (cvs && !cvs.dataset.ready) {
+          cvs.dataset.ready = '1';
+          initScratchpadCanvas(cvs);
+        }
+      }
+    });
+
+    $('#btn-clear-scratch', ov).addEventListener('click', () => {
+      window.DuoAudio.popBack();
+      const cvs = $('#scratchpad-canvas', ov);
+      if (cvs) {
+        const ctx = cvs.getContext('2d');
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
+    });
+
+    const revBtn = $('#btn-reveal-recall', ov);
+    if (revBtn) revBtn.addEventListener('click', revealRecallAnswer);
+  }
+
   function renderRecallSummary() {
     const ov = $('#lesson-overlay');
     const s = activeSession;
@@ -1461,7 +2260,9 @@
     window.DuoState.addXP(xpGain);
     window.DuoState.addGems(gemGain);
     window.DuoState.touchStreak();
-    window.DuoAudio.fanfare();
+    const newBadges = window.DuoState.consumeNewAchievements();
+    if (newBadges.length > 0) window.DuoAudio.badge();
+    else window.DuoAudio.fanfare();
     burstConfetti(30);
 
     ov.innerHTML = `
@@ -1471,8 +2272,9 @@
         <p style="margin:0;font-weight:700;color:var(--text-muted);font-size:15px;">
           Perfette: <strong>${s.ratings[2]}</strong> · Quasi: <strong>${s.ratings[1]}</strong> · Ripassate: <strong>${s.ratings[0]}</strong>
         </p>
+        ${renderNewAchievementsCard(newBadges)}
         <div class="summary-stats">
-          <div class="summary-box"><div class="summary-box-label">XP</div><div class="summary-box-val" style="color:var(--gold-dark);">+${xpGain}</div></div>
+          <div class="summary-box"><div class="summary-box-label">XP</div><div class="summary-box-val xp-val-text">+${xpGain}</div></div>
           <div class="summary-box"><div class="summary-box-label">Ritenzione</div><div class="summary-box-val" style="color:var(--green);">${acc}%</div></div>
           <div class="summary-box"><div class="summary-box-label">Gemme</div><div class="summary-box-val" style="color:var(--blue);display:flex;align-items:center;justify-content:center;gap:5px;">+${gemGain} ${ico('gem', 20)}</div></div>
         </div>
@@ -1489,13 +2291,17 @@
     launchSession({
       mode: 'exam',
       exam,
+      timedMode: examTimedMode,
+      timeLimitSec: 90 * 60,
+      timeExpiredNotified: false,
       queue,
       totalInitial: queue.length,
       startTime: Date.now(),
       part1Correct: 0,
       part1Total: 0,
       part2Correct: 0,
-      part2Total: 0
+      part2Total: 0,
+      examBlockResults: {}
     });
   }
 
@@ -1532,10 +2338,24 @@
   function updateExamTimer() {
     const el = $('#exam-timer');
     if (!el || !activeSession) return;
-    const sec = Math.floor((Date.now() - activeSession.startTime) / 1000);
-    const m = String(Math.floor(sec / 60)).padStart(2, '0');
-    const s = String(sec % 60).padStart(2, '0');
-    el.innerHTML = `${ico('clock', 15)} ${m}:${s}`;
+    const elapsed = Math.floor((Date.now() - activeSession.startTime) / 1000);
+    if (activeSession.timedMode) {
+      const rem = Math.max(0, (activeSession.timeLimitSec || 5400) - elapsed);
+      const m = String(Math.floor(rem / 60)).padStart(2, '0');
+      const s = String(rem % 60).padStart(2, '0');
+      el.innerHTML = `${ico('clock', 15)} ${m}:${s}`;
+      el.classList.toggle('timer-warn', rem <= 900 && rem > 300);
+      el.classList.toggle('timer-crit', rem <= 300);
+      if (rem === 0 && !activeSession.timeExpiredNotified) {
+        activeSession.timeExpiredNotified = true;
+        window.DuoAudio.wrong();
+        showToast('Tempo 90 min scaduto! Puoi comunque completare e consegnare.');
+      }
+    } else {
+      const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const s = String(elapsed % 60).padStart(2, '0');
+      el.innerHTML = `${ico('clock', 15)} ${m}:${s}`;
+    }
   }
 
   function closeSession() {
@@ -1559,6 +2379,310 @@
     activeSession.matchErrors = 0;
   }
 
+  function computeCanCheck(s, ex) {
+    if (s.checked) return false;
+    if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'cloze' || ex.type === 'plot') return s.selectedOption !== null;
+    if (ex.type === 'build') return s.builtIndices.length > 0;
+    if (ex.type === 'derive') return s.builtIndices.length === ex.targetOrder.length;
+    if (ex.type === 'tf') return s.tfChoice !== null && s.tfReason !== null;
+    return false;
+  }
+
+  function renderBuildAnswerZoneHtml(s, ex) {
+    if (s.builtIndices.length === 0) {
+      return `<div class="build-placeholder">Tocca i blocchi qui sotto nell’ordine esatto della formula</div>`;
+    }
+    return s.builtIndices.map((bankIdx, pos) => {
+      let cls = 'in-answer';
+      if (s.checked) {
+        const isPosRight = pos < ex.targetTokens.length && ex.bankTokens[bankIdx] === ex.targetTokens[pos];
+        cls = isPosRight ? 'token-ok' : 'token-bad';
+      }
+      return `
+        <button class="token-chip ${cls}" data-remove-pos="${pos}" ${s.checked ? 'disabled' : ''}>
+          ${katexHTML(ex.bankTokens[bankIdx])}
+        </button>`;
+    }).join('');
+  }
+
+  function renderDeriveOrderZoneHtml(s, ex) {
+    if (s.builtIndices.length === 0) {
+      return `<div class="build-placeholder">Tocca i passaggi qui sotto nell’ordine logico corretto (1 → ${ex.targetOrder.length})</div>`;
+    }
+    return s.builtIndices.map((bankIdx, pos) => {
+      let cls = 'in-order';
+      if (s.checked) {
+        const isPosRight = pos < ex.targetOrder.length && ex.bankSteps[bankIdx] === ex.targetOrder[pos];
+        cls = isPosRight ? 'step-ok' : 'step-bad';
+      }
+      return `
+        <button class="derive-step-btn ${cls}" data-remove-pos="${pos}" ${s.checked ? 'disabled' : ''}>
+          <span class="derive-step-num">${pos + 1}</span>
+          <span>${ex.bankSteps[bankIdx]}</span>
+        </button>`;
+    }).join('');
+  }
+
+  function bindBuildRemoveButtons(ov, ex) {
+    const s = activeSession;
+    $$('[data-remove-pos]', ov).forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!s || s.checked) return;
+        window.DuoAudio.popBack();
+        s.builtIndices.splice(Number(btn.dataset.removePos), 1);
+        syncExerciseSelectionUI();
+      });
+    });
+  }
+
+  // Non-destructive DOM sync during selection (ZERO header/mascot flicker, ZERO full KaTeX re-parse!)
+  function syncExerciseSelectionUI() {
+    const ov = $('#lesson-overlay');
+    const s = activeSession;
+    if (!s || !ov) return;
+    const ex = s.queue[s.idx];
+    if (!ex) return;
+
+    if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'plot') {
+      $$('[data-opt]', ov).forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.opt) === s.selectedOption);
+      });
+    } else if (ex.type === 'cloze') {
+      $$('[data-opt]', ov).forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.opt) === s.selectedOption);
+      });
+      const box = $('#cloze-formula-box', ov);
+      if (box) {
+        const chosen = s.selectedOption !== null ? ex.options[s.selectedOption] : null;
+        const slotTex = chosen
+          ? `\\boxed{\\color{#1899D6}{\\;${chosen}\\;}}`
+          : `\\boxed{\\color{#1CB0F6}{\\;\\text{?}\\;}}`;
+        box.innerHTML = katexHTML(`${ex.before || ''}${slotTex}${ex.after || ''}`, true);
+      }
+    } else if (ex.type === 'tf') {
+      $$('[data-tf]', ov).forEach(btn => {
+        btn.classList.toggle('selected', (btn.dataset.tf === 'true') === s.tfChoice);
+      });
+      $$('[data-tf-reason]', ov).forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.tfReason) === s.tfReason);
+      });
+    } else if (ex.type === 'build') {
+      const zone = $('.build-answer-zone', ov);
+      if (zone) {
+        zone.innerHTML = renderBuildAnswerZoneHtml(s, ex);
+        bindBuildRemoveButtons(ov, ex);
+      }
+      $$('[data-bank-idx]', ov).forEach(btn => {
+        const used = s.builtIndices.includes(Number(btn.dataset.bankIdx));
+        btn.classList.toggle('used', used);
+        btn.disabled = used;
+      });
+    } else if (ex.type === 'derive') {
+      const zone = $('.derive-order-zone', ov);
+      if (zone) {
+        zone.innerHTML = renderDeriveOrderZoneHtml(s, ex);
+        renderMath(zone);
+        bindBuildRemoveButtons(ov, ex);
+      }
+      $$('[data-bank-idx]', ov).forEach(btn => {
+        const used = s.builtIndices.includes(Number(btn.dataset.bankIdx));
+        btn.classList.toggle('used', used);
+        btn.disabled = used;
+      });
+    } else if (ex.type === 'match') {
+      $$('[data-match-side="left"]', ov).forEach(btn => {
+        const id = btn.dataset.matchId;
+        const matched = s.matchedIds.includes(id);
+        btn.classList.toggle('matched', matched);
+        btn.classList.toggle('selected', !matched && s.matchSelectedLeft === id);
+        btn.disabled = matched;
+      });
+      $$('[data-match-side="right"]', ov).forEach(btn => {
+        const id = btn.dataset.matchId;
+        const matched = s.matchedIds.includes(id);
+        btn.classList.toggle('matched', matched);
+        btn.classList.toggle('selected', !matched && s.matchSelectedRight === id);
+        btn.disabled = matched;
+      });
+    }
+
+    const checkBtn = $('#btn-check-ex', ov);
+    if (checkBtn) checkBtn.disabled = !computeCanCheck(s, ex);
+  }
+
+  // Non-destructive checked-state update + token-per-token build/derive feedback + slide-up footer
+  function applyCheckedExerciseUI() {
+    const ov = $('#lesson-overlay');
+    const s = activeSession;
+    if (!s || !ov) return;
+    const ex = s.queue[s.idx];
+    if (!ex) return;
+
+    // 1. Update progress bar & combo pill smoothly
+    const willAdvanceOnCheck = s.checked && (
+      s.lastCorrect || s.mode === 'exam' || s.mode === 'legendary' || s.mode === 'skip' || ex.isRetry
+    );
+    const completedSteps = s.idx + (willAdvanceOnCheck ? 1 : 0);
+    const rawPct = Math.round((completedSteps / Math.max(1, s.queue.length)) * 100);
+    const pct = Math.min(100, Math.max(s.lastPct || 0, rawPct));
+    s.lastPct = pct;
+
+    const pf = $('#lesson-progress-fill', ov);
+    if (pf) {
+      pf.style.width = `${pct}%`;
+      pf.classList.toggle('hot', s.combo >= 3);
+    }
+    const stepPill = $('.lesson-step-pill', ov);
+    if (stepPill) stepPill.textContent = `${Math.min(s.idx + 1, s.queue.length)}/${s.queue.length}`;
+
+    const comboSlot = $('#lesson-combo-slot', ov);
+    if (comboSlot) {
+      comboSlot.innerHTML = s.combo >= 2
+        ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>`
+        : '';
+    }
+
+    // 2. Update Grad mood reaction smoothly
+    const mood = s.lastCorrect ? (s.combo >= 4 ? 'legendary' : 'happy') : 'oops';
+    const mascotSlot = $('.ex-mascot-slot', ov);
+    if (mascotSlot) mascotSlot.innerHTML = window.DuoMascot.render({ mood, size: 68 });
+
+    // 3. Mark answers & lock inputs
+    if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'plot') {
+      $$('[data-opt]', ov).forEach(btn => {
+        const i = Number(btn.dataset.opt);
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (i === ex.correctIndex) btn.classList.add('correct');
+        else if (i === s.selectedOption) btn.classList.add('wrong');
+      });
+    } else if (ex.type === 'cloze') {
+      const box = $('#cloze-formula-box', ov);
+      if (box) {
+        const chosen = s.selectedOption !== null ? ex.options[s.selectedOption] : ex.answer;
+        const slotColor = s.lastCorrect ? '#46A302' : '#EA2B2B';
+        const slotTex = `\\boxed{\\color{${slotColor}}{\\;${chosen}\\;}}`;
+        box.innerHTML = katexHTML(`${ex.before || ''}${slotTex}${ex.after || ''}`, true);
+      }
+      $$('[data-opt]', ov).forEach(btn => {
+        const i = Number(btn.dataset.opt);
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (ex.options[i] === ex.answer) btn.classList.add('correct');
+        else if (i === s.selectedOption) btn.classList.add('wrong');
+      });
+    } else if (ex.type === 'tf') {
+      $$('[data-tf]', ov).forEach(btn => {
+        const val = btn.dataset.tf === 'true';
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (val === ex.isTrue) btn.classList.add('correct');
+        else if (val === s.tfChoice) btn.classList.add('wrong');
+      });
+      $$('[data-tf-reason]', ov).forEach(btn => {
+        const i = Number(btn.dataset.tfReason);
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (i === ex.correctReason) btn.classList.add('correct');
+        else if (i === s.tfReason) btn.classList.add('wrong');
+      });
+    } else if (ex.type === 'build') {
+      const zone = $('.build-answer-zone', ov);
+      if (zone) zone.innerHTML = renderBuildAnswerZoneHtml(s, ex);
+      $$('[data-bank-idx]', ov).forEach(btn => { btn.disabled = true; });
+      if (!s.lastCorrect) {
+        const extraSlot = $('#ex-postcheck-slot', ov);
+        if (extraSlot) {
+          extraSlot.innerHTML = `
+            <div class="correct-order-box">
+              <div class="correct-order-label">${ico('check', 15)} Ordine esatto della formula</div>
+              <div class="correct-order-chips">
+                ${ex.targetTokens.map(tok => `<span class="token-chip token-ok" style="pointer-events:none;">${katexHTML(tok)}</span>`).join('')}
+              </div>
+            </div>`;
+        }
+      }
+    } else if (ex.type === 'derive') {
+      const zone = $('.derive-order-zone', ov);
+      if (zone) {
+        zone.innerHTML = renderDeriveOrderZoneHtml(s, ex);
+        renderMath(zone);
+      }
+      $$('[data-bank-idx]', ov).forEach(btn => { btn.disabled = true; });
+      if (!s.lastCorrect) {
+        const extraSlot = $('#ex-postcheck-slot', ov);
+        if (extraSlot) {
+          extraSlot.innerHTML = `
+            <div class="correct-order-box">
+              <div class="correct-order-label">${ico('check', 15)} Sequenza logica corretta</div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${ex.targetOrder.map((stepTxt, pos) => `
+                  <div class="derive-step-btn step-ok" style="pointer-events:none;">
+                    <span class="derive-step-num">${pos + 1}</span>
+                    <span>${stepTxt}</span>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          renderMath(extraSlot);
+        }
+      }
+    } else if (ex.type === 'match') {
+      syncExerciseSelectionUI();
+    }
+
+    // 4. Append Exam written solution card if last step of Q
+    if (ex.examQuestion && ex.examQuestion.isLastStepOfQ) {
+      const solSlot = $('#ex-solution-slot', ov);
+      if (solSlot) {
+        solSlot.innerHTML = `
+          <div class="solution-card">
+            <h4 style="display:flex;align-items:center;gap:6px;">${ico('doc', 17)} Soluzione completa per lo scritto (${ex.examQuestion.qNum})</h4>
+            <div class="solution-body">
+              ${ex.examQuestion.writtenSolution}
+              <div style="margin-top:10px;font-weight:900;font-size:13px;color:var(--text-muted);text-transform:uppercase;">Checklist d’esame:</div>
+              <ul>${ex.examQuestion.checklist.map(c => `<li>${c}</li>`).join('')}</ul>
+            </div>
+          </div>`;
+        renderMath(solSlot);
+      }
+    }
+
+    // 5. Slide up Duolingo feedback footer smoothly
+    const footerEl = $('.lesson-footer', ov);
+    if (footerEl) {
+      footerEl.classList.remove('correct', 'wrong', 'footer-slide-up');
+      void footerEl.offsetWidth;
+      footerEl.classList.add(s.lastCorrect ? 'correct' : 'wrong', 'footer-slide-up');
+
+      const canDeepStudy = !!(ex.formulaId || ex.unitId);
+      footerEl.innerHTML = `
+        <div class="lesson-footer-inner">
+          <div class="feedback-block">
+            <div class="feedback-heading-row">
+              <div class="feedback-heading">
+                ${s.lastCorrect
+                  ? (s.combo >= 3 ? `${ico('flame', 20)} Combo ${s.combo}x! Perfetto!` : `${ico('check', 20)} Esatto!`)
+                  : `${ico('cross', 20)} Quasi! Rivedi questa formula`}
+              </div>
+              ${canDeepStudy ? `<button class="btn-deep-study" id="btn-deep-feedback">${ico('book', 14)} Approfondisci</button>` : ''}
+            </div>
+            <p class="feedback-explain">${ex.explanation || ''}</p>
+          </div>
+          <button class="btn ${s.lastCorrect ? 'btn-primary' : 'btn-danger'}" id="btn-next-ex" style="min-width:160px;">Continua</button>
+        </div>`;
+      renderMath(footerEl);
+
+      $('#btn-next-ex', footerEl).addEventListener('click', advanceExercise);
+      const deepBtn = $('#btn-deep-feedback', footerEl);
+      if (deepBtn) {
+        deepBtn.addEventListener('click', () => {
+          window.DuoAudio.reveal();
+          openDeepFeedbackModal(ex, s);
+        });
+      }
+    }
+  }
+
   function renderActiveExercise() {
     const ov = $('#lesson-overlay');
     const s = activeSession;
@@ -1570,26 +2694,14 @@
     }
 
     const ex = s.queue[s.idx];
-    const isNewExercise = s.lastRenderedIdx !== s.idx;
-    const prevBody = $('.lesson-body', ov);
-    const prevScrollTop = (!isNewExercise && prevBody) ? prevBody.scrollTop : 0;
     s.lastRenderedIdx = s.idx;
 
-    // Accurate Duolingo progress bar:
-    // - Advances immediately when you check an answer (reaching 100% on the final question!)
-    // - Never shrinks backwards when a retry question is appended after a mistake
-    const willAdvanceOnCheck = s.checked && (
-      s.lastCorrect || s.mode === 'exam' || s.mode === 'legendary' || s.mode === 'skip' || ex.isRetry
-    );
-    const completedSteps = s.idx + (willAdvanceOnCheck ? 1 : 0);
-    const rawPct = Math.round((completedSteps / Math.max(1, s.queue.length)) * 100);
+    const rawPct = Math.round((s.idx / Math.max(1, s.queue.length)) * 100);
     const prevPct = s.lastPct || 0;
     const pct = Math.min(100, Math.max(prevPct, rawPct));
     s.lastPct = pct;
 
-    const mood = s.checked
-      ? (s.lastCorrect ? (s.combo >= 4 ? 'legendary' : 'happy') : 'oops')
-      : (ex.type === 'bug' || ex.type === 'tf' ? 'thinking' : 'idle');
+    const mood = (ex.type === 'bug' || ex.type === 'tf') ? 'thinking' : 'idle';
 
     const examBanner = ex.examQuestion ? `
       <div style="background:var(--blue-bg);border:2px solid var(--blue);border-radius:14px;padding:11px 14px;margin-bottom:14px;">
@@ -1610,93 +2722,50 @@
       bodyHtml = `
         ${displayBox}
         <div class="options-grid">
-          ${ex.options.map((opt, i) => {
-            let cls = '';
-            if (s.checked) {
-              if (i === ex.correctIndex) cls = 'correct';
-              else if (i === s.selectedOption) cls = 'wrong';
-            } else if (i === s.selectedOption) {
-              cls = 'selected';
-            }
-            return `
-              <button class="option-card ${cls}" data-opt="${i}" ${s.checked ? 'disabled' : ''}>
-                <span class="opt-key">${i + 1}</span>
-                <span class="opt-content">${opt}</span>
-              </button>`;
-          }).join('')}
+          ${ex.options.map((opt, i) => `
+            <button class="option-card" data-opt="${i}">
+              <span class="opt-key">${i + 1}</span>
+              <span class="opt-content">${opt}</span>
+            </button>`).join('')}
         </div>`;
     }
 
     if (ex.type === 'derive') {
-      const orderedHtml = s.builtIndices.length === 0
-        ? `<div class="build-placeholder">Tocca i passaggi qui sotto nell’ordine logico corretto (1 → ${ex.targetOrder.length})</div>`
-        : s.builtIndices.map((bankIdx, pos) => `
-            <button class="derive-step-btn in-order" data-remove-pos="${pos}" ${s.checked ? 'disabled' : ''}>
-              <span class="derive-step-num">${pos + 1}</span>
-              <span>${ex.bankSteps[bankIdx]}</span>
-            </button>`).join('');
-
       bodyHtml = `
-        <div class="derive-order-zone">${orderedHtml}</div>
+        <div class="derive-order-zone">${renderDeriveOrderZoneHtml(s, ex)}</div>
         <div style="display:flex;flex-direction:column;gap:9px;">
-          ${ex.bankSteps.map((stepTxt, i) => {
-            const used = s.builtIndices.includes(i);
-            return `
-              <button class="derive-step-btn ${used ? 'used' : ''}" data-bank-idx="${i}" ${s.checked || used ? 'disabled' : ''}>
-                <span class="opt-key">${i + 1}</span>
-                <span>${stepTxt}</span>
-              </button>`;
-          }).join('')}
+          ${ex.bankSteps.map((stepTxt, i) => `
+            <button class="derive-step-btn" data-bank-idx="${i}">
+              <span class="opt-key">${i + 1}</span>
+              <span>${stepTxt}</span>
+            </button>`).join('')}
         </div>`;
     }
 
     if (ex.type === 'cloze') {
-      const chosen = s.selectedOption !== null ? ex.options[s.selectedOption] : null;
-      const slotColor = s.checked ? (s.lastCorrect ? '#46A302' : '#EA2B2B') : '#1899D6';
-      const slotTex = chosen
-        ? `\\boxed{\\color{${slotColor}}{\\;${chosen}\\;}}`
-        : `\\boxed{\\color{#1CB0F6}{\\;\\text{?}\\;}}`;
+      const slotTex = `\\boxed{\\color{#1CB0F6}{\\;\\text{?}\\;}}`;
       const fullClozeTex = `${ex.before || ''}${slotTex}${ex.after || ''}`;
       bodyHtml = `
-        <div class="formula-display-box">
+        <div class="formula-display-box" id="cloze-formula-box">
           ${katexHTML(fullClozeTex, true)}
         </div>
         <div class="options-grid two-col">
-          ${ex.options.map((opt, i) => {
-            let cls = '';
-            if (s.checked) {
-              if (opt === ex.answer) cls = 'correct';
-              else if (i === s.selectedOption) cls = 'wrong';
-            } else if (i === s.selectedOption) {
-              cls = 'selected';
-            }
-            return `
-              <button class="option-card ${cls}" data-opt="${i}" ${s.checked ? 'disabled' : ''}>
-                <span class="opt-key">${i + 1}</span>
-                <span class="opt-content" style="text-align:center;">${katexHTML(opt)}</span>
-              </button>`;
-          }).join('')}
+          ${ex.options.map((opt, i) => `
+            <button class="option-card" data-opt="${i}">
+              <span class="opt-key">${i + 1}</span>
+              <span class="opt-content" style="text-align:center;">${katexHTML(opt)}</span>
+            </button>`).join('')}
         </div>`;
     }
 
     if (ex.type === 'build') {
-      const builtHtml = s.builtIndices.length === 0
-        ? `<div class="build-placeholder">Tocca i blocchi qui sotto nell’ordine esatto della formula</div>`
-        : s.builtIndices.map((bankIdx, pos) => `
-            <button class="token-chip in-answer" data-remove-pos="${pos}" ${s.checked ? 'disabled' : ''}>
-              ${katexHTML(ex.bankTokens[bankIdx])}
-            </button>`).join('');
-
       bodyHtml = `
-        <div class="build-answer-zone">${builtHtml}</div>
+        <div class="build-answer-zone">${renderBuildAnswerZoneHtml(s, ex)}</div>
         <div class="word-bank">
-          ${ex.bankTokens.map((tok, i) => {
-            const used = s.builtIndices.includes(i);
-            return `
-              <button class="token-chip ${used ? 'used' : ''}" data-bank-idx="${i}" ${s.checked || used ? 'disabled' : ''}>
-                ${katexHTML(tok)}
-              </button>`;
-          }).join('')}
+          ${ex.bankTokens.map((tok, i) => `
+            <button class="token-chip" data-bank-idx="${i}">
+              ${katexHTML(tok)}
+            </button>`).join('')}
         </div>`;
     }
 
@@ -1704,26 +2773,16 @@
       bodyHtml = `
         <div class="match-grid">
           <div class="match-col">
-            ${ex.leftItems.map(item => {
-              const matched = s.matchedIds.includes(item.id);
-              const selected = s.matchSelectedLeft === item.id;
-              return `
-                <button class="match-card ${matched ? 'matched' : ''} ${selected ? 'selected' : ''}"
-                  data-match-side="left" data-match-id="${item.id}" ${matched ? 'disabled' : ''}>
-                  <span>${item.label}</span>
-                </button>`;
-            }).join('')}
+            ${ex.leftItems.map(item => `
+              <button class="match-card" data-match-side="left" data-match-id="${item.id}">
+                <span>${item.label}</span>
+              </button>`).join('')}
           </div>
           <div class="match-col">
-            ${ex.rightItems.map(item => {
-              const matched = s.matchedIds.includes(item.id);
-              const selected = s.matchSelectedRight === item.id;
-              return `
-                <button class="match-card ${matched ? 'matched' : ''} ${selected ? 'selected' : ''}"
-                  data-match-side="right" data-match-id="${item.id}" ${matched ? 'disabled' : ''}>
-                  <span>${item.label}</span>
-                </button>`;
-            }).join('')}
+            ${ex.rightItems.map(item => `
+              <button class="match-card" data-match-side="right" data-match-id="${item.id}">
+                <span>${item.label}</span>
+              </button>`).join('')}
           </div>
         </div>`;
     }
@@ -1734,78 +2793,28 @@
           “${ex.statement}”
         </div>
         <div class="options-grid two-col" style="margin-bottom:14px;">
-          ${[true, false].map(val => {
-            let cls = '';
-            if (s.checked) {
-              if (val === ex.isTrue) cls = 'correct';
-              else if (val === s.tfChoice) cls = 'wrong';
-            } else if (s.tfChoice === val) {
-              cls = 'selected';
-            }
-            return `
-              <button class="option-card ${cls}" data-tf="${val}" ${s.checked ? 'disabled' : ''} style="justify-content:center;">
-                ${ico(val ? 'check' : 'cross', 17)}
-                <strong>${val ? 'VERO' : 'FALSO'}</strong>
-              </button>`;
-          }).join('')}
+          ${[true, false].map(val => `
+            <button class="option-card" data-tf="${val}" style="justify-content:center;">
+              ${ico(val ? 'check' : 'cross', 17)}
+              <strong>${val ? 'VERO' : 'FALSO'}</strong>
+            </button>`).join('')}
         </div>
         <div style="font-size:14px;font-weight:900;color:var(--text-muted);margin-bottom:8px;">${ex.reasonPrompt}</div>
         <div class="options-grid">
-          ${ex.reasons.map((r, i) => {
-            let cls = '';
-            if (s.checked) {
-              if (i === ex.correctReason) cls = 'correct';
-              else if (i === s.tfReason) cls = 'wrong';
-            } else if (s.tfReason === i) {
-              cls = 'selected';
-            }
-            return `
-              <button class="option-card ${cls}" data-tf-reason="${i}" ${s.checked ? 'disabled' : ''}>
-                <span class="opt-key">${i + 1}</span>
-                <span class="opt-content">${r}</span>
-              </button>`;
-          }).join('')}
+          ${ex.reasons.map((r, i) => `
+            <button class="option-card" data-tf-reason="${i}">
+              <span class="opt-key">${i + 1}</span>
+              <span class="opt-content">${r}</span>
+            </button>`).join('')}
         </div>`;
     }
 
-    const solutionHtml = (s.checked && ex.examQuestion && ex.examQuestion.isLastStepOfQ) ? `
-      <div class="solution-card">
-        <h4 style="display:flex;align-items:center;gap:6px;">${ico('doc', 17)} Soluzione completa per lo scritto (${ex.examQuestion.qNum})</h4>
-        <div class="solution-body">
-          ${ex.examQuestion.writtenSolution}
-          <div style="margin-top:10px;font-weight:900;font-size:13px;color:var(--text-muted);text-transform:uppercase;">Checklist d’esame:</div>
-          <ul>${ex.examQuestion.checklist.map(c => `<li>${c}</li>`).join('')}</ul>
-        </div>
-      </div>` : '';
-
-    let canCheck = false;
-    if (!s.checked) {
-      if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'cloze' || ex.type === 'plot') canCheck = s.selectedOption !== null;
-      if (ex.type === 'build') canCheck = s.builtIndices.length > 0;
-      if (ex.type === 'derive') canCheck = s.builtIndices.length === ex.targetOrder.length;
-      if (ex.type === 'tf') canCheck = s.tfChoice !== null && s.tfReason !== null;
-      if (ex.type === 'match') canCheck = false;
-    }
-
-    const footerClass = s.checked ? (s.lastCorrect ? 'correct' : 'wrong') : '';
-    const canDeepStudy = s.checked && (ex.formulaId || ex.unitId);
-    const feedbackHtml = s.checked ? `
-      <div class="feedback-block">
-        <div class="feedback-heading-row">
-          <div class="feedback-heading">
-            ${s.lastCorrect
-              ? (s.combo >= 3 ? `${ico('flame', 20)} Combo ${s.combo}x! Perfetto!` : `${ico('check', 20)} Esatto!`)
-              : `${ico('cross', 20)} Quasi! Rivedi questa formula`}
-          </div>
-          ${canDeepStudy ? `<button class="btn-deep-study" id="btn-deep-feedback">${ico('book', 14)} Approfondisci</button>` : ''}
-        </div>
-        <p class="feedback-explain">${ex.explanation || ''}</p>
-      </div>` : (ex.notationHint ? `
+    const hintHtml = ex.notationHint ? `
       <div class="feedback-block">
         <p class="feedback-explain" style="color:var(--text-muted);font-size:13px;display:flex;align-items:center;gap:6px;">
           ${ico('bulb', 16)} <span>${ex.notationHint}</span>
         </p>
-      </div>` : `<div></div>`);
+      </div>` : `<div></div>`;
 
     ov.innerHTML = `
       <div class="lesson-header">
@@ -1814,11 +2823,11 @@
           <div class="progress-fill ${s.isLegendary ? 'gold' : ''} ${s.combo >= 3 ? 'hot' : ''}" id="lesson-progress-fill" style="width:${prevPct}%"></div>
         </div>
         <span class="lesson-step-pill" aria-label="Progresso">${Math.min(s.idx + 1, s.queue.length)}/${s.queue.length}</span>
-        ${s.mode === 'exam' ? `<span class="combo-pill" id="exam-timer" style="background:var(--blue-bg);color:var(--blue-dark);">${ico('clock', 15)} 00:00</span>` : ''}
-        ${s.combo >= 2 ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>` : ''}
+        ${s.mode === 'exam' ? `<span class="combo-pill" id="exam-timer" style="background:var(--blue-bg);color:var(--blue-dark);">${ico('clock', 15)} ${s.timedMode ? '90:00' : '00:00'}</span>` : ''}
+        <span id="lesson-combo-slot">${s.combo >= 2 ? `<span class="combo-pill pop">${ico('flame', 16)} ${s.combo}x</span>` : ''}</span>
       </div>
 
-      <div class="lesson-body ${isNewExercise ? 'ex-stage-enter' : ''}">
+      <div class="lesson-body ex-stage-enter">
         ${examBanner}
         <div class="ex-badge-row">
           <span class="ex-type-badge">${ex.badge || 'Esercizio'}</span>
@@ -1827,7 +2836,7 @@
         </div>
 
         <div class="ex-prompt-wrap">
-          <div style="flex-shrink:0;">${window.DuoMascot.render({ mood, size: 68 })}</div>
+          <div class="ex-mascot-slot" style="flex-shrink:0;">${window.DuoMascot.render({ mood, size: 68 })}</div>
           <div class="ex-speech-bubble">
             <h2 class="ex-title">${ex.type === 'tf' ? 'Vero o Falso? Motiva come all’esame!' : ex.prompt}</h2>
             ${ex.subtitle ? `<p class="ex-subtitle">${ex.subtitle}</p>` : ''}
@@ -1835,17 +2844,16 @@
         </div>
 
         ${bodyHtml}
-        ${solutionHtml}
+        <div id="ex-postcheck-slot"></div>
+        <div id="ex-solution-slot"></div>
       </div>
 
-      <div class="lesson-footer ${footerClass}">
+      <div class="lesson-footer">
         <div class="lesson-footer-inner">
-          ${feedbackHtml}
-          ${s.checked
-            ? `<button class="btn ${s.lastCorrect ? 'btn-primary' : 'btn-danger'}" id="btn-next-ex" style="min-width:160px;">Continua</button>`
-            : (ex.type !== 'match'
-                ? `<button class="btn btn-primary" id="btn-check-ex" style="min-width:160px;" ${canCheck ? '' : 'disabled'}>Controlla</button>`
-                : `<span style="font-size:13px;font-weight:800;color:var(--text-muted);">Abbina tutte le coppie</span>`)}
+          ${hintHtml}
+          ${ex.type !== 'match'
+            ? `<button class="btn btn-primary" id="btn-check-ex" style="min-width:160px;" disabled>Controlla</button>`
+            : `<span style="font-size:13px;font-weight:800;color:var(--text-muted);">Abbina tutte le coppie</span>`}
         </div>
       </div>`;
 
@@ -1854,73 +2862,68 @@
       const pf = $('#lesson-progress-fill', ov);
       if (pf) pf.style.width = `${pct}%`;
     });
-    const newBody = $('.lesson-body', ov);
-    if (newBody && prevScrollTop > 0) newBody.scrollTop = prevScrollTop;
     if (s.mode === 'exam') updateExamTimer();
 
     $('#btn-exit-lesson', ov).addEventListener('click', () => {
-      if (confirm('Uscire dalla sessione corrente?')) closeSession();
+      window.DuoAudio.tap();
+      openConfirmDialog({
+        title: s.mode === 'exam' ? 'Abbandonare la simulazione?' : 'Vuoi davvero uscire?',
+        message: 'Se esci ora perderai il progresso di questa sessione.',
+        cancelLabel: 'Continua a studiare',
+        confirmLabel: 'Esci',
+        mood: 'oops',
+        danger: true,
+        onConfirm: closeSession
+      });
     });
 
     $$('[data-opt]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
+        if (s.checked) return;
         window.DuoAudio.tap();
         s.selectedOption = Number(btn.dataset.opt);
-        renderActiveExercise();
+        syncExerciseSelectionUI();
       });
     });
 
     $$('[data-bank-idx]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
+        if (s.checked) return;
+        const idx = Number(btn.dataset.bankIdx);
+        if (s.builtIndices.includes(idx)) return;
         window.DuoAudio.chipAdd(s.builtIndices.length);
-        s.builtIndices.push(Number(btn.dataset.bankIdx));
-        renderActiveExercise();
-      });
-    });
-
-    $$('[data-remove-pos]', ov).forEach(btn => {
-      btn.addEventListener('click', () => {
-        window.DuoAudio.popBack();
-        s.builtIndices.splice(Number(btn.dataset.removePos), 1);
-        renderActiveExercise();
+        s.builtIndices.push(idx);
+        syncExerciseSelectionUI();
       });
     });
 
     $$('[data-tf]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
+        if (s.checked) return;
         window.DuoAudio.tap();
         s.tfChoice = btn.dataset.tf === 'true';
-        renderActiveExercise();
+        syncExerciseSelectionUI();
       });
     });
 
     $$('[data-tf-reason]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
+        if (s.checked) return;
         window.DuoAudio.tap();
         s.tfReason = Number(btn.dataset.tfReason);
-        renderActiveExercise();
+        syncExerciseSelectionUI();
       });
     });
 
     $$('[data-match-side]', ov).forEach(btn => {
       btn.addEventListener('click', () => {
+        if (s.checked) return;
         handleMatchClick(btn.dataset.matchSide, btn.dataset.matchId, ex);
       });
     });
 
     const checkBtn = $('#btn-check-ex', ov);
     if (checkBtn) checkBtn.addEventListener('click', checkCurrentAnswer);
-
-    const nextBtn = $('#btn-next-ex', ov);
-    if (nextBtn) nextBtn.addEventListener('click', advanceExercise);
-
-    const deepBtn = $('#btn-deep-feedback', ov);
-    if (deepBtn) {
-      deepBtn.addEventListener('click', () => {
-        window.DuoAudio.reveal();
-        openDeepFeedbackModal(ex, s);
-      });
-    }
   }
 
   function handleMatchClick(side, id, ex) {
@@ -1941,8 +2944,10 @@
           s.combo += 1;
           if (s.combo > s.maxCombo) s.maxCombo = s.combo;
           window.DuoState.recordAnswer(null, true, s.combo, ex.unitId, null);
+          applyCheckedExerciseUI();
+        } else {
+          syncExerciseSelectionUI();
         }
-        renderActiveExercise();
       } else {
         window.DuoAudio.wrong();
         s.matchErrors += 1;
@@ -1951,15 +2956,21 @@
         const rightId = s.matchSelectedRight;
         s.matchSelectedLeft = null;
         s.matchSelectedRight = null;
-        renderActiveExercise();
-        const lEl = $(`[data-match-side="left"][data-match-id="${leftId}"]`, $('#lesson-overlay'));
-        const rEl = $(`[data-match-side="right"][data-match-id="${rightId}"]`, $('#lesson-overlay'));
-        if (lEl) lEl.classList.add('shake');
-        if (rEl) rEl.classList.add('shake');
+        syncExerciseSelectionUI();
+        const ov = $('#lesson-overlay');
+        const lEl = $(`[data-match-side="left"][data-match-id="${leftId}"]`, ov);
+        const rEl = $(`[data-match-side="right"][data-match-id="${rightId}"]`, ov);
+        [lEl, rEl].forEach(el => {
+          if (!el) return;
+          el.classList.remove('shake');
+          void el.offsetWidth;
+          el.classList.add('shake');
+          setTimeout(() => el.classList.remove('shake'), 380);
+        });
       }
     } else {
       window.DuoAudio.tap();
-      renderActiveExercise();
+      syncExerciseSelectionUI();
     }
   }
 
@@ -1987,13 +2998,29 @@
     s.lastCorrect = ok;
 
     if (s.mode === 'exam' && ex.examQuestion) {
-      if (ex.examQuestion.part === 1) {
+      const eq = ex.examQuestion;
+      if (eq.part === 1) {
         s.part1Total += 1;
         if (ok) s.part1Correct += 1;
       } else {
         s.part2Total += 1;
         if (ok) s.part2Correct += 1;
       }
+      if (!s.examBlockResults) s.examBlockResults = {};
+      if (!s.examBlockResults[eq.qNum]) {
+        s.examBlockResults[eq.qNum] = {
+          qNum: eq.qNum,
+          part: eq.part,
+          module: eq.module,
+          fullPrompt: eq.fullPrompt,
+          writtenSolution: eq.writtenSolution,
+          checklist: eq.checklist || [],
+          correct: 0,
+          total: 0
+        };
+      }
+      s.examBlockResults[eq.qNum].total += 1;
+      if (ok) s.examBlockResults[eq.qNum].correct += 1;
     }
 
     if (ok) {
@@ -2016,7 +3043,7 @@
       }
     }
 
-    renderActiveExercise();
+    applyCheckedExerciseUI();
   }
 
   function advanceExercise() {
@@ -2126,16 +3153,39 @@
       window.DuoState.recordExamResult(s.exam.id, Math.min(31, grade), passed);
       title = passed ? `Esame Superato: ${gradeLabel}` : `Esame Non Superato (${gradeLabel})`;
       sub = passed
-        ? 'Ottima padronanza! Rivedi la checklist scritta per puntare al 30L.'
+        ? 'Ottima padronanza! Apri i blocchi Q1–Q4 qui sotto per rivedere le soluzioni scritte.'
         : (p1Ratio < 0.5 ? 'Soglia Parte 1 (Base Q1–Q2) non raggiunta: ripassa le basi!' : 'Ancora un po’ di pratica e ci sei!');
       xpGain = passed ? 70 : 25;
       gemGain = passed ? 30 : 5;
       mascotMood = grade >= 30 ? 'legendary' : (passed ? 'happy' : 'oops');
+
+      const blocks = Object.values(s.examBlockResults || {});
       extraBanner = `
         <div class="card" style="width:100%;text-align:left;font-size:14px;font-weight:800;">
           Parte 1 (Base Q1–Q2): <span style="color:${p1Ratio >= 0.5 ? 'var(--green-text)' : 'var(--red)'};">${s.part1Correct}/${s.part1Total}</span><br/>
           Parte 2 (Approfondimento Q3–Q4): <span style="color:var(--blue);">${s.part2Correct}/${s.part2Total}</span>
-        </div>`;
+        </div>
+        ${blocks.length > 0 ? `
+          <div class="exam-review-blocks">
+            <div class="anatomy-sec-label" style="text-align:left;margin-bottom:6px;">Revisione blocchi Q1–Q4 (tocca per soluzione scritta)</div>
+            ${blocks.map(b => {
+              const cls = b.correct === b.total ? 'ok' : (b.correct > 0 ? 'partial' : 'bad');
+              return `
+                <details class="exam-review-item ${cls}">
+                  <summary class="exam-review-head">
+                    <span><strong>${b.qNum}</strong> · ${b.module}</span>
+                    <span class="exam-review-score">${b.correct}/${b.total} ▾</span>
+                  </summary>
+                  <div class="exam-review-body">
+                    <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">${b.fullPrompt}</div>
+                    <div class="solution-body">
+                      ${b.writtenSolution}
+                      ${b.checklist.length > 0 ? `<div style="margin-top:8px;font-weight:900;font-size:12px;color:var(--text-muted);text-transform:uppercase;">Checklist:</div><ul>${b.checklist.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}
+                    </div>
+                  </div>
+                </details>`;
+            }).join('')}
+          </div>` : ''}`;
       if (passed) {
         window.DuoAudio.legendary();
         burstConfetti(44);
@@ -2144,30 +3194,38 @@
 
     window.DuoState.addXP(xpGain);
     window.DuoState.addGems(gemGain);
+    const newBadges = window.DuoState.consumeNewAchievements();
+    if (newBadges.length > 0) {
+      setTimeout(() => window.DuoAudio.badge(), 450);
+    }
 
     ov.innerHTML = `
-      <div class="summary-screen">
-        <div>${window.DuoMascot.render({ mood: mascotMood, size: 128 })}</div>
-        <h1 class="summary-title">${title}</h1>
-        <p style="margin:0;font-weight:700;color:var(--text-muted);font-size:15px;">${sub}</p>
-        ${extraBanner}
-        <div class="summary-stats">
-          <div class="summary-box">
-            <div class="summary-box-label">XP</div>
-            <div class="summary-box-val" style="color:var(--gold-dark);">+${xpGain}</div>
+      <div class="summary-scroll-wrap">
+        <div class="summary-screen">
+          <div>${window.DuoMascot.render({ mood: mascotMood, size: 128 })}</div>
+          <h1 class="summary-title">${title}</h1>
+          <p style="margin:0;font-weight:700;color:var(--text-muted);font-size:15px;">${sub}</p>
+          ${renderNewAchievementsCard(newBadges)}
+          ${extraBanner}
+          <div class="summary-stats">
+            <div class="summary-box">
+              <div class="summary-box-label">XP</div>
+              <div class="summary-box-val xp-val-text">+${xpGain}</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-box-label">Accuratezza</div>
+              <div class="summary-box-val" style="color:var(--green);">${acc}%</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-box-label">Gemme</div>
+              <div class="summary-box-val" style="color:var(--blue);display:flex;align-items:center;justify-content:center;gap:5px;">+${gemGain} ${ico('gem', 20)}</div>
+            </div>
           </div>
-          <div class="summary-box">
-            <div class="summary-box-label">Accuratezza</div>
-            <div class="summary-box-val" style="color:var(--green);">${acc}%</div>
-          </div>
-          <div class="summary-box">
-            <div class="summary-box-label">Gemme</div>
-            <div class="summary-box-val" style="color:var(--blue);display:flex;align-items:center;justify-content:center;gap:5px;">+${gemGain} ${ico('gem', 20)}</div>
-          </div>
+          <button class="btn btn-primary btn-block" id="btn-finish-summary" style="margin-top:8px;">Continua</button>
         </div>
-        <button class="btn btn-primary btn-block" id="btn-finish-summary" style="margin-top:8px;">Continua</button>
       </div>`;
 
+    renderMath(ov);
     $('#btn-finish-summary', ov).addEventListener('click', () => {
       window.DuoAudio.tap();
       closeSession();
@@ -2179,6 +3237,7 @@
   // =========================================================================
   function switchTab(tab) {
     currentTab = tab;
+    if (tab !== 'shop') shopPreview = { skin: null, accessory: null };
     $$('[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
     renderCurrentView();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2217,20 +3276,57 @@
     if (openPopoverKey) closeNodePopover();
   });
 
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (currentTab !== 'path') return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutPathTrails, 120);
+  });
+
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && openPopoverKey) {
-      closeNodePopover();
-      return;
-    }
-    if (!activeSession) return;
-    const s = activeSession;
-    if (s.mode === 'recall') {
-      if (e.key === ' ' || e.key === 'Enter') {
-        const rev = $('#btn-reveal-recall');
-        if (rev) { rev.click(); e.preventDefault(); }
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    const inTextInput = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+
+    if (e.key === 'Escape') {
+      const confirmBd = $('#confirm-backdrop');
+      if (confirmBd && !confirmBd.classList.contains('hidden')) {
+        closeConfirmDialog();
+        return;
+      }
+      const modalBd = $('#modal-backdrop');
+      if (modalBd && !modalBd.classList.contains('hidden')) {
+        closeModal();
+        return;
+      }
+      if (openPopoverKey) {
+        closeNodePopover();
+        return;
+      }
+      if (activeSession) {
+        const exitBtn = $('#btn-exit-lesson') || $('#btn-exit-recall');
+        if (exitBtn) exitBtn.click();
+        return;
       }
       return;
     }
+
+    if (inTextInput) return;
+    if (!activeSession) return;
+    const confirmBd = $('#confirm-backdrop');
+    if (confirmBd && !confirmBd.classList.contains('hidden')) return;
+
+    const s = activeSession;
+    if (s.mode === 'recall') {
+      if (!s.revealed && (e.key === ' ' || e.key === 'Enter')) {
+        const rev = $('#btn-reveal-recall');
+        if (rev) { rev.click(); e.preventDefault(); }
+      } else if (s.revealed && ['1', '2', '3'].includes(e.key)) {
+        const qBtn = $(`[data-recall-q="${Number(e.key) - 1}"]`, $('#lesson-overlay'));
+        if (qBtn) { qBtn.click(); e.preventDefault(); }
+      }
+      return;
+    }
+
     const ex = s.queue[s.idx];
     if (!ex) return;
 
@@ -2242,18 +3338,44 @@
       return;
     }
 
-    if (!s.checked && ['1', '2', '3', '4'].includes(e.key)) {
+    if (s.checked) return;
+
+    if (ex.type === 'tf' && (e.key === 'v' || e.key === 'V' || e.key === 'f' || e.key === 'F')) {
+      window.DuoAudio.tap();
+      s.tfChoice = (e.key === 'v' || e.key === 'V');
+      syncExerciseSelectionUI();
+      e.preventDefault();
+      return;
+    }
+
+    if ((ex.type === 'build' || ex.type === 'derive') && e.key === 'Backspace') {
+      if (s.builtIndices.length > 0) {
+        window.DuoAudio.popBack();
+        s.builtIndices.pop();
+        syncExerciseSelectionUI();
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if (/^[1-9]$/.test(e.key)) {
       const idx = Number(e.key) - 1;
-      if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'cloze' || ex.type === 'plot') {
-        if (idx < ex.options.length) {
-          window.DuoAudio.tap();
-          s.selectedOption = idx;
-          renderActiveExercise();
-        }
+      if ((ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'cloze' || ex.type === 'plot') && idx < ex.options.length) {
+        window.DuoAudio.tap();
+        s.selectedOption = idx;
+        syncExerciseSelectionUI();
       } else if (ex.type === 'tf' && idx < ex.reasons.length) {
         window.DuoAudio.tap();
         s.tfReason = idx;
-        renderActiveExercise();
+        syncExerciseSelectionUI();
+      } else if (ex.type === 'build' && idx < ex.bankTokens.length && !s.builtIndices.includes(idx)) {
+        window.DuoAudio.chipAdd(s.builtIndices.length);
+        s.builtIndices.push(idx);
+        syncExerciseSelectionUI();
+      } else if (ex.type === 'derive' && idx < ex.bankSteps.length && !s.builtIndices.includes(idx)) {
+        window.DuoAudio.chipAdd(s.builtIndices.length);
+        s.builtIndices.push(idx);
+        syncExerciseSelectionUI();
       }
     }
   });
@@ -2283,6 +3405,9 @@
     }
 
     renderAll();
-    window.addEventListener('load', () => renderMath(document.body));
+    window.addEventListener('load', () => {
+      renderMath(document.body);
+      if (currentTab === 'path') layoutPathTrails();
+    });
   });
 })();

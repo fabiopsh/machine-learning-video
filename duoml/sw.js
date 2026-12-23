@@ -2,7 +2,7 @@
 // - App Shell (HTML/CSS/JS/manifest): Network-First (auto-updates on every deploy without clearing cache!) -> Offline Cache Fallback
 // - Immutable Assets (local KaTeX + math fonts + icons): Cache-First (instant offline speed)
 // Progress in localStorage is NEVER touched by Service Worker updates.
-const APP_CACHE = 'duoml-app-v17';
+const APP_CACHE = 'duoml-app-v18';
 const VENDOR_CACHE = 'duoml-vendor-v2';
 
 const APP_ASSETS = [
@@ -79,7 +79,8 @@ self.addEventListener('fetch', event => {
   // Immutable vendor / icons / Google Fonts: Cache-First
   const isImmutable = url.pathname.includes('/vendor/') ||
     url.pathname.includes('/icons/') ||
-    url.hostname.includes('fonts.gstatic.com');
+    url.hostname.includes('fonts.gstatic.com') ||
+    url.hostname.includes('fonts.googleapis.com');
 
   if (isImmutable) {
     event.respondWith(

@@ -196,6 +196,45 @@
         <rect x="10.8" y="12.2" width="6.4" height="3.6" rx="1.2" fill="currentColor"/>
         <rect x="17.2" y="6.5" width="3.8" height="15" rx="1.9" fill="currentColor"/>
         <rect x="21" y="9" width="4" height="10" rx="2" fill="currentColor" opacity="0.82"/>
+      </svg>`,
+    search: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M15.4 15.4L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`,
+    eye: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.5 12C4.6 7.8 8.1 5.8 12 5.8C15.9 5.8 19.4 7.8 21.5 12C19.4 16.2 15.9 18.2 12 18.2C8.1 18.2 4.6 16.2 2.5 12Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+      </svg>`,
+    eyeOff: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 3L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10.4 6C10.9 5.9 11.4 5.8 12 5.8C15.9 5.8 19.4 7.8 21.5 12C20.7 13.6 19.5 15 18.1 16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M6.4 7.7C4.8 8.8 3.5 10.2 2.5 12C4.6 16.2 8.1 18.2 12 18.2C13.3 18.2 14.5 18 15.6 17.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>`,
+    pen: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.6 4.4L19.6 8.4L8.6 19.4L4 20L4.6 15.4L15.6 4.4Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M13.5 6.5L17.5 10.5" stroke="currentColor" stroke-width="2"/>
+      </svg>`,
+    list: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="4.5" cy="6.5" r="1.5" fill="currentColor"/>
+        <circle cx="4.5" cy="12" r="1.5" fill="currentColor"/>
+        <circle cx="4.5" cy="17.5" r="1.5" fill="currentColor"/>
+      </svg>`,
+    target: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+      </svg>`,
+    quest: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="3.5" width="16" height="17" rx="3.5" fill="#FFC800" opacity="0.2" stroke="#D99B00" stroke-width="2"/>
+        <path d="M8 9.2L10 11.2L14 7.2M8 15.2H16" stroke="#D99B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`
   };
 

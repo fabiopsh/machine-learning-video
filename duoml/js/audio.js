@@ -340,6 +340,21 @@
       this._duoBell(739.99, 0.08, 0.24, 0.13, 2800);
       this._duoBell(880.0, 0.16, 0.36, 0.14, 3100);
     }
+
+    // Playful soft cat chirp when tapping Grad on the Path
+    purr() {
+      this._bubblePop(460, 680, 0.00, 0.065, 0.09, 2000);
+      this._duoBell(783.99, 0.045, 0.16, 0.085, 2500);
+      this._duoBell(987.77, 0.105, 0.20, 0.08, 2800);
+    }
+
+    // Bright sparkle fanfare when unlocking a medal/achievement
+    badge() {
+      this._duoBell(659.25, 0.00, 0.18, 0.12, 2900);
+      this._duoBell(880.0, 0.07, 0.20, 0.13, 3100);
+      this._duoBell(1174.66, 0.14, 0.24, 0.13, 3300);
+      this._duoBell(1318.5, 0.22, 0.42, 0.15, 3400);
+    }
   }
 
   window.DuoAudio = new SoundEngine();

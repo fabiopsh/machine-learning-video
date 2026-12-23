@@ -8,7 +8,7 @@
 
   <!-- PWA & iOS Home Screen Support -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#58CC02" />
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="DuoML" />
@@ -33,7 +33,7 @@
     <div style="display:flex;align-items:center;gap:8px;">
       <span class="brand-logo" style="font-size:22px;">DuoML</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;" id="mobile-stats"></div>
+    <div class="mobile-topbar-right" id="mobile-stats"></div>
   </header>
 
   <div class="app-shell">
@@ -113,8 +113,11 @@
   <!-- Full-Screen Lesson / Exam Player -->
   <div class="lesson-overlay hidden" id="lesson-overlay"></div>
 
-  <!-- Reusable Modal (Cheat Sheet / Settings) -->
+  <!-- Reusable Modal (Cheat Sheet / Settings / Quests / Jumper) -->
   <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+
+  <!-- Dedicated Duolingo Confirm Dialog (layers above Lesson Overlay & Modals) -->
+  <div class="confirm-backdrop hidden" id="confirm-backdrop"></div>
 
   <!-- Scripts (ordered, zero build step) -->
   <script src="./js/icons.js"></script>

@@ -66,6 +66,7 @@
       streak: 0,
       bestStreak: 0,
       lastStudyDate: null,
+      studyDays: [],
       streakFreezes: 1, // 1 free starter freeze
       lessonsCompleted: 0,
       totalCorrect: 0,
@@ -93,6 +94,7 @@
 
   class StateManager {
     constructor() {
+      this._pendingAchievements = [];
       this.state = this._load();
       this._checkDateRollover();
       this._save();
@@ -104,9 +106,13 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const def = defaultState();
+        const studyDays = Array.isArray(parsed.studyDays)
+          ? parsed.studyDays.slice(-35)
+          : (parsed.lastStudyDate ? [parsed.lastStudyDate] : []);
         return {
           ...def,
           ...parsed,
+          studyDays,
           equipped: { ...def.equipped, ...(parsed.equipped || {}) },
           settings: { ...def.settings, ...(parsed.settings || {}) },
           daily: parsed.daily && parsed.daily.date ? parsed.daily : freshDailyQuests()
@@ -213,6 +219,11 @@
       this._checkDateRollover();
       const today = todayISO();
       let increased = false;
+      if (!Array.isArray(this.state.studyDays)) this.state.studyDays = [];
+      if (!this.state.studyDays.includes(today)) {
+        this.state.studyDays.push(today);
+        if (this.state.studyDays.length > 35) this.state.studyDays = this.state.studyDays.slice(-35);
+      }
       if (this.state.lastStudyDate !== today) {
         const diff = daysBetween(this.state.lastStudyDate, today);
         if (diff === 1 || !this.state.lastStudyDate) {
@@ -229,6 +240,20 @@
       }
       this._save();
       return increased;
+    }
+
+    getDailyQuests() {
+      this._checkDateRollover();
+      const d = this.state.daily;
+      return [
+        { key: 'xp', title: 'Guadagna 50 XP', val: Math.min(50, d.xpToday), max: 50, reward: 20, claimed: !!d.claimed.xp },
+        { key: 'lessons', title: 'Completa 2 lezioni', val: Math.min(2, d.lessonsToday), max: 2, reward: 25, claimed: !!d.claimed.lessons },
+        { key: 'correct', title: '15 risposte esatte', val: Math.min(15, d.correctToday), max: 15, reward: 20, claimed: !!d.claimed.correct }
+      ];
+    }
+
+    getClaimableQuestCount() {
+      return this.getDailyQuests().filter(q => q.val >= q.max && !q.claimed).length;
     }
 
     addXP(amount) {
@@ -414,10 +439,20 @@
       if (!this.state.achievements.includes(id)) {
         this.state.achievements.push(id);
         this.state.gems += 20;
+        if (!this._pendingAchievements.includes(id)) {
+          this._pendingAchievements.push(id);
+        }
         this._save();
         return true;
       }
       return false;
+    }
+
+    consumeNewAchievements() {
+      if (!this._pendingAchievements.length) return [];
+      const ids = this._pendingAchievements.slice();
+      this._pendingAchievements = [];
+      return ids.map(id => ACHIEVEMENTS.find(a => a.id === id)).filter(Boolean);
     }
 
     // SM-2 Active Recall rating ("Foglio Bianco"): quality 0=Dimenticata, 1=Quasi, 2=Perfetta
@@ -480,9 +515,10 @@
         const m = this.state.formulaMastery[f.id];
         const lvl = m ? m.level : 0;
         levelSum += lvl;
-        if (!unitStats[f.unitId]) unitStats[f.unitId] = { unitId: f.unitId, unitTitle: f.unitTitle, sum: 0, count: 0 };
+        if (!unitStats[f.unitId]) unitStats[f.unitId] = { unitId: f.unitId, unitTitle: f.unitTitle, sum: 0, count: 0, mastered: 0 };
         unitStats[f.unitId].sum += lvl;
         unitStats[f.unitId].count += 1;
+        if (lvl >= 3) unitStats[f.unitId].mastered += 1;
       });
 
       const formulaPct = Math.round((levelSum / (totalF * 4)) * 100);
@@ -491,12 +527,16 @@
       const examPct = Math.round((passedExams / totalE) * 100);
       const score = Math.round(formulaPct * 0.55 + examPct * 0.45);
 
-      const weakestUnits = Object.values(unitStats)
+      const allUnits = Object.values(unitStats)
         .map(u => ({ ...u, pct: Math.round((u.sum / Math.max(1, u.count * 4)) * 100) }))
-        .sort((a, b) => a.pct - b.pct)
+        .sort((a, b) => a.unitId - b.unitId);
+
+      const weakestUnits = allUnits
+        .slice()
+        .sort((a, b) => a.pct - b.pct || a.unitId - b.unitId)
         .slice(0, 3);
 
-      return { score, formulaPct, examPct, passedExams, totalExams: totalE, weakestUnits };
+      return { score, formulaPct, examPct, passedExams, totalExams: totalE, weakestUnits, allUnits };
     }
 
     setSetting(key, val) {
