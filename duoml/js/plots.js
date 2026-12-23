@@ -366,6 +366,119 @@
           explanation: 'La fascia a loss nulla in $[-\\varepsilon, +\\varepsilon]$ (tubo $\\varepsilon$) garantisce una soluzione SVR sparsa, cosa che l’MSE non farebbe.'
         }
       ]
+    },
+
+    lr_curves: {
+      id: 'lr_curves',
+      unitId: 2,
+      examTag: 'Slide ML-26 Linear',
+      title: 'Learning Curves (Errore vs Epoche al variare di η)',
+      svg: `
+        <svg viewBox="0 0 280 185" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="14" width="214" height="138" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <line x1="44" y1="152" x2="258" y2="152" stroke="var(--text)" stroke-width="2"/>
+          <line x1="44" y1="152" x2="44" y2="14" stroke="var(--text)" stroke-width="2"/>
+          <!-- Too high eta (red, oscillating / exploding) -->
+          <path d="M52,40 L74,92 L96,34 L120,104 L144,24 L168,112 L192,20" fill="none" stroke="#FF4B4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Too small eta (orange, slow linear decay) -->
+          <path d="M52,38 Q140,76 246,104" fill="none" stroke="#FF9600" stroke-width="3" stroke-linecap="round"/>
+          <!-- Good eta (green, smooth fast convergence) -->
+          <path d="M52,38 Q86,128 148,140 T246,144" fill="none" stroke="#58CC02" stroke-width="3.4" stroke-linecap="round"/>
+          <text x="198" y="32" fill="#FF4B4B" font-size="10" font-weight="900">η troppo alto</text>
+          <text x="184" y="92" fill="#E07B00" font-size="10" font-weight="900">η troppo basso</text>
+          <text x="188" y="136" fill="#46A302" font-size="10" font-weight="900">η buono</text>
+          <text x="150" y="174" text-anchor="middle" fill="var(--text-strong)" font-size="11.5" font-weight="800">Epoche</text>
+          <text x="18" y="84" text-anchor="middle" fill="var(--text-strong)" font-size="11.5" font-weight="800" transform="rotate(-90 18 84)">Errore E(w)</text>
+        </svg>`,
+      questions: [
+        {
+          prompt: 'Osserva le 3 learning curves dell’esercizio ML-26: cosa indicano la curva rossa oscillante, quella arancione lenta e quella verde?',
+          options: [
+            'Rossa = $\\eta$ troppo grande (overshooting/divergenza); Arancione = $\\eta$ troppo piccolo (convergenza lentissima); Verde = $\\eta$ ben tarato.',
+            'Rossa = $\\eta$ troppo piccolo; Arancione = $\\eta$ troppo grande; Verde = $\\eta = 0$.',
+            'Rossa = errore di test; Arancione = errore di validazione; Verde = errore di training.',
+            'La curva rossa è sempre la migliore perché esplora più velocemente la superficie di errore.'
+          ],
+          correctIndex: 0,
+          explanation: 'Slide ML-26 Linear (57): $\\eta$ troppo alto causa oscillazioni/divergenza, $\\eta$ troppo basso rallenta la discesa; spesso conviene far decadere $\\eta \\to 0$.'
+        }
+      ]
+    },
+
+    knn_u_curve: {
+      id: 'knn_u_curve',
+      unitId: 3,
+      examTag: 'Slide ML-26 K-NN',
+      title: 'K-NN Behavior: da K = l (M = 0) a K = 1 (Overfitting)',
+      svg: `
+        <svg viewBox="0 0 280 188" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="14" width="214" height="138" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <line x1="146" y1="14" x2="146" y2="152" stroke="#FFC800" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="146" y="27" text-anchor="middle" fill="#D99B00" font-size="10" font-weight="900">K ottimo</text>
+          <line x1="44" y1="152" x2="258" y2="152" stroke="var(--text)" stroke-width="2"/>
+          <line x1="44" y1="152" x2="44" y2="14" stroke="var(--text)" stroke-width="2"/>
+          <!-- TR error drops to 0 at K=1 -->
+          <path d="M54,54 Q130,114 246,150" fill="none" stroke="#1CB0F6" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- TS error U-shaped -->
+          <path d="M54,44 Q136,126 164,116 T246,40" fill="none" stroke="#FF4B4B" stroke-width="3.2" stroke-linecap="round"/>
+          <text x="64" y="145" fill="var(--text-muted)" font-size="9.5" font-weight="800">K = l (1 media)</text>
+          <text x="218" y="145" fill="#EA2B2B" font-size="9.5" font-weight="900">K = 1</text>
+          <text x="220" y="54" fill="#FF4B4B" font-size="10" font-weight="900">Test</text>
+          <text x="212" y="132" fill="#1899D6" font-size="10" font-weight="900">Train</text>
+          <text x="150" y="176" text-anchor="middle" fill="var(--text-strong)" font-size="11" font-weight="800">Complessità effettiva (l / K) →</text>
+          <text x="18" y="84" text-anchor="middle" fill="var(--text-strong)" font-size="11.5" font-weight="800" transform="rotate(-90 18 84)">Errore</text>
+        </svg>`,
+      questions: [
+        {
+          prompt: 'Nel grafico ML-26 "K-NN Behavior", a quale polinomio corrisponde il limite sinistro $K = l$ e cosa succede al limite destro $K = 1$?',
+          options: [
+            '$K = l$ calcola una singola media globale (equivale al polinomio $M = 0$, underfitting); $K = 1$ ha $E_{TR} = 0$ e $l$ gradi di libertà (overfitting).',
+            '$K = l$ corrisponde a overfitting con $E_{TR} = 0$; $K = 1$ calcola la media globale dell’intero dataset.',
+            'Sia a $K = l$ sia a $K = 1$ l’errore di test coincide sempre con zero.',
+            'La complessità effettiva $l/K$ diminuisce al diminuire di $K$.'
+          ],
+          correctIndex: 0,
+          explanation: 'Slide ML-26 K-NN (13): $K=l$ predice una costante globale (come grado $M=0$); riducendo $K$ i parametri effettivi $l/K$ crescono fino all’interpolazione ($K=1$, $E_{TR}=0$).'
+        }
+      ]
+    },
+
+    double_descent: {
+      id: 'double_descent',
+      unitId: 11,
+      examTag: 'Slide Deep',
+      title: 'Deep Double Descent (Regime Classico vs Overparametrizzato)',
+      svg: `
+        <svg viewBox="0 0 284 188" class="exam-plot-svg" xmlns="http://www.w3.org/2000/svg">
+          <rect x="44" y="14" width="218" height="138" rx="8" fill="var(--bg-subtle)" stroke="var(--border)"/>
+          <!-- Interpolation threshold -->
+          <line x1="162" y1="14" x2="162" y2="152" stroke="#CE82FF" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="162" y="26" text-anchor="middle" fill="#A560E8" font-size="9.5" font-weight="900">Soglia interpolazione</text>
+          <line x1="44" y1="152" x2="262" y2="152" stroke="var(--text)" stroke-width="2"/>
+          <line x1="44" y1="152" x2="44" y2="14" stroke="var(--text)" stroke-width="2"/>
+          <!-- Train error goes to 0 at threshold and stays 0 -->
+          <path d="M52,62 Q115,134 162,150 L254,150" fill="none" stroke="#1CB0F6" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Test error: classical U -> sharp peak at threshold -> second descent! -->
+          <path d="M52,52 Q100,124 128,108 Q152,86 162,36 Q178,106 254,126" fill="none" stroke="#FF4B4B" stroke-width="3.3" stroke-linecap="round"/>
+          <text x="98" y="144" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="800">Regime classico</text>
+          <text x="216" y="144" text-anchor="middle" fill="#46A302" font-size="9.5" font-weight="900">2ª discesa</text>
+          <text x="228" y="116" fill="#FF4B4B" font-size="10" font-weight="900">Test</text>
+          <text x="152" y="176" text-anchor="middle" fill="var(--text-strong)" font-size="11" font-weight="800">Capacità / Parametri del modello →</text>
+          <text x="18" y="84" text-anchor="middle" fill="var(--text-strong)" font-size="11.5" font-weight="800" transform="rotate(-90 18 84)">Errore</text>
+        </svg>`,
+      questions: [
+        {
+          prompt: 'Nel fenomeno del Deep Double Descent mostrato nelle slide Deep, cosa succede all’errore di test (rosso) oltre la soglia di interpolazione?',
+          options: [
+            'Dopo il picco alla soglia di interpolazione ($E_{TR}=0$), nel regime overparametrizzato l’errore di test scende una seconda volta (favorito dalla regolarizzazione implicita di SGD).',
+            'Oltre la soglia di interpolazione l’errore di test cresce all’infinito senza mai poter scendere.',
+            'Alla soglia di interpolazione l’errore di test raggiunge sempre il minimo globale assoluto pari a zero.',
+            'La seconda discesa accade solo quando il training error risale sopra il 50%.'
+          ],
+          correctIndex: 0,
+          explanation: 'Slide Deep (109–111): Deep Double Descent concilia la curva a U classica col comportamento delle reti profonde overparametrizzate (SGD seleziona soluzioni lisce/max-margin).'
+        }
+      ]
     }
   };
 

@@ -84,6 +84,7 @@
       ownedItems: ['classic'],
       equipped: { skin: 'classic', accessory: null },
       achievements: [],
+      readTheoryIds: [],
       daily: freshDailyQuests(),
       settings: {
         theme: 'light',
@@ -113,6 +114,7 @@
           ...def,
           ...parsed,
           studyDays,
+          readTheoryIds: Array.isArray(parsed.readTheoryIds) ? parsed.readTheoryIds : [],
           equipped: { ...def.equipped, ...(parsed.equipped || {}) },
           settings: { ...def.settings, ...(parsed.settings || {}) },
           daily: parsed.daily && parsed.daily.date ? parsed.daily : freshDailyQuests()
@@ -266,6 +268,19 @@
     addGems(amount) {
       this.state.gems = Math.max(0, this.state.gems + amount);
       this._save();
+    }
+
+    isTheoryRead(cardId) {
+      return Array.isArray(this.state.readTheoryIds) && this.state.readTheoryIds.includes(cardId);
+    }
+
+    markTheoryRead(cardId) {
+      if (!Array.isArray(this.state.readTheoryIds)) this.state.readTheoryIds = [];
+      if (this.state.readTheoryIds.includes(cardId)) return false;
+      this.state.readTheoryIds.push(cardId);
+      this.addXP(10);
+      this._save();
+      return true;
     }
 
     recordAnswer(formulaId, isCorrect, combo, unitId, mistakeExercise) {

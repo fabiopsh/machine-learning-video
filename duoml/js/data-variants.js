@@ -861,7 +861,7 @@
         ],
         correctVariants: [
           'Una griglia $10\\times 10$ testa solo 10 valori distinti dell’iperparametro importante, mentre 100 prove casuali ne esplorano 100 valori distinti.',
-          'La griglia ripete gli stessi pochi valori lungo gli assi poco influenti; la Random Search massimizza i valori distinti esplorati sulle dimensioni critiche.',
+          'La griglia ripete valori sugli assi poco influenti; Random Search esplora più valori distinti sulle dimensioni davvero critiche.',
           'A parità di budget computazionale, il campionamento casuale proietta molti più punti distinti lungo gli iperparametri che contano davvero.'
         ],
         plausibleDistractors: [
@@ -884,7 +884,7 @@
           'Quale compromesso presenta la Leave-One-Out CV rispetto a una 5-Fold o 10-Fold CV?'
         ],
         correctVariants: [
-          'È la K-Fold CV con $K = l$ (1 esempio per fold): usa quasi tutti i dati per addestrare ma richiede $l$ training completi e può avere comportamenti anomali.',
+          'K-Fold CV con $K = l$ (1 esempio per fold): massimizza il training ma costa $l$ addestramenti e può avere comportamenti anomali.',
           'Corrisponde a $K = l$ fold da un solo esempio: massimizza i dati di training per fold ma è molto costosa computazionalmente ($l$ addestramenti).',
           'Valuta un esempio alla volta addestrando su $l-1$ dati: utile solo su dataset piccolissimi per via del costo ($l$ training) e possibili anomalie.'
         ],
@@ -1046,7 +1046,7 @@
         ],
         correctVariants: [
           'Partendo da pesi piccoli (zona quasi lineare), fermarsi presto limita la crescita della norma $\\|\\mathbf{w}\\|$ e la capacità effettiva del modello.',
-          'Durante le prime epoche i pesi restano piccoli e le sigmoidi operano in regime quasi lineare; arrestarsi a $t^*$ impedisce l’overfitting delle epoche tarde.',
+          'Nelle prime epoche i pesi piccoli mantengono le sigmoidi quasi lineari; fermarsi a $t^*$ limita l’overfitting delle epoche tarde.',
           'Limita lo spazio esplorato dai pesi attorno all’origine, producendo un controllo della norma analogo al Weight Decay senza aggiungere $\\lambda$.'
         ],
         plausibleDistractors: [
@@ -1094,7 +1094,7 @@
           isTrue: true,
           statement: 'Nonostante le SVM risolvano un problema quadratico convesso con minimo globale unico, possono comunque andare in grave overfitting se $(C, \\gamma)$ sono scelti male.',
           reasons: [
-            'La convessità garantisce solo l’ottimo del training objective, non la generalizzazione: $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) creano confini troppo complessi.',
+            'La convessità garantisce solo l’ottimo del training objective: $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) causano overfitting.',
             'Perché la convessità vale solo per il problema primale ma si perde nel passaggio alla formulazione duale.',
             'Perché il parametro $C$ controlla solo la velocità di convergenza numerica senza influire sul margine.'
           ],
@@ -1105,7 +1105,7 @@
           isTrue: false,
           statement: 'Poiché le SVM risolvono un problema quadratico convesso con minimo globale unico, sono immuni all’overfitting e la scelta degli iperparametri non è critica.',
           reasons: [
-            'La convessità garantisce l’ottimo globale del solo obiettivo di training, non la generalizzazione: $C$ grande o $\\gamma$ RBF grande ($\\sigma$ piccolo) causano grave overfitting.',
+            'La convessità garantisce solo l’ottimo sul training, non la generalizzazione: $C$ grande o $\\gamma$ RBF alto ($\\sigma$ piccolo) causano overfitting.',
             'Perché le SVM risolvono un problema non convesso con molti minimi locali sensibili all’inizializzazione casuale.',
             'Perché solo il parametro $C$ influenza la complessità, mentre i parametri del kernel non cambiano mai la capacità.'
           ],
@@ -1235,7 +1235,7 @@
           'Quale beneficio porta mantenere normalizzati i flussi di attivazione intermedi durante il training di reti profonde?'
         ],
         correctVariants: [
-          'Normalizza le attivazioni del mini-batch a media zero e varianza unitaria (inclusa nella backprop), producendo apprendimento più rapido e regolarizzazione.',
+          'Normalizza le attivazioni del mini-batch a media 0 e varianza 1 (nella backprop), velocizzando il training e regolarizzando.',
           'Stabilizza la distribuzione delle attivazioni intermedie su ogni mini-batch, prevenendo saturazione, accelerando la convergenza e regolarizzando la rete.',
           'Mantiene centrati e scalati i segnali tra strati dentro la backpropagation, con doppio effetto: training più veloce e migliore generalizzazione.'
         ],
@@ -1346,7 +1346,7 @@
         ],
         correctVariants: [
           'La IDNN ha memoria fissa legata alla finestra scelta a priori; la Simple RNN usa $\\mathbf{x}(t)$ come memoria adattiva arbitraria.',
-          'Una finestra scorrevole vincola a priori il massimo ritardo osservabile (e i pesi dipendono da essa), mentre la ricorrenza accumula storia senza orizzonte rigido.',
+          'Una finestra scorrevole vincola a priori il ritardo massimo osservabile, mentre la ricorrenza accumula storia senza orizzonte fisso.',
           'Con una IDNN nessuna informazione anteriore alla finestra raggiunge l’uscita; la Simple RNN trasporta il contesto nel tempo tramite $\\mathbf{x}(t-1)$.'
         ],
         plausibleDistractors: [
@@ -1369,7 +1369,7 @@
           'Qual è l’idea chiave dello strato di attenzione descritta negli appunti (Cap. 18) rispetto alle RNN?'
         ],
         correctVariants: [
-          'Accede direttamente a qualunque punto della sequenza pesando tutti gli stati secondo una rilevanza appresa, senza propagazione sequenziale che degrada il segnale.',
+          'Accede direttamente a ogni posizione della sequenza pesando gli stati per rilevanza appresa, senza degradazione sequenziale.',
           'Collega direttamente posizioni anche molto distanti mediante pesi di rilevanza appresi su tutti gli stati, evitando il decadimento passo dopo passo.',
           'Invece di comprimere tutta la storia in un unico stato sequenziale $\\mathbf{x}(t-1)$, pesa direttamente tutti gli stati della sequenza per rilevanza.'
         ],

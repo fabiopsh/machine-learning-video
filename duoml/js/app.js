@@ -656,7 +656,9 @@
       const isLegendary = up.legendary;
 
       const gradRowIdx = 1;
-      const propRowIdx = stages.length >= 6 ? stages.length - 3 : Math.min(3, stages.length - 1);
+      const unitTheoryCards = (window.DuoTheory && window.DuoTheory.getUnitTheoryCards(u.id)) || [];
+      const theory1RowIdx = stages.length >= 7 ? 3 : 2;
+      const theory2RowIdx = stages.length >= 7 ? stages.length - 2 : (stages.length >= 5 ? stages.length - 2 : -1);
 
       const nodesHtml = stages.map((st, idx) => {
         const stepsTotal = st.stepsTotal || 1;
@@ -695,7 +697,7 @@
           ? (isChest ? 'APRI' : (stepsDone > 0 && stepsTotal > 1 ? `${stepsDone}/${stepsTotal}` : 'INIZIA'))
           : '';
 
-        // Alternating large animated Grad (row 1, interactive!) + rich ML Unit Prop (lower row)
+        // Alternating large animated Grad (row 1) + 2 clickable Theory Pill Icons along the path borders!
         let sideDecorHtml = '';
         if (idx === gradRowIdx) {
           const gradSide = offsetX <= 0 ? 'right' : 'left';
@@ -709,12 +711,22 @@
                 ${window.DuoMascot.render({ mood: isLegendary ? 'legendary' : (unlocked ? 'idle' : 'thinking'), size: 132 })}
               </div>
             </button>`;
-        } else if (idx === propRowIdx && idx !== gradRowIdx) {
+        } else if ((idx === theory1RowIdx && unitTheoryCards[0]) || (idx === theory2RowIdx && idx !== theory1RowIdx && unitTheoryCards[1])) {
+          const card = idx === theory1RowIdx ? unitTheoryCards[0] : unitTheoryCards[1];
           const propSide = offsetX <= 0 ? 'right' : 'left';
+          const isRead = window.DuoState.isTheoryRead(card.id);
+          const artColor = unlocked ? u.color : '#8a9ba8';
+          const artSvg = window.DuoTheory.renderTheoryBadgeArt(card, artColor);
           sideDecorHtml = `
-            <div class="path-decor-side path-prop-side ${propSide}" style="--decor-tint:${unlocked ? u.color : '#8a9ba8'};">
-              ${window.DuoMascot.renderUnitProp(u.id, unlocked ? u.color : '#AFAFAF')}
-            </div>`;
+            <button type="button" class="path-decor-side path-prop-side path-theory-btn ${propSide} ${isRead ? 'is-read' : ''}" data-theory-card="${card.id}" data-theory-unit="${u.id}" style="--decor-tint:${artColor};" aria-label="Leggi scheda teorica: ${card.title}">
+              <div class="unit-prop-badge theory-badge-wrap">
+                <span class="theory-status-chip ${isRead ? 'done' : ''}" title="${isRead ? 'Scheda letta' : 'Leggi teoria (+10 XP)'}">
+                  ${ico(isRead ? 'check' : 'book', 12)}
+                </span>
+                ${artSvg}
+                <span class="unit-prop-label">${card.badgeLabel}</span>
+              </div>
+            </button>`;
         }
 
         const isPulse = isCurrent || (nodeUnlocked && isChest && !done);
@@ -799,6 +811,19 @@
         scrollToActivePathNode(true);
       });
     }
+
+    // Interactive clickable Theory Pill Icons along the path borders
+    $$('[data-theory-card]', view).forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        closeNodePopover();
+        const card = window.DuoTheory && window.DuoTheory.getTheoryCardById(btn.dataset.theoryCard);
+        const unit = getUnitById(Number(btn.dataset.theoryUnit));
+        if (!card || !unit) return;
+        window.DuoAudio.reveal();
+        openTheoryCardModal(unit, card);
+      });
+    });
 
     // Interactive Grad tap on the Path
     $$('[data-grad-unit]', view).forEach(btn => {
@@ -1000,7 +1025,7 @@
                 <strong style="color:var(--text-strong);font-size:15px;">${f.name}</strong>
                 ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
               </div>
-              <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${f.latex}$$</div>
+              <div class="formula-display-box" style="margin:8px 0;padding:12px;">${katexHTML(f.latex, true)}</div>
               <div style="font-size:13.5px;color:var(--text-strong);font-weight:700;margin-bottom:8px;">${f.meaning}</div>
               ${renderAnatomyBlock(f, { collapsible: false, showExamLinks: false })}
             </div>`).join('')}
@@ -1095,7 +1120,7 @@
                 <strong style="font-size:15.5px;color:var(--text-strong);">${formula.name}</strong>
                 ${formula.examTag ? `<span class="ex-exam-tag">${formula.examTag}</span>` : ''}
               </div>
-              <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${formula.latex}$$</div>
+              <div class="formula-display-box" style="margin:8px 0;padding:12px;">${katexHTML(formula.latex, true)}</div>
               <div style="font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">${formula.meaning}</div>
               ${renderAnatomyBlock(formula, { collapsible: false, showExamLinks: false })}
             </div>` : (unit && unit.summaryPoints ? `
@@ -1124,9 +1149,88 @@
     backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
   }
 
+  function openTheoryCardModal(unit, card) {
+    const isRead = window.DuoState.isTheoryRead(card.id);
+    const linkedFormulas = (card.formulaIds || [])
+      .map(fid => getFormulaById(fid))
+      .filter(Boolean);
+    const plot = card.plotId && window.DuoPlots ? window.DuoPlots.get(card.plotId) : null;
+
+    const backdrop = $('#modal-backdrop');
+    backdrop.innerHTML = `
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head" style="background:${unit.color};color:#fff;">
+          <div style="min-width:0;">
+            <div style="font-size:11px;font-weight:900;text-transform:uppercase;opacity:0.92;letter-spacing:0.65px;">
+              Scheda Teorica · Unità ${unit.id} · ${card.sourceRef}
+            </div>
+            <h3 style="display:flex;align-items:center;gap:8px;margin-top:2px;">${ico('book', 19)} ${card.title}</h3>
+          </div>
+          <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
+        </div>
+        <div class="modal-content">
+          ${(card.sections || []).map(sec => `
+            <div class="theory-section">
+              <div class="theory-sec-heading">${sec.heading}</div>
+              <div class="theory-sec-body">${sec.body}</div>
+            </div>`).join('')}
+
+          ${plot ? `
+            <div class="exam-plot-wrap" style="margin:12px 0;">
+              ${plot.svg}
+              <div class="exam-plot-caption">${plot.title} (${plot.examTag})</div>
+            </div>` : ''}
+
+          ${card.trapCallout ? `
+            <div class="theory-trap-box">
+              <div class="theory-trap-label">${ico('shield', 15)} Attenzione all’Esame</div>
+              <div class="theory-trap-text">${card.trapCallout}</div>
+            </div>` : ''}
+
+          ${linkedFormulas.length > 0 ? `
+            <div style="margin-top:14px;">
+              <div class="anatomy-sec-label" style="margin-bottom:8px;">Formule chiave di questa scheda (${linkedFormulas.length})</div>
+              ${linkedFormulas.map(f => `
+                <div class="atlas-card" style="margin-bottom:9px;">
+                  <div class="atlas-top">
+                    <strong style="font-size:14.5px;color:var(--text-strong);">${f.name}</strong>
+                    ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
+                  </div>
+                  <div class="formula-display-box" style="margin:6px 0;padding:10px;font-size:0.98rem;">${katexHTML(f.latex, true)}</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${f.meaning}</div>
+                </div>`).join('')}
+            </div>` : ''}
+        </div>
+        <div class="modal-foot">
+          <button class="btn ${isRead ? 'btn-outline' : 'btn-primary'} btn-block" id="btn-theory-done">
+            ${isRead ? `${ico('check', 17)} Scheda già letta · Chiudi` : `${ico('check', 17)} Ho capito! (+10 XP)`}
+          </button>
+        </div>
+      </div>`;
+
+    backdrop.classList.remove('hidden');
+    lockBodyScroll();
+    renderMath(backdrop);
+    $('#close-modal', backdrop).addEventListener('click', closeModal);
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+    $('#btn-theory-done', backdrop).addEventListener('click', () => {
+      if (window.DuoState.markTheoryRead(card.id)) {
+        window.DuoAudio.correct(2);
+        spawnXpFloat('+10 XP');
+        showToast('Scheda teorica completata: +10 XP!');
+        closeModal();
+        renderAll();
+      } else {
+        window.DuoAudio.tap();
+        closeModal();
+      }
+    });
+  }
+
   function openUnitGuideModal(unitId) {
     const unit = getUnitById(unitId);
     if (!unit) return;
+    const theoryCards = (window.DuoTheory && window.DuoTheory.getUnitTheoryCards(unitId)) || [];
     const backdrop = $('#modal-backdrop');
     backdrop.innerHTML = `
       <div class="modal-panel" role="dialog" aria-modal="true">
@@ -1135,6 +1239,20 @@
           <button class="close-btn" id="close-modal" style="color:#fff;">${ico('cross', 20)}</button>
         </div>
         <div class="modal-content">
+          ${theoryCards.length > 0 ? `
+            <div style="margin-bottom:14px;">
+              <strong style="font-size:12.5px;text-transform:uppercase;color:var(--text-muted);">Schede Teoriche di Lettura</strong>
+              <div class="guide-theory-chips">
+                ${theoryCards.map(c => {
+                  const read = window.DuoState.isTheoryRead(c.id);
+                  return `
+                    <button class="guide-theory-chip ${read ? 'read' : ''}" data-open-theory="${c.id}">
+                      ${ico(read ? 'check' : 'book', 15)}
+                      <span>${c.title}</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
           <div style="margin-bottom:14px;">
             <strong style="font-size:13px;text-transform:uppercase;color:var(--text-muted);">Punti chiave d’esame</strong>
             <ul style="padding-left:18px;margin:8px 0;">
@@ -1159,7 +1277,7 @@
                   <strong>${f.name}</strong>
                   ${f.examTag ? `<span class="ex-exam-tag">${f.examTag}</span>` : ''}
                 </div>
-                <div class="formula-display-box" style="margin:8px 0;padding:12px;">$$${f.latex}$$</div>
+                <div class="formula-display-box" style="margin:8px 0;padding:12px;">${katexHTML(f.latex, true)}</div>
                 <div style="font-size:13.5px;color:var(--text-muted);font-weight:700;">${f.meaning}</div>
                 ${renderAnatomyBlock(f, { open: false, showExamLinks: true })}
               </div>`).join('')}
@@ -1170,6 +1288,14 @@
     lockBodyScroll();
     renderMath(backdrop);
     bindExamJumpLinks(backdrop);
+    $$('[data-open-theory]', backdrop).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = window.DuoTheory && window.DuoTheory.getTheoryCardById(btn.dataset.openTheory);
+        if (!card) return;
+        window.DuoAudio.reveal();
+        openTheoryCardModal(unit, card);
+      });
+    });
     $('#close-modal', backdrop).addEventListener('click', closeModal);
     backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
   }
@@ -1379,7 +1505,7 @@
             </div>
           </div>
           <div class="formula-display-box atlas-formula-box" style="margin:6px 0;padding:10px;font-size:1rem;" data-atlas-blur-box="1">
-            <span class="atlas-formula-inner">$$${f.latex}$$</span>
+            <span class="atlas-formula-inner">${katexHTML(f.latex, true)}</span>
             <span class="atlas-blur-hint">${ico('eye', 15)} Tocca per rivelare</span>
           </div>
           <div style="font-size:13px;font-weight:700;color:var(--text-muted);">${f.meaning}</div>
@@ -2089,7 +2215,7 @@
     if (revealWrap) {
       revealWrap.innerHTML = `
         <div class="recall-answer-box">
-          <div class="formula-display-box" style="margin:0 0 10px;">$$${f.latex}$$</div>
+          <div class="formula-display-box" style="margin:0 0 10px;">${katexHTML(f.latex, true)}</div>
           ${f.notationHint ? `<div style="font-size:13px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">${f.notationHint}</div>` : ''}
           ${renderAnatomyBlock(f, { open: false, showExamLinks: false })}
         </div>`;
@@ -2718,7 +2844,7 @@
     if (ex.type === 'mcq' || ex.type === 'bug' || ex.type === 'plot') {
       const displayBox = ex.type === 'plot'
         ? `<div class="exam-plot-wrap">${ex.plotSvg}<div class="exam-plot-caption">${ex.plotTitle}</div></div>`
-        : (ex.displayLatex ? `<div class="formula-display-box">$$${ex.displayLatex}$$</div>` : '');
+        : (ex.displayLatex ? `<div class="formula-display-box">${katexHTML(ex.displayLatex, true)}</div>` : '');
       bodyHtml = `
         ${displayBox}
         <div class="options-grid">

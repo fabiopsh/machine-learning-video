@@ -2,7 +2,7 @@
 // - App Shell (HTML/CSS/JS/manifest): Network-First (auto-updates on every deploy without clearing cache!) -> Offline Cache Fallback
 // - Immutable Assets (local KaTeX + math fonts + icons): Cache-First (instant offline speed)
 // Progress in localStorage is NEVER touched by Service Worker updates.
-const APP_CACHE = 'duoml-app-v18';
+const APP_CACHE = 'duoml-app-v20';
 const VENDOR_CACHE = 'duoml-vendor-v2';
 
 const APP_ASSETS = [
@@ -19,6 +19,9 @@ const APP_ASSETS = [
   './js/data-deepening.js',
   './js/data-anatomy.js',
   './js/data-variants.js',
+  './js/data-slides-pack1.js',
+  './js/data-slides-pack2.js',
+  './js/data-theory.js',
   './js/plots.js',
   './js/data-exams.js',
   './js/exercises.js',

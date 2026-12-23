@@ -532,79 +532,131 @@
 
     if (!stage) return [];
 
-    // 1. TOPIC STAGE: 2-step micro-lessons of 5 questions (~60-90s each)
+    // 1. TOPIC STAGE: 2-step micro-lessons of 5 dynamic questions (~60-90s each)
+    // Rotates across ALL stage formulas, traps (trapIds or trapIndices), derivations & plots using least-recently-seen!
     if (stage.kind === 'topic') {
       let stageFormulas = (stage.formulaIds || [])
         .map(fid => allUnitFormulas.find(f => f.id === fid))
         .filter(Boolean);
       if (stageFormulas.length === 0) stageFormulas = shuffle(allUnitFormulas).slice(0, 2);
 
-      const stageTraps = (stage.trapIndices || [])
-        .map(ti => allUnitTraps[ti])
-        .filter(Boolean);
+      // Resolve traps by trapIds (preferred) or legacy trapIndices
+      let stageTraps = [];
+      if (Array.isArray(stage.trapIds) && stage.trapIds.length > 0) {
+        stageTraps = stage.trapIds
+          .map(tid => allUnitTraps.find(t => t.id === tid))
+          .filter(Boolean);
+      } else if (Array.isArray(stage.trapIndices) && stage.trapIndices.length > 0) {
+        stageTraps = stage.trapIndices
+          .map(ti => allUnitTraps[ti])
+          .filter(Boolean);
+      }
       const stageDerivations = (stage.derivationIds || [])
         .map(did => (unit.derivations || []).find(d => d.id === did))
         .filter(Boolean);
-      const stagePlots = (stage.plotIds || [])
-        .map(pid => makePlotExercise(pid, unit))
-        .filter(Boolean);
+      const stagePlotIds = (stage.plotIds || []).slice();
+
+      // Rotate formulas so stages with 3-5 formulas cover EVERY formula across plays without repeating!
+      const orderedFormulas = [];
+      const fPool = stageFormulas.slice();
+      while (fPool.length > 0) {
+        const picked = pickLeastRecent(fPool, `stf:${stage.id}`) || fPool[0];
+        orderedFormulas.push(picked);
+        fPool.splice(fPool.indexOf(picked), 1);
+      }
+
+      const pickStageTrap = (excludeIds = []) => {
+        const pool = stageTraps.filter(t => !excludeIds.includes(t.id));
+        if (pool.length === 0) return null;
+        return pickLeastRecent(pool, `stt:${stage.id}`);
+      };
 
       const list = [];
+      const usedTrapIds = [];
 
       if (stepIdx % 2 === 0) {
-        // STEP 1 (1/2): Introduce these 2-3 formulas gently in different sauces (blind mcq_name, cloze, match, plot)
-        stageFormulas.slice(0, 2).forEach(f => list.push(makeExerciseFromFormula(f, 'mcq_name', unit)));
-        if (stagePlots.length > 0) {
-          list.push(stagePlots[0]);
+        // STEP 1 (1/2): Balanced mix — 2 formulas (blind name + cloze), 1-2 conceptual traps, 1 plot or match
+        if (orderedFormulas[0]) list.push(makeExerciseFromFormula(orderedFormulas[0], 'mcq_name', unit));
+        if (orderedFormulas[1]) list.push(makeExerciseFromFormula(orderedFormulas[1], 'cloze', unit));
+        else if (orderedFormulas[0]) list.push(makeExerciseFromFormula(orderedFormulas[0], 'cloze', unit));
+
+        // Always inject at least 1 conceptual trap/concept card when stage has traps!
+        const t1 = pickStageTrap(usedTrapIds);
+        if (t1) {
+          usedTrapIds.push(t1.id);
+          list.push(makeTrapExercise(t1, unit));
+        }
+
+        if (stagePlotIds.length > 0) {
+          const pid = pickLeastRecent(stagePlotIds, `stp:${stage.id}`);
+          const p = makePlotExercise(pid, unit);
+          if (p) list.push(p);
+        } else if (orderedFormulas[2]) {
+          list.push(makeExerciseFromFormula(orderedFormulas[2], orderedFormulas[2].scenario ? 'scenario' : 'mcq_name', unit));
         } else if (stageIdx === 0 && (unit.symbols || []).length >= 3) {
           list.push(makeMatchExercise(unit, false));
-        } else if (stageFormulas.length >= 3) {
-          list.push(makeExerciseFromFormula(stageFormulas[2], 'mcq_name', unit));
         } else if (allUnitFormulas.length >= 3) {
           list.push(makeMatchExercise(unit, true));
         }
-        stageFormulas.slice(0, 2).forEach(f => list.push(makeExerciseFromFormula(f, 'cloze', unit)));
-        if (list.length < 5 && stageTraps.length > 0) {
-          list.push(makeTrapExercise(stageTraps[0], unit));
+
+        // 5th slot: 2nd trap if stage is trap-rich, otherwise 3rd/4th formula or cloze
+        if (list.length < 5 && stageTraps.length >= 2) {
+          const t2 = pickStageTrap(usedTrapIds);
+          if (t2) {
+            usedTrapIds.push(t2.id);
+            list.push(makeTrapExercise(t2, unit));
+          }
         }
-        // Top up to 5 if single-formula stage
-        const fillKinds = ['cloze', 'mcq_formula', 'mcq_name'];
+        const fillKinds = ['cloze', 'scenario', 'mcq_name', 'mcq_formula'];
         let k = 0;
-        while (list.length < 5 && stageFormulas.length > 0) {
-          const f = stageFormulas[k % stageFormulas.length];
-          list.push(makeExerciseFromFormula(f, fillKinds[k % fillKinds.length], unit));
+        while (list.length < 5 && orderedFormulas.length > 0) {
+          const f = orderedFormulas[(k + 2) % orderedFormulas.length];
+          const fk = (fillKinds[k % fillKinds.length] === 'scenario' && !f.scenario) ? 'mcq_formula' : fillKinds[k % fillKinds.length];
+          list.push(makeExerciseFromFormula(f, fk, unit));
           k += 1;
         }
-        return list.slice(0, 5);
+        return shuffle(list.slice(0, 5));
       } else {
-        // STEP 2 (2/2): Reshuffle the SAME 2-3 formulas harder! (scenario / confusable mcq_formula, build + distractors, bug, derivation, trap)
-        if (stageFormulas[0]) {
-          list.push(makeExerciseFromFormula(stageFormulas[0], stageFormulas[0].scenario ? 'scenario' : 'mcq_formula', unit));
+        // STEP 2 (2/2): Harder mix — scenario/confusable mcq_formula, build+distractors, bug, derivation, 1-2 fresh traps!
+        if (orderedFormulas[0]) {
+          list.push(makeExerciseFromFormula(orderedFormulas[0], orderedFormulas[0].scenario ? 'scenario' : 'mcq_formula', unit));
         }
-        if (stageFormulas[1]) list.push(makeExerciseFromFormula(stageFormulas[1], 'build', unit, { hard: true }));
-        else if (stageFormulas[0]) list.push(makeExerciseFromFormula(stageFormulas[0], 'build', unit, { hard: true }));
+        const fBuild = orderedFormulas[1] || orderedFormulas[0];
+        if (fBuild) list.push(makeExerciseFromFormula(fBuild, 'build', unit, { hard: true }));
 
         if (stageDerivations.length > 0) {
-          list.push(makeDerivationExercise(stageDerivations[0], unit));
-        } else if (stageFormulas[0]) {
-          list.push(makeExerciseFromFormula(stageFormulas[0], 'bug', unit));
+          const d = pickLeastRecent(stageDerivations, `std:${stage.id}`);
+          if (d) list.push(makeDerivationExercise(d, unit));
+        } else if (orderedFormulas[2] || orderedFormulas[0]) {
+          list.push(makeExerciseFromFormula(orderedFormulas[2] || orderedFormulas[0], 'bug', unit));
         }
 
-        if (stageTraps.length > 0) {
-          list.push(makeTrapExercise(stageTraps[stageTraps.length - 1], unit));
-        } else if (stageFormulas.length >= 3) {
-          list.push(makeExerciseFromFormula(stageFormulas[2], stageFormulas[2].scenario ? 'scenario' : 'mcq_formula', unit));
-        } else if (stageFormulas[1]) {
-          list.push(makeExerciseFromFormula(stageFormulas[1], 'bug', unit));
+        const t1 = pickStageTrap(usedTrapIds);
+        if (t1) {
+          usedTrapIds.push(t1.id);
+          list.push(makeTrapExercise(t1, unit));
+        } else if (orderedFormulas[2]) {
+          list.push(makeExerciseFromFormula(orderedFormulas[2], 'cloze', unit));
         }
 
-        if (stageFormulas[0] && list.length < 5) {
-          list.push(makeExerciseFromFormula(stageFormulas[stageFormulas.length - 1], 'build', unit, { hard: true }));
+        // 5th slot: bug on another formula or 2nd trap if many traps
+        if (list.length < 5) {
+          if (stageTraps.length >= 3 && Math.random() < 0.55) {
+            const t2 = pickStageTrap(usedTrapIds);
+            if (t2) {
+              usedTrapIds.push(t2.id);
+              list.push(makeTrapExercise(t2, unit));
+            }
+          }
+          if (list.length < 5) {
+            const fBug = orderedFormulas[orderedFormulas.length - 1];
+            if (fBug) list.push(makeExerciseFromFormula(fBug, 'bug', unit));
+          }
         }
         const hardKinds = ['bug', 'mcq_formula', 'build', 'cloze'];
         let k = 0;
-        while (list.length < 5 && stageFormulas.length > 0) {
-          const f = stageFormulas[k % stageFormulas.length];
+        while (list.length < 5 && orderedFormulas.length > 0) {
+          const f = orderedFormulas[k % orderedFormulas.length];
           list.push(makeExerciseFromFormula(f, hardKinds[k % hardKinds.length], unit, { hard: true }));
           k += 1;
         }
@@ -622,33 +674,59 @@
       });
       const list = [];
       const kinds = ['scenario', 'cloze', 'bug', 'build'];
-      sortedWeak.slice(0, 4).forEach((f, i) => {
+      sortedWeak.slice(0, 3).forEach((f, i) => {
         const k = (kinds[i % kinds.length] === 'scenario' && !f.scenario) ? 'mcq_formula' : kinds[i % kinds.length];
         list.push(makeExerciseFromFormula(f, k, unit, { hard: i >= 2 }));
       });
       if (allUnitTraps.length > 0) {
-        list.push(makeTrapExercise(shuffle(allUnitTraps)[0], unit));
+        const t1 = pickLeastRecent(allUnitTraps, `revt:${unit.id}`);
+        if (t1) list.push(makeTrapExercise(t1, unit));
+        if (allUnitTraps.length > 1) {
+          const t2 = pickLeastRecent(allUnitTraps.filter(t => t !== t1), `revt:${unit.id}`);
+          if (t2) list.push(makeTrapExercise(t2, unit));
+        }
       }
       if ((unit.plotIds || []).length > 0) {
-        const p = makePlotExercise(unit.plotIds[0], unit);
+        const pid = pickLeastRecent(unit.plotIds, `revp:${unit.id}`);
+        const p = makePlotExercise(pid, unit);
         if (p) list.push(p);
-      } else if (sortedWeak.length > 0) {
-        list.push(makeExerciseFromFormula(sortedWeak[0], 'build', unit, { hard: true }));
+      } else if ((unit.derivations || []).length > 0) {
+        const d = pickLeastRecent(unit.derivations, `revd:${unit.id}`);
+        if (d) list.push(makeDerivationExercise(d, unit));
+      } else if (sortedWeak.length > 3) {
+        list.push(makeExerciseFromFormula(sortedWeak[3], 'build', unit, { hard: true }));
       }
       return shuffle(list).slice(0, 6);
     }
 
     // 3. BOSS STAGE (Exam-grade complete unit mix: 8 questions -> unlocks next unit!)
     const formulas = shuffle(allUnitFormulas);
-    const traps = shuffle(allUnitTraps);
     const list = [];
-    traps.slice(0, 2).forEach(t => list.push(makeTrapExercise(t, unit)));
-    (unit.derivations || []).slice(0, 1).forEach(d => list.push(makeDerivationExercise(d, unit)));
-    (unit.plotIds || []).slice(0, 1).forEach(pid => { const p = makePlotExercise(pid, unit); if (p) list.push(p); });
+    if (allUnitTraps.length > 0) {
+      const t1 = pickLeastRecent(allUnitTraps, `bosst:${unit.id}`);
+      if (t1) list.push(makeTrapExercise(t1, unit));
+      if (allUnitTraps.length > 1) {
+        const t2 = pickLeastRecent(allUnitTraps.filter(t => t !== t1), `bosst:${unit.id}`);
+        if (t2) list.push(makeTrapExercise(t2, unit));
+      }
+    }
+    if ((unit.derivations || []).length > 0) {
+      const d = pickLeastRecent(unit.derivations, `bossd:${unit.id}`);
+      if (d) list.push(makeDerivationExercise(d, unit));
+    }
+    if ((unit.plotIds || []).length > 0) {
+      const pid = pickLeastRecent(unit.plotIds, `bossp:${unit.id}`);
+      const p = makePlotExercise(pid, unit);
+      if (p) list.push(p);
+    }
     formulas.slice(0, 2).forEach(f => list.push(makeExerciseFromFormula(f, 'build', unit, { hard: true })));
-    formulas.slice(0, 2).forEach(f => list.push(makeExerciseFromFormula(f, 'mcq_formula', unit)));
-    formulas.slice(0, 2).forEach(f => list.push(makeExerciseFromFormula(f, 'bug', unit)));
-    formulas.slice(0, 1).forEach(f => list.push(makeExerciseFromFormula(f, 'cloze', unit)));
+    formulas.slice(2, 4).forEach(f => list.push(makeExerciseFromFormula(f, f.scenario ? 'scenario' : 'mcq_formula', unit)));
+    formulas.slice(4, 5).forEach(f => list.push(makeExerciseFromFormula(f, 'bug', unit)));
+    formulas.slice(5, 6).forEach(f => list.push(makeExerciseFromFormula(f, 'cloze', unit)));
+    while (list.length < 8 && formulas.length > 0) {
+      const f = formulas[list.length % formulas.length];
+      list.push(makeExerciseFromFormula(f, 'bug', unit));
+    }
     return shuffle(list).slice(0, 8);
   }
 
